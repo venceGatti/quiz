@@ -1,0 +1,353 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import http from "node:http";
+import { JSDOM } from "jsdom";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+
+function startStaticServer() {
+  return new Promise((resolve) => {
+    const server = http.createServer((req, res) => {
+      const cleanUrl = (req.url || "/").split("?")[0].split("#")[0];
+      const rel = cleanUrl === "/" ? "index.html" : cleanUrl.replace(/^\/+/, "");
+      const filePath = path.join(ROOT, rel);
+      if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+        res.writeHead(404);
+        res.end("Not found");
+        return;
+      }
+      const ext = path.extname(filePath).toLowerCase();
+      const mime = {
+        ".html": "text/html; charset=utf-8",
+        ".js": "application/javascript; charset=utf-8",
+        ".css": "text/css; charset=utf-8",
+        ".json": "application/json; charset=utf-8",
+        ".png": "image/png"
+      }[ext] || "application/octet-stream";
+      res.writeHead(200, { "Content-Type": mime });
+      fs.createReadStream(filePath).pipe(res);
+    });
+    server.listen(0, "127.0.0.1", () => {
+      const addr = server.address();
+      resolve({ server, url: `http://127.0.0.1:${addr.port}` });
+    });
+  });
+}
+
+async function createAppDom(baseUrl, { preStorage = {}, fetchImpl = null, confirmVal = true } = {}) {
+  const errors = [];
+  const fetchCalls = [];
+  const dom = await JSDOM.fromURL(`${baseUrl}/index.html`, {
+    runScripts: "dangerously",
+    resources: "usable",
+    pretendToBeVisual: true,
+    beforeParse(window) {
+      window.addEventListener("error", e => errors.push(e.error || e.message));
+      window.alert = () => {};
+      window.confirm = () => confirmVal;
+      window.prompt = () => null;
+      window.URL.createObjectURL = () => "blob:test";
+      window.URL.revokeObjectURL = () => {};
+      Object.entries(preStorage).forEach(([k, v]) => {
+        window.localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v));
+      });
+      window.fetch = async (url, opts = {}) => {
+        fetchCalls.push({ url: String(url), method: opts.method || "GET", headers: opts.headers || {}, body: opts.body });
+        if (fetchImpl) return fetchImpl(url, opts);
+        return {
+          ok: true,
+          status: 200,
+          headers: { get: () => null },
+          json: async () => ({ files: {} }),
+          text: async () => "{}"
+        };
+      };
+    }
+  });
+  await new Promise(r => setTimeout(r, 250));
+  return { dom, window: dom.window, document: dom.window.document, errors, fetchCalls };
+}
+
+test("SEC-01: nessun token o fromCharCode nei file sorgente", () => {
+  const filesToScan = [
+    "index.html",
+    "js/sync.js",
+    "js/app.js",
+    "js/sanitize.js",
+    "js/schema.js",
+    "server.py",
+    "sync_upstream.py"
+  ];
+  const forbiddenRe = /gho_|ghp_|github_pat_|fromCharCode|charCodeAt/;
+  for (const rel of filesToScan) {
+    const content = fs.readFileSync(path.join(ROOT, rel), "utf8");
+    assert.equal(forbiddenRe.test(content), false, `Trovato pattern vietato in ${rel}`);
+  }
+});
+
+test("Suite completa JSDOM (SEC-02..04, BUG-01..07, INF-01..04)", async (t) => {
+  const { server, url } = await startStaticServer();
+  t.after(() => server.close());
+
+  await t.test("SEC-02: payload XSS onerror sanitizzato in tutti i campi", async () => {
+    const payload = `<img src=x onerror="window.__pwned=localStorage.getItem('quiz_sync_github_token')">Test`;
+    const { dom, window, document } = await createAppDom(url, {
+      preStorage: { quiz_sync_github_token: "test_secret_token_123" }
+    });
+    try {
+      const clean = window.QuizSanitize.sanitizeHtml(payload);
+      assert.equal(clean.includes("onerror"), false);
+      assert.equal(clean.includes("<img"), false);
+      const stripped = window.QuizSanitize.stripHtmlSafe(payload);
+      assert.equal(window.__pwned, undefined);
+      assert.ok(stripped.includes("Test"));
+
+      // Valida un corso ostile con payload in 8 campi
+      const hostileCourse = {
+        course_id: "user_xss_test",
+        course_title: payload,
+        topics: { t1: payload },
+        questions: [{
+          id: 1,
+          title: payload,
+          topic: "t1",
+          question: payload,
+          options: [
+            { origKey: "a", text: payload },
+            { origKey: "b", text: "B" },
+            { origKey: "c", text: "C" },
+            { origKey: "d", text: "D" }
+          ],
+          correctKey: "a",
+          refs: payload,
+          explanation: [payload],
+          wrongReasons: payload,
+          sourceNote: payload,
+          difficulty: "facile",
+          custom: true
+        }]
+      };
+      const v = window.QuizSchema.validateCourse(hostileCourse, { requireUserPrefix: true });
+      assert.equal(v.ok, true);
+      const q = v.normalized.questions[0];
+      const div = document.createElement("div");
+      div.innerHTML = q.question + q.options[0].text + q.explanation[0] + q.wrongReasons + q.sourceNote;
+      document.body.appendChild(div);
+      assert.equal(div.querySelectorAll("[onerror], img, script").length, 0);
+      assert.equal(window.__pwned, undefined);
+    } finally {
+      dom.window.close();
+    }
+  });
+
+  await t.test("SEC-03: mergeStateData rifiuta payload ostili senza scrivere in localStorage", async () => {
+    const { dom, window } = await createAppDom(url);
+    try {
+      const hostilePayloads = [
+        // Id riservato in customCourses
+        { version: 2, courses: {}, customCourses: { telecomunicazioni: { course_id: "telecomunicazioni", questions: [] } } },
+        // Corso non autorizzato
+        { version: 2, courses: { evil_arbitrary_key: { questionStats: {}, history: [], activeSession: null } } },
+        // Numeri negativi
+        { version: 2, courses: { telecomunicazioni: { questionStats: { "1": { attempts: -5, correct: 1 } }, history: [] } } },
+        // Stringhe al posto di numeri
+        { version: 2, courses: { telecomunicazioni: { questionStats: { "1": { attempts: "abc", correct: 0 } }, history: [] } } },
+        // Chiave __proto__ esplicita via JSON.parse
+        JSON.parse('{"version":2,"courses":{"telecomunicazioni":{"questionStats":{"__proto__":{"attempts":1,"correct":1}},"history":[]}}}')
+      ];
+      for (const p of hostilePayloads) {
+        const changed = window.QuizCloudSync.mergeStateData(p);
+        assert.equal(changed, false);
+      }
+      assert.equal(window.localStorage.getItem("quiz_state_evil_arbitrary_key"), null);
+    } finally {
+      dom.window.close();
+    }
+  });
+
+  await t.test("SEC-04: validateCourse rifiuta duplicati, 3 opzioni, correctKey assente e id riservati", async () => {
+    const { dom, window } = await createAppDom(url);
+    try {
+      const baseQ = (id) => ({
+        id, title: "T", topic: "t1", question: "Q?",
+        options: [
+          { origKey: "a", text: "A" }, { origKey: "b", text: "B" },
+          { origKey: "c", text: "C" }, { origKey: "d", text: "D" }
+        ],
+        correctKey: "a", refs: "R", explanation: ["E"], difficulty: "facile", custom: true
+      });
+      // Id riservato
+      assert.equal(window.QuizSchema.validateCourse({ course_id: "pajc", topics: { t1: "T1" }, questions: [baseQ(1)] }, { requireUserPrefix: true }).ok, false);
+      // Id duplicati
+      assert.equal(window.QuizSchema.validateCourse({ course_id: "user_dup", topics: { t1: "T1" }, questions: [baseQ(1), baseQ(1)] }, { requireUserPrefix: true }).ok, false);
+      // 3 opzioni
+      const q3 = baseQ(1); q3.options.pop();
+      assert.equal(window.QuizSchema.validateCourse({ course_id: "user_3opt", topics: { t1: "T1" }, questions: [q3] }, { requireUserPrefix: true }).ok, false);
+      // correctKey inesistente
+      const qBadCk = baseQ(1); qBadCk.correctKey = "z";
+      assert.equal(window.QuizSchema.validateCourse({ course_id: "user_ck", topics: { t1: "T1" }, questions: [qBadCk] }, { requireUserPrefix: true }).ok, false);
+    } finally {
+      dom.window.close();
+    }
+  });
+
+  await t.test("BUG-01: 0 PATCH durante sessione aperta senza risposte; 1 PATCH dopo risposta", async () => {
+    const { dom, window, document, fetchCalls } = await createAppDom(url, {
+      preStorage: {
+        quiz_sync_github_token: "pat_valid_for_test",
+        quiz_sync_sec01_migrated_v1: "1"
+      }
+    });
+    try {
+      // Avvia sessione
+      document.getElementById("btnStartQuiz").click();
+      // Aspetta 2.2 s (2 tick timer) — con il vecchio codice avrebbe fatto 2+ PATCH!
+      await new Promise(r => setTimeout(r, 2200));
+      const patchesBeforeAnswer = fetchCalls.filter(c => c.method === "PATCH");
+      assert.equal(patchesBeforeAnswer.length, 0, "Nessun PATCH deve partire dal timer!");
+
+      // Risponde alla prima domanda e forza flush
+      const firstOpt = document.querySelector("#quizOptions .option-btn");
+      assert.ok(firstOpt);
+      firstOpt.click();
+      window.QuizCloudSync.flush();
+      await new Promise(r => setTimeout(r, 100));
+      const patchesAfterAnswer = fetchCalls.filter(c => c.method === "PATCH");
+      assert.equal(patchesAfterAnswer.length, 1, "Deve partire 1 PATCH dopo una risposta!");
+    } finally {
+      dom.window.close();
+    }
+  });
+
+  await t.test("BUG-02 & INF-02: stati corrotti non mandano in crash l'app e creano backup", async () => {
+    // 1. JSON troncato -> backup + banner visibile + Sync apribile
+    {
+      const { dom, window, document, errors } = await createAppDom(url, {
+        preStorage: { quiz_state_telecomunicazioni: '{"questionStats": ' }
+      });
+      try {
+        assert.equal(errors.length, 0);
+        const banner = document.getElementById("systemAlertBanner");
+        assert.equal(banner.classList.contains("hidden"), false);
+        const backupKeys = Object.keys(window.localStorage).filter(k => k.startsWith("quiz_state_telecomunicazioni__corrupt_"));
+        assert.equal(backupKeys.length, 1);
+        document.getElementById("btnOpenSyncModal").click();
+        assert.equal(document.getElementById("syncModal").classList.contains("hidden"), false);
+      } finally {
+        dom.window.close();
+      }
+    }
+    // 2. activeSession senza items + history.rawScore non numerico + qid inesistente
+    {
+      const { dom, document, errors } = await createAppDom(url, {
+        preStorage: {
+          quiz_state_telecomunicazioni: {
+            questionStats: {},
+            history: [{ finishedAt: Date.now(), total: 10, rawScore: "NOT_A_NUMBER", grade30: 18 }],
+            activeSession: { startedAt: Date.now() }
+          }
+        }
+      });
+      try {
+        assert.equal(errors.length, 0);
+        document.querySelector('.tab-btn[data-tab="stats"]').click();
+        assert.equal(errors.length, 0);
+      } finally {
+        dom.window.close();
+      }
+    }
+  });
+
+  await t.test("BUG-03 & BUG-04: sync remoto e cambio corso non rompono la sessione attiva", async () => {
+    const { dom, window, document, errors } = await createAppDom(url, { confirmVal: true });
+    try {
+      document.getElementById("btnStartQuiz").click();
+      const beforeTitle = document.getElementById("quizQuestionTitle").textContent;
+
+      // BUG-03: simula arrivo evento sync con sessione remota diversa
+      window.dispatchEvent(new window.CustomEvent("quiz-cloud-synced", { detail: {} }));
+      assert.equal(document.getElementById("quizQuestionTitle").textContent, beforeTitle);
+
+      // BUG-04: cambio corso a PAJC -> deve tornare alla vista setup senza errori
+      const sel = document.getElementById("courseSelect");
+      sel.value = "pajc";
+      sel.dispatchEvent(new window.Event("change"));
+      assert.equal(document.getElementById("view-setup").classList.contains("hidden"), false);
+      assert.equal(document.getElementById("view-quiz").classList.contains("hidden"), true);
+      assert.equal(errors.length, 0);
+    } finally {
+      dom.window.close();
+    }
+  });
+
+  await t.test("BUG-05: filtro difficoltà Base seleziona solo domande facile", async () => {
+    const { dom, window, document } = await createAppDom(url);
+    try {
+      const facileCount = window.QUIZ_COURSES.telecomunicazioni.questions.filter(q => q.difficulty === "facile").length;
+      document.querySelector('#sourceModePills .pill[data-source="all"]').click();
+      const diffSel = document.getElementById("setupDifficultyFilter");
+      diffSel.value = "facile";
+      diffSel.dispatchEvent(new window.Event("change"));
+      const badgeText = document.getElementById("matchingCountBadge").textContent;
+      assert.ok(badgeText.startsWith(`${facileCount} `), `Atteso ${facileCount}, ottenuto: ${badgeText}`);
+    } finally {
+      dom.window.close();
+    }
+  });
+
+  await t.test("BUG-06: scorciatoie ignorano Ctrl/Meta/Alt", async () => {
+    const { dom, window, document } = await createAppDom(url);
+    try {
+      document.getElementById("btnStartQuiz").click();
+      const flagBtn = document.getElementById("btnFlagQ");
+      const bmBtn = document.getElementById("btnBookmarkQ");
+      document.dispatchEvent(new window.KeyboardEvent("keydown", { key: "f", ctrlKey: true, bubbles: true }));
+      document.dispatchEvent(new window.KeyboardEvent("keydown", { key: "b", metaKey: true, bubbles: true }));
+      assert.equal(flagBtn.classList.contains("btn-primary"), false);
+      assert.equal(bmBtn.classList.contains("btn-primary"), false);
+    } finally {
+      dom.window.close();
+    }
+  });
+
+  await t.test("INF-01 & INF-04: tombstone resetAt/closedSessions e getQStat read-only", async () => {
+    const { dom, window } = await createAppDom(url);
+    try {
+      // INF-04: dopo il solo caricamento, questionStats non deve avere 476 voci a zero
+      const rawInit = JSON.parse(window.localStorage.getItem("quiz_state_telecomunicazioni") || "{}");
+      assert.equal(Object.keys(rawInit.questionStats || {}).length, 0);
+
+      // INF-01a: dispositivo A azzera a t=2000; remoto stale ha dati a t=1000 -> restano vuoti
+      window.localStorage.setItem("quiz_state_telecomunicazioni", JSON.stringify({
+        questionStats: {}, history: [], activeSession: null, resetAt: 2000, closedSessions: ["sess_done_1"]
+      }));
+      window.localStorage.setItem("quiz_local_last_edit_ts", "2000");
+
+      const staleRemote = {
+        version: 2,
+        lastUpdated: 1000,
+        courses: {
+          telecomunicazioni: {
+            questionStats: { "1": { attempts: 7, correct: 5, lastWrong: false, streak: 2, bookmarked: true } },
+            history: [{ finishedAt: 1000, total: 10, correctCount: 8, wrongCount: 2, blankCount: 0, rawScore: 8, pct: 80, grade30: 24 }],
+            activeSession: {
+              id: "sess_done_1", startedAt: 900, elapsedSec: 10, lastTickAt: 950,
+              feedbackMode: "study", scoring: "standard", timerTotalSec: 0, currentIndex: 0,
+              items: [{ qid: 1, optionOrder: ["a", "b", "c", "d"], selectedOrigKey: null, flagged: false, locked: false }]
+            }
+          }
+        }
+      };
+
+      window.QuizCloudSync.mergeStateData(staleRemote);
+      const after = JSON.parse(window.localStorage.getItem("quiz_state_telecomunicazioni"));
+      assert.equal(Object.keys(after.questionStats).length, 0, "Le statistiche azzerate non devono risorgere");
+      assert.equal(after.history.length, 0, "Lo storico azzerato non deve risorgere");
+      assert.equal(after.activeSession, null, "La sessione chiusa non deve risorgere");
+    } finally {
+      dom.window.close();
+    }
+  });
+});

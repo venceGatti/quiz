@@ -1,0 +1,13 @@
+{
+  "name": "quiz-interattivo-uni",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Quiz Interattivo Universitario - Suite test dev-only (zero dipendenze runtime)",
+  "scripts": {
+    "test": "node --test tests/quiz.test.mjs",
+    "lint:data": "python scripts/lint_data.py"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
+}
