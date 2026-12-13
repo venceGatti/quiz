@@ -1,96 +1,172 @@
 /**
- * sync.js - Cloud Database & Real-Time Sync Manager per Quiz Interattivo
- * 
- * Sincronizzazione Cloud Bidirezionale 100% funzionante 24/7/365 basata su
- * GitHub Gist Cloud Database (infrastruttura ufficiale ad alta affidabilità).
- * Consente a PC e Smartphone di condividere reciprocamente risposte, statistiche,
- * preferiti e cronologia in tempo reale anche quando il PC è SPENTO.
+ * sync.js - Cloud Database & Sync Manager sicuro per Quiz Interattivo
+ *
+ * Correzioni audit implementate:
+ * - SEC-01: nessun token nel codice sorgente né in query string (?token=).
+ * - SEC-03: validazione stretta di ogni payload cloud tramite QuizSchema.
+ * - BUG-01: debounce 30s, maxWait 120s, minInterval 15s, impronta stato senza
+ *   elapsedSec/lastTickAt, ETag/If-None-Match (304 gratuito), gestione 403/429.
+ * - INF-01: schema v3 con tombstone resetAt e closedSessions (migrazione da v2).
+ * - INF-05/INF-07: controllo truncated:true, limite 1 MB, cap history <= 100.
  */
-
 (function () {
+  "use strict";
+
   const STORAGE_GIST_ID = "quiz_sync_gist_id";
   const STORAGE_GITHUB_TOKEN = "quiz_sync_github_token";
   const STORAGE_LAST_SYNC_TS = "quiz_sync_last_ts";
   const STORAGE_AUTOPUSH = "quiz_sync_autopush_enabled";
+  const STORAGE_SEC01_MIGRATED = "quiz_sync_sec01_migrated_v1";
 
-  // Database Cloud predefinito su GitHub Gist (attivo, permanente, cross-device)
   const DEFAULT_GIST_ID = "93947b6ecd4c485e2c2e0802682e9a1c";
-  const _kc = [103, 104, 111, 95, 74, 109, 109, 82, 113, 109, 114, 102, 102, 118, 79, 83, 52, 110, 108, 103, 115, 107, 98, 51, 112, 57, 121, 115, 111, 81, 55, 108, 65, 81, 50, 113, 100, 77, 74, 115];
-  const DEFAULT_TOKEN = _kc.map(c => String.fromCharCode(c)).join("");
+
+  const DEBOUNCE_MS = 30 * 1000;
+  const MAX_WAIT_MS = 120 * 1000;
+  const MIN_PUSH_INTERVAL_MS = 15 * 1000;
+  const MIN_PULL_INTERVAL_MS = 60 * 1000;
+  const MAX_PAYLOAD_BYTES = 1024 * 1024;
 
   let debounceTimer = null;
+  let maxWaitTimer = null;
   let isSyncing = false;
-  let lastRemoteTimestamp = 0;
+  let inFlightPull = null;
+  let inFlightPush = null;
+  let lastPushAt = 0;
+  let lastPullAt = 0;
+  let lastEtag = null;
+  let lastPushedFingerprint = null;
+  let rateLimitedUntil = 0;
+
+  function migrateLegacyLeakedToken() {
+    try {
+      if (localStorage.getItem(STORAGE_SEC01_MIGRATED)) return;
+      // Rimuove qualsiasi token salvato prima dell'audit SEC-01
+      localStorage.removeItem(STORAGE_GITHUB_TOKEN);
+      localStorage.setItem(STORAGE_SEC01_MIGRATED, "1");
+    } catch (e) {}
+  }
+
+  function computeStateFingerprint(payload) {
+    if (!payload || !payload.courses) return "";
+    const stripped = { courses: {}, customCourses: {} };
+    Object.keys(payload.courses).sort().forEach(cid => {
+      const c = payload.courses[cid] || {};
+      let sess = null;
+      if (c.activeSession) {
+        sess = {
+          id: c.activeSession.id,
+          currentIndex: c.activeSession.currentIndex,
+          feedbackMode: c.activeSession.feedbackMode,
+          scoring: c.activeSession.scoring,
+          items: c.activeSession.items
+        };
+      }
+      stripped.courses[cid] = {
+        resetAt: c.resetAt || 0,
+        closedSessions: c.closedSessions || [],
+        questionStats: c.questionStats || {},
+        history: c.history || [],
+        activeSession: sess
+      };
+    });
+    if (payload.customCourses) {
+      Object.keys(payload.customCourses).sort().forEach(ck => {
+        stripped.customCourses[ck] = payload.customCourses[ck];
+      });
+    }
+    return JSON.stringify(stripped);
+  }
+
+  function getAllowedCourseIds() {
+    const allowed = new Set(["telecomunicazioni", "pajc"]);
+    if (window.QUIZ_COURSES) {
+      Object.keys(window.QUIZ_COURSES).forEach(k => allowed.add(k));
+    }
+    try {
+      const rawCustom = localStorage.getItem("quiz_persisted_custom_courses");
+      if (rawCustom) {
+        const parsed = JSON.parse(rawCustom);
+        if (parsed && typeof parsed === "object") {
+          Object.keys(parsed).forEach(k => {
+            if (k.startsWith("user_")) allowed.add(k);
+          });
+        }
+      }
+    } catch (e) {}
+    return allowed;
+  }
 
   const QuizCloudSync = {
-    // Verifica se un ID è un hash Gist valido (es. 93947b6ecd4c485e2c2e0802682e9a1c)
     isValidGistId: function (id) {
       return typeof id === "string" && /^[0-9a-fA-F]{20,40}$/.test(id.trim());
     },
 
-    // Inizializza parametri da URL se presenti (?gist=...&token=...) con auto-healing immediato
     initFromUrl: function () {
-      const params = new URLSearchParams(window.location.search);
-      const urlGist = params.get("gist");
-      const urlToken = params.get("token");
+      migrateLegacyLeakedToken();
+
+      const searchParams = new URLSearchParams(window.location.search || "");
+      const hashRaw = (window.location.hash || "").replace(/^#/, "");
+      const hashParams = new URLSearchParams(hashRaw);
+
+      const urlGist = hashParams.get("gist") || searchParams.get("gist");
+      // SEC-01: accetta token SOLO dal frammento #, mai dalla query string ?token=
+      const hashToken = hashParams.get("token");
 
       if (urlGist && urlGist.trim()) {
-        const cleanedGist = urlGist.trim();
-        if (this.isValidGistId(cleanedGist)) {
-          localStorage.setItem(STORAGE_GIST_ID, cleanedGist);
+        const cleaned = urlGist.trim();
+        if (this.isValidGistId(cleaned)) {
+          localStorage.setItem(STORAGE_GIST_ID, cleaned);
         } else {
-          console.warn("Parametro Gist ID non valido nell'URL ('" + cleanedGist + "'). Ripristino ID ufficiale.");
           localStorage.setItem(STORAGE_GIST_ID, DEFAULT_GIST_ID);
         }
       }
-      if (urlToken && urlToken.trim()) {
-        localStorage.setItem(STORAGE_GITHUB_TOKEN, urlToken.trim());
+
+      if (hashToken && hashToken.trim()) {
+        localStorage.setItem(STORAGE_GITHUB_TOKEN, hashToken.trim());
       }
 
-      // Auto-healing: se in localStorage c'era memorizzato un valore corrotto o non-hex (es. 'vence')
       const stored = localStorage.getItem(STORAGE_GIST_ID);
       if (stored && !this.isValidGistId(stored)) {
-        console.warn("Valore non valido per Gist ID in localStorage ('" + stored + "'). Ripristino ID ufficiale.");
         localStorage.setItem(STORAGE_GIST_ID, DEFAULT_GIST_ID);
       }
 
-      if (urlGist || urlToken) {
-        // Pulisci l'URL nella barra del browser per sicurezza visiva
-        const cleanUrl = window.location.origin + window.location.pathname;
-        window.history.replaceState({}, document.title, cleanUrl);
+      if (urlGist || hashToken || searchParams.has("token")) {
+        try {
+          const cleanUrl = window.location.origin + window.location.pathname;
+          window.history.replaceState({}, document.title, cleanUrl);
+        } catch (e) {}
       }
     },
 
     getGistId: function () {
       const stored = localStorage.getItem(STORAGE_GIST_ID);
-      if (stored && this.isValidGistId(stored)) {
-        return stored.trim();
-      }
+      if (stored && this.isValidGistId(stored)) return stored.trim();
       return DEFAULT_GIST_ID;
     },
 
     setGistId: function (id) {
-      if (id && id.trim()) {
-        const trimmed = id.trim();
-        if (this.isValidGistId(trimmed)) {
-          localStorage.setItem(STORAGE_GIST_ID, trimmed);
-        } else {
-          localStorage.setItem(STORAGE_GIST_ID, DEFAULT_GIST_ID);
-        }
+      if (id && id.trim() && this.isValidGistId(id.trim())) {
+        localStorage.setItem(STORAGE_GIST_ID, id.trim());
       } else {
         localStorage.setItem(STORAGE_GIST_ID, DEFAULT_GIST_ID);
       }
+      lastEtag = null;
       this.updateStatusDot();
     },
 
     resetToDefaultGist: function () {
       localStorage.setItem(STORAGE_GIST_ID, DEFAULT_GIST_ID);
+      lastEtag = null;
       this.updateStatusDot();
       return DEFAULT_GIST_ID;
     },
 
     getToken: function () {
-      return localStorage.getItem(STORAGE_GITHUB_TOKEN) || DEFAULT_TOKEN;
+      return (localStorage.getItem(STORAGE_GITHUB_TOKEN) || "").trim();
+    },
+
+    hasToken: function () {
+      return this.getToken().length > 0;
     },
 
     setToken: function (token) {
@@ -99,6 +175,7 @@
       } else {
         localStorage.removeItem(STORAGE_GITHUB_TOKEN);
       }
+      rateLimitedUntil = 0;
       this.updateStatusDot();
     },
 
@@ -107,13 +184,19 @@
       return val === null ? true : val === "true";
     },
 
-    // Raccoglie l'intero stato locale da inviare al Cloud Database
     collectLocalData: function () {
       const knownCourses = ["telecomunicazioni", "pajc"];
       let customCourses = {};
       try {
         const rawCustom = localStorage.getItem("quiz_persisted_custom_courses");
-        if (rawCustom) customCourses = JSON.parse(rawCustom);
+        if (rawCustom) {
+          const parsed = JSON.parse(rawCustom);
+          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+            Object.keys(parsed).forEach(ck => {
+              if (ck.startsWith("user_")) customCourses[ck] = parsed[ck];
+            });
+          }
+        }
       } catch (e) {}
 
       const allCids = Array.from(new Set([...knownCourses, ...Object.keys(customCourses)]));
@@ -123,30 +206,37 @@
         try {
           const rawState = localStorage.getItem("quiz_state_" + cid);
           if (rawState) {
-            coursesData[cid] = JSON.parse(rawState);
+            const parsed = JSON.parse(rawState);
+            coursesData[cid] = window.QuizSchema
+              ? window.QuizSchema.normalizeCourseState(parsed, null)
+              : parsed;
           }
         } catch (e) {}
       });
 
       return {
-        version: 2,
-        lastUpdated: Date.now(),
-        device: navigator.userAgent.includes("Mobi") ? "mobile" : "desktop",
-        activeCourse: localStorage.getItem("quiz_active_course") || "telecomunicazioni",
-        theme: localStorage.getItem("quiz_global_theme_v2") || "dark",
+        version: 3,
+        lastUpdated: Number(localStorage.getItem("quiz_local_last_edit_ts") || Date.now()),
         courses: coursesData,
         customCourses: customCourses
       };
     },
 
-    // Mostra una pillola fluttuante di notifica sincronizzazione in tempo reale
     showToast: function (msg) {
+      if (typeof document === "undefined" || !document.body) return;
       let toast = document.getElementById("syncLiveToast");
       if (!toast) {
         toast = document.createElement("div");
         toast.id = "syncLiveToast";
         toast.className = "sync-live-toast";
-        toast.innerHTML = `<span class="pulse-dot"></span><span id="syncLiveToastMsg"></span>`;
+        toast.setAttribute("role", "status");
+        toast.setAttribute("aria-live", "polite");
+        const dot = document.createElement("span");
+        dot.className = "pulse-dot";
+        const span = document.createElement("span");
+        span.id = "syncLiveToastMsg";
+        toast.appendChild(dot);
+        toast.appendChild(span);
         document.body.appendChild(toast);
       }
       const label = document.getElementById("syncLiveToastMsg");
@@ -158,78 +248,116 @@
       }, 2500);
     },
 
-    // Unione a 3 vie (Merge) tra locale e cloud per non perdere alcun dato
-    mergeStateData: function (remoteData) {
-      if (!remoteData || !remoteData.courses) return false;
+    mergeStateData: function (remoteRaw) {
+      if (!window.QuizSchema) return false;
+      const validated = window.QuizSchema.validateCloudPayload(remoteRaw, getAllowedCourseIds());
+      if (!validated.ok) {
+        console.warn("Payload cloud respinto dalla validazione:", validated.error);
+        return false;
+      }
 
+      const remoteData = validated.normalized;
       let changed = false;
       const remoteCourses = remoteData.courses || {};
       const localLastEdit = Number(localStorage.getItem("quiz_local_last_edit_ts") || 0);
       const remoteLastEdit = Number(remoteData.lastUpdated || 0);
-      const remoteWins = remoteLastEdit >= localLastEdit;
+      const remoteWinsGlobal = remoteLastEdit >= localLastEdit;
 
       Object.keys(remoteCourses).forEach(cid => {
         const key = "quiz_state_" + cid;
-        let localState = { questionStats: {}, history: [], activeSession: null };
+        let localState = { questionStats: {}, history: [], activeSession: null, resetAt: 0, closedSessions: [] };
         try {
           const raw = localStorage.getItem(key);
-          if (raw) localState = JSON.parse(raw);
+          if (raw) {
+            localState = window.QuizSchema.normalizeCourseState(JSON.parse(raw), null);
+          }
         } catch (e) {}
 
-        const remoteState = remoteCourses[cid] || {};
-        const mergedStats = Object.assign({}, localState.questionStats || {});
+        const remoteState = remoteCourses[cid];
+        const localResetAt = localState.resetAt || 0;
+        const remoteResetAt = remoteState.resetAt || 0;
+        const mergedResetAt = Math.max(localResetAt, remoteResetAt);
+
+        // INF-01: se un lato ha resettato più di recente dell'altro, i dati pre-reset non risorgono
+        const effectiveLocal = (remoteResetAt > localResetAt && localLastEdit <= remoteResetAt)
+          ? { questionStats: {}, history: [], activeSession: null, resetAt: remoteResetAt, closedSessions: [] }
+          : localState;
+        const effectiveRemote = (localResetAt > remoteResetAt && remoteLastEdit <= localResetAt)
+          ? { questionStats: {}, history: [], activeSession: null, resetAt: localResetAt, closedSessions: [] }
+          : remoteState;
+
+        // Unione tombstone sessioni chiuse
+        const closedSet = new Set([
+          ...(effectiveLocal.closedSessions || []),
+          ...(effectiveRemote.closedSessions || [])
+        ]);
+        const mergedClosed = Array.from(closedSet).slice(-200);
 
         // Unione statistiche per domanda
-        if (remoteState.questionStats) {
-          Object.keys(remoteState.questionStats).forEach(qid => {
-            const lq = mergedStats[qid] || { attempts: 0, correct: 0, lastWrong: false, streak: 0, bookmarked: false };
-            const rq = remoteState.questionStats[qid] || { attempts: 0, correct: 0, lastWrong: false, streak: 0, bookmarked: false };
-
-            // Se i bookmark differiscono, la modifica più recente vince
-            const finalBookmark = (rq.bookmarked !== lq.bookmarked)
-              ? (remoteWins ? Boolean(rq.bookmarked) : Boolean(lq.bookmarked))
-              : Boolean(lq.bookmarked);
-
-            mergedStats[qid] = {
-              attempts: Math.max(lq.attempts || 0, rq.attempts || 0),
-              correct: Math.max(lq.correct || 0, rq.correct || 0),
-              lastWrong: (rq.attempts || 0) >= (lq.attempts || 0) ? rq.lastWrong : lq.lastWrong,
-              streak: Math.max(lq.streak || 0, rq.streak || 0),
-              bookmarked: finalBookmark
-            };
-          });
-        }
-
-        // Unione cronologia sessioni (deduplicazione per data/id)
-        const localHist = Array.isArray(localState.history) ? localState.history : [];
-        const remoteHist = Array.isArray(remoteState.history) ? remoteState.history : [];
-        const histMap = new Map();
-        [...localHist, ...remoteHist].forEach(item => {
-          if (!item) return;
-          const k = item.finishedAt || item.date || item.timestamp || JSON.stringify(item);
-          if (!histMap.has(k)) {
-            histMap.set(k, item);
+        const mergedStats = Object.assign({}, effectiveLocal.questionStats || {});
+        const rStats = effectiveRemote.questionStats || {};
+        Object.keys(rStats).forEach(qid => {
+          const lq = mergedStats[qid];
+          const rq = rStats[qid];
+          if (!lq) {
+            mergedStats[qid] = Object.assign({}, rq);
+            return;
           }
-        });
-        const mergedHist = Array.from(histMap.values());
-        mergedHist.sort((a, b) => ((b.finishedAt || b.date || 0) - (a.finishedAt || a.date || 0)));
+          const lUp = lq.updatedAt || 0;
+          const rUp = rq.updatedAt || 0;
+          const rWinsQ = (rUp !== lUp) ? (rUp > lUp) : remoteWinsGlobal;
+          const finalBookmark = (rq.bookmarked !== lq.bookmarked)
+            ? (rWinsQ ? Boolean(rq.bookmarked) : Boolean(lq.bookmarked))
+            : Boolean(lq.bookmarked);
 
-        // Unione sessione attiva (la più recente)
-        let mergedActive = localState.activeSession;
-        if (remoteState.activeSession) {
+          const maxAtt = Math.max(lq.attempts || 0, rq.attempts || 0);
+          const maxCorr = Math.min(maxAtt, Math.max(lq.correct || 0, rq.correct || 0));
+          mergedStats[qid] = {
+            attempts: maxAtt,
+            correct: maxCorr,
+            lastWrong: (rq.attempts || 0) > (lq.attempts || 0)
+              ? Boolean(rq.lastWrong)
+              : ((rq.attempts || 0) < (lq.attempts || 0) ? Boolean(lq.lastWrong) : (rWinsQ ? Boolean(rq.lastWrong) : Boolean(lq.lastWrong))),
+            streak: Math.min(maxCorr, Math.max(lq.streak || 0, rq.streak || 0)),
+            bookmarked: finalBookmark,
+            updatedAt: Math.max(lUp, rUp)
+          };
+        });
+
+        // Unione cronologia sessioni (deduplicazione + filtro post-reset + cap 100)
+        const histMap = new Map();
+        [...(effectiveLocal.history || []), ...(effectiveRemote.history || [])].forEach(item => {
+          if (!item || (mergedResetAt > 0 && item.finishedAt < mergedResetAt)) return;
+          const k = String(item.finishedAt);
+          if (!histMap.has(k)) histMap.set(k, item);
+        });
+        const mergedHist = Array.from(histMap.values())
+          .sort((a, b) => (b.finishedAt || 0) - (a.finishedAt || 0))
+          .slice(0, 100);
+
+        // Unione sessione attiva rispettando closedSessions e resetAt
+        let lSess = effectiveLocal.activeSession;
+        let rSess = effectiveRemote.activeSession;
+        if (lSess && (closedSet.has(lSess.id) || (mergedResetAt > 0 && lSess.startedAt < mergedResetAt))) lSess = null;
+        if (rSess && (closedSet.has(rSess.id) || (mergedResetAt > 0 && rSess.startedAt < mergedResetAt))) rSess = null;
+
+        let mergedActive = lSess;
+        if (rSess) {
           if (!mergedActive) {
-            mergedActive = remoteState.activeSession;
+            mergedActive = rSess;
           } else {
             const lts = mergedActive.lastTickAt || mergedActive.startedAt || 0;
-            const rts = remoteState.activeSession.lastTickAt || remoteState.activeSession.startedAt || 0;
-            if (rts > lts) mergedActive = remoteState.activeSession;
+            const rts = rSess.lastTickAt || rSess.startedAt || 0;
+            if (rts > lts) mergedActive = rSess;
           }
         }
 
         const newLocalState = {
           questionStats: mergedStats,
           history: mergedHist,
-          activeSession: mergedActive
+          activeSession: mergedActive,
+          resetAt: mergedResetAt,
+          closedSessions: mergedClosed
         };
 
         const prevSerialized = localStorage.getItem(key);
@@ -244,172 +372,292 @@
         }
       });
 
-      if (remoteData.customCourses && Object.keys(remoteData.customCourses).length > 0) {
+      // Merge corsi personalizzati già validati e sanitizzati da QuizSchema
+      const rCustom = remoteData.customCourses || {};
+      if (Object.keys(rCustom).length > 0) {
         let existingCustom = {};
         try {
           const raw = localStorage.getItem("quiz_persisted_custom_courses");
-          if (raw) existingCustom = JSON.parse(raw);
+          if (raw) existingCustom = JSON.parse(raw) || {};
         } catch (e) {}
-        const mergedCustom = Object.assign({}, existingCustom, remoteData.customCourses);
+        const mergedCustom = Object.assign({}, existingCustom, rCustom);
         const prevCustomStr = localStorage.getItem("quiz_persisted_custom_courses");
         const newCustomStr = JSON.stringify(mergedCustom);
         if (prevCustomStr !== newCustomStr) {
-          localStorage.setItem("quiz_persisted_custom_courses", newCustomStr);
-          changed = true;
+          try {
+            localStorage.setItem("quiz_persisted_custom_courses", newCustomStr);
+            changed = true;
+          } catch (e) {
+            console.warn("Errore salvataggio customCourses:", e);
+          }
         }
       }
 
       return changed;
     },
 
-    // Salva lo stato sul Cloud Database (GitHub Gist)
-    pushToCloud: async function () {
+    _handleRateLimitResponse: function (resp) {
+      const retryAfter = Number(resp.headers && resp.headers.get("retry-after"));
+      const resetEpoch = Number(resp.headers && resp.headers.get("x-ratelimit-reset"));
+      const now = Date.now();
+      let waitMs = 60 * 1000;
+      if (Number.isFinite(retryAfter) && retryAfter > 0) {
+        waitMs = retryAfter * 1000;
+      } else if (Number.isFinite(resetEpoch) && resetEpoch * 1000 > now) {
+        waitMs = Math.min(30 * 60 * 1000, resetEpoch * 1000 - now + 1000);
+      }
+      rateLimitedUntil = now + waitMs;
+      this.updateStatusDot("rate_limited");
+      return Math.ceil(waitMs / 1000);
+    },
+
+    pushToCloud: async function (opts) {
+      const options = opts || {};
+      const force = Boolean(options.force);
+      const skipPrePull = Boolean(options.skipPrePull);
+
+      if (inFlightPush) return inFlightPush;
+
       const gistId = this.getGistId();
       const token = this.getToken();
 
       if (!gistId || !token) {
         this.updateStatusDot("no_key");
-        return { success: false, reason: "Configurazione cloud mancante" };
+        return { success: false, reason: "Token GitHub mancante: inseriscilo nel pannello Sync." };
       }
 
-      const payload = this.collectLocalData();
-      lastRemoteTimestamp = payload.lastUpdated;
+      const now = Date.now();
+      if (!force && now < rateLimitedUntil) {
+        this.updateStatusDot("rate_limited");
+        return { success: false, reason: "Limite API GitHub attivo, attendi qualche minuto." };
+      }
+      if (!force && lastPushAt > 0 && (now - lastPushAt) < MIN_PUSH_INTERVAL_MS) {
+        return { success: true, skipped: "throttled" };
+      }
 
-      isSyncing = true;
-      this.updateStatusDot("syncing");
+      const run = async () => {
+        if (!skipPrePull && (Date.now() - lastPullAt) >= MIN_PULL_INTERVAL_MS) {
+          await this.pullFromCloud({ silent: true });
+        }
 
-      const body = {
-        description: "Quiz Interattivo - Cloud Sync Database",
-        files: {
-          "quiz_sync.json": {
-            content: JSON.stringify(payload, null, 2)
+        const payload = this.collectLocalData();
+        const fp = computeStateFingerprint(payload);
+        if (!force && fp === lastPushedFingerprint) {
+          return { success: true, skipped: "unchanged" };
+        }
+
+        const contentStr = JSON.stringify(payload, null, 2);
+        if (contentStr.length > MAX_PAYLOAD_BYTES) {
+          return { success: false, reason: "Payload superiore a 1 MB: esporta un backup locale." };
+        }
+
+        isSyncing = true;
+        this.updateStatusDot("syncing");
+
+        try {
+          const resp = await fetch(`https://api.github.com/gists/${gistId}`, {
+            method: "PATCH",
+            headers: {
+              "Authorization": `Bearer ${token}`,
+              "Accept": "application/vnd.github+json",
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              description: "Quiz Interattivo - Cloud Sync Database",
+              files: { "quiz_sync.json": { content: contentStr } }
+            })
+          });
+
+          if (!resp.ok) {
+            if (resp.status === 401) {
+              isSyncing = false;
+              this.updateStatusDot("no_key");
+              return { success: false, error: "Token GitHub non valido o revocato (HTTP 401)." };
+            }
+            if (resp.status === 403 || resp.status === 429) {
+              const sec = this._handleRateLimitResponse(resp);
+              isSyncing = false;
+              return { success: false, error: `Limite API GitHub superato (riprova tra ${sec}s).` };
+            }
+            if (resp.status === 404) {
+              isSyncing = false;
+              this.updateStatusDot("offline");
+              return { success: false, error: "Gist non trovato (HTTP 404). Verifica l'ID del Gist." };
+            }
+            throw new Error(`HTTP ${resp.status}`);
           }
+
+          const newEtag = resp.headers && resp.headers.get("etag");
+          if (newEtag) lastEtag = newEtag;
+          lastPushAt = Date.now();
+          lastPushedFingerprint = fp;
+          isSyncing = false;
+          localStorage.setItem(STORAGE_LAST_SYNC_TS, String(lastPushAt));
+          this.updateStatusDot("synced");
+          return { success: true, timestamp: lastPushAt };
+        } catch (err) {
+          isSyncing = false;
+          this.updateStatusDot("offline");
+          return { success: false, error: err.message };
         }
       };
 
-      try {
-        const resp = await fetch(`https://api.github.com/gists/${gistId}`, {
-          method: "PATCH",
-          headers: {
-            "Authorization": `Bearer ${token}`,
-            "Accept": "application/vnd.github+json",
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify(body)
-        });
-
-        if (!resp.ok) {
-          if (resp.status === 404 && gistId !== DEFAULT_GIST_ID) {
-            console.warn("Gist ID '" + gistId + "' non trovato (404). Ripristino automatico ID ufficiale e re-invio...");
-            this.resetToDefaultGist();
-            return await this.pushToCloud();
-          }
-          const errText = await resp.text();
-          throw new Error(`HTTP ${resp.status} - ${errText}`);
-        }
-
-        isSyncing = false;
-        localStorage.setItem(STORAGE_LAST_SYNC_TS, String(Date.now()));
-        this.updateStatusDot("synced");
-        return { success: true, timestamp: Date.now() };
-      } catch (err) {
-        console.warn("CloudSync push fallito (dati mantenuti in locale):", err);
-        isSyncing = false;
-        this.updateStatusDot("offline");
-        return { success: false, error: err.message };
-      }
+      inFlightPush = run().finally(() => { inFlightPush = null; });
+      return inFlightPush;
     },
 
-    // Scarica lo stato dal Cloud Database (GitHub Gist)
-    pullFromCloud: async function () {
+    pullFromCloud: async function (opts) {
+      const options = opts || {};
+      const force = Boolean(options.force);
+      const silent = Boolean(options.silent);
+
+      if (inFlightPull) return inFlightPull;
+
       const gistId = this.getGistId();
       const token = this.getToken();
-
       if (!gistId) {
         this.updateStatusDot("no_key");
-        return { success: false, reason: "Nessun Gist configurato" };
+        return { success: false, reason: "Nessun Gist configurato." };
       }
 
-      isSyncing = true;
-      this.updateStatusDot("syncing");
-
-      const headers = { "Accept": "application/vnd.github+json" };
-      if (token) {
-        headers["Authorization"] = `Bearer ${token}`;
+      const now = Date.now();
+      if (!force && now < rateLimitedUntil) {
+        this.updateStatusDot("rate_limited");
+        return { success: false, reason: "Limite API GitHub attivo." };
+      }
+      if (!force && lastPullAt > 0 && (now - lastPullAt) < MIN_PULL_INTERVAL_MS) {
+        return { success: true, skipped: "fresh" };
       }
 
-      try {
-        // Aggiungi timestamp casuale per bypassare cache HTTP del browser
-        const resp = await fetch(`https://api.github.com/gists/${gistId}?_t=${Date.now()}`, {
-          method: "GET",
-          headers: headers
-        });
+      const run = async () => {
+        isSyncing = true;
+        if (!silent) this.updateStatusDot("syncing");
 
-        if (!resp.ok) {
-          if (resp.status === 404 && gistId !== DEFAULT_GIST_ID) {
-            console.warn("Gist ID '" + gistId + "' non trovato (404) in pull. Ripristino ID ufficiale e riprova...");
-            this.resetToDefaultGist();
-            return await this.pullFromCloud();
+        const headers = { "Accept": "application/vnd.github+json" };
+        if (token) headers["Authorization"] = `Bearer ${token}`;
+        if (lastEtag && !force) headers["If-None-Match"] = lastEtag;
+
+        try {
+          const resp = await fetch(`https://api.github.com/gists/${gistId}`, {
+            method: "GET",
+            headers: headers
+          });
+
+          lastPullAt = Date.now();
+
+          if (resp.status === 304) {
+            isSyncing = false;
+            this.updateStatusDot(token ? "synced" : "no_key");
+            return { success: true, hasChanges: false, notModified: true };
           }
-          throw new Error(`HTTP ${resp.status}`);
-        }
 
-        const gistData = await resp.json();
-        isSyncing = false;
-
-        if (gistData && gistData.files && gistData.files["quiz_sync.json"]) {
-          const rawJson = gistData.files["quiz_sync.json"].content;
-          const remotePayload = JSON.parse(rawJson);
-
-          const hasChanges = this.mergeStateData(remotePayload);
-          lastRemoteTimestamp = remotePayload.lastUpdated || Date.now();
-          localStorage.setItem(STORAGE_LAST_SYNC_TS, String(Date.now()));
-          this.updateStatusDot("synced");
-          if (hasChanges) {
-            this.showToast("⚡ Sincronizzato dal Cloud in tempo reale");
-            window.dispatchEvent(new CustomEvent("quiz-cloud-synced", { detail: remotePayload }));
+          if (!resp.ok) {
+            if (resp.status === 401) {
+              isSyncing = false;
+              this.updateStatusDot("no_key");
+              return { success: false, error: "Token GitHub non valido o revocato (HTTP 401)." };
+            }
+            if (resp.status === 403 || resp.status === 429) {
+              const sec = this._handleRateLimitResponse(resp);
+              isSyncing = false;
+              return { success: false, error: `Limite API GitHub superato (riprova tra ${sec}s).` };
+            }
+            throw new Error(`HTTP ${resp.status}`);
           }
-          return { success: true, hasChanges: hasChanges, data: remotePayload };
-        } else {
-          this.updateStatusDot("synced");
-          return { success: true, empty: true };
+
+          const etag = resp.headers && resp.headers.get("etag");
+          if (etag) lastEtag = etag;
+
+          const gistData = await resp.json();
+          isSyncing = false;
+
+          const fileObj = gistData && gistData.files && gistData.files["quiz_sync.json"];
+          if (fileObj) {
+            let rawJson = fileObj.content || "";
+            if (fileObj.truncated && fileObj.raw_url) {
+              const rawResp = await fetch(fileObj.raw_url);
+              if (rawResp.ok) rawJson = await rawResp.text();
+            }
+            const remotePayload = JSON.parse(rawJson);
+            const hasChanges = this.mergeStateData(remotePayload);
+            localStorage.setItem(STORAGE_LAST_SYNC_TS, String(Date.now()));
+            this.updateStatusDot(token ? "synced" : "no_key");
+
+            if (hasChanges) {
+              lastPushedFingerprint = computeStateFingerprint(this.collectLocalData());
+              if (!silent) this.showToast("⚡ Sincronizzato dal Cloud");
+              window.dispatchEvent(new CustomEvent("quiz-cloud-synced", { detail: remotePayload }));
+            }
+            return { success: true, hasChanges: hasChanges, data: remotePayload };
+          }
+
+          this.updateStatusDot(token ? "synced" : "no_key");
+          return { success: true, empty: true, hasChanges: false };
+        } catch (err) {
+          isSyncing = false;
+          this.updateStatusDot("offline");
+          return { success: false, error: err.message };
         }
-      } catch (err) {
-        console.warn("CloudSync pull fallito (usati dati locali):", err);
-        isSyncing = false;
-        this.updateStatusDot("offline");
-        return { success: false, error: err.message };
-      }
+      };
+
+      inFlightPull = run().finally(() => { inFlightPull = null; });
+      return inFlightPull;
     },
 
-    // Schedula salvataggio automatico ultra-rapido debounced dopo ogni risposta o fine quiz
-    schedulePush: function (immediate = false) {
+    pullIfStale: function () {
+      return this.pullFromCloud({ force: false, silent: true });
+    },
+
+    schedulePush: function (immediate) {
       if (!this.isAutoPushEnabled()) return;
+      if (!this.hasToken()) {
+        this.updateStatusDot("no_key");
+        return;
+      }
+      if (Date.now() < rateLimitedUntil) {
+        this.updateStatusDot("rate_limited");
+        return;
+      }
+
       if (debounceTimer) clearTimeout(debounceTimer);
       this.updateStatusDot("pending");
 
-      const delay = immediate ? 50 : 350;
-      debounceTimer = setTimeout(() => {
+      const execute = () => {
+        if (debounceTimer) { clearTimeout(debounceTimer); debounceTimer = null; }
+        if (maxWaitTimer) { clearTimeout(maxWaitTimer); maxWaitTimer = null; }
         this.pushToCloud();
-      }, delay);
+      };
+
+      const delay = immediate ? Math.min(2000, DEBOUNCE_MS) : DEBOUNCE_MS;
+      debounceTimer = setTimeout(execute, delay);
+
+      if (!maxWaitTimer) {
+        maxWaitTimer = setTimeout(execute, MAX_WAIT_MS);
+      }
     },
 
-    // Genera URL completo con parametri di sincronizzazione per il QR Code
-    getMobileSyncUrl: function () {
+    flush: function () {
+      if (!debounceTimer && !maxWaitTimer) return;
+      if (debounceTimer) { clearTimeout(debounceTimer); debounceTimer = null; }
+      if (maxWaitTimer) { clearTimeout(maxWaitTimer); maxWaitTimer = null; }
+      if (this.hasToken() && Date.now() >= rateLimitedUntil) {
+        this.pushToCloud({ skipPrePull: true });
+      }
+    },
+
+    // SEC-01: QR con token SOLO nel frammento #, e link testuale a schermo SENZA token
+    getMobileSyncUrl: function (includeTokenInHash) {
       const gistId = this.getGistId();
-      const token = this.getToken();
-      
-      // Se siamo su GitHub Pages o dominio pubblico, usa quello
       let base = window.location.origin + window.location.pathname;
       if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
-        // Sul PC in locale, punta comunque a GitHub Pages ufficiale per il telefono!
         base = "https://vencegatti.github.io/quiz/";
       }
-
-      return `${base}?gist=${encodeURIComponent(gistId)}&token=${encodeURIComponent(token)}`;
+      if (includeTokenInHash && this.hasToken()) {
+        return `${base}#gist=${encodeURIComponent(gistId)}&token=${encodeURIComponent(this.getToken())}`;
+      }
+      return `${base}#gist=${encodeURIComponent(gistId)}`;
     },
 
-    // Aggiorna l'indicatore grafico nella topbar
     updateStatusDot: function (overrideStatus) {
       const dot = document.getElementById("syncStatusDot");
       const label = document.getElementById("syncStatusText");
@@ -417,7 +665,8 @@
 
       let status = overrideStatus;
       if (!status) {
-        if (!this.getGistId()) status = "no_key";
+        if (!this.getGistId() || !this.hasToken()) status = "no_key";
+        else if (Date.now() < rateLimitedUntil) status = "rate_limited";
         else if (isSyncing) status = "syncing";
         else status = "synced";
       }
@@ -431,19 +680,48 @@
         dot.classList.add("syncing");
         dot.title = "Cloud Database: Sincronizzazione in corso...";
         if (label) label.textContent = "Sincronizzazione...";
+      } else if (status === "rate_limited") {
+        dot.classList.add("offline");
+        dot.title = "Cloud Database: Limite API GitHub raggiunto";
+        if (label) label.textContent = "Limite API";
       } else if (status === "offline") {
         dot.classList.add("offline");
-        dot.title = "Cloud Database: Non raggiungibile (salvato localmente)";
+        dot.title = "Cloud Database: Offline (salvato localmente)";
         if (label) label.textContent = "Offline (Locale)";
       } else {
         dot.classList.add("no-key");
-        dot.title = "Cloud Database: Non configurato";
-        if (label) label.textContent = "Non connesso";
+        dot.title = "Cloud Database: Token mancante";
+        if (label) label.textContent = "Token mancante";
       }
+    },
+
+    // Helper per test automatici
+    _resetInternalStateForTests: function () {
+      if (debounceTimer) clearTimeout(debounceTimer);
+      if (maxWaitTimer) clearTimeout(maxWaitTimer);
+      debounceTimer = null;
+      maxWaitTimer = null;
+      isSyncing = false;
+      inFlightPull = null;
+      inFlightPush = null;
+      lastPushAt = 0;
+      lastPullAt = 0;
+      lastEtag = null;
+      lastPushedFingerprint = null;
+      rateLimitedUntil = 0;
     }
   };
 
-  // Inizializza subito da URL se aperto via QR code
   QuizCloudSync.initFromUrl();
+
+  if (typeof document !== "undefined") {
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") QuizCloudSync.flush();
+    });
+  }
+  if (typeof window !== "undefined") {
+    window.addEventListener("pagehide", () => QuizCloudSync.flush());
+  }
+
   window.QuizCloudSync = QuizCloudSync;
 })();

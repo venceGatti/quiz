@@ -2,14 +2,16 @@
 <html lang="it" class="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="theme-color" content="#1e293b">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
   <title>Quiz Interattivo — Piattaforma Modulare Multi-Materia</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232563eb'/><text x='50' y='68' font-size='52' font-weight='bold' font-family='sans-serif' text-anchor='middle' fill='white'>Q</text></svg>">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -18,29 +20,38 @@
     <div class="topbar-inner">
       <div class="brand">
         <span id="brandTitle">Quiz Reti</span>
-        <span class="brand-badge" id="brandBadge">133 Domande</span>
+        <span class="brand-badge" id="brandBadge">Domande</span>
       </div>
       <!-- Selettore Corso & Import/Export -->
       <div class="course-selector-wrap">
-        <select id="courseSelect" class="course-select" title="Seleziona Corso"></select>
-        <button class="btn-course-action" id="btnOpenSyncModal" title="Sincronizza con Cloud e Smartphone">☁️ Sincronizza & Telefono <span id="syncStatusDot" class="sync-dot no-key"></span></button>
-        <button class="btn-course-action" id="btnImportCourse" title="Importa pool da file JSON">📂 Importa JSON</button>
-        <button class="btn-course-action" id="btnExportCourse" title="Esporta pool corrente in formato JSON">💾 Esporta JSON</button>
-        <input type="file" id="fileImportCourse" accept=".json" style="display:none;">
+        <select id="courseSelect" class="course-select" title="Seleziona Corso" aria-label="Seleziona corso"></select>
+        <button class="btn-course-action" id="btnOpenSyncModal" title="Sincronizza con Cloud e Smartphone" aria-label="Apri impostazioni sincronizzazione cloud">☁️ Sincronizza &amp; Telefono <span id="syncStatusDot" class="sync-dot no-key" aria-hidden="true"></span></button>
+        <button class="btn-course-action" id="btnImportCourse" title="Importa pool da file JSON" aria-label="Importa corso da file JSON">📂 Importa JSON</button>
+        <button class="btn-course-action" id="btnExportCourse" title="Esporta pool corrente in formato JSON" aria-label="Esporta corso corrente in formato JSON">💾 Esporta JSON</button>
+        <input type="file" id="fileImportCourse" accept=".json" style="display:none;" aria-hidden="true">
       </div>
-      <nav class="nav-tabs" id="navTabs">
+      <nav class="nav-tabs" id="navTabs" aria-label="Navigazione principale">
         <button class="tab-btn active" data-tab="setup">Nuova Sessione</button>
         <button class="tab-btn hidden" id="tabQuizBtn" data-tab="quiz">Quiz in Corso</button>
         <button class="tab-btn" data-tab="browse">Archivio Domande</button>
         <button class="tab-btn" data-tab="stats">Statistiche</button>
       </nav>
-      <button class="icon-btn" id="themeToggle" title="Cambia tema Chiaro/Scuro">🌙 Scuro</button>
+      <button class="icon-btn" id="themeToggle" title="Cambia tema Chiaro/Scuro" aria-label="Cambia tema chiaro o scuro">☀️ Chiaro</button>
     </div>
   </header>
 
   <main class="container">
+    <!-- BANNER AVVISI SISTEMA (INF-02 / INF-03) -->
+    <div id="systemAlertBanner" class="banner hidden" role="alert" aria-live="assertive" style="margin-bottom:0.85rem; border-color:var(--danger);">
+      <div id="systemAlertMsg"></div>
+      <div class="pill-group">
+        <button class="btn btn-sm" id="btnExportCorruptBackup">Esporta copia recuperabile</button>
+        <button class="btn btn-sm" id="btnDismissSystemAlert" aria-label="Chiudi avviso">Chiudi</button>
+      </div>
+    </div>
+
     <!-- SETUP VIEW -->
-    <section id="view-setup">
+    <section id="view-setup" aria-label="Configurazione sessione">
       <div id="resumeBanner" class="banner hidden">
         <div>
           <strong>Sessione interrotta trovata</strong>
@@ -56,7 +67,7 @@
         <div class="row-between">
           <div>
             <h1>Configura la tua sessione</h1>
-            <p class="muted" style="margin:0;">Allenati sulle 133 domande di Reti TLC con spiegazioni verificate da zero.</p>
+            <p class="muted" id="setupSubtitle" style="margin:0;">Allenati sulle domande del corso con spiegazioni verificate.</p>
           </div>
           <span class="badge badge-primary" id="matchingCountBadge">20 domande selezionate</span>
         </div>
@@ -67,7 +78,7 @@
           <h2>1. Selezione Domande</h2>
           <div class="pill-group" id="sourceModePills" style="margin-bottom:0.9rem;">
             <button class="pill active" data-source="custom">Esame / Personalizzata</button>
-            <button class="pill" data-source="all">Tutte (133)</button>
+            <button class="pill" data-source="all">Tutte</button>
             <button class="pill" data-source="topics">Per Argomento</button>
             <button class="pill" data-source="smart">Ripasso Mirato</button>
           </div>
@@ -79,7 +90,7 @@
               <button class="pill active" data-n="20">20 (Esame)</button>
               <button class="pill" data-n="30">30</button>
               <button class="pill" data-n="50">50</button>
-              <input type="number" id="customNInput" class="input-sm" min="1" max="133" value="20" style="width:90px;" />
+              <input type="number" id="customNInput" class="input-sm" min="1" max="500" value="20" style="width:90px;" aria-label="Numero personalizzato di domande" />
             </div>
           </div>
 
@@ -91,7 +102,7 @@
             <div class="check-stack" id="topicCheckboxes"></div>
             <div style="margin-top:0.75rem;" class="row-between">
               <span class="soft">Limite domande (0 = tutte):</span>
-              <input type="number" id="topicLimitInput" class="input-sm" min="0" max="133" value="0" style="width:90px;" />
+              <input type="number" id="topicLimitInput" class="input-sm" min="0" max="500" value="0" style="width:90px;" aria-label="Limite domande per argomento" />
             </div>
           </div>
 
@@ -138,7 +149,7 @@
           <div class="grid-2" style="gap:0.65rem;">
             <div>
               <div class="soft" style="margin-bottom:0.25rem;">Timer conto alla rovescia:</div>
-              <select id="optTimer" class="input-sm" style="width:100%;">
+              <select id="optTimer" class="input-sm" style="width:100%;" aria-label="Timer conto alla rovescia">
                 <option value="0">Nessun limite</option>
                 <option value="15">15 minuti</option>
                 <option value="30">30 minuti</option>
@@ -149,7 +160,7 @@
             </div>
             <div>
               <div class="soft" style="margin-bottom:0.25rem;">Sistema di punteggio:</div>
-              <select id="optScoring" class="input-sm" style="width:100%;">
+              <select id="optScoring" class="input-sm" style="width:100%;" aria-label="Sistema di punteggio">
                 <option value="standard">Standard (+1 / 0)</option>
                 <option value="penalty">Penalità (+1 / −0.25 / 0 vuota)</option>
               </select>
@@ -158,39 +169,39 @@
         </div>
       </div>
 
-      <div style="margin-top:1.1rem; display:flex; justify-content:flex-end;">
-        
-          <div class="row-between" style="margin-top:0.75rem;">
-            <div>
-              <strong>Livello di Difficoltà</strong>
-              <div class="soft">Filtra per complessità d'esame (Base, Intermedio, Avanzato).</div>
-            </div>
-            <select class="select-diff" id="setupDifficultyFilter">
+      <div class="card" style="margin-top:1rem;">
+        <div class="row-between" style="flex-wrap:wrap; gap:0.75rem;">
+          <div>
+            <strong>Livello di Difficoltà</strong>
+            <div class="soft">Filtra per complessità d'esame (Base, Intermedio, Avanzato).</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+            <select class="select-diff input-sm" id="setupDifficultyFilter" aria-label="Filtra per livello di difficoltà">
               <option value="all">Tutte le difficoltà</option>
               <option value="facile">🟢 Base</option>
               <option value="medio">🟡 Intermedio</option>
               <option value="difficile">🔴 Avanzato</option>
             </select>
-          </div>
-
             <button class="btn btn-primary" id="btnStartQuiz" style="padding:0.75rem 1.75rem; font-size:1rem;">Avvia Quiz →</button>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- QUIZ VIEW -->
-    <section id="view-quiz" class="hidden">
+    <section id="view-quiz" class="hidden" aria-label="Sessione quiz attiva">
       <div class="card" style="padding:0.9rem 1.1rem; margin-bottom:1rem;">
         <div class="row-between">
           <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
-            <strong id="quizProgressText">Domanda 1 di 30</strong>
+            <strong id="quizProgressText">Domanda 1 di 20</strong>
             <span class="badge badge-primary" id="quizModeBadge">Studio</span>
             <span class="badge" id="quizTopicBadge"></span>
             <span class="badge" id="quizOrigIdBadge"></span>
           </div>
           <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-            <span class="badge hidden" id="quizTimerBadge">⏱ 45:00</span>
-            <button class="btn btn-sm" id="btnBookmarkQ" title="Segnalibro (B)">☆ Segnalibro</button>
-            <button class="btn btn-sm" id="btnFlagQ" title="Segna per revisione (F)">⚑ Revisione</button>
+            <span class="badge hidden" id="quizTimerBadge" aria-live="off">⏱ 45:00</span>
+            <button class="btn btn-sm" id="btnBookmarkQ" title="Segnalibro (B)" aria-label="Aggiungi o rimuovi segnalibro">☆ Segnalibro</button>
+            <button class="btn btn-sm" id="btnFlagQ" title="Segna per revisione (F)" aria-label="Segna domanda per revisione">⚑ Revisione</button>
             <button class="btn btn-danger btn-sm" id="btnFinishQuiz">Termina / Consegna</button>
           </div>
         </div>
@@ -201,9 +212,9 @@
         <div class="card">
           <h2 id="quizQuestionTitle" style="font-size:0.95rem; color:var(--text-soft); margin-bottom:0.35rem;"></h2>
           <div class="question-text" id="quizQuestionText"></div>
-          <div class="options-list" id="quizOptions"></div>
+          <div class="options-list" id="quizOptions" role="group" aria-label="Opzioni di risposta"></div>
 
-          <div id="quizExplanationArea" class="hidden"></div>
+          <div id="quizExplanationArea" class="hidden" aria-live="polite"></div>
 
           <div class="row-between" style="margin-top:1.2rem; padding-top:0.9rem; border-top:1px solid var(--border);">
             <button class="btn" id="btnPrevQ">← Precedente</button>
@@ -214,14 +225,14 @@
           </div>
 
           <div class="kbd-hint">
-            <span>Scorciatoie: <code>1-4</code> o <code>A-D</code> rispondi</span>
+            <span>Scorciatoie: <code>1-4</code> rispondi</span>
             <span><code>←</code>/<code>→</code> o <code>Invio</code> naviga</span>
             <span><code>F</code> revisione</span>
             <span><code>B</code> segnalibro</span>
           </div>
         </div>
 
-        <aside class="card" style="padding:1rem;">
+        <aside class="card" style="padding:1rem;" aria-label="Navigatore domande">
           <div class="row-between" style="margin-bottom:0.65rem;">
             <strong style="font-size:0.92rem;">Navigatore</strong>
             <span class="soft" id="navAnsweredSummary">0 / 0</span>
@@ -237,7 +248,7 @@
     </section>
 
     <!-- SUMMARY VIEW -->
-    <section id="view-summary" class="hidden">
+    <section id="view-summary" class="hidden" aria-label="Risultato sessione">
       <div class="card">
         <div class="row-between">
           <div>
@@ -290,11 +301,11 @@
     </section>
 
     <!-- BROWSE VIEW -->
-    <section id="view-browse" class="hidden">
+    <section id="view-browse" class="hidden" aria-label="Archivio domande">
       <div class="card" style="margin-bottom:1rem;">
         <div class="row-between" style="margin-bottom:0.75rem;">
           <div>
-            <h1>Archivio Domande (133)</h1>
+            <h1>Archivio Domande</h1>
             <p class="soft" style="margin:0;">Cerca per parola chiave, numero, RFC o argomento.</p>
           </div>
           <label class="check-row" style="padding:0.35rem 0.65rem;">
@@ -304,12 +315,18 @@
         </div>
 
         <div style="display:flex; gap:0.65rem; flex-wrap:wrap; margin-bottom:0.75rem;">
-          <input type="text" id="browseSearch" class="input-sm" placeholder="Cerca testo, numero domanda, protocollo (es. DHCP, 304, Shannon)..." style="flex:1; min-width:240px;" />
-          <select id="browseStatusFilter" class="input-sm">
+          <input type="text" id="browseSearch" class="input-sm" placeholder="Cerca testo, numero domanda, protocollo (es. DHCP, 304, Shannon)..." style="flex:1; min-width:240px;" aria-label="Cerca nell'archivio domande" />
+          <select id="browseStatusFilter" class="input-sm" aria-label="Filtra per stato">
             <option value="all">Tutti gli stati</option>
             <option value="wrong">Sbagliate in passato</option>
             <option value="unseen">Mai viste</option>
             <option value="bookmarked">Solo segnalibri ★</option>
+          </select>
+          <select id="browseDiffFilter" class="input-sm" aria-label="Filtra per difficoltà nell'archivio">
+            <option value="all">Tutte le difficoltà</option>
+            <option value="facile">🟢 Base</option>
+            <option value="medio">🟡 Intermedio</option>
+            <option value="difficile">🔴 Avanzato</option>
           </select>
         </div>
 
@@ -320,10 +337,13 @@
 
       <div class="soft" id="browseCountInfo" style="margin-bottom:0.6rem;"></div>
       <div id="browseList"></div>
+      <div style="text-align:center; margin-top:0.85rem;">
+        <button class="btn hidden" id="btnBrowseLoadMore">Mostra altre domande</button>
+      </div>
     </section>
 
     <!-- STATS VIEW -->
-    <section id="view-stats" class="hidden">
+    <section id="view-stats" class="hidden" aria-label="Statistiche e progressi">
       <div class="card">
         <div class="row-between" style="margin-bottom:0.9rem;">
           <div>
@@ -331,16 +351,17 @@
             <p class="soft" style="margin:0;">Dati salvati localmente nel tuo browser (<code>localStorage</code>).</p>
           </div>
           <div class="pill-group">
-            <button class="btn btn-sm" id="btnExportStats">Esporta JSON</button>
+            <button class="btn btn-sm" id="btnExportStats">Esporta Corso</button>
+            <button class="btn btn-sm" id="btnExportAllStats">Esporta Tutto</button>
             <button class="btn btn-sm" id="btnImportStats">Importa JSON</button>
-            <input type="file" id="importStatsFile" accept="application/json" class="hidden" />
+            <input type="file" id="importStatsFile" accept="application/json" class="hidden" aria-hidden="true" />
             <button class="btn btn-danger btn-sm" id="btnResetStats">Azzera Statistiche</button>
           </div>
         </div>
 
         <div class="grid-4">
           <div class="kpi-card">
-            <div class="kpi-val" id="stSeen">0 / 133</div>
+            <div class="kpi-val" id="stSeen">0 / 0</div>
             <div class="kpi-label">Domande viste</div>
           </div>
           <div class="kpi-card">
@@ -381,27 +402,32 @@
   </main>
 
   <!-- MODALE SINCRONIZZAZIONE CLOUD & SMARTPHONE -->
-  <div id="syncModal" class="modal-overlay hidden">
+  <div id="syncModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
     <div class="modal-card">
       <div class="modal-header">
-        <h2>☁️ Sincronizzazione Cloud & Telefono</h2>
-        <button class="btn-modal-close" id="btnCloseSyncModal" title="Chiudi finestra">&times;</button>
+        <h2 id="syncModalTitle">☁️ Sincronizzazione Cloud &amp; Telefono</h2>
+        <button class="btn-modal-close" id="btnCloseSyncModal" title="Chiudi finestra" aria-label="Chiudi finestra sincronizzazione">&times;</button>
       </div>
 
       <div class="sync-box">
         <div style="font-weight:600; font-size:0.95rem; margin-bottom:0.25rem;">
-          ☁️ Database Cloud Bidirezionale (GitHub Gist Cloud Sync)
+          ☁️ Database Cloud Bidirezionale (GitHub Gist)
         </div>
         <p class="soft" style="margin:0 0 0.5rem 0; font-size:0.85rem;">
-          I tuoi progressi, risposte, errori e segnalibri vengono salvati automaticamente sul Database Cloud permanente. È attivo 24/7 anche a PC spento!
+          Inserisci il tuo Gist ID e un Personal Access Token GitHub (classic, solo scope <code>gist</code>). Il token resta salvato solo nel browser locale e non è mai nel codice sorgente.
         </p>
         <div class="sync-key-row">
-          <input type="text" id="syncKeyInput" class="sync-key-input" placeholder="ID Database Cloud (Gist)" spellcheck="false" autocomplete="off" />
-          <button class="btn btn-sm" id="btnResetDefaultGist" title="Ripristina il Database Cloud ufficiale di venceGatti">🔄 Default</button>
-          <button class="btn btn-primary btn-sm" id="btnSaveSyncKey">Salva & Collega</button>
+          <input type="text" id="syncKeyInput" class="sync-key-input" placeholder="ID Database Cloud (Gist)" spellcheck="false" autocomplete="off" aria-label="ID Gist GitHub" />
+          <button class="btn btn-sm" id="btnResetDefaultGist" title="Ripristina il Gist ID predefinito">🔄 Default</button>
+          <button class="btn btn-primary btn-sm" id="btnSaveSyncKey">Salva Gist</button>
         </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.75rem; font-size:0.83rem;">
-          <span class="soft" id="syncLastTime">Stato: Connesso a GitHub Gist Cloud Database</span>
+        <div class="sync-key-row" style="margin-top:0.5rem;">
+          <input type="password" id="syncTokenInput" class="sync-key-input" placeholder="GitHub Token (scope gist)" spellcheck="false" autocomplete="off" aria-label="Token GitHub per sincronizzazione" />
+          <button class="btn btn-primary btn-sm" id="btnSaveSyncToken">Salva Token</button>
+          <button class="btn btn-danger btn-sm" id="btnClearSyncToken" title="Rimuovi token salvato">Rimuovi</button>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.75rem; font-size:0.83rem; flex-wrap:wrap; gap:0.5rem;">
+          <span class="soft" id="syncLastTime">Stato: In attesa di configurazione</span>
           <div style="display:flex; gap:0.5rem;">
             <button class="btn btn-sm" id="btnManualPull" title="Scarica ultimi dati dal cloud">⬇️ Scarica Ora</button>
             <button class="btn btn-sm btn-primary" id="btnManualPush" title="Carica dati correnti nel cloud">⬆️ Salva nel Cloud</button>
@@ -411,10 +437,10 @@
 
       <div class="qr-section">
         <div style="font-weight:600; font-size:0.95rem;">
-          📱 Inquadra con il Telefono per Sincronizzare all'Istante
+          📱 Inquadra con il Telefono per Sincronizzare
         </div>
         <p class="soft" style="margin:0.25rem 0 0.5rem 0; font-size:0.84rem;">
-          Punta la fotocamera del tuo telefono sul QR code per aprire il quiz con tutti i tuoi dati sincronizzati:
+          Il link visualizzato nasconde il token per sicurezza; il QR code lo passa solo nel frammento locale (<code>#</code>).
         </p>
         <div class="qr-canvas-wrap" id="qrCodeWrap">
           <div id="qrCodeContainer"></div>
@@ -430,15 +456,18 @@
           <strong>Come installare sul telefono:</strong>
         </div>
         <ul style="margin:0; padding-left:1.2rem;" class="soft">
-          <li><strong>iPhone (Safari):</strong> Tocca l'icona <em>Condividi</em> (il quadrato con la freccia) e scegli <em>"Aggiungi alla schermata Home"</em>.</li>
-          <li><strong>Android (Chrome):</strong> Tocca i 3 puntini in alto a destra e seleziona <em>"Installa app"</em> o <em>"Aggiungi a schermata Home"</em>.</li>
+          <li><strong>iPhone (Safari):</strong> Tocca <em>Condividi</em> e scegli <em>"Aggiungi alla schermata Home"</em>.</li>
+          <li><strong>Android (Chrome):</strong> Tocca il menu in alto a destra e seleziona <em>"Installa app"</em>.</li>
         </ul>
       </div>
     </div>
   </div>
 
-  <!-- Libreria QR Code offline pura (senza dipendenze esterne) -->
+  <!-- Libreria QR Code offline pura -->
   <script src="js/qrcode.min.js"></script>
+  <!-- Sicurezza, Sanitizzazione e Validazione Schema -->
+  <script src="js/sanitize.js"></script>
+  <script src="js/schema.js"></script>
   <!-- Modulo Cloud Database & Sync -->
   <script src="js/sync.js"></script>
   <!-- Script Dati Multi-Corso (Offline Zero-CORS) -->
