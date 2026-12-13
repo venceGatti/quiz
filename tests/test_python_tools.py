@@ -152,8 +152,9 @@ def test_dat01_02_03_datasets_lint_clean():
     assert lint_data.lint_course("telecomunicazioni") == []
     assert lint_data.lint_course("pajc") == []
 
-    # Verifica esplicita DAT-01 su PAJC #8
+    # Verifica esplicita DAT-01 su PAJC reale (generics escaped e solo domande ufficiali)
     with open(os.path.join(ROOT, "data", "pajc.json"), "r", encoding="utf-8") as f:
         pajc = json.load(f)
-    q8 = next(q for q in pajc["questions"] if q["id"] == 8)
-    assert "&lt;String&gt;" in (q8["question"] + " ".join(q8["explanation"]) + " ".join(o["text"] for o in q8["options"]))
+    assert len(pajc["questions"]) >= 130
+    q7 = next(q for q in pajc["questions"] if q["id"] == 7)
+    assert "&lt;String" in (q7["question"] + " ".join(q7["explanation"]) + " ".join(o["text"] for o in q7["options"]))
