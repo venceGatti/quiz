@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 quiz_data.db
 *.db
+node_modules/
+data/backup/
+*.log
+.pytest_cache/

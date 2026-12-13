@@ -1,66 +1,31 @@
-# 🎓 Quiz Interattivo — Piattaforma Modulare Multi-Materia
+# Quiz Interattivo Universitario
 
-Piattaforma di allenamento ed esame a risposte multiple, disaccoppiata e scalabile a qualsiasi corso universitario (*Reti di Telecomunicazioni*, *PAJC*, *Analisi Matematica*, etc.).
+Piattaforma statica multi-materia (Reti di Telecomunicazioni: **476 domande**; PAJC: **200 domande**; corsi personali importabili in JSON) con supporto offline PWA (`sw.js`) e sincronizzazione opzionale via **GitHub Gist** (schema v3).
 
----
+## Architettura
 
-## 🚀 Avvio Rapido One-Click
+- **Zero dipendenze a runtime** (compatibile direttamente con GitHub Pages).
+- `js/sanitize.js`: sanitizzazione HTML basata su allowlist tramite `DOMParser` (protezione XSS).
+- `js/schema.js`: validazione rigorosa di corsi, domande, stato locale e payload cloud (Schema 7.3).
+- `js/sync.js`: sincronizzazione GitHub Gist senza token nel codice sorgente, debounce 30s/max 120s/min 15s, `ETag`/`If-None-Match` (304), gestione `403`/`429` e tombstone v3 (`resetAt`, `closedSessions`).
+- `js/app.js`: motore quiz, timer basato su timestamp, ricerca indicizzata con debounce, backup automatico su stato corrotto.
 
-Fai doppio click su:
-```text
-avvia_quiz.bat
+## Sicurezza & Configurazione Token Cloud
+
+1. **Nessun token è presente nel codice sorgente.**
+2. Crea su GitHub un Personal Access Token (*classic*) con **solo scope `gist`**.
+3. Apri **☁️ Sincronizza & Telefono**, incolla il token nel campo dedicato e premi **Salva Token** (salvato solo nel `localStorage` del browser).
+4. Il QR code trasferisce il token allo smartphone esclusivamente nel frammento `#` dell'URL (mai inviato ai server HTTP) e viene rimosso immediatamente dalla barra degli indirizzi.
+
+## Avvio Locale
+
+- **Windows:** esegui `avvia_quiz.bat` (usa `--lan` per esporre il sito statico sulla rete Wi-Fi, `--update` per eseguire il check upstream con conferma).
+- **Manuale:** `python server.py` (ascolta solo su `127.0.0.1:8000` di default, whitelist rigorosa dei file statici).
+
+## Test Automatici
+
+```bash
+npm test
+pytest -v tests/test_python_tools.py
+python scripts/lint_data.py
 ```
-Questo script:
-1. Verifica automaticamente gli aggiornamenti dal repository di **Francesco Felappi** tramite `sync_upstream.py`.
-2. Se online, aggiorna il pool di Telecomunicazioni con nuove domande o correzioni, **preservando tutte le tue domande personali ed evitando doppioni**.
-3. Se offline, prosegue istantaneamente senza blocchi.
-4. Apre la piattaforma nel tuo browser predefinito a zero-configurazione (100% offline, zero dipendenze o server web richiesti).
-
----
-
-## 🏛️ Architettura del Progetto
-
-```text
-quiz/
-├── avvia_quiz.bat               # Launcher one-click (sync automatico + apertura browser)
-├── index.html                   # Shell responsive modulare (16 KB)
-├── sync_upstream.py             # Motore di sincronizzazione e deduplicazione con upstream
-├── css/
-│   └── style.css                # Stili completi, tema chiaro/scuro, layout e codice
-├── js/
-│   ├── app.js                   # Motore applicativo, gestione sessioni, UI e selettore corsi
-│   ├── engine.js                # Macchina a stati pura del quiz
-│   └── storage.js               # Persistenza statistiche e cronologia isolata per corso
-└── data/
-    ├── telecomunicazioni.json   # Pool ufficiale 133 domande TLC (formato puro JSON)
-    ├── telecomunicazioni.js     # Script per caricamento offline zero-CORS su file://
-    ├── pajc.json                # Pool starter Programmazione Avanzata Java/C++
-    ├── pajc.js                  # Script offline per PAJC
-    └── template_corso.json      # Modello di riferimento per creare nuovi corsi
-```
-
----
-
-## 📚 Come Aggiungere una Nuova Materia / Corso
-
-Hai **due modalità immediate** per aggiungere qualsiasi corso o pool di domande:
-
-### Modalità 1: Direttamente dall'Interfaccia Web (Drag-and-Drop / File Picker)
-1. Clicca sul pulsante **`📂 Importa JSON`** nella barra in alto.
-2. Seleziona il tuo file `.json` (strutturato come `data/template_corso.json`).
-3. Il corso viene validato, registrato nel selettore e salvato nella memoria locale del tuo browser!
-
-### Modalità 2: Pre-installazione nella cartella `data/`
-1. Crea `data/<nome_corso>.json` seguendo la struttura canonica.
-2. Includi il file `<script src="data/<nome_corso>.js"></script>` dentro `index.html`.
-
----
-
-## 🔄 Come Funziona la Sincronizzazione Intelligente (`sync_upstream.py`)
-
-- **Fonte upstream:** `https://github.com/francescofelappi/quiz.git`.
-- **Riconciliazione senza doppioni:**
-  - Ogni domanda viene identificata tramite ID e fingerprint testuale normalizzato (SHA256 del testo ripulito da spaziature e punteggiatura).
-  - Se il tuo compagno corregge un refuso, aggiunge spiegazioni o rifinisce le opzioni di una domanda esistente, il programma aggiorna la domanda locale senza toccare le tue statistiche.
-  - Se aggiunge nuove domande, vengono inserite nel pool.
-  - Se tu hai aggiunto domande personali (`"custom": true`), **non vengono mai toccate né cancellate**.
