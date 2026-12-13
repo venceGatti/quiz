@@ -1,44 +1,31 @@
 {
-  "course_id": "id_corso_senza_spazi",
-  "course_title": "Nome Completo del Corso",
-  "course_badge": "SIGLA",
+  "course_id": "user_esempio_corso",
+  "course_title": "Corso di Esempio (Template Schema 7.3)",
+  "course_badge": "ESEM",
   "version": "1.0.0",
   "topics": {
-    "modulo1": "01 · Modulo Introduttivo",
-    "modulo2": "02 · Modulo Avanzato"
+    "cap1": "01 · Introduzione"
   },
   "questions": [
     {
       "id": 1,
-      "custom": true,
-      "title": "Titolo Breve Argomento",
-      "topic": "modulo1",
-      "question": "Testo della domanda a risposta multipla?",
+      "title": "Domanda di esempio",
+      "topic": "cap1",
+      "question": "Quale dei seguenti tag HTML rientra nell'allowlist sicura <code>QuizSanitize</code>?",
       "options": [
-        {
-          "origKey": "a",
-          "text": "Opzione A (errata)"
-        },
-        {
-          "origKey": "b",
-          "text": "Opzione B (corretta)"
-        },
-        {
-          "origKey": "c",
-          "text": "Opzione C (errata)"
-        },
-        {
-          "origKey": "d",
-          "text": "Opzione D (errata)"
-        }
+        { "origKey": "a", "text": "<code>&lt;code&gt;</code>" },
+        { "origKey": "b", "text": "<code>&lt;script&gt;</code>" },
+        { "origKey": "c", "text": "<code>&lt;iframe&gt;</code>" },
+        { "origKey": "d", "text": "<code>&lt;img onerror=...&gt;</code>" }
       ],
-      "correctKey": "b",
-      "refs": "Riferimento bibliografico, slide o RFC",
+      "correctKey": "a",
+      "refs": "Schema 7.3 · SEC-02",
       "explanation": [
-        "Spiegazione dettagliata punto 1.",
-        "Spiegazione dettagliata punto 2 con formule o codice."
+        "L'opzione {{opt:a}} è consentita dalla whitelist HTML di <code>sanitize.js</code>."
       ],
-      "wrongReasons": "Motivazione per cui le altre opzioni sono errate."
+      "wrongReasons": "Le opzioni {{opt:b}}, {{opt:c}} e {{opt:d}} sono bloccate per prevenire XSS.",
+      "difficulty": "facile",
+      "custom": true
     }
   ]
 }

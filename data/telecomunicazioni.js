@@ -3,12 +3,13 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
   "course_id": "telecomunicazioni",
   "course_title": "Reti di Telecomunicazioni",
   "course_badge": "TLC",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "topics": {
     "fondamenti": "01 · Fondamenti, Topologie e Architetture",
     "rete": "02 · Livello Rete (IPv4, Subnetting, ICMP, DHCP, NAT, IPv6)",
     "collegamento": "03 · Livello Collegamento e Fisico (MAC, ALOHA, CSMA, ARP, Ethernet, Wi-Fi)",
-    "trasporto_app": "04 · Livello Trasporto (UDP, TCP) e Applicativo (DNS, HTTP, Mail)"
+    "trasporto": "04 · Livello Trasporto (UDP, Trasporto Affidabile, TCP)",
+    "applicazione": "05 · Livello Applicazione (DNS, HTTP, Mail, SIP/WebRTC)"
   },
   "questions": [
     {
@@ -48,7 +49,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 2,
       "title": "Il meccanismo di riscontro (ACK) nel ricevitore TCP",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "Alla ricezione di un segmento corretto e in sequenza, un ricevitore TCP:",
       "options": [
         {
@@ -114,7 +115,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 4,
       "title": "Protocollo di trasporto affidabile Stop and Wait",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "Cosa caratterizza un protocollo di trasporto affidabile di tipo Stop and Wait?",
       "options": [
         {
@@ -147,7 +148,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 5,
       "title": "Significato della finestra di ricezione (W_R)",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "Cosa rappresenta la finestra di ricezione in un protocollo a finestra del livello trasporto?",
       "options": [
         {
@@ -213,7 +214,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 7,
       "title": "Calcolo di SRTT e RTTVAR in TCP",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "Date le seguenti variabili: RTT = valore del campione di Round Trip Time appena misurato, SRTT = stima del valore medio del Round Trip Time, RTTVAR = stima della varianza del Round Trip Time; il protocollo TCP calcola SRTT e RTTVAR nel seguente modo:",
       "options": [
         {
@@ -409,7 +410,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 13,
       "title": "Cosa sono i Cookies",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "I \"Cookies\" sono un modo per mantenere uno \"stato\" relativo ad un utente nei servizi Web. In cosa consistono?",
       "options": [
         {
@@ -442,7 +443,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 14,
       "title": "Caratteristiche sintattiche dei protocolli applicativi HTTP e SMTP",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "I più diffusi protocolli di livello applicativo di Internet come HTTP, SMTP e simili hanno le seguenti caratteristiche:",
       "options": [
         {
@@ -506,7 +507,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 16,
       "title": "Requisiti delle applicazioni e scelta del protocollo di trasporto",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "I servizi e le applicazioni su Internet hanno diversi requisiti di comunicazione. Quale di queste affermazioni è vera?",
       "options": [
         {
@@ -571,7 +572,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 18,
       "title": "Cos'è il DNS e cosa sono i server autoritativi",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Il DNS (Domain Name System):",
       "options": [
         {
@@ -604,7 +605,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 19,
       "title": "Il modello Client / Server su Internet",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Il modello di servizio di telecomunicazione client / server, tipico di Internet, prevede:",
       "options": [
         {
@@ -699,7 +700,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 22,
       "title": "Caratteristiche del protocollo FTP",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Il protocollo FTP (File Transfer Protocol):",
       "options": [
         {
@@ -731,7 +732,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 23,
       "title": "Connessioni TCP persistenti in HTTP/1.0 e 1.1",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Il protocollo HTTP, nelle sue versioni 1.0 e 1.1, può usare al livello trasporto connessioni TCP persistenti. Questo significa che:",
       "options": [
         {
@@ -763,7 +764,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 24,
       "title": "Il protocollo SMTP",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Il protocollo SMTP (Simple Mail Transfer Protocol):",
       "options": [
         {
@@ -795,7 +796,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 25,
       "title": "Andamento a regime della finestra di congestione TCP (con 3 ACK duplicati)",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "Il protocollo TCP effettua controllo di congestione modificando le dimensioni della finestra di trasmissione. Supponendo che una connessione TCP sia \"a regime\", quindi non nelle fasi iniziali della trasmissione, e che la perdita di segmenti sia un evento sporadico tale da non innescare dei timeout (scadenza RTO), quale andamento della dimensione della finestra di trasmissione in funzione del tempo è quello corretto?",
       "options": [
         {
@@ -827,7 +828,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 26,
       "title": "Come TCP combina controllo di congestione e controllo di flusso",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "Il protocollo TCP effettua controllo di congestione e di flusso agendo sulle dimensioni della finestra di trasmissione. In che modo?",
       "options": [
         {
@@ -859,7 +860,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 27,
       "title": "Controllo di flusso in TCP",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "Il protocollo TCP effettua controllo di flusso:",
       "options": [
         {
@@ -923,7 +924,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 29,
       "title": "Condizione sullo spazio di numerazione nei protocolli a finestra",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "In un protocollo a finestra le PDU devono essere numerate per poterle riconoscere e ritrasmettere in caso di perdita o errori. Dette N, W<sub>T</sub> e W<sub>R</sub> le dimensioni dello spazio di numerazione e delle finestre di trasmissione e ricezione rispettivamente, quale delle seguenti condizioni è necessaria per il corretto funzionamento del protocollo?",
       "options": [
         {
@@ -955,7 +956,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 30,
       "title": "Efficienza di un protocollo di trasporto a finestra",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "In un protocollo di trasporto affidabile con una finestra di trasmissione di N PDU, detta L la lunghezza in bit della PDU, C la capacità della rete in bit/s e RTT il Round Trip Time in secondi, l'efficienza del protocollo è:",
       "options": [
         {
@@ -987,7 +988,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 31,
       "title": "Record DNS di tipo A",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "In un Record di tipo A del DNS (Domain Name System):",
       "options": [
         {
@@ -1050,7 +1051,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 33,
       "title": "Ruoli nell'architettura Client / Server",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "L'architettura di servizio dominante in Internet è l'architettura Client/Server. In questa architettura:",
       "options": [
         {
@@ -1112,7 +1113,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 35,
       "title": "Chiusura gentile (gentle closure) della connessione TCP",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "La chiusura delle connessioni TCP con il flag di FIN (gentle closure):",
       "options": [
         {
@@ -1205,7 +1206,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 38,
       "title": "Struttura dell'intestazione delle richieste HTTP",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "La struttura dell'intestazione (header) delle richieste HTTP è (&lt;SP&gt; rappresenta uno spazio):",
       "options": [
         {
@@ -1267,7 +1268,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 40,
       "title": "Tempo minimo di trasferimento di un singolo oggetto in HTTP",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Nel caso in cui una sessione HTTP trasferisca un singolo oggetto, chiamati RTT il Round Trip Time tra client e server e T<sub>x</sub> il tempo necessario a trasmettere l'oggetto, il tempo minimo di trasferimento è:",
       "options": [
         {
@@ -1300,7 +1301,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 41,
       "title": "Gerarchia dei server autoritativi nel DNS",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Nel DNS (Domain Name System):",
       "options": [
         {
@@ -1362,7 +1363,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 43,
       "title": "Protocolli usati nella posta elettronica via Web (webmail)",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Nel sistema di posta elettronica di Internet, quando si usa un \"web-service\", e non un client di posta locale, quali protocolli vengono usati?",
       "options": [
         {
@@ -1393,7 +1394,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 44,
       "title": "Protocolli usati nella posta elettronica con client locale (User Agent)",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Nel sistema di posta elettronica di Internet, quando si usa un client di posta locale e non un \"web-service\", vengono usati due diversi protocolli: SMTP, e POP oppure IMAP. Qual è la configurazione corretta del sistema?",
       "options": [
         {
@@ -1455,7 +1456,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 46,
       "title": "Definizione di Authoritative Server (Server di competenza) nel DNS",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Nella gerarchia della base dati del DNS (Domain Name System) si chiama server di competenza (authoritative server):",
       "options": [
         {
@@ -1517,7 +1518,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 48,
       "title": "Funzionamento dettagliato dei Cookies",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Quale delle seguenti affermazioni sui Cookies è corretta?",
       "options": [
         {
@@ -1610,7 +1611,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 51,
       "title": "Funzione del numero di porta (16 bit) a livello trasporto",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "Qual è la funzione della porta, rappresentata da un numero di 16 bit?",
       "options": [
         {
@@ -1642,7 +1643,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 52,
       "title": "Caratteristiche funzionali principali del protocollo HTTP",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Quali sono le caratteristiche funzionali principali del protocollo HTTP?",
       "options": [
         {
@@ -1706,7 +1707,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 54,
       "title": "Affermazione SBAGLIATA sulle applicazioni di Internet",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Quale tra le seguenti affermazioni sulle applicazioni di Internet è SBAGLIATA?",
       "options": [
         {
@@ -1897,7 +1898,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 60,
       "title": "Il Three-Way Handshake di TCP",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "TCP per aprire una connessione logica tra un client e un server effettua una procedura chiamata Three Way Handshake iniziata dal client. Durante questa procedura, chiamando rispettivamente S1, S2 e S3 i tre messaggi scambiati tra client e server si ha:",
       "options": [
         {
@@ -1928,7 +1929,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 61,
       "title": "Importanza della multiplazione a livello trasporto",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "Tra le funzioni fondamentali del livello trasporto la multiplazione è tra le più fondamentali, perché?",
       "options": [
         {
@@ -1959,7 +1960,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 62,
       "title": "Funzioni implementate da UDP",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "UDP (User Datagram Protocol) è, insieme a TCP, il più diffuso protocollo di livello trasporto in Internet. Quali dei seguenti gruppi di funzioni vengono implementate in UDP?",
       "options": [
         {
@@ -2083,7 +2084,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 66,
       "title": "Invio di un'immagine JPEG allegata a un'email",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Un messaggio di posta elettronica con un allegato in formato JPEG (immagine):",
       "options": [
         {
@@ -2147,7 +2148,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 68,
       "title": "Astrazione offerta dal livello Trasporto",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "Un protocollo di livello trasporto:",
       "options": [
         {
@@ -2178,7 +2179,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 69,
       "title": "Significato del flag ACK = 1 in TCP",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "Un segmento TCP con il flag di ACK posto a 1:",
       "options": [
         {
@@ -2430,7 +2431,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 77,
       "title": "Come il ricevitore TCP attua il controllo di flusso",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "In che modo un ricevitore TCP implementa il controllo di flusso (per quanto gli compete)?",
       "options": [
         {
@@ -2461,7 +2462,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 78,
       "title": "Record DNS di tipo MX",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "In un Record di tipo MX del DNS (Domain Name System):",
       "options": [
         {
@@ -2896,7 +2897,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 92,
       "title": "Perché FTP si differenzia dagli altri protocolli applicativi",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Perché il protocollo FTP (File Transfer Protocol) si differenzia dagli altri protocolli di livello applicativo di Internet?",
       "options": [
         {
@@ -2927,7 +2928,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 93,
       "title": "Record DNS di tipo NS",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "In un record di tipo NS del DNS (Domain Name System):",
       "options": [
         {
@@ -3052,7 +3053,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 97,
       "title": "Funzionamento di un server Proxy HTTP (Web Cache)",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Un server Proxy HTTP:",
       "options": [
         {
@@ -3083,7 +3084,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 98,
       "title": "Vantaggio principale delle connessioni HTTP persistenti",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "L'uso di connessioni persistenti rende HTTP più efficiente?",
       "options": [
         {
@@ -3238,7 +3239,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 103,
       "title": "Caratteristiche del protocollo HTTP/2",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Il protocollo HTTP/2, attualmente in fase di adozione da parte di quasi tutti gli host in internet, ha le seguenti caratteristiche:",
       "options": [
         {
@@ -3300,7 +3301,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 105,
       "title": "Il campo Checksum nell'header UDP",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "L'header di un segmento UDP (User Datagram Protocol) contiene un campo checksum opzionale lungo 16 bit, esso:",
       "options": [
         {
@@ -3455,7 +3456,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 110,
       "title": "Funzionalità del protocollo IMAP",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Il protocollo IMAP consente ad uno User Agent di posta elettronica:",
       "options": [
         {
@@ -3486,7 +3487,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 111,
       "title": "Funzionamento del GET condizionale in HTTP",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Nel protocollo HTTP il metodo GET condizionale consente di interrogare un server Web:",
       "options": [
         {
@@ -3517,7 +3518,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 112,
       "title": "Uso delle porte da parte del client nell'architettura Client / Server",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "L'architettura di servizio dominante in internet è l'architettura client/server. In questa architettura il processo client, una volta conosciuto l'indirizzo IP dell'host in cui risiede il processo server:",
       "options": [
         {
@@ -3548,7 +3549,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 113,
       "title": "Effetti dello scadere del Retransmission Timeout (RTO) in TCP",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "Lo scadere del retransmission timeout (RTO) in un trasferimento TCP:",
       "options": [
         {
@@ -3579,7 +3580,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 114,
       "title": "Avanzamento dei puntatori LP e UP nella finestra di trasmissione TCP",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "In un protocollo di trasporto affidabile tipo TCP, che numera i byte trasmessi, la finestra di trasmissione può essere identificata da un puntatore LP che punta al primo byte della finestra ed un puntatore UP che punta all'ultimo byte della finestra. Si supponga che ad un dato istante LP = 1340, e UP = 1739 e il trasmettitore riceve un ACK cumulativo che riscontra i byte da 1340 a 1389. Quanto valgono LP e UP dopo la ricezione dell'ACK?",
       "options": [
         {
@@ -3704,8 +3705,8 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 118,
       "title": "Struttura dell'intestazione delle risposte HTTP",
-      "topic": "trasporto_app",
-      "question": "La struttura dell'intestazione (header) delle richieste HTTP è (&lt;SP&gt; rappresenta uno spazio):",
+      "topic": "applicazione",
+      "question": "La struttura dell'intestazione (header) delle risposte HTTP è (&lt;SP&gt; rappresenta uno spazio):",
       "options": [
         {
           "origKey": "a",
@@ -3955,7 +3956,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 126,
       "title": "Formula dell'RTO (Retransmission Timeout) in TCP",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "Con quale formula viene calcolato l'RTO (retransmission timeout) di TCP?",
       "options": [
         {
@@ -3986,7 +3987,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 127,
       "title": "Scopo della finestra di ricezione di TCP",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "La finestra di ricezione di TCP:",
       "options": [
         {
@@ -4017,7 +4018,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 128,
       "title": "Significato della finestra di ricezione nei protocolli a finestra",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "Cosa rappresenta la finestra di ricezione in un protocollo a finestra del livello trasporto:",
       "options": [
         {
@@ -4113,7 +4114,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 131,
       "title": "Richieste e risposte nel protocollo HTTP/2",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Le richieste (GET, PUT, ...) e le risposte di HTTP/2",
       "options": [
         {
@@ -4147,7 +4148,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 132,
       "title": "Caratteristiche funzionali principali di HTTP/1.1",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Quali sono le caratteristiche funzionali principali del protocollo HTTP1.1?",
       "options": [
         {
@@ -4180,7 +4181,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
     {
       "id": 133,
       "title": "Definizione di stream in HTTP/2",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Uno stream di una sessione HTTP/2 è:",
       "options": [
         {
@@ -5133,7 +5134,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "custom": true,
       "difficulty": "medio",
       "title": "Efficienza del Protocollo Stop-and-Wait su Canale con Alto BDP",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "Nel protocollo di trasferimento dati affidabile Stop-and-Wait ARQ, l'efficienza teorica di utilizzo del canale è data da eta = T_tx / (T_tx + 2 * T_p) = 1 / (1 + 2a), con a = T_p / T_tx. Cosa accade all'efficienza eta quando il collegamento presenta un elevato prodotto banda-ritardo (BDP)?",
       "options": [
         {
@@ -5168,7 +5169,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "custom": true,
       "difficulty": "difficile",
       "title": "Go-Back-N vs Selective Repeat: Dimensione Massima della Finestra",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "In un protocollo a finestra scorrevole con numeri di sequenza rappresentati su k bit (aritmetica modulo 2^k), quali sono le dimensioni massime ammissibili della finestra di trasmissione W_T per Go-Back-N e Selective Repeat per evitare ambiguità nell'interpretazione degli ACK?",
       "options": [
         {
@@ -5201,7 +5202,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "custom": true,
       "difficulty": "medio",
       "title": "Lo Pseudo-Header nel Checksum UDP e TCP",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "Durante il calcolo dell'Internet Checksum a livello di trasporto per UDP e TCP, perché viene incluso uno \"Pseudo-Header\" contenente gli indirizzi IP sorgente e destinazione del livello di rete?",
       "options": [
         {
@@ -5235,7 +5236,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "custom": true,
       "difficulty": "difficile",
       "title": "TCP 4-Way Teardown e Significato dello Stato TIME_WAIT",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "Nella chiusura di una connessione TCP (4-way handshake con segmenti FIN e ACK), l'estremità che esegue la chiusura attiva entra nello stato TIME_WAIT e vi rimane per 2 * MSL (Maximum Segment Lifetime). A cosa serve questa attesa?",
       "options": [
         {
@@ -5269,7 +5270,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "custom": true,
       "difficulty": "difficile",
       "title": "Algoritmo di Karn per il Calcolo dell'RTO su Segmenti Ritrasmessi",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "Nel calcolo del Timeout di Ritrasmissione (RTO) di TCP, quale regola essenziale impone l'algoritmo di Karn?",
       "options": [
         {
@@ -5302,7 +5303,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "custom": true,
       "difficulty": "difficile",
       "title": "Silly Window Syndrome: Soluzione di Clark e Algoritmo di Nagle",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "La \"Silly Window Syndrome\" (SWS) è un fenomeno patologico che riduce il throughput di TCP a livelli minimi trasferendo segmenti con pochissimi byte di dati rispetto all'overhead di intestazione. Come viene risolta rispettivamente dal lato ricevitore e dal lato trasmettitore?",
       "options": [
         {
@@ -5336,7 +5337,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "custom": true,
       "difficulty": "medio",
       "title": "DNS: Risoluzione Iterativa vs Ricorsiva e Tipologie di Record",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Nel Domain Name System (DNS), qual è la differenza fondamentale tra risoluzione ricorsiva e iterativa, e qual è il significato del Record di tipo CNAME?",
       "options": [
         {
@@ -5370,7 +5371,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "custom": true,
       "difficulty": "difficile",
       "title": "Evoluzione di HTTP: Da HTTP/1.1 a HTTP/2 e HTTP/3 su QUIC",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Quale problema architetturale critico presente in HTTP/2 su TCP è stato definitivamente risolto da HTTP/3 mediante l'adozione del protocollo di trasporto QUIC (su UDP)?",
       "options": [
         {
@@ -5404,7 +5405,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "custom": true,
       "difficulty": "medio",
       "title": "Architetture Applicative: Scalabilità Client-Server vs Peer-to-Peer (P2P)",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Nel problema della distribuzione di un file di dimensione F a N client, come si confrontano le proprietà di scalabilità del tempo minimo di distribuzione nel paradigma Client-Server rispetto al paradigma Peer-to-Peer (P2P come BitTorrent)?",
       "options": [
         {
@@ -5880,7 +5881,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "custom": true,
       "difficulty": "difficile",
       "title": "FSM di TCP: Chiusura Simultanea (Simultaneous Close)",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "Cosa accade nella Macchina a Stati Finiti (FSM) di TCP se entrambi gli host A e B decidono di chiudere la connessione inviando contemporaneamente un segmento FIN prima di ricevere quello dell'altro (chiusura simultanea)?",
       "options": [
         {
@@ -5915,7 +5916,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "custom": true,
       "difficulty": "difficile",
       "title": "Opzione TCP Window Scale (RFC 7323)",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "Il campo Window Size nell'header standard di TCP è limitato a 16 bit (valore massimo 65535 byte). Per quale motivo è stata introdotta l'opzione Window Scale (RFC 7323) e come funziona?",
       "options": [
         {
@@ -5949,7 +5950,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "custom": true,
       "difficulty": "difficile",
       "title": "Opzione TCP Selective Acknowledgment (SACK - RFC 2018)",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "Quale vantaggio critico offre l'opzione TCP SACK (Selective Acknowledgment) rispetto al tradizionale riscontro cumulativo standard?",
       "options": [
         {
@@ -5983,7 +5984,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "custom": true,
       "difficulty": "difficile",
       "title": "Controllo di Congestione: Confronto tra TCP Tahoe, Reno e NewReno",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "Come differisce la risposta alla ricezione di 3 ACK duplicati (Fast Retransmit) tra TCP Tahoe e TCP Reno?",
       "options": [
         {
@@ -6017,7 +6018,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "custom": true,
       "difficulty": "medio",
       "title": "Meccanismo di Delayed ACK in TCP (RFC 1122)",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "In cosa consiste l'algoritmo di Delayed ACK implementato nei ricevitori TCP secondo la RFC 1122?",
       "options": [
         {
@@ -6052,7 +6053,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "custom": true,
       "difficulty": "medio",
       "title": "Tassonomia delle Porte TCP e UDP (IANA)",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "Come sono suddivisi i numeri di porta a 16 bit (da 0 a 65535) secondo la classificazione ufficiale dello standard IANA?",
       "options": [
         {
@@ -6087,7 +6088,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "custom": true,
       "difficulty": "difficile",
       "title": "Il Flag TCP RST (Reset)",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "In quali circostanze uno stack TCP genera un segmento con il flag RST (Reset) impostato a 1?",
       "options": [
         {
@@ -6123,7 +6124,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "custom": true,
       "difficulty": "medio",
       "title": "Attacco SYN Flood e Meccanismo dei SYN Cookies",
-      "topic": "trasporto_app",
+      "topic": "trasporto",
       "question": "In che modo l'adozione dei SYN Cookies protegge un server TCP dagli attacchi di tipo SYN Flood (Denial of Service)?",
       "options": [
         {
@@ -6157,7 +6158,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "custom": true,
       "difficulty": "medio",
       "title": "Web Caching e Validazione Condizionale (HTTP Conditional GET)",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Nel protocollo HTTP, come opera una richiesta condizionale (Conditional GET) per verificare se una risorsa presente nella cache locale del client o del proxy è ancora valida?",
       "options": [
         {
@@ -6192,7 +6193,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "custom": true,
       "difficulty": "difficile",
       "title": "HTTP/1.1 Chunked Transfer Encoding",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Nel protocollo HTTP/1.1, quando e perché viene utilizzato l'header Transfer-Encoding: chunked?",
       "options": [
         {
@@ -6226,7 +6227,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "custom": true,
       "difficulty": "medio",
       "title": "Tassonomia dei Codici di Stato HTTP (Status Codes)",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Nel protocollo HTTP, qual è il significato delle 5 classi di codici di stato identificate dalla prima cifra numerica (1xx, 2xx, 3xx, 4xx, 5xx)?",
       "options": [
         {
@@ -6263,7 +6264,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "custom": true,
       "difficulty": "medio",
       "title": "DNS Caching e Ruolo del Campo TTL (Time-To-Live)",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Nel Domain Name System (DNS), qual è il ruolo fondamentale del campo TTL (Time to Live) associato a ciascun Resource Record?",
       "options": [
         {
@@ -6298,7 +6299,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "custom": true,
       "difficulty": "difficile",
       "title": "DNS su UDP vs DNS su TCP: Quando e Perché",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Sebbene il DNS utilizzi prevalentemente il protocollo UDP sulla porta 53, in quali casi specifici interviene obbligatoriamente il protocollo TCP sulla stessa porta 53?",
       "options": [
         {
@@ -6333,7 +6334,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "custom": true,
       "difficulty": "medio",
       "title": "Protocolli di Posta Elettronica: SMTP vs POP3 vs IMAP",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Qual è la distinzione funzionale corretta tra i protocolli applicativi di posta elettronica SMTP, POP3 e IMAP?",
       "options": [
         {
@@ -6367,7 +6368,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "custom": true,
       "difficulty": "medio",
       "title": "Estensioni MIME per la Posta Elettronica (RFC 2045-2049)",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Poiché il protocollo SMTP originale è nato per trasferire solo testo ASCII a 7 bit con righe di lunghezza limitata, come consentono le estensioni MIME (Multipurpose Internet Mail Extensions) l'invio di allegati binari (immagini, PDF, audio)?",
       "options": [
         {
@@ -6402,7 +6403,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "custom": true,
       "difficulty": "difficile",
       "title": "Modalità FTP Attiva (Active) vs Passiva (Passive) e Interazione con i Firewall",
-      "topic": "trasporto_app",
+      "topic": "applicazione",
       "question": "Nel protocollo FTP (File Transfer Protocol), qual è la differenza tra modalità Attiva e Passiva, e perché la modalità Passiva è indispensabile in presenza di NAT e firewall lato client?",
       "options": [
         {
@@ -6533,6 +6534,9906 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Per evitare di dover posizionare un server DHCP in ogni singola LAN, il router locale agisce da <strong>DHCP Relay Agent (RFC 1542 / RFC 2131)</strong>: riceve il broadcast sulla porta UDP 67, inserisce l'indirizzo della sottorete locale nel campo <code>giaddr</code> del messaggio DHCP e lo invia in **unicast** attraverso la rete al server DHCP aziendale, che risponde con l'offerta appropriata."
       ],
       "wrongReasons": "Non serve un server fisico per ogni computer ({{opt:b}}); condividere il MAC causerebbe collisioni e conflitti gravissimi ({{opt:c}}); i router bloccano i broadcast, non li propagano su Internet ({{opt:d}})."
+    },
+    {
+      "id": 269,
+      "title": "Ritardo di Propagazione nei Mezzi Trasmissivi",
+      "topic": "fondamenti",
+      "question": "Quale tra le seguenti affermazioni descrive correttamente il ritardo di propagazione (d_prop) di un segnale lungo un collegamento fisico?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Dipende esclusivamente dalla lunghezza fisica del collegamento e dalla velocità di propagazione del segnale nel mezzo trasmissivo (d_prop = d / s), ed è del tutto indipendente dalla dimensione del pacchetto e dal bit-rate della linea."
+        },
+        {
+          "origKey": "b",
+          "text": "Aumenta linearmente al crescere della lunghezza del pacchetto in bit e diminuisce proporzionalmente aumentando la velocità di trasmissione (bit-rate) dell'interfaccia di rete."
+        },
+        {
+          "origKey": "c",
+          "text": "Dipende dal numero di pacchetti presenti nella coda del router di ingresso e cresce in modo asintotico quando l'intensità di traffico si avvicina a 1."
+        },
+        {
+          "origKey": "d",
+          "text": "È sempre identico alla velocità della luce nel vuoto (3 × 10^8 m/s) in qualsiasi mezzo trasmissivo, inclusi doppino in rame e fibra ottica."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Slide 1.3 · Ritardi nelle Reti a Commutazione di Pacchetto",
+      "explanation": [
+        "Il ritardo di propagazione è il tempo impiegato da un singolo bit per percorrere fisicamente la distanza d tra due nodi adiacenti alla velocità di propagazione s del mezzo (tipicamente circa 2 × 10^8 m/s in fibra ottica o rame). Non dipende né dalla lunghezza L del pacchetto né dal bit-rate R dell'interfaccia."
+      ],
+      "wrongReasons": {
+        "b": "La dipendenza da L/R caratterizza il ritardo di trasmissione (d_trans), non quello di propagazione.",
+        "c": "Il comportamento legato alla lunghezza della coda e all'intensità di traffico ρ descrive il ritardo di accodamento (d_queue).",
+        "d": "Nei mezzi guidati come rame e fibra ottica la velocità di propagazione è inferiore a c (circa 2/3 di c, ovvero ~2 × 10^8 m/s) a causa dell'indice di rifrazione del mezzo."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 270,
+      "title": "Significato Fisico della Capacità di Shannon",
+      "topic": "fondamenti",
+      "question": "Quale di queste affermazioni è corretta in base alla formula di Shannon C = B log₂(S/N + 1)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "La capacità C di un canale AWGN individua la massima velocità di trasmissione per la quale è possibile trasmettere in modalità a commutazione di circuito; per velocità più alte bisogna usare la tecnica di commutazione di pacchetto."
+        },
+        {
+          "origKey": "b",
+          "text": "La capacità C di un canale AWGN è la massima velocità di trasmissione per la quale è possibile trasmettere informazione senza errori dati B, S e N."
+        },
+        {
+          "origKey": "c",
+          "text": "La velocità di trasmissione è pari a C/2 perché bisogna usare un codice per correggere gli errori residui."
+        },
+        {
+          "origKey": "d",
+          "text": "La velocità di trasmissione è sempre maggiore della capacità C di un canale AWGN per garantire che esista un meccanismo per il recupero dei bit errati in ricezione."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Teorema della codifica di canale di Shannon / Slide 1.2",
+      "explanation": [
+        "Il teorema di codifica di canale di Shannon stabilisce che, per qualsiasi tasso di trasmissione R &lt; C, esiste una schema di codifica di canale che consente di trasmettere informazione con probabilità di errore arbitrariamente piccola. Al contrario, per R &gt; C non esiste alcuna codifica in grado di rendere arbitrariamente piccola la probabilità di errore."
+      ],
+      "wrongReasons": {
+        "a": "La capacità di Shannon è un limite fisico di livello trasmissivo indipendente dalla tecnica di commutazione adottata (circuito o pacchetto): nessuna commutazione può superare il limite fisico C.",
+        "c": "Il fattore 1/2 è arbitrario: i moderni codici a correzione d'errore (es. Turbo, LDPC, codici polari) permettono di avvicinarsi arbitrariamente a C, non solo a C/2.",
+        "d": "Al contrario, superare C rende fisicamente impossibile la trasmissione affidabile: la velocità effettiva di informazione deve essere inferiore (o al limite uguale) a C."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 271,
+      "title": "Organizzazione Gerarchica degli ISP (Falsa)",
+      "topic": "fondamenti",
+      "question": "A livello globale Internet è organizzata attraverso enti che si chiamano Internet Service Provider (ISP). Selezionare la risposta sbagliata:",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Un ISP di livello gerarchico inferiore deve sempre avere una relazione con un ISP di livello superiore."
+        },
+        {
+          "origKey": "b",
+          "text": "ISP dello stesso livello gerarchico possono stipulare contratti di peering e scambiare traffico senza oneri economici."
+        },
+        {
+          "origKey": "c",
+          "text": "Esistono diversi livelli gerarchici di ISP, chiamati Tier: gli ISP di livello gerarchico più alto sono Tier 1."
+        },
+        {
+          "origKey": "d",
+          "text": "Tutti gli ISP sono tra loro pari e definiscono una rete logicamente piatta."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Struttura gerarchica di Internet / ISP Tier 1-2-3 / Slide 1.2",
+      "explanation": [
+        "L'affermazione falsa (quindi la risposta da selezionare) è che tutti gli ISP siano tra loro pari in una rete piatta. In realtà Internet ha una struttura gerarchica (e quasi-gerarchica) basata su relazioni cliente-fornitore (transit) tra livelli diversi (Tier 3, Tier 2, Tier 1) e accordi di peering tra ISP di pari livello."
+      ],
+      "wrongReasons": {
+        "a": "Questa affermazione è vera nel modello gerarchico di Internet: per raggiungere la connettività globale, un ISP di livello inferiore acquista servizio di transito da uno o più ISP di livello superiore.",
+        "b": "Questa affermazione è vera: gli accordi di settlement-free peering permettono a ISP di pari livello con volumi di traffico bilanciati di scambiare traffico direttamente senza pagarsi a vicenda.",
+        "c": "Questa affermazione è vera: la tassonomia standard suddivide gli ISP in Tier, con i Tier 1 al vertice della gerarchia che raggiungono tutta Internet esclusivamente tramite peering tra loro."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 272,
+      "title": "Origini di ARPANET e Commutazione di Pacchetto",
+      "topic": "fondamenti",
+      "question": "Alla fine degli anni '60, il progetto ARPANET introdusse la commutazione di pacchetto in alternativa alla commutazione di circuito telefonica. Quali furono le motivazioni tecniche fondamentali di questa scelta?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Garantire un ritardo di trasferimento rigorosamente costante per le chiamate vocali interattive e riservare banda dedicata a ciascuna coppia di calcolatori."
+        },
+        {
+          "origKey": "b",
+          "text": "Eliminare completamente la necessità di buffer nei nodi intermedi (IMP) e impedire la perdita di dati durante la trasmissione."
+        },
+        {
+          "origKey": "c",
+          "text": "Condividere in modo efficiente collegamenti costosi per traffico dati di tipo intermittente (bursty) e aumentare la resilienza della rete instradando i pacchetti su percorsi alternativi in caso di guasto."
+        },
+        {
+          "origKey": "d",
+          "text": "Sostituire i protocolli a livelli con un unico protocollo monolitico che gestisse direttamente sia la modulazione fisica sia l'interfaccia utente."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Storia di Internet / ARPANET / Slide 1.2",
+      "explanation": [
+        "Il traffico generato dai calcolatori è tipicamente a raffiche (bursty): riservare un circuito dedicato comporterebbe un enorme spreco di risorse costose durante i lunghi periodi di inattività. Inoltre, la commutazione di pacchetto (ispirata dagli studi di Baran, Davies e Kleinrock) permette di reinstradare dinamicamente i pacchetti attorno a nodi o collegamenti guasti senza dover abbattere e ricostruire circuiti fisici."
+      ],
+      "wrongReasons": {
+        "a": "Ritardo costante e banda riservata sono caratteristiche della commutazione di circuito, non della commutazione di pacchetto.",
+        "b": "Al contrario, la commutazione di pacchetto store-and-forward richiede necessariamente buffer nei nodi intermedi (IMP) e può subire perdite di pacchetti per congestione.",
+        "d": "ARPANET e la successiva evoluzione verso TCP/IP hanno invece promosso un'architettura modulare a livelli, non un protocollo monolitico."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 273,
+      "title": "Ruolo dell'IETF e dei Documenti RFC",
+      "topic": "fondamenti",
+      "question": "Nel processo di standardizzazione di Internet, qual è il ruolo dell'IETF (Internet Engineering Task Force) e cosa rappresentano i documenti RFC (Request for Comments)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "L'IETF è l'organismo aperto che sviluppa e standardizza i protocolli della suite TCP/IP; le RFC sono la serie ufficiale di documenti tecnici che includono sia gli standard di Internet sia specifiche informative o sperimentali."
+        },
+        {
+          "origKey": "b",
+          "text": "L'IETF è un'agenzia governativa statunitense che assegna gli indirizzi IP pubblici, mentre le RFC sono norme giuridicamente vincolanti approvate esclusivamente dagli Stati membri."
+        },
+        {
+          "origKey": "c",
+          "text": "L'IETF standardizza esclusivamente i livelli Fisico e Data Link delle reti locali, mentre le RFC descrivono solo le interfacce elettriche dei connettori di rete."
+        },
+        {
+          "origKey": "d",
+          "text": "Le RFC sono bozze provvisorie che vengono eliminate non appena un protocollo viene approvato dall'IETF e convertito in uno standard ISO."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Standardizzazione di Internet / IETF e RFC / Slide 1.2",
+      "explanation": [
+        "L'IETF (Internet Engineering Task Force) coordina l'evoluzione ingegneristica dei protocolli Internet basandosi sul consenso tecnico aperto e su implementazioni funzionanti ('rough consensus and running code'). Le RFC (Request for Comments) costituiscono l'archivio permanente dei documenti tecnici di Internet, suddivisi in categorie quali Standards Track, Best Current Practice, Informational ed Experimental."
+      ],
+      "wrongReasons": {
+        "b": "L'assegnazione degli indirizzi IP fa capo a IANA/ICANN e ai RIR (es. RIPE NCC), non all'IETF; inoltre le RFC non sono leggi governative ma standard tecnici adottati su base consensuale.",
+        "c": "I livelli Fisico e Data Link delle LAN (Ethernet, Wi-Fi) sono standardizzati principalmente dall'IEEE (famiglia 802), mentre l'IETF si concentra sui livelli Rete, Trasporto e Applicazione di Internet.",
+        "d": "Una RFC pubblicata non viene mai eliminata né convertita in standard ISO: mantiene permanentemente il proprio numero e può eventualmente essere resa obsoleta da una RFC successiva."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 274,
+      "title": "Principio End-to-End nella Progettazione di Internet",
+      "topic": "fondamenti",
+      "question": "Uno dei pilastri architetturali di Internet è il cosiddetto principio 'end-to-end'. Quale filosofia progettuale esprime questo principio?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Ogni router nel nucleo della rete deve mantenere lo stato di tutte le connessioni applicative attive per garantire il recupero immediato degli errori ad ogni singolo hop."
+        },
+        {
+          "origKey": "b",
+          "text": "Le funzioni complesse come il trasferimento affidabile, il riordinamento e il controllo di flusso vanno implementate agli estremi (end-system), mantenendo il nucleo della rete il più semplice e veloce possibile."
+        },
+        {
+          "origKey": "c",
+          "text": "Tutti i protocolli di rete devono stabilire un collegamento fisico diretto punto-punto tra mittente e destinatario senza attraversare dispositivi intermedi."
+        },
+        {
+          "origKey": "d",
+          "text": "Le applicazioni possono comunicare esclusivamente con host appartenenti alla stessa rete locale, delegando ai router la traduzione semantica dei messaggi applicativi."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Principio End-to-End (Saltzer, Reed, Clark) / Architettura di Internet / Slide 1.2-1.3",
+      "explanation": [
+        "Il principio end-to-end ('stupid network, smart edges') stabilisce che funzioni come il recupero degli errori, l'ordinamento dei dati e la crittografia end-to-end possono essere garantite completamente solo dagli host terminali. Implementarle nel nucleo della rete introdurrebbe complessità, stato e rallentamenti inutili per tutte le applicazioni, comprese quelle che non le richiedono."
+      ],
+      "wrongReasons": {
+        "a": "Mantenere stato per-connessione in ogni router del nucleo viola frontalmente il principio end-to-end e compromette la scalabilità di Internet.",
+        "c": "Il principio end-to-end riguarda la collocazione logica delle funzioni protocollari negli host terminali, non l'assenza di nodi intermedi o collegamenti fisici diretti.",
+        "d": "Al contrario, i router del nucleo operano al livello di rete (IP) e restano completamente agnostici rispetto alla semantica dei protocolli applicativi."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 275,
+      "title": "Organismi di Standardizzazione nelle Reti",
+      "topic": "fondamenti",
+      "question": "Quale delle seguenti associazioni tra ente di standardizzazione internazionale e relativo ambito principale di competenza nelle reti di telecomunicazioni è corretta?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "IEEE: protocolli applicativi Web (HTTP/DNS); IETF: standard LAN Ethernet e Wi-Fi; ITU-T: modello di riferimento OSI."
+        },
+        {
+          "origKey": "b",
+          "text": "ISO: assegnazione dei nomi di dominio DNS; IETF: reti ottiche SDH/SONET; IEEE: protocollo IPv6."
+        },
+        {
+          "origKey": "c",
+          "text": "IETF: protocolli Internet (TCP/IP, HTTP, DNS); IEEE: reti locali e metropolitane (famiglia 802 come Ethernet e Wi-Fi); ISO: modello di riferimento OSI; ITU-T: standard per telecomunicazioni pubbliche e reti telefoniche/ottiche."
+        },
+        {
+          "origKey": "d",
+          "text": "ITU-T: linguaggio HTML e fogli di stile CSS; ISO: protocolli di routing BGP e OSPF; IEEE: indirizzamento IPv4."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Organismi di standardizzazione (IETF, IEEE, ISO, ITU-T) / Slide 1.2-1.3",
+      "explanation": [
+        "Nel panorama delle telecomunicazioni ogni organismo ha un perimetro ben definito: l'IETF cura la suite Internet (RFC per IP, TCP, UDP, HTTP, DNS), l'IEEE standardizza i livelli Fisico e Data Link della famiglia 802 (802.3 Ethernet, 802.11 Wi-Fi), l'ISO ha definito il modello di riferimento OSI a 7 livelli, e l'ITU-T (agenzia ONU) cura gli standard per reti pubbliche di telecomunicazione, telefonia e trasporto ottico."
+      ],
+      "wrongReasons": {
+        "a": "Scambia completamente i ruoli di IEEE (che cura Ethernet/Wi-Fi, non HTTP/DNS), IETF (che cura TCP/IP, non 802) e ITU-T/ISO.",
+        "b": "L'assegnazione dei nomi DNS è coordinata da ICANN/IANA, mentre IPv6 è standardizzato dall'IETF, non dall'IEEE.",
+        "d": "HTML e CSS sono standardizzati dal W3C (e WHATWG), mentre BGP, OSPF e IPv4 sono standard dell'IETF."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 276,
+      "title": "Ruolo di IXP e PoP nella Struttura di Internet",
+      "topic": "fondamenti",
+      "question": "Nell'infrastruttura globale di Internet, quale distinzione descrive correttamente un PoP (Point of Presence) rispetto a un IXP (Internet Exchange Point)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Il PoP è un protocollo di posta elettronica per scaricare i messaggi, mentre l'IXP è un protocollo di instradamento tra router di bordo."
+        },
+        {
+          "origKey": "b",
+          "text": "Il PoP collega esclusivamente ISP Tier 1 tramite fibra sottomarina, mentre l'IXP è il modem domestico installato presso l'utente finale."
+        },
+        {
+          "origKey": "c",
+          "text": "PoP e IXP sono sinonimi che indicano entrambi un data center privato di proprietà di un singolo fornitore di contenuti."
+        },
+        {
+          "origKey": "d",
+          "text": "Un PoP è un insieme di router appartenenti a un ISP fornitore presso cui gli ISP clienti si collegano per acquistare transito, mentre un IXP è un punto di interscambio condiviso dove più ISP si interconnettono direttamente in peering."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Struttura di Internet: PoP, IXP, Peering e Transit / Slide 1.2",
+      "explanation": [
+        "Un Point of Presence (PoP) è una sede fisica contenente router di un ISP fornitore (ad esempio Tier 1 o Tier 2) dove gli ISP clienti o grandi aziende possono collegarsi per ottenere accesso/transito. Un Internet Exchange Point (IXP, come il MIX di Milano) è invece un'infrastruttura fisica neutrale (tipicamente basata su switch ad alta velocità) in cui più ISP e content provider si incontrano per stabilire accordi di peering diretto, riducendo costi di transito e latenza."
+      ],
+      "wrongReasons": {
+        "a": "Confonde il PoP (Point of Presence) infrastrutturale con il protocollo applicativo POP3 (Post Office Protocol) e attribuisce erroneamente all'IXP la natura di protocollo di routing.",
+        "b": "I PoP sono presenti in molteplici città anche per ISP Tier 2 e regionali, mentre l'IXP è una grande infrastruttura di interconnessione tra reti autonome, non un apparato domestico.",
+        "c": "I due termini indicano infrastrutture con ruoli e modelli economici distinti: punto di accesso di un singolo ISP (PoP) contro punto di incontro multi-operatore per il peering (IXP)."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 277,
+      "title": "Reti dei Content Provider e Multi-Homing",
+      "topic": "fondamenti",
+      "question": "Nell'evoluzione moderna della topologia di Internet, come interagiscono le reti private dei grandi Content Provider (es. Google, Meta, Netflix) con la gerarchia degli ISP, e cosa si intende per 'multi-homing'?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "I grandi Content Provider realizzano reti dorsali private e si connettono direttamente a ISP di livello inferiore e IXP per ridurre latenza e costi di transito; il multi-homing consiste nel collegare un ISP (o organizzazione) a due o più ISP fornitori per ridondanza e ottimizzazione."
+        },
+        {
+          "origKey": "b",
+          "text": "I Content Provider sono obbligati per regolamento IETF a far transitare tutto il proprio traffico attraverso almeno due ISP Tier 1; il multi-homing indica l'uso contemporaneo di IPv4 e IPv6 sullo stesso host."
+        },
+        {
+          "origKey": "c",
+          "text": "I Content Provider sostituiscono gli ISP di accesso fornendo direttamente la connessione domestica DSL a tutti gli utenti; il multi-homing consiste nell'assegnare più indirizzi MAC alla stessa scheda Ethernet."
+        },
+        {
+          "origKey": "d",
+          "text": "Il multi-homing è vietato agli ISP Tier 2 e Tier 3 per preservare la struttura ad albero puro di Internet, mentre i Content Provider operano esclusivamente tramite peering con un singolo ISP Tier 1."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Evoluzione della topologia di Internet / Content Provider Networks / Slide 1.2",
+      "explanation": [
+        "Per avvicinare i contenuti agli utenti finali, ridurre i costi di transito pagati ai Tier 1 e controllare la qualità del servizio, i grandi Content Provider costruiscono reti private globali e stabiliscono connessioni dirette (peering o cache locali) presso gli IXP e gli ISP di accesso. Il multi-homing, inoltre, rompe la gerarchia puramente ad albero consentendo a un ISP (o azienda) di connettersi a più fornitori contemporaneamente per aumentare l'affidabilità e scegliere percorsi più convenienti."
+      ],
+      "wrongReasons": {
+        "b": "Non esiste alcun obbligo IETF di transitare dai Tier 1 (anzi, il bypass dei Tier 1 è il motivo principale delle reti dei Content Provider); l'uso simultaneo di IPv4 e IPv6 si chiama dual-stack, non multi-homing.",
+        "c": "I Content Provider generalmente non sostituiscono gli ISP di accesso dell'ultimo miglio, e il multi-homing riguarda la connettività multipla verso più ISP, non gli indirizzi MAC.",
+        "d": "Il multi-homing è una pratica diffusissima proprio tra ISP Tier 2, Tier 3 e grandi aziende per evitare un singolo punto di guasto."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 278,
+      "title": "Reti di Accesso: Mezzi Dedicati vs Condivisi",
+      "topic": "fondamenti",
+      "question": "Confrontando le principali tecnologie di rete di accesso residenziale (DSL, HFC su cavo coassiale, FTTH PON e Wi-Fi), quale affermazione descrive correttamente la condivisione del mezzo trasmissivo?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Nell'accesso HFC (Hybrid Fiber-Coax) ogni abitazione dispone di un cavo coassiale dedicato fino alla centrale, mentre nell'accesso DSL la linea in rame è condivisa tra tutto il quartiere."
+        },
+        {
+          "origKey": "b",
+          "text": "Nell'accesso DSL il doppino telefonico fino al DSLAM è dedicato al singolo utente, mentre nell'accesso HFC e nelle reti wireless locali il mezzo trasmissivo è condiviso tra più utenti della stessa area."
+        },
+        {
+          "origKey": "c",
+          "text": "Tutte le reti in fibra ottica FTTH utilizzano esclusivamente un mezzo broadcast wireless nell'ultimo tratto per collegare l'edificio alla centrale."
+        },
+        {
+          "origKey": "d",
+          "text": "Nelle reti di accesso residenziali la velocità in upstream (dall'utente alla rete) è sempre strettamente superiore a quella in downstream (dalla rete all'utente)."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Reti di accesso (DSL, HFC, FTTH, Wireless) / Slide 1.2",
+      "explanation": [
+        "Nel DSL (Digital Subscriber Line) il doppino telefonico in rame tra l'abitazione e il DSLAM in centrale è un collegamento dedicato al singolo abbonato. Al contrario, nelle reti HFC (cavo coassiale condiviso fino al nodo ottico di quartiere) e nelle reti wireless (Wi-Fi/cellulari), più utenti condividono lo stesso mezzo trasmissivo e competono per la capacità disponibile."
+      ],
+      "wrongReasons": {
+        "a": "Inverte esattamente le due architetture: è il DSL ad avere un doppino dedicato fino al DSLAM, mentre l'HFC usa un mezzo coassiale condiviso tra decine o centinaia di abitazioni.",
+        "c": "FTTH significa 'Fiber To The Home': la fibra ottica arriva fisicamente fino all'abitazione dell'utente, senza tratte wireless nell'ultimo miglio.",
+        "d": "Nella maggior parte delle tecnologie residenziali (ADSL, VDSL, HFC, GPON) l'accesso è asimmetrico con banda maggiore in downstream, poiché gli utenti scaricano generalmente più dati di quanti ne inviino."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 279,
+      "title": "Fasi e Proprietà della Commutazione di Circuito",
+      "topic": "fondamenti",
+      "question": "Quale delle seguenti affermazioni caratterizza correttamente il funzionamento della commutazione di circuito (circuit switching) in una rete di telecomunicazioni?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Non richiede alcuna fase di segnalazione iniziale: i dati vengono trasmessi immediatamente e ogni nodo decide autonomamente il percorso di ciascun blocco."
+        },
+        {
+          "origKey": "b",
+          "text": "Permette di allocare la banda inutilizzata di una chiamata silenziosa ad altri utenti contemporanei senza necessità di rilascio del circuito."
+        },
+        {
+          "origKey": "c",
+          "text": "Prevede tre fasi distinte (instaurazione del circuito, trasferimento dati e abbattimento) con prenotazione dedicata di risorse end-to-end, garantendo prestazioni costanti ma con possibile spreco di capacità in presenza di traffico intermittente."
+        },
+        {
+          "origKey": "d",
+          "text": "Utilizza esclusivamente la multiplazione statistica store-and-forward per eliminare il ritardo di propagazione lungo i collegamenti."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Commutazione di circuito vs commutazione di pacchetto / Slide 1.2-1.3",
+      "explanation": [
+        "Nella commutazione di circuito è necessario instaurare un percorso end-to-end prima di inviare i dati (fase di setup), riservando risorse trasmissive (banda in FDM o slot temporali in TDM) per l'intera durata della comunicazione fino alla fase di abbattimento (teardown). Ciò garantisce un throughput costante e ritardi prevedibili, ma rende inefficiente il trasporto di traffico a raffiche (bursty) poiché le risorse riservate restano inutilizzate nei periodi di silenzio."
+      ],
+      "wrongReasons": {
+        "a": "L'assenza di fase di setup e l'instradamento indipendente per ogni blocco descrivono la commutazione di pacchetto a datagramma, non quella di circuito.",
+        "b": "Le risorse prenotate in un circuito (FDM o TDM) sono riservate esclusivamente a quella chiamata finché non viene abbattuta; la condivisione dinamica dei silenzi è invece propria della commutazione di pacchetto.",
+        "d": "La commutazione di circuito non è store-and-forward e nessuna tecnica di commutazione può eliminare il ritardo fisico di propagazione del segnale."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 280,
+      "title": "Packet Loss e Buffer Finiti nei Router",
+      "topic": "fondamenti",
+      "question": "In una rete a commutazione di pacchetto (come Internet), quale fenomeno causa tipicamente la perdita di pacchetti (packet loss) all'interno dei router intermedi?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "L'esaurimento del numero massimo di frequenze FDM disponibili sul collegamento di uscita."
+        },
+        {
+          "origKey": "b",
+          "text": "Il superamento del ritardo massimo di propagazione fisica consentito dal mezzo in fibra ottica."
+        },
+        {
+          "origKey": "c",
+          "text": "La scelta deliberata del router di scartare un pacchetto ogni due per ridurre l'intensità di traffico sotto 0.5."
+        },
+        {
+          "origKey": "d",
+          "text": "La saturazione del buffer finito di coda associato al collegamento di uscita quando il tasso di arrivo dei pacchetti supera temporaneamente la capacità di trasmissione del link."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Ritardo di accodamento e perdita di pacchetti / Slide 1.2-1.3",
+      "explanation": [
+        "I router dispongono di buffer di dimensione finita per accodare i pacchetti in attesa di essere trasmessi sul link di uscita. Quando, a causa di picchi di traffico, il tasso di arrivo supera la capacità di trasmissione del collegamento per un tempo sufficiente a riempire completamente il buffer, i nuovi pacchetti in arrivo non possono essere memorizzati e vengono scartati (buffer overflow / tail drop)."
+      ],
+      "wrongReasons": {
+        "a": "La suddivisione in frequenze fisse (FDM) è tipica della commutazione di circuito e comporta il blocco di nuove chiamate, non il packet loss nei buffer di un router IP.",
+        "b": "Il ritardo di propagazione è una proprietà fisica costante del mezzo (d/v) e non provoca lo scarto di pacchetti nei router.",
+        "c": "Un router non scarta sistematicamente metà dei pacchetti a priori; lo scarto avviene per congestione/riempimento della coda (o tramite algoritmi di gestione attiva della coda solo in prossimità della congestione)."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 281,
+      "title": "Probabilità di Congestione in Multiplazione Statistica",
+      "topic": "fondamenti",
+      "question": "Un collegamento a commutazione di pacchetto ha capacità C = 10 Mbit/s ed è condiviso da N = 6 utenti indipendenti. Ciascun utente, quando è attivo, trasmette a un tasso costante R = 2 Mbit/s, ed è attivo solo per il 20% del tempo (probabilità p = 0.2). Qual è la probabilità che in un generico istante il collegamento si trovi in stato di congestione (tasso aggregato strettamente maggiore di C)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "p_cong = (0.2)⁶ = 0.000064 (ovvero 0.0064%)."
+        },
+        {
+          "origKey": "b",
+          "text": "p_cong = 6 · (0.2)⁵ · (0.8) = 0.001536 (ovvero 0.1536%)."
+        },
+        {
+          "origKey": "c",
+          "text": "p_cong = 1 - (0.8)⁶ ≈ 0.7379 (ovvero 73.79%)."
+        },
+        {
+          "origKey": "d",
+          "text": "p_cong = (0.2)⁵ = 0.00032 (ovvero 0.032%)."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Guadagno di multiplazione statistica / Distribuzione binomiale / Slide 1.2",
+      "explanation": [
+        "Poiché C = 10 Mbit/s e ogni utente attivo richiede R = 2 Mbit/s, il link può supportare fino a 10 / 2 = 5 utenti contemporaneamente attivi senza andare in congestione. Con N = 6 utenti totali, la congestione si verifica esclusivamente quando tutti e 6 gli utenti sono attivi nello stesso istante. Per l'indipendenza degli utenti, tale probabilità vale P(X = 6) = p⁶ = (0.2)⁶ = 0.000064 (0.0064%)."
+      ],
+      "wrongReasons": {
+        "b": "Questa formula calcola P(X = 5), ovvero esattamente 5 utenti attivi: in tal caso il traffico aggregato è 5 × 2 = 10 Mbit/s, che non supera la capacità C = 10 Mbit/s.",
+        "c": "1 - (0.8)⁶ è la probabilità che almeno 1 utente sia attivo (P(X ≥ 1)), evento che non genera alcuna congestione.",
+        "d": "(0.2)⁵ non rappresenta né P(X = 5) né P(X = 6) su N = 6 utenti, poiché ignora il sesto utente."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 282,
+      "title": "Reti a Datagramma vs Reti a Circuito Virtuale",
+      "topic": "fondamenti",
+      "question": "All'interno delle reti a commutazione di pacchetto, qual è la differenza strutturale tra una rete a datagramma (es. IP) e una rete a circuito virtuale (es. ATM o MPLS)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Le reti a circuito virtuale non usano pacchetti ma un flusso continuo analogico, mentre le reti a datagramma usano pacchetti di dimensione fissa."
+        },
+        {
+          "origKey": "b",
+          "text": "Nelle reti a datagramma non esiste fase di setup e ogni pacchetto è instradato indipendentemente tramite l'indirizzo di destinazione; nelle reti a circuito virtuale si instaura un percorso logico preliminare e i nodi mantengono stato per inoltrare i pacchetti tramite un identificativo di circuito virtuale (etichetta/VCI)."
+        },
+        {
+          "origKey": "c",
+          "text": "Nelle reti a datagramma tutti i pacchetti di uno stesso flusso sono garantiti arrivare sempre nell'ordine di invio, mentre nei circuiti virtuali l'ordine non è mai preservato."
+        },
+        {
+          "origKey": "d",
+          "text": "Le reti a datagramma richiedono una tabella di stato nei router per ogni singola sessione utente attiva, mentre i circuiti virtuali sono completamente privi di stato nei nodi intermedi."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Commutazione di pacchetto: Datagramma vs Virtual Circuit / Slide 1.2-1.3",
+      "explanation": [
+        "Entrambe le modalità appartengono alla commutazione di pacchetto, ma gestiscono l'instradamento in modo opposto: una rete a datagramma è connectionless a livello di rete (nessun setup, nessun stato per flusso nei router, ogni pacchetto porta l'indirizzo completo del destinatario), mentre una rete a circuito virtuale è connection-oriented a livello di rete (fase di segnalazione per creare lo stato nei nodi lungo un percorso fisso e inoltro basato su etichette corte VCI/label)."
+      ],
+      "wrongReasons": {
+        "a": "Anche le reti a circuito virtuale operano a commutazione di pacchetto (o celle); inoltre i datagrammi IP hanno lunghezza variabile, non fissa.",
+        "c": "È esattamente il contrario: nei circuiti virtuali tutti i pacchetti seguono lo stesso percorso e arrivano in ordine, mentre nelle reti a datagramma pacchetti diversi possono seguire cammini diversi e arrivare fuori ordine.",
+        "d": "Inverte la gestione dello stato: sono i circuiti virtuali a mantenere stato per-connessione nei nodi intermedi, mentre le reti a datagramma mantengono solo tabelle di inoltro aggregate per prefisso di destinazione."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 283,
+      "title": "Ritardo di Trasmissione vs Ritardo di Propagazione",
+      "topic": "fondamenti",
+      "question": "Si confrontino il ritardo di trasmissione d_trans = L/R e il ritardo di propagazione d_prop = d/v su un collegamento punto-punto. Quale delle seguenti affermazioni è corretta?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Raddoppiando la capacità R del collegamento (in bit/s) si dimezzano contemporaneamente sia d_trans sia d_prop."
+        },
+        {
+          "origKey": "b",
+          "text": "Aumentando la lunghezza fisica d del collegamento aumenta linearmente d_trans, mentre d_prop dipende esclusivamente dalla lunghezza L del pacchetto."
+        },
+        {
+          "origKey": "c",
+          "text": "d_trans dipende dalla lunghezza del pacchetto L e dal bit rate R ma non dalla distanza fisica d; al contrario, d_prop dipende dalla distanza d e dal mezzo trasmissivo v ma non da L né da R."
+        },
+        {
+          "origKey": "d",
+          "text": "Su collegamenti geografici ad altissima velocità (es. 100 Gbit/s transoceanici) d_trans è sempre molto più grande di d_prop per pacchetti IP standard."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Componenti del ritardo nodale / Slide 1.2-1.3",
+      "explanation": [
+        "Il ritardo di trasmissione d_trans = L/R è il tempo necessario per immettere tutti gli L bit del pacchetto sul mezzo alla velocità R (indipendente dalla distanza). Il ritardo di propagazione d_prop = d/v è il tempo impiegato da un singolo bit (fronte elettromagnetico) per percorrere fisicamente la distanza d alla velocità v tipica del mezzo (circa 2·10⁸ m/s in fibra/rame), ed è completamente indipendente da L e R."
+      ],
+      "wrongReasons": {
+        "a": "Raddoppiare il bit rate R dimezza solo d_trans = L/R, ma non altera in alcun modo la velocità fisica di propagazione v delle onde elettromagnetiche nel mezzo, quindi d_prop rimane invariato.",
+        "b": "Scambia esattamente le dipendenze fisiche delle due grandezze: d influenza d_prop, mentre L influenza d_trans.",
+        "d": "Su link geografici ad altissima velocità avviene l'opposto: un pacchetto da 1500 byte a 100 Gbit/s ha d_trans = 0.12 µs, mentre su 6000 km di fibra d_prop = 30 ms (250.000 volte maggiore)."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 284,
+      "title": "Calcolo Ritardo Store-and-Forward su 3 Link",
+      "topic": "fondamenti",
+      "question": "Un singolo pacchetto di lunghezza L = 12.000 bit viene trasmesso da un host A a un host B attraversando N = 3 collegamenti in serie (quindi 2 router intermedi che operano in modalità store-and-forward). Ciascun collegamento ha capacità R = 2 Mbit/s, lunghezza d = 1.000 km e velocità di propagazione v = 2·10⁸ m/s. Trascurando i ritardi di elaborazione e di accodamento, qual è il ritardo totale end-to-end?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "18 ms."
+        },
+        {
+          "origKey": "b",
+          "text": "21 ms."
+        },
+        {
+          "origKey": "c",
+          "text": "23 ms."
+        },
+        {
+          "origKey": "d",
+          "text": "33 ms."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Ritardo end-to-end store-and-forward / Slide 1.2-1.3",
+      "explanation": [
+        "Su ciascun collegamento il ritardo di trasmissione vale d_trans = L/R = 12.000 / (2·10⁶) = 6 ms, mentre il ritardo di propagazione vale d_prop = d/v = (1.000·10³) / (2·10⁸) = 5 ms. Poiché i router operano in modalità store-and-forward, ciascun router deve ricevere interamente il pacchetto prima di iniziare a ritrasmetterlo sul link successivo: il ritardo totale su 3 collegamenti identici è quindi 3 · (d_trans + d_prop) = 3 · (6 + 5) = 33 ms."
+      ],
+      "wrongReasons": {
+        "a": "18 ms considera soltanto i 3 ritardi di trasmissione (3 × 6 ms) trascurando completamente i 3 ritardi di propagazione (3 × 5 ms = 15 ms).",
+        "b": "21 ms somma un solo ritardo di trasmissione (6 ms) a 3 ritardi di propagazione (15 ms), dimenticando che i 2 router store-and-forward devono ritrasmettere l'intero pacchetto.",
+        "c": "23 ms somma 3 ritardi di trasmissione (18 ms) a un solo ritardo di propagazione (5 ms), ignorando la distanza dei restanti due collegamenti."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 285,
+      "title": "Pipelining di P Pacchetti su N Link Store-and-Forward",
+      "topic": "fondamenti",
+      "question": "Un messaggio di 30.000 bit viene suddiviso in P = 3 pacchetti da L = 10.000 bit ciascuno (trascurando l'overhead degli header) e inviato in pipeline su un cammino composto da N = 4 collegamenti identici in serie di capacità R = 10 Mbit/s, con router store-and-forward. Trascurando ritardi di propagazione, accodamento ed elaborazione, quanto tempo impiega l'intero messaggio a giungere a destinazione?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "6 ms."
+        },
+        {
+          "origKey": "b",
+          "text": "7 ms."
+        },
+        {
+          "origKey": "c",
+          "text": "12 ms."
+        },
+        {
+          "origKey": "d",
+          "text": "4 ms."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Store-and-Forward e Pipelining / Slide 1.2-1.3",
+      "explanation": [
+        "Il tempo di trasmissione di un singolo pacchetto su un link è L/R = 10.000 / 10⁷ = 1 ms. Il primo pacchetto attraversa tutti gli N = 4 collegamenti impiegando N · (L/R) = 4 ms; grazie al pipelining, ciascuno dei restanti (P - 1) = 2 pacchetti giunge a destinazione esattamente 1 ms dopo il precedente. Il tempo totale è quindi (N + P - 1) · (L/R) = (4 + 3 - 1) · 1 ms = 6 ms (la metà dei 12 ms necessari senza segmentazione)."
+      ],
+      "wrongReasons": {
+        "b": "7 ms deriva dall'errore di applicare la formula (N + P) · (L/R) invece di (N + P - 1) · (L/R), contando due volte il primo pacchetto sull'ultimo link.",
+        "c": "12 ms è il tempo richiesto per inviare l'intero messaggio come un unico blocco non segmentato su 4 link (4 × 3 ms), senza beneficiare del pipelining.",
+        "d": "4 ms è soltanto il tempo impiegato dal primo pacchetto per arrivare a destinazione, non dall'intero messaggio di 3 pacchetti."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 286,
+      "title": "Throughput End-to-End con Dorsale Condivisa",
+      "topic": "fondamenti",
+      "question": "Un collegamento dorsale di capacità R_c = 100 Mbit/s è condiviso equamente tra M = 10 flussi dati simultanei provenienti da 10 server distinti verso 10 client distinti. Ciascun server ha un link di accesso di capacità R_s = 20 Mbit/s e ciascun client ha un link di accesso di capacità R_d = 15 Mbit/s. Qual è il throughput massimo end-to-end ottenibile da ciascuno dei 10 flussi?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "15 Mbit/s, perché il collegamento di accesso del client è il link dedicato più lento."
+        },
+        {
+          "origKey": "b",
+          "text": "10 Mbit/s, perché la quota di capacità disponibile sul link dorsale condiviso (R_c / M) costituisce il collo di bottiglia."
+        },
+        {
+          "origKey": "c",
+          "text": "20 Mbit/s, poiché la capacità di invio del server determina il tasso massimo del flusso."
+        },
+        {
+          "origKey": "d",
+          "text": "100 Mbit/s, pari alla capacità massima del collegamento centrale attraversato."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Throughput end-to-end e Bottleneck Link / Slide 1.2-1.3",
+      "explanation": [
+        "Il throughput end-to-end di ciascun flusso è limitato dal minimo tra le capacità effettivamente disponibili lungo il percorso: min(R_s, R_d, R_c / M). Sostituendo i valori si ottiene min(20, 15, 100/10) = min(20, 15, 10) = 10 Mbit/s. Nonostante il link dorsale abbia la capacità nominale più alta (100 Mbit/s), la sua condivisione tra 10 flussi lo trasforma nel collo di bottiglia effettivo."
+      ],
+      "wrongReasons": {
+        "a": "15 Mbit/s ignora la condivisione del link dorsale: 10 flussi a 15 Mbit/s richiederebbero 150 Mbit/s aggregati, superando la capacità fisica di 100 Mbit/s della dorsale.",
+        "c": "20 Mbit/s viola sia il limite del link di accesso del client (15 Mbit/s) sia la quota disponibile sulla dorsale (10 Mbit/s).",
+        "d": "100 Mbit/s è la capacità aggregata della dorsale per tutti i 10 flussi insieme e inoltre supera le capacità fisiche dei link di accesso di server e client."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 287,
+      "title": "Calcolo del Bandwidth-Delay Product Unidirezionale",
+      "topic": "fondamenti",
+      "question": "Un collegamento punto-punto in fibra ottica è lungo d = 4.000 km, ha una velocità di propagazione v = 2·10⁸ m/s e una capacità di trasmissione R = 1 Gbit/s (10⁹ bit/s). Quanti bit (e quanti byte) possono trovarsi contemporaneamente 'in volo' sul collegamento in una singola direzione (Bandwidth-Delay Product unidirezionale)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "2 Mbit (250 kByte)."
+        },
+        {
+          "origKey": "b",
+          "text": "40 Mbit (5 MByte)."
+        },
+        {
+          "origKey": "c",
+          "text": "20 Mbit (2,5 MByte)."
+        },
+        {
+          "origKey": "d",
+          "text": "50 Mbit (6,25 MByte)."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Bandwidth-Delay Product (BDP) / Slide 1.2-1.3",
+      "explanation": [
+        "Il ritardo di propagazione unidirezionale è d_prop = d / v = (4·10⁶ m) / (2·10⁸ m/s) = 0,02 s = 20 ms. Il Prodotto Banda-Ritardo (BDP) unidirezionale vale quindi R · d_prop = 10⁹ bit/s · 0,02 s = 2·10⁷ bit = 20 Mbit. Dividendo per 8 bit/byte si ottengono 2,5·10⁶ byte, ossia 2,5 MByte."
+      ],
+      "wrongReasons": {
+        "a": "2 Mbit deriva da un errore di un ordine di grandezza nel calcolo di d_prop (2 ms invece di 20 ms).",
+        "b": "40 Mbit (5 MByte) corrisponde al BDP calcolato sull'intero Round-Trip Time (2 · d_prop = 40 ms), non al volume di bit in volo in una singola direzione.",
+        "d": "50 Mbit corrisponde a un ritardo di propagazione di 50 ms (cioè una fibra lunga 10.000 km anziché 4.000 km)."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 288,
+      "title": "Intensità di Traffico e Tasso Massimo di Arrivo",
+      "topic": "fondamenti",
+      "question": "Un router inoltra pacchetti di lunghezza media L = 1.250 byte su un collegamento di uscita con capacità R = 10 Mbit/s. Qual è il tasso medio massimo di arrivo a (in pacchetti/secondo) affinché l'intensità di traffico ρ = (L · a) / R rimanga strettamente inferiore a 0,8?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "a < 6.400 pacchetti/s."
+        },
+        {
+          "origKey": "b",
+          "text": "a < 1.000 pacchetti/s."
+        },
+        {
+          "origKey": "c",
+          "text": "a < 100 pacchetti/s."
+        },
+        {
+          "origKey": "d",
+          "text": "a < 800 pacchetti/s."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Intensità di traffico ρ = La/R / Teoria delle code / Slide 1.2-1.3",
+      "explanation": [
+        "Prima di applicare la formula occorre esprimere L in bit: L = 1.250 byte × 8 bit/byte = 10.000 bit. Imponendo ρ = (L · a) / R < 0,8 si ottiene (10.000 · a) / 10⁷ < 0,8, cioè a / 1.000 < 0,8, da cui a < 800 pacchetti/s."
+      ],
+      "wrongReasons": {
+        "a": "6.400 pacchetti/s nasce dal classico errore di non convertire la lunghezza L da byte a bit (fattore 8 mancante).",
+        "b": "1.000 pacchetti/s corrisponde alla soglia critica di saturazione ρ = 1 (dove il ritardo di accodamento diverge), non alla soglia richiesta ρ = 0,8.",
+        "c": "100 pacchetti/s corrisponde a un'intensità di traffico ρ = 0,1, molto inferiore al limite 0,8 richiesto."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 289,
+      "title": "Lunghezza Fisica di un Bit sul Mezzo Trasmissivo",
+      "topic": "fondamenti",
+      "question": "Su un collegamento punto-punto con velocità di trasmissione R = 100 Mbit/s e velocità di propagazione del segnale v = 2·10⁸ m/s, qual è la lunghezza fisica occupata da un singolo bit lungo il cavo?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "2 metri."
+        },
+        {
+          "origKey": "b",
+          "text": "0,5 metri."
+        },
+        {
+          "origKey": "c",
+          "text": "20 metri."
+        },
+        {
+          "origKey": "d",
+          "text": "0,2 metri."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Propagazione e durata di bit sul mezzo trasmissivo / Slide 1.2",
+      "explanation": [
+        "Il tempo di trasmissione di un singolo bit è T_bit = 1 / R = 1 / (10⁸ bit/s) = 10 ns. Durante questo intervallo il fronte iniziale del bit percorre una distanza fisica pari a L_bit = v · T_bit = v / R = (2·10⁸ m/s) / (10⁸ bit/s) = 2 metri."
+      ],
+      "wrongReasons": {
+        "b": "0,5 metri si ottiene invertendo erroneamente il rapporto in R / v anziché calcolare v / R.",
+        "c": "20 metri corrisponderebbe a un collegamento da 10 Mbit/s, non da 100 Mbit/s.",
+        "d": "0,2 metri corrisponderebbe a un collegamento da 1 Gbit/s, dieci volte più veloce di quello indicato."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 290,
+      "title": "Conversione SNR in dB e Capacità di Shannon",
+      "topic": "fondamenti",
+      "question": "Un canale AWGN ha una banda B = 1 MHz e un rapporto segnale-rumore espresso in decibel pari a SNR_dB = 20 dB. Qual è la sua capacità di Shannon approssimata?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Circa 4,39 Mbit/s."
+        },
+        {
+          "origKey": "b",
+          "text": "Circa 6,66 Mbit/s."
+        },
+        {
+          "origKey": "c",
+          "text": "20 Mbit/s."
+        },
+        {
+          "origKey": "d",
+          "text": "Circa 13,32 Mbit/s."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Teorema di Shannon-Hartley e scala in decibel (dB) / Slide 1.2",
+      "explanation": [
+        "La formula di Shannon richiede il rapporto S/N in scala lineare, non in decibel. Poiché SNR_dB = 10 · log₁₀(S/N) = 20 dB, si ricava S/N = 10^(20/10) = 10² = 100. Applicando C = B · log₂(1 + S/N) si ottiene C = 10⁶ · log₂(101) ≈ 10⁶ · 6,658 ≈ 6,66 Mbit/s."
+      ],
+      "wrongReasons": {
+        "a": "4,39 Mbit/s deriva dall'errore frequente di inserire direttamente il valore in decibel (20) nella formula di Shannon: 1 MHz · log₂(1 + 20) ≈ 4,39 Mbit/s.",
+        "c": "20 Mbit/s moltiplica erroneamente la banda B per il valore in dB ignorando la natura logaritmica della formula di Shannon.",
+        "d": "13,32 Mbit/s inserisce erroneamente un fattore 2 davanti a B (confondendo il coefficiente 2B di Nyquist con il coefficiente B di Shannon)."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 291,
+      "title": "Limite di Nyquist per Canale Privo di Rumore",
+      "topic": "fondamenti",
+      "question": "Un canale trasmissivo ideale privo di rumore ha una banda B = 4 kHz e impiega una modulazione digitale multilivello con M = 16 livelli distinti per simbolo. Qual è la velocità massima teorica di trasmissione secondo il teorema di Nyquist?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "16 kbit/s."
+        },
+        {
+          "origKey": "b",
+          "text": "64 kbit/s."
+        },
+        {
+          "origKey": "c",
+          "text": "32 kbit/s."
+        },
+        {
+          "origKey": "d",
+          "text": "128 kbit/s."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Teorema di Nyquist per canali privi di rumore / Slide 1.2",
+      "explanation": [
+        "Per un canale ideale privo di rumore di banda B, il tasso massimo di simboli (baud rate) è 2B = 8.000 simboli/s. Poiché ciascun simbolo a M = 16 livelli codifica log₂(16) = 4 bit, il bit rate massimo teorico di Nyquist è C = 2B · log₂(M) = 2 · 4.000 · 4 = 32.000 bit/s = 32 kbit/s."
+      ],
+      "wrongReasons": {
+        "a": "16 kbit/s omette il fattore 2 del teorema di Nyquist (calcolando B · log₂(M) anziché 2B · log₂(M)).",
+        "b": "64 kbit/s si ottiene moltiplicando erroneamente B per M (4 kHz × 16) invece di usare log₂(M).",
+        "d": "128 kbit/s calcola erroneamente 2B · M (8.000 × 16) dimenticando il logaritmo in base 2 sul numero di livelli M."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 292,
+      "title": "Confronto Operativo tra Limite di Nyquist e Limite di Shannon",
+      "topic": "fondamenti",
+      "question": "Un canale reale ha banda B = 10 kHz e rapporto segnale-rumore lineare S/N = 15. Un progettista intende adottare una modulazione con M = 8 livelli per simbolo. Combinando i teoremi di Nyquist e di Shannon, qual è la velocità massima alla quale è possibile trasmettere informazione in modo affidabile su questo canale?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "60 kbit/s, perché il limite di Nyquist (2B log₂ M) prevale sempre su quello di Shannon quando M ≥ 8."
+        },
+        {
+          "origKey": "b",
+          "text": "100 kbit/s, pari alla somma dei contributi di Nyquist (60 kbit/s) e Shannon (40 kbit/s)."
+        },
+        {
+          "origKey": "c",
+          "text": "30 kbit/s, calcolati applicando la formula di Nyquist senza il fattore 2 per tenere conto del rumore."
+        },
+        {
+          "origKey": "d",
+          "text": "40 kbit/s, perché il limite di Shannon (40 kbit/s) è più restrittivo del limite di Nyquist (60 kbit/s) e il rumore impedisce di distinguere in modo affidabile tutti gli 8 livelli alla massima frequenza di simbolo."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Teoremi di Nyquist e Shannon a confronto / Slide 1.2",
+      "explanation": [
+        "Il teorema di Nyquist fornisce C_N = 2B · log₂(M) = 2 · 10.000 · log₂(8) = 60 kbit/s, assumendo assenza di rumore. Il teorema di Shannon per il canale rumoroso fornisce C_S = B · log₂(1 + S/N) = 10.000 · log₂(16) = 40 kbit/s. Poiché entrambi i vincoli devono essere rispettati, la velocità affidabile massima è min(C_N, C_S) = 40 kbit/s: spingersi a 60 kbit/s causerebbe errori inevitabili dovuti al rumore."
+      ],
+      "wrongReasons": {
+        "a": "Il limite di Shannon non può mai essere superato da una modulazione con M elevato: aumentare M in presenza di rumore riduce la distanza tra i livelli e fa esplodere il tasso d'errore.",
+        "b": "I due teoremi rappresentano limiti superiori distinti che vanno presi nel loro minimo, non contributi additivi da sommare.",
+        "c": "Non esiste alcuna regola che rimuova arbitrariamente il fattore 2 da Nyquist per modellare il rumore: il rumore è governato dal limite di Shannon (40 kbit/s)."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 293,
+      "title": "Proprietà del Rumore AWGN e Attenuazione",
+      "topic": "fondamenti",
+      "question": "Nel modello di canale trasmissivo AWGN (Additive White Gaussian Noise), cosa rappresentano esattamente i tre aggettivi che compongono l'acronimo e quale effetto ha l'attenuazione del mezzo fisico sulla capacità di Shannon?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Il rumore si somma linearmente al segnale (Additive), ha densità spettrale di potenza costante su tutte le frequenze (White) e ampiezza con distribuzione normale (Gaussian); l'attenuazione riduce la potenza ricevuta S, abbassando il rapporto S/N e quindi la capacità C."
+        },
+        {
+          "origKey": "b",
+          "text": "Il rumore si moltiplica per il segnale (Additive), è concentrato su una singola frequenza portante (White) e ha distribuzione uniforme (Gaussian); l'attenuazione aumenta la banda B compensando la perdita di potenza."
+        },
+        {
+          "origKey": "c",
+          "text": "Il rumore è generato solo dai router digitali (Additive), scompare nella fibra ottica (White) e cresce linearmente con la lunghezza dei pacchetti (Gaussian); l'attenuazione non influisce sul rapporto S/N."
+        },
+        {
+          "origKey": "d",
+          "text": "Additive indica che la banda B si somma al rumore N, White indica l'assenza di errori di bit e Gaussian indica che i pacchetti arrivano secondo un processo di Poisson."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Modello AWGN, attenuazione e banda / Slide 1.2",
+      "explanation": [
+        "Nel modello AWGN il segnale ricevuto è r(t) = s(t) + n(t): il rumore è additivo (si somma al segnale utile), bianco (potenza distribuita uniformemente su tutto lo spettro di frequenze) e gaussiano (i campioni seguono una distribuzione normale a media nulla). Poiché il mezzo fisico attenua il segnale lungo la distanza, la potenza utile S al ricevitore diminuisce mentre il rumore termico N resta presente, riducendo S/N e quindi la capacità C."
+      ],
+      "wrongReasons": {
+        "b": "Descrive in modo errato tutti e tre gli aggettivi (moltiplicativo, monocromatico, uniforme) e attribuisce falsamente all'attenuazione un aumento di banda.",
+        "c": "Il rumore termico AWGN è un fenomeno fisico presente in qualunque ricevitore reale e l'attenuazione riduce direttamente S/N al ricevitore.",
+        "d": "Confonde le proprietà statistiche del rumore di canale fisico con concetti estranei come l'assenza di errori o il processo di arrivo dei pacchetti."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 294,
+      "title": "Topologia a Stella vs Topologia a Maglia Completa",
+      "topic": "fondamenti",
+      "question": "Confrontando una topologia a stella e una topologia a maglia completa (full mesh) per interconnettere N nodi, quale affermazione riassume correttamente il compromesso tra costo di cablaggio e affidabilità?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "La topologia a stella richiede N(N-1)/2 collegamenti ed è immune ai guasti di un singolo nodo, mentre la maglia completa richiede N-1 collegamenti ma presenta un singolo punto di guasto."
+        },
+        {
+          "origKey": "b",
+          "text": "La topologia a stella richiede solo N-1 collegamenti (o N verso un concentratore centrale) ma ha un singolo punto di guasto nel nodo centrale; la maglia completa offre la massima tolleranza ai guasti ma scala quadraticamente con N(N-1)/2 collegamenti."
+        },
+        {
+          "origKey": "c",
+          "text": "Entrambe le topologie richiedono esattamente N collegamenti, ma la maglia completa ha sempre un ritardo di propagazione doppio rispetto alla stella."
+        },
+        {
+          "origKey": "d",
+          "text": "La topologia a stella consente a due nodi periferici di comunicare direttamente senza attraversare il nodo centrale, mentre la maglia completa obbliga tutto il traffico a passare per un nodo radice."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Topologie di rete: Stella e Maglia Completa / Slide 1.3",
+      "explanation": [
+        "La topologia a stella è economica e semplice da gestire (numero di link lineare in N), ma se il nodo centrale (hub/switch/router) si guasta l'intera rete viene isolata (single point of failure). Al contrario, nella maglia completa ogni coppia di nodi è collegata direttamente tramite N(N-1)/2 archi: ciò garantisce massima ridondanza e instradamento diretto a singolo hop, ma rende il costo e il numero di interfacce per nodo (N-1) impraticabili per N grande."
+      ],
+      "wrongReasons": {
+        "a": "Inverte completamente il numero di collegamenti e le proprietà di affidabilità delle due topologie.",
+        "c": "N collegamenti caratterizza la topologia ad anello, non la stella né la maglia completa; inoltre la maglia completa ha percorsi diretti a 1 hop.",
+        "d": "Scambia i comportamenti: nella stella ogni comunicazione tra nodi periferici attraversa il nodo centrale, mentre nella maglia completa i nodi comunicano direttamente."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 295,
+      "title": "Topologia a Bus Condiviso e Topologia ad Albero",
+      "topic": "fondamenti",
+      "question": "Quale delle seguenti affermazioni descrive correttamente le caratteristiche della topologia a bus condiviso e della topologia ad albero?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "La topologia a bus garantisce percorsi multipli ridondanti tra ogni coppia di nodi, mentre la topologia ad albero utilizza un unico cavo coassiale privo di dispositivi attivi."
+        },
+        {
+          "origKey": "b",
+          "text": "Nella topologia ad albero esistono sempre almeno due percorsi disgiunti tra qualsiasi coppia di foglie, rendendola immune al guasto dei nodi interni."
+        },
+        {
+          "origKey": "c",
+          "text": "Nella topologia a bus tutti i nodi condividono lo stesso canale fisico broadcast (richiedendo un protocollo di accesso multiplo per gestire le collisioni), mentre la topologia ad albero è gerarchica e aciclica, quindi il guasto di un nodo interno partiziona la rete isolando il relativo sottoalbero."
+        },
+        {
+          "origKey": "d",
+          "text": "La topologia ad albero richiede N(N-1)/2 collegamenti per N nodi, mentre la topologia a bus richiede esattamente 2N collegamenti punto-punto dedicati."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Topologie di rete: Bus e Albero / Slide 1.3",
+      "explanation": [
+        "In una topologia a bus tutti i nodi sono connessi allo stesso mezzo fisico condiviso: ogni trasmissione raggiunge tutti i nodi (broadcast) e trasmissioni simultanee collidono. Una topologia ad albero è invece un grafo connesso e aciclico (N-1 collegamenti per N nodi): esiste un unico percorso tra ogni coppia di nodi, per cui il guasto di un nodo interno o di un ramo superiore isola l'intero sottoalbero sottostante."
+      ],
+      "wrongReasons": {
+        "a": "Inverte e distorce le caratteristiche: il bus non offre percorsi ridondanti (un'interruzione del cavo principale blocca la rete) e l'albero impiega nodi intermedi gerarchici.",
+        "b": "Per definizione matematica, un albero è privo di cicli e presenta un unico percorso semplice tra ogni coppia di nodi: non esistono percorsi disgiunti.",
+        "d": "Un albero di N nodi ha esattamente N-1 archi (non N(N-1)/2) e il bus utilizza un singolo mezzo condiviso anziché 2N link dedicati."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 296,
+      "title": "Connettività e Tolleranza ai Guasti in Maglia Completa",
+      "topic": "fondamenti",
+      "question": "Si consideri una rete dorsale di N = 8 nodi interconnessi con una topologia a maglia completa tramite collegamenti bidirezionali. Quanti collegamenti contiene complessivamente la rete e qual è il numero massimo di collegamenti che possono guastarsi contemporaneamente in modo arbitrario mantenendo la garanzia matematica che la rete resti connessa?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "28 collegamenti; la rete resta certamente connessa fino a 6 guasti arbitrari di collegamento."
+        },
+        {
+          "origKey": "b",
+          "text": "56 collegamenti; la rete resta certamente connessa fino a 7 guasti arbitrari di collegamento."
+        },
+        {
+          "origKey": "c",
+          "text": "28 collegamenti; la rete resta certamente connessa fino a 21 guasti arbitrari di collegamento."
+        },
+        {
+          "origKey": "d",
+          "text": "16 collegamenti; la rete resta certamente connessa fino a 8 guasti arbitrari di collegamento."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Topologie a grafo / Grado di connessione / Slide 1.3",
+      "explanation": [
+        "In un grafo completo K_N con N = 8 nodi, il numero totale di collegamenti bidirezionali è N(N-1)/2 = 8·7/2 = 28, e ciascun nodo ha grado N-1 = 7. Nel caso peggiore, per isolare un singolo nodo è sufficiente che si guastino tutti i suoi 7 collegamenti incidenti; pertanto la rete è matematicamente garantita rimanere connessa per qualsiasi combinazione di al massimo (N-1) - 1 = 6 guasti di collegamento."
+      ],
+      "wrongReasons": {
+        "b": "56 è il numero di collegamenti unidirezionali (N(N-1)), non bidirezionali; inoltre con 7 guasti concentrati sullo stesso nodo la rete si disconnette.",
+        "c": "21 guasti lasciano 7 archi (il minimo per un albero su 8 nodi), ma solo se i guasti evitano di isolare un nodo: per guasti arbitrari (caso peggiore) bastano 7 guasti per disconnettere la rete.",
+        "d": "16 collegamenti non corrisponde alla maglia completa su 8 nodi (28), e con 8 guasti è certamente possibile isolare almeno un nodo."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 297,
+      "title": "Relazione tra SDU, PCI e PDU nei Livelli",
+      "topic": "fondamenti",
+      "question": "In un'architettura protocollare a livelli (secondo la terminologia ISO/OSI), quale relazione lega correttamente la PDU (Protocol Data Unit), la SDU (Service Data Unit) e la PCI (Protocol Control Information) al generico livello N?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "La SDU_N viene costruita aggiungendo la PCI_N alla PDU_N ricevuta dal livello inferiore N-1."
+        },
+        {
+          "origKey": "b",
+          "text": "La PDU_N è ottenuta incapsulando la SDU_N (cioè la PDU_(N+1) proveniente dal livello superiore) con le informazioni di controllo PCI_N (header ed eventualmente trailer) proprie del livello N."
+        },
+        {
+          "origKey": "c",
+          "text": "La PCI_N coincide con il payload applicativo dell'utente, mentre la SDU_N contiene esclusivamente gli indirizzi di instradamento del livello N."
+        },
+        {
+          "origKey": "d",
+          "text": "La PDU_N viene scartata prima di essere consegnata al livello N-1, trasferendo al livello sottostante soltanto la PCI_N."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Modello ISO/OSI: SDU, PCI, PDU e Incapsulamento / Slide 1.3",
+      "explanation": [
+        "Scendendo lungo lo stack in trasmissione, l'entità di livello N riceve dal livello superiore N+1 una SDU_N (che dal punto di vista del livello N+1 è la sua PDU_(N+1)). Aggiungendo la propria Protocol Control Information (PCI_N, ossia intestazione e/o coda), il livello N forma la PDU_N, che a sua volta diventerà la SDU_(N-1) per il livello sottostante."
+      ],
+      "wrongReasons": {
+        "a": "Inverte la direzione dell'incapsulamento e i ruoli di SDU e PDU: è la PDU_N a essere formata da SDU_N + PCI_N, non viceversa.",
+        "c": "Scambia il significato di PCI (informazioni di controllo/header del protocollo) e SDU (dati utili ricevuti dal livello superiore).",
+        "d": "L'intera PDU_N (incluso il contenuto SDU_N) deve essere passata come SDU al livello N-1; scartare i dati utili impedirebbe la comunicazione."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 298,
+      "title": "Ruolo dei SAP tra Livelli Adiacenti",
+      "topic": "fondamenti",
+      "question": "Nel modello di riferimento ISO/OSI, che cos'è un SAP (Service Access Point) e quale ruolo svolge nella comunicazione tra livelli?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "È il canale fisico condiviso che collega due router geograficamente distanti al livello di rete."
+        },
+        {
+          "origKey": "b",
+          "text": "È l'insieme delle regole sintattiche e semantiche scambiate orizzontalmente tra due entità di pari livello su host diversi."
+        },
+        {
+          "origKey": "c",
+          "text": "È il punto di interfaccia logica verticale attraverso cui un'entità di livello N espone ed eroga i propri servizi a un'entità di livello N+1 sullo stesso sistema, consentendo anche la demultiplazione."
+        },
+        {
+          "origKey": "d",
+          "text": "È il meccanismo di correzione automatica degli errori di bit implementato esclusivamente nella scheda di rete al livello fisico."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Modello ISO/OSI: Servizi, Interfacce e SAP / Slide 1.3",
+      "explanation": [
+        "Il Service Access Point (SAP) è l'interfaccia logica verticale tra due livelli adiacenti (N e N+1) all'interno dello stesso nodo. Ogni SAP è identificato da un indirizzo (es. i numeri di porta TCP/UDP fungono da SAP tra Trasporto e Applicazione) che consente al livello N di servire contemporaneamente più entità del livello N+1 e di smistare correttamente le SDU in ricezione."
+      ],
+      "wrongReasons": {
+        "a": "Il SAP è un'interfaccia software/logica locale tra livelli adiacenti sullo stesso host, non un collegamento fisico tra router remoti.",
+        "b": "La comunicazione orizzontale tra entità di pari livello su nodi diversi è definita da un protocollo, non da un SAP.",
+        "d": "La correzione d'errore al livello fisico non ha relazione con il concetto architetturale di Service Access Point."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 299,
+      "title": "Livelli di Sessione e Presentazione nel Modello ISO/OSI",
+      "topic": "fondamenti",
+      "question": "Quali funzioni specifiche sono assegnate rispettivamente ai livelli 5 (Sessione) e 6 (Presentazione) del modello ISO/OSI e come vengono gestite nella pila protocollare TCP/IP?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Il livello Sessione esegue l'instradamento dei pacchetti tra reti diverse e il livello Presentazione gestisce l'accesso al mezzo condiviso; in TCP/IP corrispondono a IP ed Ethernet."
+        },
+        {
+          "origKey": "b",
+          "text": "Il livello Sessione implementa il controllo di congestione TCP e il livello Presentazione assegna gli indirizzi IP tramite DHCP."
+        },
+        {
+          "origKey": "c",
+          "text": "Entrambi i livelli sono obbligatoriamente implementati nei router del nucleo di Internet per convertire i formati video e audio durante l'inoltro."
+        },
+        {
+          "origKey": "d",
+          "text": "Il livello Sessione gestisce controllo del dialogo e sincronizzazione (checkpoint), mentre il livello Presentazione cura sintassi/codifica dei dati, compressione e crittografia; nella pila TCP/IP tali funzioni, se richieste, sono integrate direttamente nel livello Applicazione."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Confronto ISO/OSI (7 livelli) vs TCP/IP (5 livelli) / Slide 1.3",
+      "explanation": [
+        "Nel modello ISO/OSI il livello 5 (Sessione) coordina l'apertura, la gestione del dialogo e i punti di ripristino (checkpoint) delle sessioni, mentre il livello 6 (Presentazione) risolve le differenze di rappresentazione dei dati tra sistemi eterogenei (codifica, compressione, cifratura). La pila TCP/IP non prevede questi due livelli separati: qualora un'applicazione necessiti di tali servizi (es. TLS, JSON, gzip), li implementa direttamente nel livello Applicazione."
+      ],
+      "wrongReasons": {
+        "a": "Instradamento e accesso al mezzo appartengono rispettivamente ai livelli 3 (Rete) e 2 (Data Link), non ai livelli 5 e 6.",
+        "b": "Controllo di congestione appartiene al livello 4 (Trasporto) e DHCP è un protocollo applicativo di supporto alla configurazione di rete.",
+        "c": "I router operano fino al livello 3 (Rete) e non implementano né i livelli Sessione/Presentazione né la transcodifica applicativa."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 300,
+      "title": "Nomenclatura delle PDU nella Pila TCP/IP",
+      "topic": "fondamenti",
+      "question": "Scendendo dal livello più alto a quello più basso nella pila protocollare Internet a 5 livelli (Applicazione → Trasporto → Rete → Collegamento → Fisico), qual è la sequenza corretta dei nomi comunemente assegnati alle rispettive unità dati (PDU)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Messaggio → Segmento (o datagramma UDP) → Datagramma (o pacchetto IP) → Trama (frame) → Bit."
+        },
+        {
+          "origKey": "b",
+          "text": "Trama (frame) → Messaggio → Segmento → Datagramma IP → Bit."
+        },
+        {
+          "origKey": "c",
+          "text": "Messaggio → Datagramma IP → Segmento → Trama (frame) → Bit."
+        },
+        {
+          "origKey": "d",
+          "text": "Segmento → Messaggio → Trama (frame) → Datagramma IP → Bit."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Incapsulamento e PDU nello stack TCP/IP / Slide 1.3",
+      "explanation": [
+        "Nello stack TCP/IP il livello Applicazione produce un messaggio; il livello Trasporto aggiunge l'header TCP/UDP creando un segmento (o datagramma UDP); il livello Rete incapsula il segmento in un datagramma/pacchetto IP; il livello Collegamento (Data Link) incapsula il datagramma in una trama (frame); infine il livello Fisico trasmette la sequenza di bit sul mezzo."
+      ],
+      "wrongReasons": {
+        "b": "Colloca erroneamente la trama (Livello 2) al vertice dello stack sopra il livello Applicazione.",
+        "c": "Scambia l'ordine del livello Trasporto (Segmento) e del livello Rete (Datagramma IP): è il datagramma IP a incapsulare il segmento, non viceversa.",
+        "d": "Inverte sia Applicazione/Trasporto sia Rete/Collegamento rispetto alla gerarchia reale dello stack."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 301,
+      "title": "Dispositivi di Rete e Livelli dello Stack Elaborati",
+      "topic": "fondamenti",
+      "question": "In una tipica rete TCP/IP, fino a quale livello della pila protocollare elaborano normalmente le PDU rispettivamente un ripetitore/hub, uno switch Ethernet di livello 2, un router IP e un host terminale?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Hub: Livello 2; Switch: Livello 3; Router: Livello 4; Host: Livello 5."
+        },
+        {
+          "origKey": "b",
+          "text": "Hub/Ripetitore: Livello 1 (Fisico); Switch Ethernet: Livelli 1-2 (fino a Data Link); Router: Livelli 1-3 (fino a Rete); Host terminale: tutti i livelli 1-5 (fino ad Applicazione)."
+        },
+        {
+          "origKey": "c",
+          "text": "Hub: Livello 1; Switch: Livelli 1-3; Router: Livelli 1-4; Host terminale: solo Livelli 4-5."
+        },
+        {
+          "origKey": "d",
+          "text": "Tutti i dispositivi di rete (hub, switch, router e host) devono implementare tutti i 5 livelli dello stack per poter inoltrare correttamente i pacchetti."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Architettura a livelli e dispositivi di rete / Slide 1.3",
+      "explanation": [
+        "L'architettura a livelli consente ai dispositivi intermedi di implementare solo i livelli strettamente necessari al proprio compito: ripetitori e hub rigenerano il segnale elettrico/ottico al Livello 1; gli switch Ethernet commutano trame ispezionando gli indirizzi MAC al Livello 2; i router instradano datagrammi IP al Livello 3; soltanto gli host terminali implementano i livelli Trasporto (4) e Applicazione (5)."
+      ],
+      "wrongReasons": {
+        "a": "Sposta verso l'alto di un livello ciascun dispositivo intermedio: gli hub non leggono header di livello 2, gli switch L2 non leggono IP e i router standard non terminano il trasporto.",
+        "c": "Attribuisce erroneamente il livello 3 agli switch L2 e il livello 4 ai router, oltre a ignorare che anche gli host implementano i livelli 1, 2 e 3.",
+        "d": "Contraddice il principio stesso della stratificazione e del nucleo semplice di Internet: i nodi intermedi non implementano i livelli superiori."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 302,
+      "title": "Servizi Connection-Oriented vs Connectionless",
+      "topic": "fondamenti",
+      "question": "Con riferimento ai servizi che un livello protocollare N può offrire al livello N+1, quale affermazione distingue correttamente un servizio orientato alla connessione (connection-oriented) da uno senza connessione (connectionless)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Un servizio connection-oriented è per definizione sempre affidabile e privo di perdite, mentre un servizio connectionless non può mai prevedere meccanismi di riscontro (ACK)."
+        },
+        {
+          "origKey": "b",
+          "text": "I servizi connection-oriented possono essere realizzati esclusivamente su reti a commutazione di circuito, mai su reti a commutazione di pacchetto."
+        },
+        {
+          "origKey": "c",
+          "text": "Un servizio connection-oriented prevede l'instaurazione preliminare di un'associazione logica (con mantenimento di stato tra le entità pari) prima dello scambio dati, mentre un servizio connectionless tratta ogni SDU in modo indipendente senza fase di apertura; affidabilità e orientamento alla connessione sono proprietà logicamente distinte."
+        },
+        {
+          "origKey": "d",
+          "text": "Un servizio connectionless richiede un handshake a tre vie prima di ogni pacchetto, mentre un servizio connection-oriented invia i dati direttamente senza alcuna intestazione."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Servizi connection-oriented vs connectionless / Modello ISO-OSI / Slide 1.3",
+      "explanation": [
+        "L'orientamento alla connessione indica che le entità pari eseguono una fase di setup per concordare parametri e mantenere uno stato condiviso fino alla chiusura (es. TCP). In un servizio connectionless (es. UDP o IP) ogni unità dati viene inviata autonomamente senza stato di sessione. Tuttavia, l'orientamento alla connessione è ortogonale all'affidabilità: esistono servizi connection-oriented non affidabili (es. telefonia/ATM UBR) e servizi connectionless con riscontro (es. Wi-Fi 802.11 a livello Data Link)."
+      ],
+      "wrongReasons": {
+        "a": "Confonde due proprietà distinte: un servizio connection-oriented può non garantire il recupero delle perdite, mentre un servizio connectionless può comunque impiegare ACK pacchetto per pacchetto.",
+        "b": "TCP è l'esempio più celebre di servizio connection-oriented costruito sopra una rete a commutazione di pacchetto connectionless (IP).",
+        "d": "Inverte completamente le definizioni: è il servizio connection-oriented (come TCP) a usare l'handshake preliminare, e nessun protocollo a pacchetto trasmette senza intestazione."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 303,
+      "title": "Multiplazione e Demultiplazione tra Livelli",
+      "topic": "fondamenti",
+      "question": "In un'architettura protocollare stratificata come TCP/IP, come vengono realizzate la multiplazione e la demultiplazione tra un livello N e i molteplici protocolli (o processi) del livello superiore N+1?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Il livello N assegna una frequenza radio diversa a ciascun protocollo del livello N+1 e il ricevitore usa un filtro analogico per separarli."
+        },
+        {
+          "origKey": "b",
+          "text": "La demultiplazione avviene esclusivamente ispezionando il contenuto del payload applicativo alla ricerca di parole chiave testuali."
+        },
+        {
+          "origKey": "c",
+          "text": "Ogni host può eseguire un solo protocollo di livello N+1 alla volta, eliminando la necessità di campi identificativi nelle intestazioni."
+        },
+        {
+          "origKey": "d",
+          "text": "In trasmissione il livello N raccoglie SDU da più entità N+1 e inserisce nella propria intestazione (PCI) un campo identificativo del protocollo/SAP superiore (es. EtherType in Ethernet, Protocol in IP, numeri di porta in TCP/UDP), che il livello N ricevente utilizza per consegnare ciascuna SDU alla corretta entità N+1."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Multiplazione e demultiplazione nello stack protocollare / Slide 1.3",
+      "explanation": [
+        "Poiché più protocolli o processi del livello N+1 condividono lo stesso servizio sottostante di livello N (multiplazione), il mittente deve includere nell'header di livello N un identificatore esplicito del destinatario di livello superiore: ad esempio il campo EtherType nella trama Ethernet (per distinguere IPv4, IPv6, ARP), il campo Protocol nel datagramma IP (per distinguere TCP, UDP, ICMP) e i numeri di porta nei segmenti TCP/UDP (per smistare verso i processi applicativi)."
+      ],
+      "wrongReasons": {
+        "a": "La multiplazione a divisione di frequenza (FDM) opera sul canale fisico, non è il meccanismo di demultiplazione tra livelli logici dello stack protocollare.",
+        "b": "I livelli inferiori non interpretano il payload applicativo (che potrebbe essere compresso o cifrato): la demultiplazione si basa sui campi dedicati dell'header del livello N.",
+        "c": "Al contrario, un singolo host esegue contemporaneamente decine di processi applicativi e più protocolli di trasporto/rete, rendendo indispensabile la demultiplazione."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 304,
+      "title": "Indirizzi IPv4 Riservati alla Comunicazione Locale",
+      "topic": "rete",
+      "question": "Quale tra i seguenti blocchi di indirizzi IPv4 è riservato dallo standard IETF esclusivamente per il traffico di loopback interno all'host stesso (senza mai essere instradato sulla rete fisica)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "169.254.0.0/16, utilizzato dall'host per testare lo stack TCP/IP locale quando l'interfaccia fisica è scollegata."
+        },
+        {
+          "origKey": "b",
+          "text": "127.0.0.0/8 (tipicamente 127.0.0.1), i cui datagrammi vengono reindirizzati internamente dal sistema operativo allo stesso host senza transitare sul mezzo fisico."
+        },
+        {
+          "origKey": "c",
+          "text": "192.168.0.0/16, riservato alla sola comunicazione tra processi residenti sulla stessa macchina."
+        },
+        {
+          "origKey": "d",
+          "text": "224.0.0.0/4, utilizzato per inviare datagrammi di diagnostica verso l'interfaccia di rete locale dell'host mittente."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IETF RFC 1122 / RFC 6890 · Slide 2.1 Indirizzi Speciali IPv4",
+      "explanation": [
+        "L'intero blocco 127.0.0.0/8 (con l'indirizzo convenzionale 127.0.0.1) è riservato al loopback: qualsiasi datagramma indirizzato a questo prefisso viene consegnato allo stack IP dell'host stesso senza mai lasciare l'host né apparire sul collegamento fisico."
+      ],
+      "wrongReasons": {
+        "a": "169.254.0.0/16 è il blocco Link-Local (APIPA, RFC 3927) usato per l'autoconfigurazione su LAN in assenza di server DHCP, non per il loopback.",
+        "c": "192.168.0.0/16 è uno dei tre blocchi privati RFC 1918 destinati alle reti locali (LAN) tra host distinti.",
+        "d": "224.0.0.0/4 è lo spazio riservato agli indirizzi Multicast IPv4 (ex Classe D), non al loopback."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 305,
+      "title": "Limited Broadcast in una subnet /23",
+      "topic": "rete",
+      "question": "Un datagramma con indirizzo di destinazione 255.255.255.255 (limited broadcast), inviato da un host appartenente alla subnet 78.91.2.0/23, raggiunge:",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Tutti gli host di Internet, limitatamente agli indirizzi unicast pubblici."
+        },
+        {
+          "origKey": "b",
+          "text": "Gli stessi host che riceverebbero un datagramma con indirizzo 78.91.3.255."
+        },
+        {
+          "origKey": "c",
+          "text": "Tutti gli host della subnet, limitatamente a quelli con funzioni di server (DHCP, DNS, ecc.)."
+        },
+        {
+          "origKey": "d",
+          "text": "Gli stessi host che riceverebbero un datagramma con indirizzo 78.91.5.255."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IETF RFC 919 / RFC 1812 / Slide 2.1",
+      "explanation": [
+        "L'indirizzo 255.255.255.255 (limited broadcast) è confinato al solo dominio di broadcast locale e non viene mai inoltrato dai router. Nella subnet 78.91.2.0/23 (9 bit di host, intervallo 78.91.2.0 – 78.91.3.255), l'indirizzo di broadcast diretto è esattamente 78.91.3.255, quindi entrambi raggiungono esattamente gli stessi host della sottorete locale."
+      ],
+      "wrongReasons": {
+        "a": "I router non inoltrano mai datagrammi destinati a 255.255.255.255 al di fuori della rete locale di origine.",
+        "c": "Il limited broadcast viene consegnato a tutti gli host della sottorete locale a livello 2 (MAC FF:FF:FF:FF:FF:FF), non solo ai server.",
+        "d": "L'indirizzo 78.91.5.255 appartiene a una sottorete /23 distinta (78.91.4.0/23), non alla 78.91.2.0/23."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 306,
+      "title": "Indirizzo IPv4 unicast pubblico valido",
+      "topic": "rete",
+      "question": "Gli indirizzi IP sono numeri interi di 32 bit, solitamente rappresentati nella notazione \"dotted decimal\", cioè con quattro interi separati da punti: X.Y.Z.W, insieme a una \"network mask\" espressa nella stessa forma; ad esempio 141.12.1.18; 255.255.255.0. Indicare quale tra i seguenti indirizzi rappresenta un indirizzo unicast valido e instradabile in Internet:",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "8.122.11.13; 255.255.255.192"
+        },
+        {
+          "origKey": "b",
+          "text": "130.144.11.255; 255.255.255.0"
+        },
+        {
+          "origKey": "c",
+          "text": "130.190.3.0; 255.255.255.0"
+        },
+        {
+          "origKey": "d",
+          "text": "10.0.11.13; 255.255.255.128"
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 1918 / RFC 4632 / Slide 2.1",
+      "explanation": [
+        "L'indirizzo 8.122.11.13 con maschera 255.255.255.192 (/26) appartiene alla sottorete pubblica 8.122.11.0/26, i cui indirizzi host validi vanno da 8.122.11.1 a 8.122.11.62 (con broadcast .63). Essendo né indirizzo di rete, né broadcast, né appartenente a un blocco privato RFC 1918, è un indirizzo unicast valido e instradabile su Internet."
+      ],
+      "wrongReasons": {
+        "b": "Con maschera /24 (255.255.255.0), tutti i bit di host sono a 1 (.255): è l'indirizzo di broadcast della rete 130.144.11.0/24, non un indirizzo unicast di host.",
+        "c": "Con maschera /24 (255.255.255.0), tutti i bit di host sono a 0 (.0): identifica la rete 130.190.3.0/24 e non può essere assegnato a un singolo host.",
+        "d": "L'indirizzo ricade nel blocco 10.0.0.0/8 riservato alle reti private (RFC 1918), pertanto non è instradabile nella Internet pubblica."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 307,
+      "title": "Campo IHL nell'header IPv4",
+      "topic": "rete",
+      "question": "Nell'intestazione di un datagramma IPv4, il campo IHL (Internet Header Length) è lungo 4 bit. Quale grandezza esprime e quali sono i suoi valori minimo e massimo validi?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Esprime la lunghezza dell'header in byte; assume valori compresi tra 20 e 60."
+        },
+        {
+          "origKey": "b",
+          "text": "Esprime la lunghezza totale del datagramma in parole da 32 bit; il valore minimo è 5 e il massimo è 15."
+        },
+        {
+          "origKey": "c",
+          "text": "Esprime la lunghezza dell'header in parole da 32 bit (4 byte); assume valori compresi tra 5 (20 byte) e 15 (60 byte)."
+        },
+        {
+          "origKey": "d",
+          "text": "Esprime la lunghezza del campo Options in byte; assume valore 0 in assenza di opzioni e massimo 15."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IETF RFC 791 / Slide 2.1",
+      "explanation": [
+        "Poiché il campo IHL dispone solo di 4 bit (valori 0–15), codifica la lunghezza dell'intestazione IPv4 in unità di parole da 32 bit (4 byte). L'header minimo obbligatorio senza opzioni è di 20 byte (IHL = 5), mentre il valore massimo rappresentabile è IHL = 15, corrispondente a un header di 60 byte (di cui fino a 40 byte di opzioni)."
+      ],
+      "wrongReasons": {
+        "a": "Con 4 bit non è possibile rappresentare numeri fino a 20 o 60 in byte; l'unità di misura è la parola da 4 byte.",
+        "b": "La lunghezza totale del datagramma (header + payload) è indicata dal campo Total Length (16 bit), espresso in byte, non da IHL.",
+        "d": "IHL misura l'intero header IPv4 (inclusi i 20 byte fissi), non soltanto le opzioni; per questo il suo valore minimo è 5 e non 0."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 308,
+      "title": "Gestione del campo TTL nei router IPv4",
+      "topic": "rete",
+      "question": "Quale comportamento adotta correttamente un router IPv4 riguardo al campo TTL (Time To Live) di un datagramma ricevuto e destinato a un'altra rete?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Incrementa il TTL di 1 per conteggiare il numero di hop attraversati e lo scarta solo se supera 255."
+        },
+        {
+          "origKey": "b",
+          "text": "Decrementa il TTL del numero di millisecondi trascorsi in coda nel router e scarta il pacchetto se il valore diventa negativo."
+        },
+        {
+          "origKey": "c",
+          "text": "Lascia invariato il TTL durante l'inoltro e lascia all'host destinatario il compito di verificare la scadenza del pacchetto."
+        },
+        {
+          "origKey": "d",
+          "text": "Decrementa il TTL di almeno 1 unità; se il valore risultante raggiunge 0, scarta il datagramma e di norma invia alla sorgente un messaggio ICMP Time Exceeded."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "IETF RFC 791 / RFC 1812 / Slide 2.1",
+      "explanation": [
+        "Il campo TTL (8 bit) serve a impedire che datagrammi intrappolati in loop di routing circolino indefinitamente in rete. Ogni router che inoltra il datagramma decrementa il TTL di 1 (e aggiorna l'Header Checksum); se il TTL scende a 0, il pacchetto viene eliminato e il router genera un messaggio ICMP Time Exceeded verso la sorgente."
+      ],
+      "wrongReasons": {
+        "a": "Il TTL è un contatore a decremento, non a incremento; la sorgente lo imposta a un valore iniziale (es. 64 o 128) che cala a ogni hop.",
+        "b": "Sebbene la specifica originale menzionasse i secondi, nella pratica operativa (RFC 1812) il TTL funziona come contatore di hop decrementato di 1 a ogni router, non in millisecondi.",
+        "c": "Se i router non decrementassero il TTL, un pacchetto intrappolato in un ciclo di instradamento non raggiungerebbe mai la destinazione e saturerebbe la rete all'infinito."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 309,
+      "title": "Header Checksum IPv4 e ricalcolo hop-by-hop",
+      "topic": "rete",
+      "question": "In riferimento al campo Header Checksum (16 bit) di un datagramma IPv4, quale affermazione è tecnicamente corretta?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Protegge esclusivamente l'intestazione IPv4 (non il payload) e deve essere verificato e ricalcolato a ogni router poiché almeno il campo TTL viene modificato."
+        },
+        {
+          "origKey": "b",
+          "text": "Protegge sia l'intestazione IPv4 sia il payload di livello trasporto e viene calcolato una sola volta dalla sorgente e verificato solo a destinazione."
+        },
+        {
+          "origKey": "c",
+          "text": "Utilizza un codice CRC-32 analogo a Ethernet per rilevare e correggere automaticamente fino a 2 bit errati nell'intestazione IP."
+        },
+        {
+          "origKey": "d",
+          "text": "È opzionale e può essere impostato a zero dalla sorgente per evitare il sovraccarico computazionale nei router intermedi."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 791 / RFC 1624 / Slide 2.1",
+      "explanation": [
+        "L'Header Checksum IPv4 è calcolato in complemento a uno a 16 bit esclusivamente sui byte dell'intestazione IPv4, lasciando la protezione del payload ai protocolli superiori (TCP/UDP). Poiché ogni router modifica almeno il campo TTL (e potenzialmente i campi di frammentazione o ECN), il checksum deve essere verificato in ingresso e aggiornato in uscita a ogni hop."
+      ],
+      "wrongReasons": {
+        "b": "L'Header Checksum IPv4 non copre il payload e non può restare invariato lungo il percorso a causa del decremento del TTL ad ogni router.",
+        "c": "IPv4 impiega la somma in complemento a uno a 16 bit (Internet Checksum), che rileva errori ma non effettua correzione (FEC) e non è un CRC-32.",
+        "d": "A differenza del checksum UDP in IPv4, l'Header Checksum IPv4 è obbligatorio e un router scarta immediatamente i datagrammi con checksum errato."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 310,
+      "title": "Ruolo del campo Protocol nell'header IPv4",
+      "topic": "rete",
+      "question": "A cosa serve il campo Protocol (8 bit) presente nell'header di un datagramma IPv4?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Indica il protocollo di livello Data Link (es. Ethernet o Wi-Fi) utilizzato sul collegamento fisico successivo."
+        },
+        {
+          "origKey": "b",
+          "text": "Identifica il protocollo il cui messaggio è incapsulato nel campo dati del datagramma IP (es. ICMP=1, TCP=6, UDP=17), consentendo la demultiplazione a destinazione."
+        },
+        {
+          "origKey": "c",
+          "text": "Specifica l'algoritmo di routing (OSPF, BGP o RIP) usato dai router per determinare il percorso del pacchetto."
+        },
+        {
+          "origKey": "d",
+          "text": "Identifica la versione del protocollo IP (valore 4 per IPv4, valore 6 per IPv6)."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IETF RFC 791 / IANA Protocol Numbers / Slide 2.1",
+      "explanation": [
+        "Il campo Protocol (8 bit) consente allo strato IP dell'host destinatario di sapere a quale entità di protocollo consegnare il payload del datagramma ricevuto (demultiplazione). I valori più noti assegnati da IANA sono 1 per ICMP, 6 per TCP e 17 per UDP."
+      ],
+      "wrongReasons": {
+        "a": "Il protocollo Data Link è gestito dal livello 2 (es. EtherType nella trama Ethernet), non dal campo Protocol dell'header IP.",
+        "c": "I protocolli di routing popolano la tabella di inoltro nel piano di controllo; i normali datagrammi dati non indicano quale algoritmo di routing li ha instradati.",
+        "d": "La versione del protocollo IP è indicata dal campo Version (primi 4 bit dell'header), non dal campo Protocol."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 311,
+      "title": "Campi DSCP ed ECN nell'header IPv4",
+      "topic": "rete",
+      "question": "Il secondo byte dell'header IPv4, originariamente denominato Type of Service (ToS), è oggi suddiviso in due campi distinti: DSCP (6 bit) ed ECN (2 bit). Qual è la loro funzione?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "DSCP specifica il numero di frammenti attesi, mentre ECN indica se il datagramma è crittografato con IPsec."
+        },
+        {
+          "origKey": "b",
+          "text": "DSCP contiene la porta logica del processo applicativo, mentre ECN trasporta il bit di parità dell'intestazione."
+        },
+        {
+          "origKey": "c",
+          "text": "DSCP classifica i pacchetti in classi di servizio per la gestione differenziata della QoS (DiffServ), mentre ECN consente ai router di segnalare esplicitamente la congestione senza scartare il pacchetto."
+        },
+        {
+          "origKey": "d",
+          "text": "DSCP identifica il sistema autonomo (AS) sorgente, mentre ECN abilita il routing sorgente (Source Routing)."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IETF RFC 2474 / RFC 3168 / Slide 2.1",
+      "explanation": [
+        "Secondo le RFC 2474 e 3168, i 6 bit più significativi del vecchio campo ToS formano il DSCP (Differentiated Services Code Point), usato per assegnare priorità e politiche di accodamento (QoS) nei router DiffServ. I 2 bit meno significativi formano il campo ECN (Explicit Congestion Notification), che permette ai router congestionati di marcare i pacchetti avvisando gli endpoint prima che si verifichino scarti di buffer."
+      ],
+      "wrongReasons": {
+        "a": "La frammentazione è gestita da Identification, Flags e Fragment Offset, mentre IPsec usa protocolli dedicati (AH/ESP), non ECN.",
+        "b": "I numeri di porta appartengono al livello trasporto (TCP/UDP) e il controllo di errore dell'header è affidato all'Header Checksum.",
+        "d": "I numeri di AS sono gestiti dal protocollo BGP e il Source Routing è un'opzione IPv4, non una funzione di DSCP/ECN."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 312,
+      "title": "Campo Total Length e dimensione massima IPv4",
+      "topic": "rete",
+      "question": "Nell'header IPv4, il campo Total Length è codificato su 16 bit. Quale dimensione misura e qual è il limite massimo teorico di un singolo datagramma IPv4?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Misura la lunghezza del solo payload in byte; la dimensione massima del datagramma è 1500 byte."
+        },
+        {
+          "origKey": "b",
+          "text": "Misura la lunghezza complessiva in parole da 32 bit; la dimensione massima del datagramma è 262.140 byte."
+        },
+        {
+          "origKey": "c",
+          "text": "Misura la lunghezza del solo header più il primo segmento TCP; la dimensione massima è 65.535 bit."
+        },
+        {
+          "origKey": "d",
+          "text": "Misura la lunghezza complessiva del datagramma (header + payload) in byte; la dimensione massima teorica è 65.535 byte."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "IETF RFC 791 / Slide 2.1",
+      "explanation": [
+        "Il campo Total Length (16 bit senza segno) indica la lunghezza totale del datagramma IPv4 espressa in byte, comprensiva sia dell'intestazione IPv4 sia del payload trasportato. Il valore massimo rappresentabile è 2^16 − 1 = 65.535 byte (anche se nella pratica i datagrammi sono molto più piccoli per adattarsi alla MTU dei link, tipicamente 1500 byte su Ethernet)."
+      ],
+      "wrongReasons": {
+        "a": "Include anche i byte dell'header IPv4 (almeno 20 byte) e il limite del campo è 65.535 byte, non la MTU Ethernet di 1500 byte.",
+        "b": "A differenza di IHL (parole da 4 byte) e Fragment Offset (blocchi da 8 byte), Total Length è espresso direttamente in byte.",
+        "c": "Total Length è espresso in byte (non in bit) e misura l'intero datagramma IPv4 (header + intero payload)."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 313,
+      "title": "Calcolo frammentazione IPv4 su MTU 1500 byte",
+      "topic": "rete",
+      "question": "Un datagramma IPv4 di lunghezza totale pari a 4000 byte (con header standard di 20 byte e flag DF = 0) deve attraversare un collegamento con MTU = 1500 byte. Quanti frammenti vengono generati dal router e quali sono i rispettivi valori di lunghezza totale (L), Fragment Offset (Off) e flag More Fragments (MF)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "3 frammenti: (L=1500, Off=0, MF=1), (L=1500, Off=185, MF=1), (L=1040, Off=370, MF=0)."
+        },
+        {
+          "origKey": "b",
+          "text": "3 frammenti: (L=1500, Off=0, MF=1), (L=1500, Off=1480, MF=1), (L=1040, Off=2960, MF=0)."
+        },
+        {
+          "origKey": "c",
+          "text": "3 frammenti: (L=1500, Off=0, MF=1), (L=1500, Off=185, MF=1), (L=1000, Off=370, MF=0)."
+        },
+        {
+          "origKey": "d",
+          "text": "3 frammenti: (L=1480, Off=0, MF=1), (L=1480, Off=185, MF=1), (L=1040, Off=370, MF=1)."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 791 / Slide 2.1",
+      "explanation": [
+        "Il payload originale è 4000 − 20 = 3980 byte. Con MTU = 1500 byte e header da 20 byte, ogni frammento non finale trasporta al massimo 1480 byte di payload (multiplo di 8: 1480 / 8 = 185). I tre frammenti avranno payload 1480, 1480 e 1020 byte (totale 3980), quindi lunghezze totali 1500, 1500 e 1040 byte (ciascuno col proprio header da 20 byte), offset 0, 185 e 370 (2960 / 8), e flag MF pari a 1, 1 e 0."
+      ],
+      "wrongReasons": {
+        "b": "I valori 1480 e 2960 sono espressi in byte anziché in unità da 8 byte; il campo Fragment Offset divide sempre lo spiazzamento in byte per 8.",
+        "c": "Dimentica di sommare i 20 byte di header IPv4 replicati nell'ultimo frammento (1020 byte di payload + 20 byte di header = 1040, non 1000).",
+        "d": "Indica erroneamente 1480 come lunghezza totale invece del payload e imposta MF=1 anche sull'ultimo frammento, che invece deve avere MF=0."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 314,
+      "title": "Frammentazione IPv4 con MTU non multipla di 8",
+      "topic": "rete",
+      "question": "Un datagramma IPv4 di lunghezza totale 1000 byte (header di 20 byte, payload di 980 byte, DF = 0) giunge a un router che deve inoltrarlo su un link con MTU = 510 byte. Quali sono le dimensioni del payload e i campi (Offset, MF) dei frammenti prodotti?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "2 frammenti: payload 490 B (Off=0, MF=1) e payload 490 B (Off=61, MF=0)."
+        },
+        {
+          "origKey": "b",
+          "text": "3 frammenti: payload 488 B (Off=0, MF=1), payload 488 B (Off=61, MF=1) e payload 4 B (Off=122, MF=0)."
+        },
+        {
+          "origKey": "c",
+          "text": "3 frammenti: payload 488 B (Off=0, MF=1), payload 488 B (Off=61, MF=1) e payload 24 B (Off=122, MF=0)."
+        },
+        {
+          "origKey": "d",
+          "text": "2 frammenti: payload 488 B (Off=0, MF=1) e payload 492 B (Off=61, MF=0)."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IETF RFC 791 / Slide 2.1",
+      "explanation": [
+        "Con MTU = 510 byte e header IPv4 di 20 byte, lo spazio massimo per il payload è 490 byte; poiché il payload di ogni frammento non finale deve essere un multiplo di 8 byte, si arrotonda per difetto a floor(490 / 8) × 8 = 61 × 8 = 488 byte. I primi due frammenti trasportano 488 + 488 = 976 byte (offset 0 e 61, MF = 1), lasciando esattamente 980 − 976 = 4 byte di payload per il terzo e ultimo frammento (offset 976 / 8 = 122, MF = 0, lunghezza totale 24 byte)."
+      ],
+      "wrongReasons": {
+        "a": "490 byte non è un multiplo di 8 (490 / 8 = 61.25), quindi non può essere usato come payload di un frammento intermedio.",
+        "c": "Confonde la lunghezza totale dell'ultimo frammento (24 byte = 20 di header + 4 di payload) con la sola dimensione del payload (4 byte).",
+        "d": "Il secondo frammento avrebbe lunghezza totale 492 + 20 = 512 byte, superando la MTU di 510 byte del collegamento."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 315,
+      "title": "Unità di misura del campo Fragment Offset",
+      "topic": "rete",
+      "question": "Perché il campo Fragment Offset nell'header IPv4, pur avendo una lunghezza di soli 13 bit, riesce a posizionare correttamente frammenti di datagrammi lunghi fino a 65.535 byte?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Perché indica il numero ordinale del frammento (1°, 2°, 3°, ...) anziché la posizione in byte dei dati."
+        },
+        {
+          "origKey": "b",
+          "text": "Perché utilizza una codifica logaritmica in base 2 dello spiazzamento rispetto all'inizio del datagramma."
+        },
+        {
+          "origKey": "c",
+          "text": "Perché esprime lo spiazzamento in unità da 8 byte (64 bit), imponendo che il payload di ogni frammento non finale sia un multiplo di 8 byte."
+        },
+        {
+          "origKey": "d",
+          "text": "Perché viene combinato con i 3 bit del campo Flags per formare un indirizzo di spiazzamento a 16 bit in byte."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IETF RFC 791 / Slide 2.1",
+      "explanation": [
+        "Con 13 bit si rappresentano fino a 2^13 = 8192 valori (0..8191). Moltiplicando ciascuna unità per 8 byte si coprono spiazzamenti fino a 8191 × 8 = 65.528 byte, sufficienti per qualunque datagramma IPv4 (max 65.535 byte). Come conseguenza diretta, tutti i frammenti tranne l'ultimo devono trasportare un numero di byte di dati multiplo di 8."
+      ],
+      "wrongReasons": {
+        "a": "Se indicasse il numero ordinale del frammento, una ri-frammentazione successiva su una MTU più piccola romperebbe la numerazione sequenziale.",
+        "b": "Non esiste alcuna codifica logaritmica: il fattore di scala è lineare e fisso a 8 byte.",
+        "d": "I 3 bit del campo Flags sono dedicati ai flag di controllo (bit riservato, DF, MF) e non estendono il campo Fragment Offset."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 316,
+      "title": "Flag DF (Don't Fragment) e Path MTU Discovery",
+      "topic": "rete",
+      "question": "Cosa accade quando un datagramma IPv4 con il flag DF (Don't Fragment) impostato a 1 raggiunge un router il cui collegamento in uscita ha una MTU inferiore alla lunghezza totale del datagramma?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Il router ignora il flag DF se il buffer è libero, frammenta comunque il datagramma e imposta il bit ECN per avvisare la sorgente."
+        },
+        {
+          "origKey": "b",
+          "text": "Il router comprime il payload del datagramma a livello 3 per farlo rientrare nella MTU del collegamento."
+        },
+        {
+          "origKey": "c",
+          "text": "Il router incapsula il datagramma in un tunnel temporaneo verso il router successivo e rinvia la frammentazione al salto seguente."
+        },
+        {
+          "origKey": "d",
+          "text": "Il router scarta il datagramma e invia alla sorgente un messaggio ICMP Destination Unreachable con codice \"Fragmentation Needed and DF set\" (Type 3, Code 4)."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "IETF RFC 791 / RFC 1191 / Slide 2.1-2.2",
+      "explanation": [
+        "Quando il flag DF = 1 vieta la frammentazione e il datagramma eccede la MTU del link di uscita, il router deve scartare il pacchetto e notificare la sorgente tramite un messaggio ICMP Destination Unreachable (Type 3, Code 4), riportando anche la MTU del link. Questo meccanismo è la base del Path MTU Discovery (PMTUD), che permette alla sorgente di ridurre la dimensione dei pacchetti evitando frammentazione."
+      ],
+      "wrongReasons": {
+        "a": "Il flag DF è un vincolo rigoroso: un router conforme a RFC 791 non può mai frammentare un datagramma con DF = 1.",
+        "b": "Il protocollo IPv4 non esegue compressione del payload nei router.",
+        "c": "Il tunneling aumenterebbe ulteriormente la dimensione del pacchetto aggiungendo un nuovo header, peggiorando il superamento della MTU."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 317,
+      "title": "Riassemblaggio dei frammenti IPv4 e perdita di un frammento",
+      "topic": "rete",
+      "question": "Dove viene eseguito il riassemblaggio dei frammenti di un datagramma IPv4 e cosa succede se uno solo dei frammenti viene perso lungo il percorso?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Il riassemblaggio avviene esclusivamente nell'host destinatario finale; se un frammento va perso, allo scadere del timer di riassemblaggio l'intero datagramma viene scartato."
+        },
+        {
+          "origKey": "b",
+          "text": "Il riassemblaggio avviene nel primo router successivo che dispone di una MTU sufficientemente ampia; i frammenti persi vengono ritrasmessi dal router che li ha generati."
+        },
+        {
+          "origKey": "c",
+          "text": "Il riassemblaggio avviene nell'host destinatario finale, il quale consegna comunque ai livelli superiori i frammenti arrivati correttamente chiedendo via ICMP solo il frammento mancante."
+        },
+        {
+          "origKey": "d",
+          "text": "Il riassemblaggio avviene nel default gateway della rete di destinazione, che ricostruisce il datagramma originale prima di inoltrarlo in Ethernet."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 791 / Slide 2.1",
+      "explanation": [
+        "In IPv4 il riassemblaggio viene delegato esclusivamente all'host destinatario finale, perché frammenti dello stesso datagramma possono seguire percorsi diversi attraverso router distinti. Poiché IP è un servizio best-effort privo di ritrasmissione selettiva dei frammenti, la perdita di anche un solo frammento impedisce il completamento del datagramma, che viene interamente scartato allo scadere del timer di riassemblaggio."
+      ],
+      "wrongReasons": {
+        "b": "I router intermedi non riassemblano mai i frammenti (sarebbe costoso in memoria e impossibile in caso di instradamento su cammini multipli) né ritrasmettono frammenti IP.",
+        "c": "IP non consegna mai datagrammi incompleti al livello trasporto e ICMP non prevede un meccanismo di ritrasmissione selettiva di singoli frammenti.",
+        "d": "Nemmeno il router di uscita (default gateway) effettua il riassemblaggio: l'operazione spetta unicamente allo stack IP dell'host destinatario."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 318,
+      "title": "Ri-frammentazione in cascata di un frammento IPv4",
+      "topic": "rete",
+      "question": "Un frammento IPv4 intermedio (con Identification = 42, Offset = 185, MF = 1 e payload di 1480 byte) attraversa un secondo router il cui link in uscita ha MTU = 800 byte (header 20 byte). Come vengono impostati Identification, Offset e MF nei due sotto-frammenti prodotti?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Vengono assegnati nuovi Identification (43 e 44), gli offset ripartono da 0 e 97, e il secondo sotto-frammento ha MF = 0."
+        },
+        {
+          "origKey": "b",
+          "text": "Mantengono Identification = 42, hanno offset 185 e 282, ma il secondo sotto-frammento viene impostato con MF = 0 per chiudere la sotto-frammentazione."
+        },
+        {
+          "origKey": "c",
+          "text": "Mantengono Identification = 42, hanno offset 185 (payload 776 B) e 282 (payload 704 B), ed entrambi mantengono MF = 1."
+        },
+        {
+          "origKey": "d",
+          "text": "Un frammento IPv4 già frammentato non può essere ulteriormente frammentato e viene scartato automaticamente dal secondo router."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IETF RFC 791 / Slide 2.1",
+      "explanation": [
+        "La frammentazione IPv4 è progettata per supportare la ri-frammentazione trasparente. Con MTU = 800 byte e header 20 byte, il massimo payload multiplo di 8 è floor(780 / 8) × 8 = 97 × 8 = 776 byte. I due sotto-frammenti conservano Identification = 42, hanno offset 185 e 185 + 97 = 282 (payload 776 B e 704 B), ed entrambi hanno MF = 1 perché il frammento padre aveva MF = 1 (seguono ancora altri byte del datagramma originale)."
+      ],
+      "wrongReasons": {
+        "a": "Cambiare Identification o azzerare gli offset impedirebbe al destinatario di ricomporre i sotto-frammenti nel datagramma originale.",
+        "b": "Se il secondo sotto-frammento avesse MF = 0, il destinatario crederebbe erroneamente che il datagramma originale termini lì, troncando i frammenti successivi.",
+        "d": "IPv4 consente esplicitamente la ri-frammentazione in cascata ogniqualvolta il flag DF è pari a 0."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 319,
+      "title": "Classi di indirizzamento IPv4 Classful",
+      "topic": "rete",
+      "question": "Nell'originario schema di indirizzamento IPv4 classful, come veniva identificata la classe di appartenenza di un indirizzo (A, B, C, D, E) osservando i bit più significativi del primo ottetto?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Classe A: 10; Classe B: 110; Classe C: 0; Classe D: 1110; Classe E: 1111."
+        },
+        {
+          "origKey": "b",
+          "text": "Classe A: 00; Classe B: 01; Classe C: 10; Classe D: 110; Classe E: 111."
+        },
+        {
+          "origKey": "c",
+          "text": "La classe non dipendeva dai bit dell'indirizzo, ma era codificata in un campo dedicato di 3 bit nell'header IPv4."
+        },
+        {
+          "origKey": "d",
+          "text": "Classe A: 0 (0–127); Classe B: 10 (128–191); Classe C: 110 (192–223); Classe D: 1110 (224–239, multicast); Classe E: 1111 (240–255, riservata)."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "IETF RFC 791 / Slide 2.1",
+      "explanation": [
+        "Nello schema classful la classe era codificata tramite un prefisso binario auto-delimitante nei bit più significativi del primo ottetto: 0 per Classe A (/8), 10 per Classe B (/16), 110 per Classe C (/24), 1110 per Classe D (indirizzi multicast 224.0.0.0–239.255.255.255) e 1111 per Classe E (240.0.0.0–255.255.255.255, riservata)."
+      ],
+      "wrongReasons": {
+        "a": "Scambia i prefissi delle classi A, B e C: la Classe A inizia con 0, non con 10.",
+        "b": "I prefissi 00 e 01 coprono entrambi metà dello spazio (0–127) che in realtà appartiene interamente alla Classe A (prefisso 0).",
+        "c": "Nell'header IPv4 non è mai esistito un campo dedicato alla classe di indirizzamento."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 320,
+      "title": "Numero di host utilizzabili in una subnet CIDR",
+      "topic": "rete",
+      "question": "Quanti indirizzi IPv4 unicast sono effettivamente assegnabili agli host all'interno di una sottorete con prefisso /27 (maschera 255.255.255.224)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "32 host."
+        },
+        {
+          "origKey": "b",
+          "text": "30 host."
+        },
+        {
+          "origKey": "c",
+          "text": "62 host."
+        },
+        {
+          "origKey": "d",
+          "text": "27 host."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IETF RFC 4632 / Slide 2.1",
+      "explanation": [
+        "Un prefisso /27 lascia h = 32 − 27 = 5 bit per la parte hostID, generando 2^5 = 32 indirizzi totali nel blocco. Sottraendo i 2 indirizzi riservati (tutti i bit host a 0 per l'indirizzo di rete e tutti a 1 per il broadcast diretto), rimangono esattamente 2^5 − 2 = 30 indirizzi assegnabili agli host."
+      ],
+      "wrongReasons": {
+        "a": "32 è il numero totale di indirizzi del blocco /27, ma non sottrae l'indirizzo di rete e l'indirizzo di broadcast.",
+        "c": "62 è il numero di host utilizzabili di una subnet /26 (2^6 − 2), non di una /27.",
+        "d": "27 indica il numero di bit del prefisso di rete, non il numero di host disponibili."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 321,
+      "title": "Indirizzo di rete e broadcast per subnet /26",
+      "topic": "rete",
+      "question": "Dato un host configurato con indirizzo IPv4 192.168.45.140/26, quali sono rispettivamente l'indirizzo di rete, il range degli indirizzi host utilizzabili e l'indirizzo di broadcast diretto della sua sottorete?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Rete: 192.168.45.0; Host: 192.168.45.1 – 192.168.45.254; Broadcast: 192.168.45.255."
+        },
+        {
+          "origKey": "b",
+          "text": "Rete: 192.168.45.128; Host: 192.168.45.129 – 192.168.45.158; Broadcast: 192.168.45.159."
+        },
+        {
+          "origKey": "c",
+          "text": "Rete: 192.168.45.128; Host: 192.168.45.129 – 192.168.45.190; Broadcast: 192.168.45.191."
+        },
+        {
+          "origKey": "d",
+          "text": "Rete: 192.168.45.64; Host: 192.168.45.65 – 192.168.45.190; Broadcast: 192.168.45.191."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IETF RFC 4632 / Slide 2.1",
+      "explanation": [
+        "La maschera /26 corrisponde a 255.255.255.192 (6 bit di host, blocchi di ampiezza 2^6 = 64 nell'ultimo ottetto: 0–63, 64–127, 128–191, 192–255). Poiché 140 ricade nel blocco 128–191, l'indirizzo di rete è 192.168.45.128, il broadcast diretto è 192.168.45.191 e gli host validi vanno da 192.168.45.129 a 192.168.45.190."
+      ],
+      "wrongReasons": {
+        "a": "Corrisponde erroneamente a una maschera /24 anziché /26.",
+        "b": "Calcola un blocco di ampiezza 32 (proprio di una /27) anziché 64 (proprio di una /26).",
+        "d": "L'intervallo 64–191 coprirebbe 128 indirizzi (una /25 non allineata), non un blocco /26 da 64 indirizzi."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 322,
+      "title": "Verifica di appartenenza alla stessa subnet /22",
+      "topic": "rete",
+      "question": "Un host A con indirizzo 172.20.4.15/22 deve inviare un datagramma IPv4 a un host B con indirizzo 172.20.7.200/22. Quale modalità di consegna viene adottata da A e perché?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Consegna diretta, perché entrambi gli indirizzi appartengono alla stessa sottorete 172.20.4.0/22 (intervallo 172.20.4.0 – 172.20.7.255)."
+        },
+        {
+          "origKey": "b",
+          "text": "Consegna indiretta tramite default gateway, perché il terzo ottetto di A (4) differisce dal terzo ottetto di B (7)."
+        },
+        {
+          "origKey": "c",
+          "text": "Consegna indiretta, perché la sottorete 172.20.4.0/22 si estende solo da 172.20.4.0 a 172.20.5.255."
+        },
+        {
+          "origKey": "d",
+          "text": "Consegna diretta solo se un router intermedio abilita il Proxy ARP tra le due reti /24."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 4632 / Slide 2.1",
+      "explanation": [
+        "La maschera /22 (255.255.252.0) lascia 10 bit per l'hostID (2 bit nel terzo ottetto e 8 bit nel quarto), creando blocchi di 4 valori nel terzo ottetto (0–3, 4–7, 8–11, ...). Applicando l'AND con 255.255.252.0, sia 172.20.4.15 sia 172.20.7.200 producono lo stesso indirizzo di rete 172.20.4.0, pertanto A esegue una consegna diretta risolvendo via ARP il MAC di B."
+      ],
+      "wrongReasons": {
+        "b": "Confrontare solo il terzo ottetto equivale a supporre erroneamente una maschera /24 invece di /22.",
+        "c": "L'intervallo 172.20.4.0 – 172.20.5.255 corrisponde a un prefisso /23 (blocco di 2 nel terzo ottetto), non /22.",
+        "d": "Non sono due reti /24 separate ma un'unica sottorete /22: l'host A non ha bisogno di alcun router né di Proxy ARP."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 323,
+      "title": "Progettazione di sottoreti con VLSM",
+      "topic": "rete",
+      "question": "Un amministratore dispone del blocco 192.168.10.0/24 e deve allocare tre sottoreti non sovrapposte usando VLSM (Variable Length Subnet Mask) per ospitare rispettivamente 100 host (Rete A), 50 host (Rete B) e 20 host (Rete C). Quale allocazione è valida e minimizza lo spreco di indirizzi?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Rete A: 192.168.10.0/25; Rete B: 192.168.10.128/26; Rete C: 192.168.10.192/28."
+        },
+        {
+          "origKey": "b",
+          "text": "Rete A: 192.168.10.0/25; Rete B: 192.168.10.100/26; Rete C: 192.168.10.192/27."
+        },
+        {
+          "origKey": "c",
+          "text": "Rete A: 192.168.10.0/26; Rete B: 192.168.10.64/26; Rete C: 192.168.10.128/27."
+        },
+        {
+          "origKey": "d",
+          "text": "Rete A: 192.168.10.0/25; Rete B: 192.168.10.128/26; Rete C: 192.168.10.192/27."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "IETF RFC 4632 / Slide 2.1",
+      "explanation": [
+        "Con VLSM si assegnano i prefissi dalla rete più grande alla più piccola: per 100 host servono almeno 7 bit host (/25, 126 host) -> 192.168.10.0/25 (.0–.127); per 50 host servono 6 bit host (/26, 62 host) -> 192.168.10.128/26 (.128–.191); per 20 host servono 5 bit host (/27, 30 host) -> 192.168.10.192/27 (.192–.223). Tutte le sottoreti sono correttamente allineate e disgiunte, lasciando libero 192.168.10.224/27."
+      ],
+      "wrongReasons": {
+        "a": "Una sottorete /28 offre solo 2^4 − 2 = 14 host utilizzabili, insufficienti per i 20 host richiesti dalla Rete C.",
+        "b": "L'indirizzo 192.168.10.100 non è un confine valido per un blocco /26 e si sovrappone alla Rete A (.0–.127).",
+        "c": "Una sottorete /26 supporta al massimo 62 host, insufficienti per i 100 host richiesti dalla Rete A."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 324,
+      "title": "Longest Prefix Matching nella forwarding table",
+      "topic": "rete",
+      "question": "Un router possiede le seguenti voci nella propria tabella di inoltro: (1) 130.192.0.0/16 -> Int. A; (2) 130.192.16.0/20 -> Int. B; (3) 130.192.20.0/22 -> Int. C; (4) 130.192.24.0/22 -> Int. D; (5) 0.0.0.0/0 -> Int. E. Su quale interfaccia verrà inoltrato un datagramma destinato a 130.192.23.5?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Interfaccia A, perché 130.192.0.0/16 è la prima voce della tabella che soddisfa la corrispondenza."
+        },
+        {
+          "origKey": "b",
+          "text": "Interfaccia C, perché 130.192.20.0/22 è il prefisso più lungo (più specifico) tra quelli che contengono 130.192.23.5."
+        },
+        {
+          "origKey": "c",
+          "text": "Interfaccia B, perché 130.192.23.5 non ricade nel prefisso 130.192.20.0/22."
+        },
+        {
+          "origKey": "d",
+          "text": "Interfaccia D, perché 23 è più vicino numericamente a 24 che a 20."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IETF RFC 4632 / Slide 2.1",
+      "explanation": [
+        "L'indirizzo 130.192.23.5 soddisfa la voce /0 (E), la voce /16 (A), la voce 130.192.16.0/20 (B, intervallo 16–31) e la voce 130.192.20.0/22 (C, intervallo 20–23), mentre non soddisfa 130.192.24.0/22 (intervallo 24–27). In base alla regola del Longest Prefix Matching (corrispondenza del prefisso più lungo), il router seleziona la voce più specifica, ovvero /22 -> Interfaccia C."
+      ],
+      "wrongReasons": {
+        "a": "Il forwarding IP CIDR non si ferma alla prima voce in ordine di lista, ma sceglie sempre il prefisso più lungo tra tutti quelli che fanno match.",
+        "c": "Il prefisso 130.192.20.0/22 copre il terzo ottetto da 20 a 23 (20 + 4 − 1 = 23), quindi include a pieno titolo 130.192.23.5.",
+        "d": "La vicinanza decimale non conta: 23 (00010111) non condivide i primi 6 bit del terzo ottetto con 24 (00011000)."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 325,
+      "title": "Aggregazione di rotte (Supernetting) in CIDR",
+      "topic": "rete",
+      "question": "Un ISP gestisce quattro blocchi contigui assegnati a clienti diversi: 200.23.16.0/23, 200.23.18.0/23, 200.23.20.0/23 e 200.23.22.0/23. Quale singolo prefisso aggregato (supernet) deve annunciare verso il resto di Internet per riassumere esattamente questi quattro blocchi senza includere indirizzi esterni?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "200.23.16.0/21"
+        },
+        {
+          "origKey": "b",
+          "text": "200.23.16.0/22"
+        },
+        {
+          "origKey": "c",
+          "text": "200.23.16.0/20"
+        },
+        {
+          "origKey": "d",
+          "text": "200.23.0.0/16"
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 4632 / Slide 2.1",
+      "explanation": [
+        "I quattro blocchi /23 coprono il terzo ottetto da 16 a 23 (8 blocchi /24 consecutivi). In binario, 16 è 00010000 e 23 è 00010111: i primi 5 bit del terzo ottetto (00010) sono identici per tutto l'intervallo, mentre gli ultimi 3 bit assumono tutte le 8 combinazioni possibili. Il prefisso aggregato esatto è quindi 16 + 5 = 21 bit, ovvero 200.23.16.0/21."
+      ],
+      "wrongReasons": {
+        "b": "Il prefisso 200.23.16.0/22 copre solo il terzo ottetto da 16 a 19, escludendo i blocchi 200.23.20.0/23 e 200.23.22.0/23.",
+        "c": "Il prefisso 200.23.16.0/20 coprirebbe da 16 a 31, includendo indebitamente anche gli indirizzi 200.23.24.0 – 200.23.31.255.",
+        "d": "Il prefisso /16 includerebbe l'intero spazio 200.23.0.0 – 200.23.255.255, ben oltre i quattro blocchi dell'ISP."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 326,
+      "title": "Spazi di indirizzamento IPv4 privati (RFC 1918)",
+      "topic": "rete",
+      "question": "Quali sono esattamente i tre blocchi di indirizzi IPv4 riservati dalla RFC 1918 per l'uso esclusivo all'interno di reti private (non instradabili sulla Internet pubblica)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "10.0.0.0/8, 172.16.0.0/16 e 192.168.0.0/24."
+        },
+        {
+          "origKey": "b",
+          "text": "10.0.0.0/8, 169.254.0.0/16 e 192.168.0.0/16."
+        },
+        {
+          "origKey": "c",
+          "text": "10.0.0.0/8, 172.16.0.0/12 e 192.168.0.0/16."
+        },
+        {
+          "origKey": "d",
+          "text": "127.0.0.0/8, 172.16.0.0/12 e 192.168.0.0/16."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IETF RFC 1918 / Slide 2.1",
+      "explanation": [
+        "La RFC 1918 definisce tre blocchi privati riutilizzabili liberamente in reti locali dietro NAT: 10.0.0.0/8 (10.0.0.0 – 10.255.255.255), 172.16.0.0/12 (172.16.0.0 – 172.31.255.255) e 192.168.0.0/16 (192.168.0.0 – 192.168.255.255)."
+      ],
+      "wrongReasons": {
+        "a": "I prefissi /16 e /24 restringono erroneamente i blocchi: il secondo blocco è un /12 (fino a 172.31.x.x) e il terzo è un /16 (fino a 192.168.255.x).",
+        "b": "169.254.0.0/16 è il blocco Link-Local (APIPA, RFC 3927), non uno dei tre blocchi privati RFC 1918.",
+        "d": "127.0.0.0/8 è lo spazio riservato al loopback locale dell'host, non un blocco privato per reti aziendali."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 327,
+      "title": "Indirizzi speciali Loopback e Link-Local (APIPA)",
+      "topic": "rete",
+      "question": "Qual è la funzione corretta degli spazi di indirizzi IPv4 speciali 127.0.0.0/8 e 169.254.0.0/16?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "127.0.0.0/8 identifica il default gateway della rete locale, mentre 169.254.0.0/16 è riservato al traffico multicast."
+        },
+        {
+          "origKey": "b",
+          "text": "127.0.0.0/8 è assegnato temporaneamente dal DHCP durante il rinnovo, mentre 169.254.0.0/16 identifica i server DNS pubblici."
+        },
+        {
+          "origKey": "c",
+          "text": "Entrambi gli spazi sono blocchi pubblici deprecati e oggi riassegnati ai grandi provider cloud."
+        },
+        {
+          "origKey": "d",
+          "text": "127.0.0.0/8 è riservato al loopback interno dell'host (traffico che non esce sulla rete fisica), mentre 169.254.0.0/16 è usato per l'autoconfigurazione link-local (APIPA) quando un host non riesce a contattare un server DHCP."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "IETF RFC 1122 / RFC 3927 / Slide 2.1",
+      "explanation": [
+        "I datagrammi destinati a 127.0.0.0/8 (tipicamente 127.0.0.1) restano confinati nello stack TCP/IP locale dell'host e non vengono mai trasmessi sull'interfaccia fisica. Il blocco 169.254.0.0/16 (RFC 3927, APIPA) consente invece a un host di auto-assegnarsi un indirizzo valido solo sul collegamento locale in assenza di risposta da un server DHCP."
+      ],
+      "wrongReasons": {
+        "a": "Il traffico multicast IPv4 usa 224.0.0.0/4 e il default gateway possiede un normale indirizzo unicast della sottorete.",
+        "b": "Durante la richiesta DHCP iniziale l'host usa 0.0.0.0 come sorgente, non 127.0.0.0/8.",
+        "c": "Entrambi gli spazi sono tuttora riservati da IANA a scopi speciali e non sono instradabili su Internet."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 328,
+      "title": "Distinzione tra Routing e Forwarding",
+      "topic": "rete",
+      "question": "Nel livello di rete, quale differenza fondamentale intercorre tra la funzione di Routing (piano di controllo) e la funzione di Forwarding (piano dati)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Il Routing avviene in hardware a velocità di linea su ogni singolo pacchetto, mentre il Forwarding è eseguito periodicamente via software dai protocolli OSPF e BGP."
+        },
+        {
+          "origKey": "b",
+          "text": "Il Routing è un processo di rete globale che calcola i percorsi migliori e popola la tabella di inoltro, mentre il Forwarding è l'operazione locale e ad alta velocità con cui il router sposta ciascun pacchetto dalla porta di ingresso alla porta di uscita consultando tale tabella."
+        },
+        {
+          "origKey": "c",
+          "text": "Il Routing riguarda esclusivamente la rete IPv6, mentre il Forwarding è il meccanismo utilizzato nelle reti IPv4."
+        },
+        {
+          "origKey": "d",
+          "text": "Il Routing traduce gli indirizzi IP in indirizzi MAC, mentre il Forwarding converte gli indirizzi privati in indirizzi pubblici."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Slide 2.1 / Kurose-Ross Cap. 4",
+      "explanation": [
+        "Il Routing (Control Plane) opera su scala globale e su tempi relativamente lenti (secondi) tramite protocolli di instradamento (es. OSPF, BGP) per determinare i cammini ottimi e costruire la forwarding table. Il Forwarding (Data Plane) è invece l'azione locale svolta per ogni singolo datagramma in pochi nanosecondi (tipicamente in hardware) per trasferirlo dall'interfaccia di ingresso a quella di uscita appropriata."
+      ],
+      "wrongReasons": {
+        "a": "Inverte esattamente i ruoli, i tempi e le implementazioni di Routing e Forwarding.",
+        "c": "Sia IPv4 sia IPv6 separano nettamente il piano di controllo (routing) dal piano dati (forwarding).",
+        "d": "La traduzione IP->MAC è svolta da ARP/NDP, mentre la traduzione privato->pubblico è svolta dal NAT."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 329,
+      "title": "Incapsulamento di ICMP nel datagramma IPv4",
+      "topic": "rete",
+      "question": "A livello di struttura dei pacchetti, come viene trasportato in rete un messaggio del protocollo ICMP (Internet Control Message Protocol)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "È incapsulato direttamente nel payload di un datagramma IPv4 (con campo Protocol = 1), senza alcun header di livello trasporto TCP o UDP."
+        },
+        {
+          "origKey": "b",
+          "text": "È incapsulato in un segmento UDP sulla porta well-known 7 per garantire bassa latenza."
+        },
+        {
+          "origKey": "c",
+          "text": "È incapsulato direttamente in una trama Ethernet con un proprio EtherType dedicato, bypassando completamente IP."
+        },
+        {
+          "origKey": "d",
+          "text": "È incapsulato in un segmento TCP per garantire la consegna affidabile delle segnalazioni di errore."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 792 / Slide 2.2",
+      "explanation": [
+        "Sebbene ICMP sia concettualmente parte integrante del livello di rete, i suoi messaggi vengono incapsulati direttamente nel campo dati di un datagramma IPv4 con il campo Protocol impostato a 1. Non utilizza né TCP né UDP e, come IP, non garantisce la consegna affidabile."
+      ],
+      "wrongReasons": {
+        "b": "La porta UDP/TCP 7 è il vecchio servizio Echo di livello applicativo, non ICMP; ICMP non usa numeri di porta.",
+        "c": "Quello descritto è il comportamento di ARP (EtherType 0x0806), mentre ICMP viaggia sempre dentro datagrammi IP (può attraversare router).",
+        "d": "Usare TCP per segnalare errori di rete introdurrebbe una dipendenza circolare e un overhead incompatibile con le segnalazioni di livello 3."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 330,
+      "title": "Classificazione dei messaggi ICMP: errore vs query",
+      "topic": "rete",
+      "question": "I messaggi ICMPv4 si suddividono in messaggi di segnalazione d'errore e messaggi di interrogazione (query). Quale tra le seguenti coppie elenca correttamente solo messaggi di errore ICMP?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Echo Request (Type 8) e Echo Reply (Type 0)."
+        },
+        {
+          "origKey": "b",
+          "text": "Timestamp Request (Type 13) e Destination Unreachable (Type 3)."
+        },
+        {
+          "origKey": "c",
+          "text": "Destination Unreachable (Type 3), Time Exceeded (Type 11) e Parameter Problem (Type 12)."
+        },
+        {
+          "origKey": "d",
+          "text": "ARP Request e Time Exceeded (Type 11)."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IETF RFC 792 / Slide 2.2",
+      "explanation": [
+        "I messaggi ICMP di errore segnalano anomalie verificatesi durante l'elaborazione o l'inoltro di un datagramma IP: tra i principali figurano Destination Unreachable (Type 3), Time Exceeded (Type 11), Parameter Problem (Type 12) e Redirect (Type 5). I messaggi Echo Request/Reply e Timestamp appartengono invece alla categoria query (diagnostica)."
+      ],
+      "wrongReasons": {
+        "a": "Echo Request (Type 8) ed Echo Reply (Type 0) sono messaggi di interrogazione (query), usati dal comando ping.",
+        "b": "Timestamp Request (Type 13) è un messaggio di query, non di segnalazione d'errore.",
+        "d": "ARP Request appartiene al protocollo ARP, non al protocollo ICMP."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 331,
+      "title": "Payload diagnostico nei messaggi di errore ICMP",
+      "topic": "rete",
+      "question": "Oltre ai campi Type, Code e Checksum, cosa include obbligatoriamente il payload di un messaggio ICMP di errore (RFC 792) e qual è lo scopo di tale inclusione?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "L'intera tabella di routing del router che ha rilevato l'errore, per consentire alla sorgente di ricalcolare il percorso."
+        },
+        {
+          "origKey": "b",
+          "text": "L'intestazione IP originale più almeno i primi 8 byte (64 bit) del payload del datagramma che ha causato l'errore, così che la sorgente possa risalire al protocollo e alle porte TCP/UDP coinvolte."
+        },
+        {
+          "origKey": "c",
+          "text": "L'intero datagramma IP originale completo di tutto il payload applicativo, per permettere all'host mittente di ritrasmetterlo senza bufferizzarlo."
+        },
+        {
+          "origKey": "d",
+          "text": "Esclusivamente l'indirizzo MAC del router guasto e il timestamp UTC dell'evento."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IETF RFC 792 / Slide 2.2",
+      "explanation": [
+        "Ogni messaggio di errore ICMP riporta nel proprio corpo l'header IP del pacchetto incriminato seguito dai primi 8 byte del suo payload. Poiché nei segmenti TCP e UDP i primi 4 byte contengono le porte sorgente e destinazione (e in TCP i successivi 4 il Sequence Number), l'host sorgente può identificare esattamente quale socket/processo ha generato il traffico fallito."
+      ],
+      "wrongReasons": {
+        "a": "Un router non invia mai la propria tabella di routing nei messaggi ICMP per motivi di dimensione e sicurezza.",
+        "c": "Includere l'intero datagramma originale potrebbe causare frammentazione del messaggio ICMP stesso e amplificazione di traffico; la RFC 792 limita il minimo obbligatorio a header IP + 8 byte.",
+        "d": "Gli indirizzi MAC hanno rilevanza solo sul singolo link locale e non permetterebbero alla sorgente remota di identificare la sessione di trasporto."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 332,
+      "title": "ICMP Time Exceeded: Code 0 vs Code 1",
+      "topic": "rete",
+      "question": "Il messaggio di errore ICMP Time Exceeded (Type 11) prevede due distinti codici (Code 0 e Code 1). Quali eventi segnalano rispettivamente?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Code 0 indica la scadenza del lease DHCP; Code 1 indica la scadenza di una voce nella cache ARP."
+        },
+        {
+          "origKey": "b",
+          "text": "Code 0 indica la scadenza del timer RTO di TCP; Code 1 indica il timeout di una connessione HTTP persistente."
+        },
+        {
+          "origKey": "c",
+          "text": "Code 0 indica che il datagramma ha superato la MTU del link; Code 1 indica che la rete destinazione non è raggiungibile."
+        },
+        {
+          "origKey": "d",
+          "text": "Code 0 indica che il campo TTL del datagramma è sceso a 0 durante il transito in un router; Code 1 indica la scadenza del timer di riassemblaggio dei frammenti IP presso l'host destinatario."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "IETF RFC 792 / Slide 2.2",
+      "explanation": [
+        "ICMP Type 11 copre due diverse scadenze a livello IP: Code 0 (TTL Exceeded in Transit) è generato da un router quando decrementa il TTL a 0 (meccanismo sfruttato da traceroute); Code 1 (Fragment Reassembly Time Exceeded) è generato dall'host destinatario quando scade il timeout di attesa per i frammenti mancanti di un datagramma frammentato."
+      ],
+      "wrongReasons": {
+        "a": "Le scadenze di DHCP e ARP non generano messaggi ICMP Time Exceeded.",
+        "b": "I timeout di TCP e HTTP sono gestiti rispettivamente ai livelli trasporto e applicazione, non tramite ICMP.",
+        "c": "Il superamento della MTU con DF=1 (Code 4) e la rete irraggiungibile (Code 0) appartengono a ICMP Type 3 (Destination Unreachable), non a Type 11."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 333,
+      "title": "Handshake DORA e porte UDP in DHCP",
+      "topic": "rete",
+      "question": "Qual è la sequenza corretta dei quattro messaggi scambiati durante l'acquisizione iniziale di un indirizzo IPv4 tramite DHCP e quali porte di livello trasporto vengono impiegate?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "DHCPDISCOVER -> DHCPOFFER -> DHCPREQUEST -> DHCPACK, utilizzando UDP con porta 68 lato client e porta 67 lato server."
+        },
+        {
+          "origKey": "b",
+          "text": "DHCPREQUEST -> DHCPOFFER -> DHCPDISCOVER -> DHCPACK, utilizzando TCP con porta 67 lato client e porta 68 lato server."
+        },
+        {
+          "origKey": "c",
+          "text": "DHCPDISCOVER -> DHCPACK -> DHCPREQUEST -> DHCPOFFER, utilizzando UDP con porta 53 lato server e porta effimera lato client."
+        },
+        {
+          "origKey": "d",
+          "text": "DHCPHELLO -> DHCPASSIGN -> DHCPCONFIRM -> DHCPDONE, incapsulati direttamente in IP senza UDP."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 2131 / Slide 2.2",
+      "explanation": [
+        "L'allocazione DHCP segue il ciclo a 4 messaggi noto come DORA: il client invia DHCPDISCOVER, uno o più server rispondono con DHCPOFFER, il client seleziona un'offerta con DHCPREQUEST e il server conferma con DHCPACK. DHCP opera su UDP (non potendo instaurare una connessione TCP prima di avere un IP), usando sempre porta 68 sul client e porta 67 sul server."
+      ],
+      "wrongReasons": {
+        "b": "L'ordine dei messaggi è errato, DHCP usa UDP (non TCP) e le porte 67/68 sono invertite.",
+        "c": "L'ordine ACK/OFFER è invertito e la porta UDP 53 appartiene al DNS, non al DHCP.",
+        "d": "I nomi dei messaggi sono inventati e DHCP utilizza UDP (porte 67/68), non incapsulamento diretto in IP."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 334,
+      "title": "Perché DHCPREQUEST viene inviato in broadcast",
+      "topic": "rete",
+      "question": "Durante la fase di configurazione iniziale DHCP, dopo aver ricevuto una o più proposte DHCPOFFER, per quale ragione il client trasmette il messaggio DHCPREQUEST in broadcast (255.255.255.255) anziché in unicast al solo server prescelto?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Perché il protocollo UDP non supporta l'invio di datagrammi unicast verso la porta 67."
+        },
+        {
+          "origKey": "b",
+          "text": "Perché il client vuole accettare contemporaneamente tutti gli indirizzi offerti da tutti i server DHCP per bilanciare il carico."
+        },
+        {
+          "origKey": "c",
+          "text": "Per informare il server prescelto dell'accettazione e contestualmente notificare in modo implicito agli altri server DHCP che avevano inviato un'offerta di annullarla e rilasciare gli indirizzi prenotati."
+        },
+        {
+          "origKey": "d",
+          "text": "Perché il messaggio DHCPOFFER non contiene l'indirizzo IP del server DHCP mittente."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IETF RFC 2131 / Slide 2.2",
+      "explanation": [
+        "In una rete locale possono coesistere più server DHCP per ridondanza, e tutti potrebbero rispondere al DHCPDISCOVER con un DHCPOFFER. Inviando DHCPREQUEST in broadcast (con l'opzione Server Identifier impostata sull'IP del server scelto), il client conferma la scelta al server vincitore e permette agli altri server di liberare immediatamente gli indirizzi proposti."
+      ],
+      "wrongReasons": {
+        "a": "UDP supporta normalmente l'unicast su porta 67 (infatti il rinnovo al timer T1 avviene in unicast).",
+        "b": "Un'interfaccia in fase DORA accetta una sola offerta alla volta, non tutte contemporaneamente.",
+        "d": "Il DHCPOFFER include sempre l'opzione Server Identifier con l'indirizzo IP del server che ha formulato l'offerta."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 335,
+      "title": "Rinnovo del lease DHCP: timer T1 e T2",
+      "topic": "rete",
+      "question": "Un client DHCP ottiene un indirizzo IPv4 con tempo di concessione (lease time) T. Cosa accade tipicamente allo scadere dei timer di rinnovo T1 (50% di T) e T2 (87,5% di T)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "A T1 il client rilascia immediatamente l'indirizzo IP e resta disconnesso fino a T2, quando invia un nuovo DHCPDISCOVER."
+        },
+        {
+          "origKey": "b",
+          "text": "A T1 il client entra in stato Renewing e invia un DHCPREQUEST in unicast al server originale; se non ottiene risposta, a T2 entra in stato Rebinding e invia un DHCPREQUEST in broadcast verso qualsiasi server DHCP disponibile."
+        },
+        {
+          "origKey": "c",
+          "text": "A T1 il server DHCP invia un DHCPACK spontaneo; a T2 il client passa automaticamente a un indirizzo 169.254.0.0/16."
+        },
+        {
+          "origKey": "d",
+          "text": "A T1 il client invia un DHCPREQUEST in broadcast; a T2, se nessun server risponde, l'indirizzo viene prorogato automaticamente per altri T secondi."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IETF RFC 2131 / Slide 2.2",
+      "explanation": [
+        "Per mantenere la continuità dell'indirizzo senza traffico broadcast inutile, a T1 = 0,5·T (stato Renewing) il client contatta direttamente in unicast il server che gli ha concesso il lease. Se tale server non risponde entro T2 = 0,875·T (stato Rebinding), il client invia DHCPREQUEST in broadcast per provare a estendere il lease presso qualsiasi altro server DHCP della rete; solo allo scadere del 100% di T deve smettere di usare l'IP."
+      ],
+      "wrongReasons": {
+        "a": "Il client continua a utilizzare regolarmente il proprio indirizzo IP durante gli stati Renewing e Rebinding fino alla scadenza effettiva del lease.",
+        "c": "Il rinnovo è sempre iniziato dal client, non dal server, e APIPA subentra solo se il processo di acquisizione iniziale fallisce del tutto.",
+        "d": "A T1 la richiesta è unicast (non broadcast) e alla scadenza del lease l'host non può mai prorogare autonomamente l'indirizzo senza autorizzazione del server."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 336,
+      "title": "Ruolo dell'indirizzo 0.0.0.0 nel bootstrap DHCP",
+      "topic": "rete",
+      "question": "Durante la fase iniziale di configurazione tramite DHCP, perché l'host client inserisce l'indirizzo 0.0.0.0 come IP sorgente nel datagramma che trasporta il messaggio DHCPDISCOVER?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Perché 0.0.0.0 indica che il datagramma deve essere inoltrato attraverso la rotta di default verso Internet."
+        },
+        {
+          "origKey": "b",
+          "text": "Perché 0.0.0.0 è l'indirizzo di loopback riservato al demone DHCP locale."
+        },
+        {
+          "origKey": "c",
+          "text": "Perché il client richiede esplicitamente al server di assegnargli un indirizzo della sottorete 0.0.0.0/8."
+        },
+        {
+          "origKey": "d",
+          "text": "Perché l'host non dispone ancora di un indirizzo IPv4 assegnato, ma il campo Source IP dell'header IPv4 è obbligatorio e 0.0.0.0 rappresenta convenzionalmente \"questo host su questa rete\" (indirizzo non specificato)."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "IETF RFC 1122 / RFC 2131 / Slide 2.2",
+      "explanation": [
+        "L'header IPv4 richiede sempre un indirizzo sorgente a 32 bit. Un host appena connesso che non possiede ancora un IP utilizza l'indirizzo speciale 0.0.0.0 (\"unspecified\" / \"this host\") come sorgente e 255.255.255.255 come destinazione nel DHCPDISCOVER, inserendo invece il proprio indirizzo MAC nei campi DHCP per essere identificato dal server."
+      ],
+      "wrongReasons": {
+        "a": "0.0.0.0/0 è la rotta di default nelle tabelle di routing, ma come indirizzo sorgente di un pacchetto non implica alcun inoltro verso Internet.",
+        "b": "L'indirizzo di loopback è 127.0.0.1 (127.0.0.0/8), non 0.0.0.0.",
+        "c": "Lo spazio 0.0.0.0/8 non è assegnabile agli host in rete."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 337,
+      "title": "Impatto del NAPT sui checksum IP e TCP/UDP",
+      "topic": "rete",
+      "question": "Quando un router domestico che implementa NAPT (Network Address and Port Translation) riscrive l'indirizzo IP sorgente e la porta sorgente di un segmento TCP in uscita verso Internet, quale operazione aggiuntiva è obbligato a eseguire sui campi di controllo d'errore?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Deve ricalcolare esclusivamente l'Header Checksum IPv4, poiché il checksum TCP copre solo i dati applicativi."
+        },
+        {
+          "origKey": "b",
+          "text": "Non deve ricalcolare alcun checksum, perché la modifica avviene prima del livello fisico."
+        },
+        {
+          "origKey": "c",
+          "text": "Deve aggiornare sia l'Header Checksum IPv4 (per la modifica dell'IP e del TTL) sia il checksum del segmento TCP/UDP (poiché include lo pseudo-header IP e il numero di porta)."
+        },
+        {
+          "origKey": "d",
+          "text": "Deve azzerare il checksum TCP affinché il server remoto disabiliti il controllo di integrità."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IETF RFC 3022 / Slide 2.2",
+      "explanation": [
+        "Il checksum TCP (e quello UDP se abilitato) viene calcolato includendo uno pseudo-header che contiene gli indirizzi IP sorgente e destinazione, oltre ai numeri di porta dell'header di trasporto. Poiché il NAPT modifica sia l'IP sia la porta, deve obbligatoriamente ricalcolare (o aggiornare incrementalmente) sia l'Header Checksum IPv4 sia il checksum TCP/UDP, altrimenti il pacchetto verrebbe scartato a destinazione."
+      ],
+      "wrongReasons": {
+        "a": "Il checksum TCP copre header TCP (incluse le porte), payload e pseudo-header IP; senza aggiornarlo, il destinatario scarterebbe il segmento.",
+        "b": "Qualunque alterazione dei bit coperti da un checksum invalida il valore calcolato dalla sorgente.",
+        "d": "In TCP il checksum è obbligatorio e non può essere disabilitato azzerandolo."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 338,
+      "title": "Collisione di porte sorgente in una tabella NAPT",
+      "topic": "rete",
+      "question": "Due host della stessa LAN privata, 192.168.1.10 e 192.168.1.20, aprono contemporaneamente una connessione TCP verso lo stesso server web (93.184.216.34:443) scegliendo casualmente la medesima porta sorgente locale 52000. Come gestisce la situazione un router NAPT con un solo IP pubblico 203.0.113.5?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Assegna alle due connessioni due porte sorgente pubbliche distinte sull'IP 203.0.113.5 (es. 40001 e 40002), registrando entrambe le mappature nella tabella NAT per demultiplare correttamente i pacchetti di ritorno."
+        },
+        {
+          "origKey": "b",
+          "text": "Blocca la seconda connessione inviando un TCP RST a 192.168.1.20 fino alla chiusura della prima sessione."
+        },
+        {
+          "origKey": "c",
+          "text": "Lascia invariata la porta 52000 per entrambi e distingue le risposte leggendo l'indirizzo MAC destinazione contenuto nell'header IP restituito dal server."
+        },
+        {
+          "origKey": "d",
+          "text": "Richiede dinamicamente un secondo indirizzo IP pubblico al server DHCP dell'ISP per la durata della seconda connessione."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 3022 / Slide 2.2",
+      "explanation": [
+        "Il NAPT risolve le collisioni di porte locali traducendo ciascuna coppia (IP privato, porta privata) in una coppia (IP pubblico, porta pubblica) univoca nella tabella di traduzione. Così 192.168.1.10:52000 può diventare 203.0.113.5:40001 e 192.168.1.20:52000 diventare 203.0.113.5:40002: al rientro dei segmenti dal server, la porta di destinazione (40001 o 40002) identifica univocamente l'host interno destinatario."
+      ],
+      "wrongReasons": {
+        "b": "Il vantaggio chiave del NAPT è proprio permettere migliaia di sessioni simultanee anche con porte locali identiche, senza bloccare gli host.",
+        "c": "Gli indirizzi MAC non attraversano i router e non compaiono nell'header IP restituito da un server remoto.",
+        "d": "Il NAPT nasce proprio per condividere un singolo IP pubblico senza richiedere indirizzi aggiuntivi all'ISP."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 339,
+      "title": "NAT e violazione del principio End-to-End",
+      "topic": "rete",
+      "question": "Dal punto di vista architetturale, perché l'uso diffuso del NAPT viene tradizionalmente criticato rispetto ai principi progettuali originari di Internet?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Perché obbliga tutti gli host della rete privata a utilizzare indirizzi IPv6."
+        },
+        {
+          "origKey": "b",
+          "text": "Perché impedisce ai client interni di aprire connessioni HTTP/HTTPS verso server pubblici."
+        },
+        {
+          "origKey": "c",
+          "text": "Perché elimina completamente la necessità di tabelle di routing nei router dell'ISP."
+        },
+        {
+          "origKey": "d",
+          "text": "Perché viola la separazione a livelli (un nodo di livello 3 ispeziona e riscrive campi di livello 4 TCP/UDP), mantiene stato per-flusso nella rete e rompe la raggiungibilità diretta end-to-end verso nodi dietro NAT."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "IETF RFC 3022 / Slide 2.2",
+      "explanation": [
+        "Secondo il principio end-to-end, i router di livello 3 dovrebbero solo inoltrare pacchetti senza mantenere stato delle connessioni né manipolare gli header di livello trasporto. Il NAPT invece modifica indirizzi IP e porte TCP/UDP, richiede stato in memoria per ogni flusso attivo e impedisce connessioni iniziate dall'esterno verso host interni a meno di configurare port forwarding statico o tecniche di NAT traversal (UPnP, STUN, TURN)."
+      ],
+      "wrongReasons": {
+        "a": "Il NAPT è stato introdotto per prolungare la vita di IPv4, non per imporre IPv6.",
+        "b": "Le connessioni client->server iniziate dall'interno (come HTTP/HTTPS) funzionano normalmente dietro NAPT.",
+        "c": "I router dell'ISP continuano a gestire normalmente le tabelle di routing verso gli indirizzi pubblici dei NAT."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 340,
+      "title": "Header base IPv6 da 40 byte e semplificazioni",
+      "topic": "rete",
+      "question": "Quale delle seguenti affermazioni descrive correttamente l'intestazione base (Base Header) di un pacchetto IPv6 secondo la RFC 8200?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Ha lunghezza variabile da 40 a 120 byte e include un campo Header Checksum a 32 bit per compensare gli indirizzi più lunghi."
+        },
+        {
+          "origKey": "b",
+          "text": "Ha lunghezza fissa di 40 byte ed elimina sia il campo Header Checksum sia i campi di frammentazione per semplificare e velocizzare il forwarding nei router."
+        },
+        {
+          "origKey": "c",
+          "text": "Ha lunghezza fissa di 20 byte come IPv4, collocando gli indirizzi a 128 bit in un'estensione opzionale."
+        },
+        {
+          "origKey": "d",
+          "text": "Mantiene i campi IHL, Identification e Fragment Offset di IPv4, sostituendo solo il campo TTL con Hop Limit."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IETF RFC 8200 / Slide 2.3",
+      "explanation": [
+        "L'header base di IPv6 ha dimensione fissa di 40 byte (di cui 32 byte occupati dai due indirizzi sorgente e destinazione da 128 bit). Per massimizzare le prestazioni dei router, sono stati rimossi l'Header Checksum (già garantito da livello 2 e livello 4, evitando ricalcoli a ogni hop), i campi di frammentazione e il campo IHL (superfluo con lunghezza fissa)."
+      ],
+      "wrongReasons": {
+        "a": "L'header base IPv6 ha lunghezza strettamente fissa di 40 byte ed è privo di Header Checksum.",
+        "c": "Due indirizzi da 128 bit occupano da soli 32 byte, rendendo impossibile un header da 20 byte.",
+        "d": "IHL, Identification e Fragment Offset sono stati tutti rimossi dall'header base IPv6 (la frammentazione, solo alla sorgente, usa un Extension Header dedicato)."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 341,
+      "title": "Regole di compressione degli indirizzi IPv6",
+      "topic": "rete",
+      "question": "Quale tra le seguenti forme compresse rappresenta correttamente e senza ambiguità l'indirizzo IPv6 completo 2001:0db8:0000:0000:0001:0000:0000:00a0?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "2001:db8::1::a0"
+        },
+        {
+          "origKey": "b",
+          "text": "2001:db8::1:0:0:a"
+        },
+        {
+          "origKey": "c",
+          "text": "2001:db8::1:0:0:a0"
+        },
+        {
+          "origKey": "d",
+          "text": "2001:0db8::1:0:a0"
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IETF RFC 4291 / RFC 5952 / Slide 2.3",
+      "explanation": [
+        "In IPv6 si possono omettere gli zeri iniziali (leading zeros) di ciascun gruppo da 16 bit (0db8 -> db8, 0001 -> 1, 00a0 -> a0, ma mai gli zeri finali) e si può sostituire una sola sequenza di gruppi tutti a zero con '::'. Comprimendo la prima sequenza di due gruppi a zero (come raccomandato dalla RFC 5952) si ottiene esattamente 2001:db8::1:0:0:a0."
+      ],
+      "wrongReasons": {
+        "a": "Utilizza la notazione '::' due volte nello stesso indirizzo, il che è vietato perché renderebbe impossibile determinare quanti gruppi di zeri sostituisca ciascun '::'.",
+        "b": "Rimuove lo zero finale di '00a0' trasformandolo erroneamente in 'a' (che equivale a 000a, un valore diverso).",
+        "d": "Omette un gruppo di zeri nella parte destra (1:0:a0 invece di 1:0:0:a0), alterando il significato dell'indirizzo (espanderebbe a 3 gruppi di zeri prima dell'1 anziché 2)."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 342,
+      "title": "Frammentazione in IPv6 e Path MTU Discovery",
+      "topic": "rete",
+      "question": "Come viene gestita la frammentazione dei pacchetti nel protocollo IPv6 quando un datagramma supera la MTU di un collegamento intermedio?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "I router IPv6 non frammentano mai: scartano il pacchetto e inviano alla sorgente un messaggio ICMPv6 \"Packet Too Big\" con la MTU del link; solo l'host sorgente può frammentare (usando il Fragment Extension Header) o ridurre la dimensione dei pacchetti."
+        },
+        {
+          "origKey": "b",
+          "text": "Ogni router IPv6 frammenta il pacchetto al volo modificando i campi dell'header base da 40 byte, esattamente come in IPv4."
+        },
+        {
+          "origKey": "c",
+          "text": "I router IPv6 riducono la dimensione del pacchetto eliminando temporaneamente gli Extension Header fino a rientrare nella MTU."
+        },
+        {
+          "origKey": "d",
+          "text": "La frammentazione non esiste in alcun modo in IPv6 e qualsiasi pacchetto superiore a 576 byte viene scartato silenziosamente."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 8200 / RFC 8201 / Slide 2.3",
+      "explanation": [
+        "In IPv6 la frammentazione nei router intermedi è vietata: se un pacchetto eccede la MTU del link di uscita, il router lo scarta e risponde con ICMPv6 Packet Too Big (Type 2) indicando la MTU disponibile. L'host sorgente sfrutta tale segnalazione per il Path MTU Discovery (PMTUD) oppure frammenta all'origine inserendo il Fragment Extension Header. Inoltre IPv6 impone una MTU minima di 1280 byte su ogni link."
+      ],
+      "wrongReasons": {
+        "b": "L'header base IPv6 non contiene campi di frammentazione e i router IPv6 non eseguono mai frammentazione.",
+        "c": "I router non possono mai rimuovere arbitrariamente gli Extension Header di un pacchetto IPv6.",
+        "d": "La frammentazione esiste in IPv6 ma solo alla sorgente (tramite Fragment Extension Header), e la MTU minima garantita di IPv6 è 1280 byte (non 576, che era il minimo di riassemblaggio IPv4)."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 343,
+      "title": "Campo Next Header ed Extension Header in IPv6",
+      "topic": "rete",
+      "question": "Qual è il ruolo del campo Next Header (8 bit) nell'intestazione IPv6 e come funziona la catena degli Extension Header?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Indica l'indirizzo IPv6 del router successivo (next-hop) lungo il percorso."
+        },
+        {
+          "origKey": "b",
+          "text": "Contiene il numero di porta del protocollo applicativo destinatario."
+        },
+        {
+          "origKey": "c",
+          "text": "Obbliga ogni router attraversato a leggere e decodificare tutti gli Extension Header presenti prima di poter inoltrare il pacchetto."
+        },
+        {
+          "origKey": "d",
+          "text": "Identifica il tipo dell'intestazione immediatamente successiva (un Extension Header IPv6 oppure direttamente il protocollo di livello superiore come TCP, UDP o ICMPv6), formando una lista concatenata esaminata di norma solo dal nodo destinatario (salvo l'Hop-by-Hop Options header)."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "IETF RFC 8200 / Slide 2.3",
+      "explanation": [
+        "Il campo Next Header unifica le funzioni di Protocol e Options di IPv4: punta al primo Extension Header (es. Routing, Fragment, ESP/AH) oppure direttamente al protocollo di trasporto (TCP=6, UDP=17, ICMPv6=58). Ogni Extension Header contiene a sua volta un campo Next Header; tranne l'eventuale Hop-by-Hop Options header (che deve comparire per primo), gli Extension Header non vengono elaborati dai router intermedi ma solo dalla destinazione."
+      ],
+      "wrongReasons": {
+        "a": "Il next-hop di instradamento è determinato dalla tabella di forwarding locale del router, non dal campo Next Header.",
+        "b": "I numeri di porta restano nei rispettivi header TCP o UDP.",
+        "c": "Uno dei principali vantaggi degli Extension Header IPv6 è proprio evitare che i router intermedi debbano esaminarli tutti."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 344,
+      "title": "Unicast, Multicast, Anycast e assenza di Broadcast in IPv6",
+      "topic": "rete",
+      "question": "Quali categorie di indirizzi sono definite nell'architettura di indirizzamento IPv6 e quale meccanismo di IPv4 è stato eliminato?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Unicast, Broadcast e Multicast; è stato eliminato l'Anycast perché incompatibile con CIDR."
+        },
+        {
+          "origKey": "b",
+          "text": "Unicast, Multicast e Anycast; il Broadcast è stato eliminato e le sue funzioni sono svolte da indirizzi Multicast dedicati (es. all-nodes ff02::1)."
+        },
+        {
+          "origKey": "c",
+          "text": "Esclusivamente Unicast e Anycast; sia il Broadcast sia il Multicast sono stati eliminati."
+        },
+        {
+          "origKey": "d",
+          "text": "Unicast, Broadcast, Multicast e Anycast; tutti e quattro sono presenti con prefissi dedicati."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IETF RFC 4291 / Slide 2.3",
+      "explanation": [
+        "IPv6 definisce tre tipi di indirizzi: Unicast (singola interfaccia), Multicast (gruppo di interfacce, tutti i membri ricevono il pacchetto) e Anycast (gruppo di interfacce, il pacchetto viene consegnato al solo membro topologicamente più vicino secondo la metrica di routing). Il Broadcast è stato rimosso e sostituito dal Multicast (come il gruppo all-nodes link-local ff02::1)."
+      ],
+      "wrongReasons": {
+        "a": "È esattamente l'opposto: IPv6 introduce formalmente Anycast ed elimina il Broadcast.",
+        "c": "Il Multicast è fondamentale in IPv6 (viene usato persino da Neighbor Discovery al posto del broadcast ARP).",
+        "d": "Non esiste alcun indirizzo o concetto di Broadcast in IPv6."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 345,
+      "title": "Prefissi fondamentali degli indirizzi IPv6",
+      "topic": "rete",
+      "question": "Quale tra le seguenti associazioni tra prefisso IPv6 e relativa tipologia di indirizzo è completamente corretta?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Global Unicast: fe80::/10; Link-Local: 2000::/3; Multicast: ff00::/8; Loopback: ::1/128."
+        },
+        {
+          "origKey": "b",
+          "text": "Global Unicast: 2000::/3; Link-Local: fc00::/7; Multicast: fe80::/10; Loopback: ::/128."
+        },
+        {
+          "origKey": "c",
+          "text": "Global Unicast: 2000::/3; Link-Local: fe80::/10; Multicast: ff00::/8; Loopback: ::1/128."
+        },
+        {
+          "origKey": "d",
+          "text": "Global Unicast: 1000::/4; Link-Local: fe80::/10; Multicast: 224::/8; Loopback: 127::1/128."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IETF RFC 4291 / IANA IPv6 Address Space / Slide 2.3",
+      "explanation": [
+        "Nello spazio di indirizzamento IPv6: gli indirizzi Global Unicast instradabili su Internet iniziano con 2000::/3; gli indirizzi Link-Local (validi solo sul singolo link, non instradati dai router) appartengono a fe80::/10; gli indirizzi Multicast iniziano con ff00::/8; l'indirizzo di Loopback è ::1/128 (mentre ::/128 è l'indirizzo non specificato)."
+      ],
+      "wrongReasons": {
+        "a": "Scambia i prefissi di Global Unicast (2000::/3) e Link-Local (fe80::/10).",
+        "b": "fc00::/7 è il blocco Unique Local (ULA), fe80::/10 è Link-Local (non Multicast) e ::/128 è l'indirizzo non specificato (non il Loopback).",
+        "d": "224::/8 e 127::1/128 sono trasposizioni errate di prefissi IPv4 (224.0.0.0/4 e 127.0.0.1), e Global Unicast usa 2000::/3."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 346,
+      "title": "Neighbor Discovery Protocol (NDP) in IPv6",
+      "topic": "rete",
+      "question": "In una rete IPv6 su Ethernet, come fa un nodo a determinare l'indirizzo MAC corrispondente all'indirizzo IPv6 di un altro nodo sulla stessa sottorete locale?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Utilizza il Neighbor Discovery Protocol (NDP) basato su messaggi ICMPv6 (Neighbor Solicitation e Neighbor Advertisement) inviati a uno specifico indirizzo multicast solicited-node, sostituendo il protocollo ARP di IPv4."
+        },
+        {
+          "origKey": "b",
+          "text": "Continua a utilizzare il protocollo ARP di livello 2 inviando trame ARP Request in broadcast Ethernet."
+        },
+        {
+          "origKey": "c",
+          "text": "Interroga un server DNS locale con una query di tipo AAAA per ottenere direttamente l'indirizzo MAC."
+        },
+        {
+          "origKey": "d",
+          "text": "Non esegue alcuna risoluzione perché IPv6 elimina gli indirizzi MAC a livello Data Link."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 4861 / Slide 2.3",
+      "explanation": [
+        "IPv6 sostituisce ARP con il Neighbor Discovery Protocol (NDP), implementato tramite messaggi ICMPv6. Per risolvere un indirizzo IPv6 locale nel relativo indirizzo MAC, il nodo invia un messaggio Neighbor Solicitation (ICMPv6 Type 135) all'indirizzo multicast solicited-node del destinatario (evitando di disturbare tutti gli host della LAN come faceva il broadcast ARP) e riceve in risposta un Neighbor Advertisement (Type 136)."
+      ],
+      "wrongReasons": {
+        "b": "ARP non esiste in IPv6, anche perché IPv6 non utilizza il broadcast.",
+        "c": "I record DNS AAAA risolvono nomi di dominio in indirizzi IPv6, non indirizzi IPv6 in indirizzi MAC.",
+        "d": "Su reti Ethernet il livello Data Link continua a richiedere regolarmente gli indirizzi MAC a 48 bit."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 347,
+      "title": "Autoconfigurazione Stateless (SLAAC) in IPv6",
+      "topic": "rete",
+      "question": "In cosa consiste la procedura SLAAC (Stateless Address Autoconfiguration) in IPv6?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Un meccanismo in cui un server DHCPv6 centrale assegna e tiene traccia in database di ogni indirizzo IPv6 concesso ai client."
+        },
+        {
+          "origKey": "b",
+          "text": "Una procedura di configurazione manuale che richiede l'inserimento statico di prefisso e gateway su ogni host."
+        },
+        {
+          "origKey": "c",
+          "text": "Un algoritmo con cui due router negoziano automaticamente il prefisso BGP da annunciare su Internet."
+        },
+        {
+          "origKey": "d",
+          "text": "Un meccanismo mediante il quale un host ottiene il prefisso di rete /64 dai messaggi Router Advertisement (ICMPv6) inviati dal router locale e genera autonomamente i propri 64 bit di Interface ID (es. via EUI-64 o privacy extensions), verificandone l'unicità con DAD senza bisogno di un server DHCPv6."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "IETF RFC 4862 / Slide 2.3",
+      "explanation": [
+        "Con SLAAC un host IPv6 può configurarsi autonomamente in modalità stateless (senza alcun server che mantenga stato sugli indirizzi assegnati): apprende il prefisso /64 e il default router dai messaggi ICMPv6 Router Advertisement (sollecitabili con Router Solicitation), genera il proprio Interface ID a 64 bit e verifica che non sia già in uso sulla LAN tramite Duplicate Address Detection (DAD)."
+      ],
+      "wrongReasons": {
+        "a": "Quella descritta è la configurazione Stateful DHCPv6, non SLAAC (che è per definizione Stateless).",
+        "b": "SLAAC è una procedura completamente automatica, non manuale.",
+        "c": "SLAAC riguarda l'autoconfigurazione degli host sulla sottorete locale, non la negoziazione BGP tra router."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 348,
+      "title": "Transizione IPv4-IPv6: Dual-Stack vs Tunneling",
+      "topic": "rete",
+      "question": "Nel contesto della migrazione da IPv4 a IPv6, qual è la differenza operativa fondamentale tra l'approccio Dual-Stack e l'approccio Tunneling?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Nel Dual-Stack i router convertono l'header IPv6 in header IPv4 scartando i campi incompatibili, mentre nel Tunneling ogni host deve possedere due schede di rete fisiche."
+        },
+        {
+          "origKey": "b",
+          "text": "Nel Dual-Stack i nodi implementano entrambi gli stack IPv4 e IPv6 potendo inviare e ricevere pacchetti di entrambe le versioni, mentre nel Tunneling l'intero pacchetto IPv6 viene incapsulato come payload dentro un datagramma IPv4 per attraversare una rete intermedia solo-IPv4 preservando tutti i campi IPv6."
+        },
+        {
+          "origKey": "c",
+          "text": "Il Tunneling permette a un host solo-IPv6 di comunicare direttamente con un server solo-IPv4 senza traduzione, mentre il Dual-Stack funziona solo all'interno della stessa LAN."
+        },
+        {
+          "origKey": "d",
+          "text": "Il Dual-Stack incapsula pacchetti IPv4 dentro IPv6, mentre il Tunneling traduce gli indirizzi IPv6 a 128 bit in indirizzi IPv4 tramite NAPT."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IETF RFC 4213 / Slide 2.3",
+      "explanation": [
+        "I nodi Dual-Stack supportano nativamente sia IPv4 sia IPv6 e scelgono quale stack usare in base alle capacità del destinatario (es. record DNS A o AAAA). Il Tunneling (IPv6-over-IPv4) permette invece di collegare due isole IPv6 attraverso una dorsale IPv4 incapsulando l'intero datagramma IPv6 nel campo dati di un datagramma IPv4 (con Protocol = 41), evitando qualsiasi perdita di informazioni specifiche di IPv6 come Flow Label o Extension Header."
+      ],
+      "wrongReasons": {
+        "a": "La traduzione diretta degli header (con possibile perdita di campi) è tipica di NAT64/SIIT, non del Dual-Stack; inoltre il Tunneling non richiede due schede fisiche.",
+        "c": "Il Tunneling collega nodi IPv6 attraverso una rete IPv4 (entrambi gli endpoint devono capire IPv6), non fa comunicare un host solo-IPv6 con un server solo-IPv4.",
+        "d": "Confonde Dual-Stack con tunneling e tunneling con traduzione (NAT64)."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 349,
+      "title": "Probabilità di collisione in ALOHA con due stazioni S1 e S2",
+      "topic": "collegamento",
+      "question": "Due sole stazioni S1 e S2 competono per accedere ad un canale condiviso usando protocolli di tipo Aloha. S1 ed S2 generano traffico di tipo Poisson con tassi pari rispettivamente a λ1, λ2; sia T il tempo di trama, allora i carichi offerti dalle 2 stazioni sono rispettivamente G1 = λ1·T e G2 = λ2·T. Quanto vale pc1, ovvero la probabilità di collisione per le trame generate da S1, quando le stazioni usano Aloha e quando invece usano Slotted Aloha?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "1 - e^(-2·λ2/T) per Aloha e 1 - e^(-λ2/T) per Slotted Aloha."
+        },
+        {
+          "origKey": "b",
+          "text": "1 - e^(-2·G2) per Aloha e 1 - e^(-G2) per Slotted Aloha."
+        },
+        {
+          "origKey": "c",
+          "text": "e^(-2·G2) per Aloha e e^(-G2) per Slotted Aloha."
+        },
+        {
+          "origKey": "d",
+          "text": "1 - e^(-2·G1) per Aloha e 1 - e^(-G1) per Slotted Aloha."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Slide 3.2 (L2-MAC) / Esame Moodle",
+      "explanation": [
+        "Una trama generata da S1 collide se e solo se l'altra stazione S2 genera almeno una trama durante il periodo di vulnerabilità Tv (2T in ALOHA puro, T in Slotted ALOHA). Poiché gli arrivi di S2 seguono un processo di Poisson di tasso λ2, la probabilità che S2 non generi alcuna trama in un intervallo Tv è e^(-λ2·Tv), pari a e^(-2G2) in ALOHA e e^(-G2) in Slotted ALOHA; il complemento a 1 fornisce quindi la probabilità di collisione pc1."
+      ],
+      "wrongReasons": {
+        "a": "Divide λ2 per T invece di moltiplicare: il carico offerto adimensionale è G2 = λ2·T, non λ2/T.",
+        "c": "Esprime la probabilità di successo (nessuna trasmissione di S2 nel periodo vulnerabile) invece della probabilità di collisione.",
+        "d": "Dipende erroneamente dal carico G1 della stessa stazione S1 anziché dal carico G2 della stazione interferente S2."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 350,
+      "title": "Spaziature Interframe IEEE 802.11: SIFS vs DIFS",
+      "topic": "collegamento",
+      "question": "Nel meccanismo di accesso DCF (Distributed Coordination Function) di IEEE 802.11, perché la durata dell'intervallo SIFS (Short Interframe Space) è strettamente inferiore a quella di DIFS (Distributed Interframe Space)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Per consentire alle stazioni che hanno appena subito una collisione di ritrasmettere immediatamente la trama dati prima delle nuove stazioni in contesa."
+        },
+        {
+          "origKey": "b",
+          "text": "Perché DIFS viene impiegato solo nella banda a 2,4 GHz, mentre SIFS è stato introdotto esclusivamente nelle estensioni a 5 GHz per ridurre la latenza."
+        },
+        {
+          "origKey": "c",
+          "text": "Per garantire priorità assoluta alle trame di controllo appartenenti a uno scambio già avviato (come ACK e CTS), permettendo al destinatario di trasmetterle prima che altre stazioni in attesa di DIFS possano accedere al canale."
+        },
+        {
+          "origKey": "d",
+          "text": "Per forzare l'Access Point a interrompere la trasmissione dei pacchetti Beacon ogni volta che una stazione client desidera inviare dati."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IEEE 802.11 DCF · Slide 3.3 Wi-Fi Interframe Spacing",
+      "explanation": [
+        "Poiché SIFS < DIFS, una stazione destinataria che deve inviare un riscontro ACK (o un CTS in risposta a un RTS) trasmette dopo solo un SIFS, prendendo possesso del canale prima che qualsiasi altra stazione in contesa termini l'attesa di DIFS + backoff."
+      ],
+      "wrongReasons": {
+        "a": "Dopo una mancata ricezione di ACK, la stazione mittente raddoppia la finestra di contesa (CW) e deve attendere DIFS più un nuovo backoff casuale, non SIFS.",
+        "b": "SIFS e DIFS sono presenti in tutte le bande e versioni di IEEE 802.11 (2,4 GHz, 5 GHz, 6 GHz) come meccanismo base di priorità temporale.",
+        "d": "Le trame Beacon usano comunque regole di accesso coordinate (spesso con PIFS/DCF) e SIFS non serve a interrompere i Beacon."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 351,
+      "title": "Effetto della Deriva di Clock nello Slotted ALOHA",
+      "topic": "collegamento",
+      "question": "Nello Slotted ALOHA le stazioni devono iniziare la trasmissione esattamente all'inizio di uno slot temporale di durata T. Se due stazioni presentano una mancata sincronizzazione dei clock senza tempi di guardia, quale effetto strutturale si verifica sul protocollo?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Il periodo di vulnerabilità si riduce ulteriormente da T a T/2, migliorando il throughput massimo oltre la soglia di 1/e."
+        },
+        {
+          "origKey": "b",
+          "text": "Il protocollo commuta automaticamente in modalità CSMA/CD rilevando la sovrapposizione tramite un segnale di Jam."
+        },
+        {
+          "origKey": "c",
+          "text": "Una trama trasmessa con sfasamento temporale può sovrapporsi sia allo slot corrente sia a quello adiacente, allargando il periodo di vulnerabilità oltre T e degradando il throughput verso quello del Pure ALOHA (1/(2e))."
+        },
+        {
+          "origKey": "d",
+          "text": "Non si verifica alcun degrado delle prestazioni perché le collisioni parziali di durata inferiore al 50% della trama vengono sempre corrette automaticamente dal CRC."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Slide 3.2 · Protocolli MAC ad Accesso Casuale (Slotted vs Pure ALOHA)",
+      "explanation": [
+        "Il guadagno di un fattore 2 dello Slotted ALOHA (throughput max 1/e ≈ 36,8% contro 1/(2e) ≈ 18,4% del Pure ALOHA) deriva interamente dall'allineamento esatto agli slot, che confina ogni collisione in un singolo slot (periodo vulnerabile T). Senza sincronizzazione o guard time, una trama sfasata invade due slot contigui, riportando il periodo di vulnerabilità verso 2T."
+      ],
+      "wrongReasons": {
+        "a": "La mancanza di sincronizzazione non riduce mai il periodo di vulnerabilità; al contrario lo aumenta verso il caso peggiore 2T del Pure ALOHA.",
+        "b": "Slotted ALOHA non effettua carrier sensing né collision detection e non dispone di meccanismi di commutazione automatica a CSMA/CD.",
+        "d": "Il CRC rileva gli errori ma non corregge collisioni di trame; qualsiasi sovrapposizione anche di pochi bit corrompe la trama e ne impone la ritrasmissione."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 352,
+      "title": "Sequenza iniziale di una trama Ethernet (Preambolo e SFD)",
+      "topic": "collegamento",
+      "question": "Una trama Ethernet inizia con:",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Un preambolo di 10101010... usato per sincronizzare il ricevitore, terminato dal byte 10101011 che indica l'inizio della trama vera e propria."
+        },
+        {
+          "origKey": "b",
+          "text": "L'indirizzo MAC destinazione, che è il primo campo che devono leggere gli switch per inoltrare la trama."
+        },
+        {
+          "origKey": "c",
+          "text": "L'indirizzo MAC sorgente, per capire da chi proviene la trama e gestirla correttamente."
+        },
+        {
+          "origKey": "d",
+          "text": "Il campo CRC, per controllare la correttezza della trama e scartarla se contiene errori."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IEEE 802.3 / Slide 3.3 (ARP-Ethernet-WiFi) / Esame Moodle",
+      "explanation": [
+        "A livello fisico/MAC, ogni trama Ethernet IEEE 802.3 è preceduta da 7 byte di Preambolo (ciascuno pari a 10101010) che consentono al ricevitore di agganciare il clock del trasmettitore, seguiti da 1 byte di SFD (Start Frame Delimiter, 10101011) i cui due bit finali consecutivi a '1' segnalano l'inizio effettivo dell'intestazione MAC."
+      ],
+      "wrongReasons": {
+        "b": "L'indirizzo MAC destinazione è il primo campo dell'header MAC, ma segue sempre gli 8 byte di Preambolo + SFD.",
+        "c": "L'indirizzo MAC sorgente compare dopo Preambolo, SFD e MAC destinazione.",
+        "d": "Il campo CRC (FCS, 4 byte) è posizionato alla fine della trama (trailer), non all'inizio."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 353,
+      "title": "Collegamenti punto-punto vs canali broadcast a livello Data Link",
+      "topic": "collegamento",
+      "question": "A livello Data Link esistono due categorie fondamentali di collegamenti: i link punto-punto (point-to-point) e i link broadcast. Quale affermazione distingue correttamente le esigenze protocollari delle due tipologie?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "I link punto-punto richiedono sempre un protocollo MAC complesso per risolvere le collisioni, mentre i link broadcast non necessitano di indirizzamento MAC."
+        },
+        {
+          "origKey": "b",
+          "text": "Nei link broadcast ogni trama raggiunge fisicamente solo il nodo destinatario grazie al mezzo trasmissivo, evitando qualsiasi interferenza."
+        },
+        {
+          "origKey": "c",
+          "text": "I link punto-punto non supportano il framing né il rilevamento degli errori, funzioni esclusive dei canali broadcast come Ethernet e Wi-Fi."
+        },
+        {
+          "origKey": "d",
+          "text": "Nei link broadcast più nodi condividono lo stesso mezzo trasmissivo e necessitano di un protocollo di accesso multiplo (MAC) e di indirizzi L2 per identificare sorgente e destinazione, mentre nei link punto-punto dedicati il protocollo MAC non è necessario."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 3.1 (Data-Link) / Kurose-Ross Cap. 6",
+      "explanation": [
+        "Un link punto-punto collega esclusivamente un singolo trasmettitore a un singolo ricevitore (es. PPP, HDLC su linea dedicata), per cui non esiste contesa per il mezzo. Al contrario, un canale broadcast connette più nodi allo stesso mezzo condiviso (es. Wi-Fi o Ethernet su bus), richiedendo sia un protocollo MAC per arbitrare l'accesso sia indirizzi MAC per distinguere i nodi."
+      ],
+      "wrongReasons": {
+        "a": "Inverte esattamente i ruoli: sono i link broadcast a richiedere protocolli MAC e indirizzamento L2, non i link punto-punto.",
+        "b": "In un canale broadcast ogni segnale trasmesso si propaga a tutti i nodi connessi al mezzo condiviso, generando potenziali collisioni.",
+        "c": "Anche i protocolli punto-punto (come PPP e HDLC) implementano framing (es. bit/byte stuffing) e rilevamento errori (CRC)."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 354,
+      "title": "Esercizio di Bit Stuffing nel protocollo HDLC",
+      "topic": "collegamento",
+      "question": "Nel protocollo HDLC il delimitatore di trama è il flag 01111110 e il trasmettitore applica il bit stuffing inserendo uno '0' dopo ogni sequenza di cinque '1' consecutivi nel payload. Quale sequenza binaria viene trasmessa sul canale (esclusi i flag iniziale e finale) per il payload 01111110111110?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "0111110101111100"
+        },
+        {
+          "origKey": "b",
+          "text": "011111010111110"
+        },
+        {
+          "origKey": "c",
+          "text": "0111101101111010"
+        },
+        {
+          "origKey": "d",
+          "text": "0111111001111100"
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Slide 3.1 (Data-Link) / ISO HDLC",
+      "explanation": [
+        "Scandendo il payload 01111110111110 da sinistra a destra: dopo lo '0' iniziale si incontrano cinque '1' consecutivi, quindi si inserisce uno '0' (ottenendo 0111110), seguito dal sesto '1' e dallo '0' del payload (011111010). Successivamente compaiono altri cinque '1' consecutivi, dopo i quali si inserisce un secondo '0' prima dello '0' finale del payload, ottenendo complessivamente 0111110101111100."
+      ],
+      "wrongReasons": {
+        "b": "Omette l'inserimento dello '0' di stuffing dopo la seconda sequenza di cinque '1' consecutivi, sebbene il bit stuffing si applichi sempre dopo cinque '1' indipendentemente dal bit successivo.",
+        "c": "Inserisce lo '0' dopo quattro '1' consecutivi anziché dopo cinque '1'.",
+        "d": "Lascia intatti sei '1' consecutivi nella prima occorrenza, generando un falso flag 01111110 all'interno del payload."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 355,
+      "title": "Esercizio di Bit Destuffing in ricezione HDLC",
+      "topic": "collegamento",
+      "question": "Un ricevitore HDLC riceve tra due flag validi la sequenza di bit 110111110111110010. Applicando correttamente l'algoritmo di bit destuffing, quale payload originale viene consegnato al livello superiore?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "11011111011111010"
+        },
+        {
+          "origKey": "b",
+          "text": "11011111111110010"
+        },
+        {
+          "origKey": "c",
+          "text": "110111111111010"
+        },
+        {
+          "origKey": "d",
+          "text": "1101111111111010"
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 3.1 (Data-Link) / ISO HDLC",
+      "explanation": [
+        "In ricezione, ogni volta che il ricevitore conta cinque '1' consecutivi seguiti da uno '0', rimuove tale '0' (bit di stuffing). Nella sequenza 110-11111[0]-11111[0]-010 vengono eliminati entrambi gli '0' evidenziati tra parentesi quadre, ricostruendo il payload originale 1101111111111010 (16 bit)."
+      ],
+      "wrongReasons": {
+        "a": "Rimuove solo il secondo bit di stuffing e lascia erroneamente il primo '0' inserito dopo i primi cinque '1'.",
+        "b": "Rimuove solo il primo bit di stuffing e mantiene entrambi gli '0' dopo la seconda sequenza di cinque '1'.",
+        "c": "Elimina erroneamente anche un bit '1' del payload riducendo la lunghezza a 15 bit."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 356,
+      "title": "Overhead massimo nel Byte Stuffing (Character Stuffing)",
+      "topic": "collegamento",
+      "question": "In un protocollo Data Link che utilizza il Byte Stuffing (es. PPP asincrono) con un singolo byte di FLAG e un singolo byte di ESC, qual è l'overhead percentuale massimo introdotto dal meccanismo di stuffing sui byte di payload (esclusi i due flag di delimitazione)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "20%, corrispondente all'inserimento di 1 byte ogni 5 byte di payload."
+        },
+        {
+          "origKey": "b",
+          "text": "50%, poiché al massimo metà dei byte del payload possono coincidere con il byte di FLAG."
+        },
+        {
+          "origKey": "c",
+          "text": "200%, perché sia i byte di FLAG sia i byte di ESC devono essere triplicati per evitare ambiguità."
+        },
+        {
+          "origKey": "d",
+          "text": "100%, poiché nel caso peggiore in cui ogni byte del payload coincide con FLAG o ESC la dimensione del payload raddoppia."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 3.1 (Data-Link) / RFC 1662",
+      "explanation": [
+        "Nel Byte Stuffing, ogni occorrenza del byte FLAG o del byte ESC all'interno del payload viene preceduta da un byte ESC aggiuntivo. Nel caso peggiore, in cui il payload è composto interamente da byte FLAG e/o ESC, ogni singolo byte genera 2 byte sul canale, determinando un raddoppio della lunghezza del payload (overhead del 100%)."
+      ],
+      "wrongReasons": {
+        "a": "Il 20% (1 bit inserito ogni 5 bit uguali a '1') è il caso peggiore del bit stuffing HDLC, non del byte stuffing.",
+        "b": "Non esiste alcun vincolo sui dati binari arbitrari del payload: anche il 100% dei byte può coincidere con FLAG o ESC.",
+        "c": "Sia FLAG sia ESC vengono preceduti da un solo byte ESC (raddoppiando e non triplicando la dimensione)."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 357,
+      "title": "Sottolivelli LLC (IEEE 802.2) e MAC nello standard IEEE 802",
+      "topic": "collegamento",
+      "question": "Nell'architettura degli standard IEEE 802 per reti locali (LAN), il livello Data Link è suddiviso nei due sottolivelli LLC (Logical Link Control) e MAC (Medium Access Control). Quale affermazione descrive correttamente la loro separazione funzionale?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Il sottolivello MAC gestisce l'accesso al mezzo trasmissivo fisico e l'indirizzamento hardware specifico della tecnologia (es. 802.3 o 802.11), mentre il sottolivello LLC fornisce un'interfaccia uniforme verso il livello Rete."
+        },
+        {
+          "origKey": "b",
+          "text": "Il sottolivello LLC è responsabile della modulazione fisica del segnale, mentre il sottolivello MAC gestisce l'instradamento IP tra sottoreti."
+        },
+        {
+          "origKey": "c",
+          "text": "Il sottolivello MAC è identico per tutte le tecnologie IEEE 802, mentre il sottolivello LLC varia tra Ethernet e Wi-Fi."
+        },
+        {
+          "origKey": "d",
+          "text": "Il sottolivello LLC sostituisce completamente il livello Trasporto offrendo sempre connessioni affidabili a finestra scorrevole su Ethernet."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IEEE 802.2 / Slide 3.1 (Data-Link)",
+      "explanation": [
+        "La suddivisione IEEE 802 separa le funzioni dipendenti dalla tecnologia di accesso al mezzo (sottolivello MAC, diverso tra Ethernet 802.3, Wi-Fi 802.11, ecc.) dalle funzioni comuni di interfacciamento e multiplexing verso i protocolli di livello Rete (sottolivello LLC, standardizzato da IEEE 802.2)."
+      ],
+      "wrongReasons": {
+        "b": "La modulazione appartiene al livello Fisico (L1) e l'instradamento IP al livello Rete (L3).",
+        "c": "È esattamente l'opposto: il sottolivello LLC è comune, mentre il sottolivello MAC è specifico di ciascuna tecnologia LAN.",
+        "d": "Ethernet utilizza normalmente servizio LLC connectionless non riscontrato (Tipo 1) e non sostituisce il livello Trasporto end-to-end."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 358,
+      "title": "Capacità di rilevamento del singolo bit di parità (1D)",
+      "topic": "collegamento",
+      "question": "Un trasmettitore aggiunge un singolo bit di parità pari (even parity) a una parola dati di d bit. Quali combinazioni di errori introdotti dal canale sono garantite essere rilevate dal ricevitore?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Esclusivamente gli errori su un singolo bit; qualsiasi errore multiplo non è mai rilevabile."
+        },
+        {
+          "origKey": "b",
+          "text": "Tutti gli errori a raffica di lunghezza fino a d bit, oltre a permettere la correzione di un singolo bit errato."
+        },
+        {
+          "origKey": "c",
+          "text": "Qualsiasi numero pari di bit errati, mentre gli errori in numero dispari passano inosservati."
+        },
+        {
+          "origKey": "d",
+          "text": "Qualsiasi numero dispari di bit errati, mentre qualsiasi numero pari di bit errati passa inosservato."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 3.1 (Data-Link) / Kurose-Ross Cap. 6.2",
+      "explanation": [
+        "Un singolo bit di parità garantisce che il numero totale di bit '1' nella parola trasmessa sia pari (in parità pari). Ogni inversione di bit cambia la parità: un numero dispari di inversioni (1, 3, 5, ...) rende il numero totale di '1' dispari e viene sempre rilevato, mentre un numero pari di errori (2, 4, ...) ripristina la parità pari e sfugge al controllo."
+      ],
+      "wrongReasons": {
+        "a": "Anche 3, 5 o qualsiasi numero dispari di bit errati alterano la parità e vengono quindi rilevati.",
+        "b": "Il singolo bit di parità ha distanza di Hamming d_min = 2: non può correggere alcun errore e fallisce già su una raffica di 2 bit errati.",
+        "c": "Inverte il risultato: un numero pari di inversioni mantiene invariata la parità e non viene rilevato."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 359,
+      "title": "Errori non rilevabili nella Parità Bidimensionale (2D)",
+      "topic": "collegamento",
+      "question": "In uno schema di parità bidimensionale (matrice di i righe e j colonne, con un bit di parità per ogni riga, uno per ogni colonna e un bit di parità complessivo), qual è il numero minimo di bit errati che può passare completamente inosservato al ricevitore e quale configurazione geometrica assume?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "2 bit errati collocati sulla stessa riga o sulla stessa colonna."
+        },
+        {
+          "origKey": "b",
+          "text": "3 bit errati disposti lungo una diagonale della matrice."
+        },
+        {
+          "origKey": "c",
+          "text": "Nessuna combinazione di errori può passare inosservata perché il bit di parità globale rileva sempre gli errori residui."
+        },
+        {
+          "origKey": "d",
+          "text": "4 bit errati disposti ai vertici di un rettangolo (due sulla stessa coppia di righe e due sulla stessa coppia di colonne)."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 3.1 (Data-Link) / Kurose-Ross Cap. 6.2",
+      "explanation": [
+        "Il codice a parità bidimensionale ha distanza di Hamming minima d_min = 4: rileva quindi tutti gli errori di 1, 2 o 3 bit. Tuttavia, se si verificano 4 errori disposti ai vertici di un rettangolo nella matrice, ciascuna delle due righe coinvolte e ciascuna delle due colonne coinvolte subisce esattamente 2 inversioni, lasciando invariati tutti i bit di parità di riga, di colonna e globale."
+      ],
+      "wrongReasons": {
+        "a": "Due errori sulla stessa riga mantengono la parità di riga ma violano la parità di entrambe le colonne coinvolte, venendo quindi rilevati.",
+        "b": "Tre errori qualsiasi non possono lasciare pari sia tutte le righe sia tutte le colonne (d_min = 4 garantisce la rilevazione di ogni triplo errore).",
+        "c": "Il bit di parità globale conta la parità complessiva dei bit e con 4 errori (numero pari) rimane inalterato."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 360,
+      "title": "Calcolo numerico dell'Internet Checksum in complemento a 1",
+      "topic": "collegamento",
+      "question": "Si calcoli l'Internet Checksum a 16 bit (somma in aritmetica in complemento a 1 con riporto circolare / end-around carry, seguita da complemento a 1 bit a bit) delle due parole esadecimali 0xE666 e 0xD555. Qual è il valore risultante del checksum?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "0xBBBC"
+        },
+        {
+          "origKey": "b",
+          "text": "0x4444"
+        },
+        {
+          "origKey": "c",
+          "text": "0x4443"
+        },
+        {
+          "origKey": "d",
+          "text": "0xBBBB"
+        }
+      ],
+      "correctKey": "c",
+      "refs": "RFC 1071 / Slide 3.1 (Data-Link)",
+      "explanation": [
+        "Sommando 0xE666 + 0xD555 si ottiene 0x1BBBB, che presenta un bit di riporto (carry = 1) oltre i 16 bit. Nell'aritmetica in complemento a 1 il riporto viene sommato al bit meno significativo (end-around carry): 0xBBBB + 1 = 0xBBBC. Eseguendo infine il complemento a 1 bit a bit (NOT logico di 0xBBBC = 0xFFFF - 0xBBBC) si ottiene 0x4443."
+      ],
+      "wrongReasons": {
+        "a": "0xBBBC è la somma in complemento a 1 prima di applicare l'inversione finale dei bit (NOT).",
+        "b": "0x4444 è il complemento di 0xBBBB ottenuto dimenticando di sommare il riporto circolare (end-around carry).",
+        "d": "0xBBBB è la somma troncata a 16 bit senza riporto circolare e senza complemento finale."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 361,
+      "title": "Calcolo numerico del CRC in aritmetica modulo 2",
+      "topic": "collegamento",
+      "question": "Si voglia calcolare il codice CRC per la sequenza di dati D = 101100 utilizzando il polinomio generatore G = 1001 (grado r = 3). Quale sequenza di 3 bit di ridondanza R (resto della divisione in modulo 2 di D·2^r per G) viene accodata a D?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "R = 101"
+        },
+        {
+          "origKey": "b",
+          "text": "R = 011"
+        },
+        {
+          "origKey": "c",
+          "text": "R = 000"
+        },
+        {
+          "origKey": "d",
+          "text": "R = 001"
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 3.1 (Data-Link) / Kurose-Ross Cap. 6.2",
+      "explanation": [
+        "Accodando r = 3 zeri a D si ottiene 101100000. Eseguendo la divisione polinomiale in GF(2) (XOR senza riporti) per G = 1001: 1011 XOR 1001 = 0010; scendendo lo 0 successivo si ha 1000 XOR 1001 = 0001; scendendo gli ultimi tre 0 si ottiene 1000 XOR 1001 = 0001. Il resto finale su 3 bit è dunque R = 001 (infatti 101100001 è esattamente divisibile per 1001)."
+      ],
+      "wrongReasons": {
+        "a": "Accodando R = 101 la sequenza 101100101 divisa in modulo 2 per 1001 lascia resto non nullo (100).",
+        "b": "Accodando R = 011 la sequenza 101100011 divisa in modulo 2 per 1001 lascia resto non nullo (010).",
+        "c": "Accodando R = 000 si otterrebbe resto 001 in ricezione, segnalando un errore."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 362,
+      "title": "Capacità di rilevamento degli errori a raffica nel CRC",
+      "topic": "collegamento",
+      "question": "Un codice CRC utilizza un polinomio generatore G(x) di grado r (rappresentato da r+1 bit con bit più significativo e meno significativo pari a '1'). Quale garanzia deterministica offre tale codice rispetto agli errori a raffica (burst error)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Rileva con certezza (probabilità 100%) tutti gli errori a raffica di lunghezza minore o uguale a r bit."
+        },
+        {
+          "origKey": "b",
+          "text": "Rileva con certezza tutti gli errori a raffica di lunghezza fino a 2^r bit."
+        },
+        {
+          "origKey": "c",
+          "text": "Corregge automaticamente tutti gli errori a raffica di lunghezza minore o uguale a r bit."
+        },
+        {
+          "origKey": "d",
+          "text": "Rileva solo gli errori a raffica di lunghezza strettamente minore di r/2 bit."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Slide 3.1 (Data-Link) / Kurose-Ross Cap. 6.2",
+      "explanation": [
+        "Un errore a raffica di lunghezza b <= r può essere espresso come E(x) = x^k · B(x), dove B(x) ha grado inferiore a r e termine noto pari a 1. Poiché G(x) ha grado r e non divide x^k (avendo termine noto 1), il prodotto x^k·B(x) non può mai essere divisibile per G(x), garantendo la rilevazione certa di ogni burst di lunghezza <= r."
+      ],
+      "wrongReasons": {
+        "b": "Per burst di lunghezza superiore a r bit la rilevazione non è più certa al 100%, ma probabilistica.",
+        "c": "Il CRC a livello Data Link è un codice a rilevamento d'errore (error detection), non di correzione automatica di burst fino a r bit.",
+        "d": "La soglia garantita al 100% è r bit, non r/2 bit."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 363,
+      "title": "Probabilità di mancato rilevamento CRC per raffiche lunghe",
+      "topic": "collegamento",
+      "question": "Dato un polinomio generatore CRC di grado r (con termine noto pari a 1), qual è la probabilità che un errore a raffica casuale di lunghezza esattamente pari a r+1 bit sfugga al rilevamento, e qual è invece tale probabilità per una raffica casuale di lunghezza maggiore di r+1 bit?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "0 per lunghezza r+1; 1/2^r per lunghezza > r+1."
+        },
+        {
+          "origKey": "b",
+          "text": "1/r per lunghezza r+1; 1/(2r) per lunghezza > r+1."
+        },
+        {
+          "origKey": "c",
+          "text": "1/2^r per lunghezza r+1; 1/2^(r-1) per lunghezza > r+1."
+        },
+        {
+          "origKey": "d",
+          "text": "1/2^(r-1) per lunghezza r+1; 1/2^r per lunghezza > r+1."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 3.1 (Data-Link) / Tanenbaum Cap. 3",
+      "explanation": [
+        "Una raffica di lunghezza esattamente r+1 ha il primo e l'ultimo bit obbligatoriamente pari a '1', mentre gli r-1 bit intermedi sono arbitrari (2^(r-1) combinazioni equiprobabili): solo una di queste coincide con G(x), dando probabilità di mancato rilevamento 1/2^(r-1). Per raffiche di lunghezza > r+1, il resto della divisione assume uniformemente uno dei 2^r valori possibili, quindi la probabilità che il resto sia nullo è 1/2^r."
+      ],
+      "wrongReasons": {
+        "a": "La probabilità nulla vale fino a lunghezza <= r, non per r+1 (in cui E(x) può coincidere esattamente con x^k·G(x)).",
+        "b": "La probabilità decresce esponenzialmente con il grado r (potenze di 2), non inversamente in modo lineare.",
+        "c": "Scambia le due formule: i bit liberi in una raffica di lunghezza r+1 sono r-1, non r."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 364,
+      "title": "Calcolo della distanza di Hamming minima di un codice",
+      "topic": "collegamento",
+      "question": "Un codice a blocchi è costituito esattamente dalle seguenti 4 parole di codice (codeword): {000000, 001110, 110011, 111101}. Qual è la distanza di Hamming minima d_min di questo codice e quali sono le sue capacità massime di rilevamento e correzione di errori a singolo bit?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "d_min = 2; rileva fino a 1 errore, non corregge alcun errore."
+        },
+        {
+          "origKey": "b",
+          "text": "d_min = 4; rileva fino a 3 errori oppure corregge fino a 1 errore."
+        },
+        {
+          "origKey": "c",
+          "text": "d_min = 3; rileva fino a 2 errori oppure corregge fino a 1 errore."
+        },
+        {
+          "origKey": "d",
+          "text": "d_min = 5; rileva fino a 4 errori oppure corregge fino a 2 errori."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Slide 3.1 (Data-Link) / Teoria dei Codici",
+      "explanation": [
+        "Calcolando il numero di posizioni in cui differiscono tutte le coppie di codeword (peso dell'XOR): d(000000, 001110) = 3, d(000000, 110011) = 4, d(000000, 111101) = 5, d(001110, 110011) = 5, d(001110, 111101) = 4, d(110011, 111101) = 3. Il minimo è d_min = 3, che consente di rilevare fino a d_min - 1 = 2 errori o correggere fino a floor((d_min - 1)/2) = 1 errore."
+      ],
+      "wrongReasons": {
+        "a": "Nessuna coppia di codeword differisce in soli 2 bit; la distanza minima è 3.",
+        "b": "La coppia (000000, 001110) e la coppia (110011, 111101) distano 3 bit, quindi d_min non può essere 4.",
+        "d": "5 è la distanza massima tra coppie del codice, non la distanza minima."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 365,
+      "title": "Distanza di Hamming minima per correggere e rilevare errori",
+      "topic": "collegamento",
+      "question": "Si desidera progettare un codice a blocchi in grado di correggere con certezza fino a t = 3 errori a singolo bit nella stessa codeword (oppure, se usato in sola modalità di rilevamento, rilevare fino a d = 6 errori). Quale distanza di Hamming minima d_min deve possedere il codice?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "d_min >= 4"
+        },
+        {
+          "origKey": "b",
+          "text": "d_min >= 6"
+        },
+        {
+          "origKey": "c",
+          "text": "d_min >= 8"
+        },
+        {
+          "origKey": "d",
+          "text": "d_min >= 7"
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 3.1 (Data-Link) / Teoria dei Codici",
+      "explanation": [
+        "Per correggere fino a t errori è necessario che le sfere di Hamming di raggio t attorno alle codeword siano disgiunte, imponendo d_min >= 2t + 1 = 2(3) + 1 = 7. Allo stesso modo, per rilevare fino a d = 6 errori in modalità solo rilevamento occorre d_min >= d + 1 = 7."
+      ],
+      "wrongReasons": {
+        "a": "d_min = 4 permette di rilevare fino a 3 errori e correggere al più 1 solo errore.",
+        "b": "d_min = 6 permette di correggere solo floor((6-1)/2) = 2 errori e rilevare fino a 5 errori.",
+        "c": "d_min = 8 è sufficiente ma non è il valore minimo richiesto (7 è già sufficiente per entrambi i vincoli)."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 366,
+      "title": "Confronto tra FEC (Forward Error Correction) e ARQ a livello Data Link",
+      "topic": "collegamento",
+      "question": "Quale considerazione tecnica guida la scelta tra meccanismi di rilevamento errori con ritrasmissione (ARQ) e codici a correzione d'errore in avanti (FEC) a livello di collegamento?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "I codici FEC richiedono meno bit di ridondanza rispetto al rilevamento errori e per questo sono l'unico meccanismo usato in Ethernet cablata."
+        },
+        {
+          "origKey": "b",
+          "text": "I meccanismi ARQ possono funzionare solo su canali unidirezionali privi di canale di ritorno."
+        },
+        {
+          "origKey": "c",
+          "text": "Il FEC elimina completamente la necessità di qualsiasi controllo di integrità nei protocolli superiori perché garantisce probabilità d'errore residua esattamente nulla."
+        },
+        {
+          "origKey": "d",
+          "text": "Su canali cablati a basso tasso d'errore (es. fibra/Ethernet) conviene il rilevamento errori con eventuale ritrasmissione (minore overhead), mentre su canali rumorosi o ad alto ritardo di propagazione (wireless/satellitari) il FEC riduce drasticamente le ritrasmissioni."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 3.1 (Data-Link) / Kurose-Ross Cap. 6.2",
+      "explanation": [
+        "I codici FEC (Forward Error Correction) introducono una ridondanza significativa su ogni trama, che sarebbe sprecata su link cablati molto affidabili dove è più efficiente un CRC compatto con ritrasmissione solo nei rari casi d'errore. Su link wireless o satellitari (elevato BER e/o elevato RTT), il FEC evita continue e costose ritrasmissioni."
+      ],
+      "wrongReasons": {
+        "a": "È vero l'opposto: i codici FEC richiedono molta più ridondanza rispetto ai codici a solo rilevamento come il CRC.",
+        "b": "ARQ richiede necessariamente un canale di ritorno per ACK/NACK; è invece il FEC a funzionare anche su canali unidirezionali.",
+        "c": "Nessun codice FEC reale annulla a zero la probabilità d'errore residua se il numero di bit corrotti supera la capacità di correzione del codice."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 367,
+      "title": "Limiti del protocollo MAC a partizionamento TDMA",
+      "topic": "collegamento",
+      "question": "In un canale broadcast di capacità R bit/s condiviso da N nodi tramite TDMA (Time Division Multiple Access), qual è il principale svantaggio in presenza di traffico dati a raffica (bursty) quando un solo nodo ha trame da trasmettere?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Il nodo attivo è comunque limitato a una velocità media di R/N bit/s e deve attendere il proprio turno anche se tutti gli altri N-1 slot rimangono vuoti."
+        },
+        {
+          "origKey": "b",
+          "text": "Si verificano numerose collisioni con gli altri nodi inattivi che occupano il canale con segnali di sincronizzazione."
+        },
+        {
+          "origKey": "c",
+          "text": "Il nodo attivo può saturare immediatamente l'intera capacità R, causando l'esclusione permanente (starvation) degli altri nodi."
+        },
+        {
+          "origKey": "d",
+          "text": "Il protocollo TDMA richiede bande di guardia in frequenza che sprecano oltre il 50% della capacità del canale."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Slide 3.2 (L2-MAC) / Kurose-Ross Cap. 6.3",
+      "explanation": [
+        "Il TDMA assegna staticamente uno slot fisso per frame a ciascuno degli N nodi, eliminando le collisioni. Tuttavia, se un solo nodo è attivo mentre gli altri N-1 sono silenti, gli slot inutilizzati non possono essere sfruttati dal nodo attivo, limitando il suo throughput a R/N e introducendo un ritardo di attesa fino al proprio slot."
+      ],
+      "wrongReasons": {
+        "b": "Il TDMA è completamente privo di collisioni (collision-free) grazie alla separazione temporale degli slot.",
+        "c": "La capacità di sfruttare l'intera banda R quando un solo nodo è attivo è tipica dei protocolli ad accesso casuale o a turno, non del TDMA.",
+        "d": "Le bande di guardia in frequenza sono caratteristiche dell'FDMA; il TDMA usa eventualmente brevi tempi di guardia."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 368,
+      "title": "Caratteristiche del protocollo MAC FDMA rispetto a TDMA",
+      "topic": "collegamento",
+      "question": "Confrontando i protocolli a partizionamento di canale FDMA (Frequency Division Multiple Access) e TDMA (Time Division Multiple Access) su un mezzo condiviso di banda totale B e capacità R con N nodi, quale affermazione è corretta?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "FDMA permette a un singolo nodo attivo di trasmettere alla piena velocità R, superando il limite R/N di TDMA."
+        },
+        {
+          "origKey": "b",
+          "text": "FDMA è un protocollo ad accesso casuale che utilizza il carrier sensing su ciascuna sottobanda."
+        },
+        {
+          "origKey": "c",
+          "text": "FDMA richiede una sincronizzazione temporale a livello di microsecondi tra tutti i nodi, non necessaria in TDMA."
+        },
+        {
+          "origKey": "d",
+          "text": "FDMA suddivide lo spettro in N sottobande dedicate eliminando le collisioni, ma soffre dello stesso limite di velocità media R/N per singolo nodo attivo e richiede bande di guardia in frequenza."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 3.2 (L2-MAC) / Kurose-Ross Cap. 6.3",
+      "explanation": [
+        "In FDMA ogni nodo riceve una sottobanda esclusiva (circa R/N bit/s), evitando completamente le collisioni ma sprecando lo spettro delle stazioni inattive; inoltre sono necessarie bande di guardia tra canali adiacenti per evitare interferenza tra sottobande."
+      ],
+      "wrongReasons": {
+        "a": "Anche in FDMA un singolo nodo attivo resta confinato alla propria sottobanda (velocità massima R/N).",
+        "b": "FDMA è un protocollo a partizionamento deterministico (channel partitioning), non ad accesso casuale.",
+        "c": "È il TDMA a richiedere una stretta sincronizzazione temporale degli slot, non l'FDMA."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 369,
+      "title": "Ortogonalità dei codici di chip nel protocollo CDMA",
+      "topic": "collegamento",
+      "question": "Nel protocollo MAC CDMA (Code Division Multiple Access), più stazioni trasmettono simultaneamente sulla stessa banda di frequenza. Quale proprietà matematica devono soddisfare le sequenze di chip (vettori bipolari di lunghezza M) assegnate a due stazioni distinte affinché il ricevitore possa separare senza interferenza i rispettivi bit?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "La somma elemento per elemento delle due sequenze deve essere identicamente nulla."
+        },
+        {
+          "origKey": "b",
+          "text": "Le due sequenze devono avere lunghezze M diverse e prime tra loro."
+        },
+        {
+          "origKey": "c",
+          "text": "Le due sequenze devono avere prodotto scalare normalizzato pari a +1."
+        },
+        {
+          "origKey": "d",
+          "text": "Le due sequenze devono essere tra loro ortogonali, ovvero il loro prodotto scalare normalizzato deve essere pari a 0."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 3.2 (L2-MAC) / Kurose-Ross Cap. 6.3",
+      "explanation": [
+        "In CDMA ogni stazione moltiplica il proprio bit (+1 o -1) per la propria sequenza di chip c_i di lunghezza M. Se le sequenze di stazioni distinte sono ortogonali (c_i · c_j = 0 per i ≠ j, mentre c_i · c_i = M), il prodotto scalare normalizzato (1/M) tra il segnale somma sul canale e c_i annulla i contributi di tutte le altre stazioni e restituisce esattamente il bit di i."
+      ],
+      "wrongReasons": {
+        "a": "Se c_i + c_j = 0 allora c_j = -c_i (sequenze antipodali, non ortogonali): il prodotto scalare sarebbe -M e i due segnali interferirebbero completamente.",
+        "b": "Le sequenze di chip in un sistema CDMA sincrono condividono la stessa lunghezza M (tipicamente una potenza di 2, es. codici di Walsh).",
+        "c": "Un prodotto scalare normalizzato pari a +1 implica che le due sequenze sono identiche, rendendo impossibile distinguere le due stazioni."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 370,
+      "title": "Esercizio numerico di codifica e trasmissione CDMA",
+      "topic": "collegamento",
+      "question": "In un sistema CDMA sincrono a lunghezza di chip M = 4, la stazione A usa la sequenza di chip cA = (+1, +1, +1, +1) e trasmette il bit '1' (codificato come +1), mentre la stazione B usa la sequenza ortogonale cB = (+1, -1, +1, -1) e trasmette il bit '0' (codificato come -1). Quale segnale risultante viene osservato sul canale condiviso?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "(+2, 0, +2, 0)"
+        },
+        {
+          "origKey": "b",
+          "text": "(0, -2, 0, -2)"
+        },
+        {
+          "origKey": "c",
+          "text": "(+1, +1, +1, +1)"
+        },
+        {
+          "origKey": "d",
+          "text": "(0, +2, 0, +2)"
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 3.2 (L2-MAC) / Kurose-Ross Cap. 6.3",
+      "explanation": [
+        "Il segnale generato da A è (+1)·(+1, +1, +1, +1) = (+1, +1, +1, +1). Il segnale generato da B è (-1)·(+1, -1, +1, -1) = (-1, +1, -1, +1). Poiché i segnali si sommano linearmente sul canale condiviso, il vettore risultante è (+1-1, +1+1, +1-1, +1+1) = (0, +2, 0, +2)."
+      ],
+      "wrongReasons": {
+        "a": "Corrisponde al caso in cui anche la stazione B trasmetta il bit '1' (+1) invece del bit '0' (-1).",
+        "b": "Corrisponde al caso in cui A trasmetta '0' (-1) e B trasmetta '1' (+1).",
+        "c": "Ignora completamente il contributo del segnale trasmesso dalla stazione B."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 371,
+      "title": "Esercizio numerico di decodifica (correlazione) CDMA",
+      "topic": "collegamento",
+      "question": "Un ricevitore CDMA con sequenze di chip di lunghezza M = 4 riceve dal canale condiviso il segnale somma S = (+2, 0, -2, 0). Sapendo che la stazione C utilizza la sequenza di chip cC = (+1, -1, -1, +1), quale valore restituisce il correlatore normalizzato (1/M)·(S · cC) e quale bit è stato trasmesso da C?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Valore +1, corrispondente al bit '1'."
+        },
+        {
+          "origKey": "b",
+          "text": "Valore -1, corrispondente al bit '0'."
+        },
+        {
+          "origKey": "c",
+          "text": "Valore 0, indicante che la stazione C era silente durante tale intervallo."
+        },
+        {
+          "origKey": "d",
+          "text": "Valore +4, indicante una collisione irrecuperabile sul canale."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Slide 3.2 (L2-MAC) / Kurose-Ross Cap. 6.3",
+      "explanation": [
+        "Calcolando il prodotto scalare S · cC = (+2)(+1) + (0)(-1) + (-2)(-1) + (0)(+1) = 2 + 0 + 2 + 0 = +4. Dividendo per la lunghezza del codice M = 4 si ottiene +4/4 = +1, che corrisponde al bit '1' trasmesso dalla stazione C."
+      ],
+      "wrongReasons": {
+        "b": "Un errore di segno nel terzo termine (-2)·(-1) = +2 porta erroneamente a un valore negativo.",
+        "c": "Il prodotto scalare vale +4 e non 0, quindi la stazione C stava attivamente trasmettendo.",
+        "d": "+4 è il prodotto scalare non normalizzato prima della divisione per M = 4, non un segnale di collisione."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 372,
+      "title": "Problema Near-Far e controllo di potenza in CDMA",
+      "topic": "collegamento",
+      "question": "Nei sistemi wireless CDMA reali (es. reti cellulari 3G), perché è indispensabile un controllo preciso e veloce della potenza trasmissiva delle stazioni mobili verso la stazione base?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Per contrastare il 'near-far problem': un terminale molto vicino alla stazione base che trasmette ad alta potenza oscurerebbe i segnali molto più deboli dei terminali lontani a causa dell'imperfetta ortogonalità in canali reali."
+        },
+        {
+          "origKey": "b",
+          "text": "Per evitare che la stazione più lontana trasmetta a una frequenza portante diversa da quella della stazione base."
+        },
+        {
+          "origKey": "c",
+          "text": "Per garantire che le trame abbiano tutte la stessa lunghezza in byte e rispettino il vincolo CSMA/CD."
+        },
+        {
+          "origKey": "d",
+          "text": "Perché in CDMA il segnale di ogni stazione deve arrivare alla stazione base con potenza proporzionale alla propria distanza."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Slide 3.2 (L2-MAC) / Comunicazioni Wireless CDMA",
+      "explanation": [
+        "In un canale radio reale, propagazione multipath e lievi asincronie rendono i codici solo quasi-ortogonali. Se un nodo vicino trasmette a potenza elevata, la sua interferenza residua supera il segnale ricevuto da un nodo lontano (near-far problem); il controllo di potenza mira quindi a far giungere tutti i segnali alla stazione base con potenza pressoché uguale."
+      ],
+      "wrongReasons": {
+        "b": "La potenza trasmissiva non modifica la frequenza portante del trasmettitore.",
+        "c": "CDMA è un protocollo a partizionamento di codice e non utilizza CSMA/CD.",
+        "d": "Al contrario, l'obiettivo del power control è ricevere potenze uguali alla stazione base, non proporzionali alla distanza."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 373,
+      "title": "Protocollo MAC a turno: funzionamento e limiti del Polling",
+      "topic": "collegamento",
+      "question": "Nei protocolli MAC a turno di tipo Polling (es. Bluetooth), un nodo master interroga ciclicamente i nodi slave invitandoli a trasmettere. Quali sono i due principali svantaggi strutturali di questo approccio?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Latenza e overhead di polling (notifiche inviate anche a nodi inattivi) e presenza di un single point of failure (se il master si guasta, l'intero canale si blocca)."
+        },
+        {
+          "origKey": "b",
+          "text": "Elevato numero di collisioni ad alto carico e impossibilità di garantire un limite superiore al ritardo d'accesso."
+        },
+        {
+          "origKey": "c",
+          "text": "Necessità di codici ortogonali lunghi e sensibilità al problema del terminale esposto."
+        },
+        {
+          "origKey": "d",
+          "text": "Incapacità di un singolo nodo attivo di utilizzare più di 1/N della banda disponibile."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Slide 3.2 (L2-MAC) / Kurose-Ross Cap. 6.3",
+      "explanation": [
+        "Il Polling elimina le collisioni e permette a un nodo attivo di trasmettere a piena velocità R, ma introduce un ritardo di polling (tempo necessario a interrogare i nodi) e spreco di banda per messaggi di poll a nodi vuoti; inoltre la centralizzazione nel master crea un singolo punto di guasto critico."
+      ],
+      "wrongReasons": {
+        "b": "Il Polling è privo di collisioni (collision-free) e garantisce un accesso ordinato con ritardo limitato se si impone un numero massimo di trame per turno.",
+        "c": "I codici ortogonali riguardano il CDMA, mentre il terminale esposto riguarda il CSMA/CA wireless.",
+        "d": "Il limite R/N è tipico di TDMA/FDMA; nel Polling i nodi inattivi cedono subito il turno."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 374,
+      "title": "Funzionamento del protocollo Token Passing",
+      "topic": "collegamento",
+      "question": "In un protocollo MAC a turno di tipo Token Passing (come IEEE 802.5 Token Ring o FDDI), come viene arbitrato l'accesso al mezzo trasmissivo tra le stazioni?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Un nodo master centrale invia esplicitamente un permesso di trasmissione a ciascuna stazione secondo una lista di priorità statica."
+        },
+        {
+          "origKey": "b",
+          "text": "Le stazioni trasmettono liberamente appena rilevano il mezzo libero e usano un segnale di Jam in caso di sovrapposizione."
+        },
+        {
+          "origKey": "c",
+          "text": "Una trama speciale di controllo (token) circola in ordine fisso tra i nodi; solo la stazione che detiene il token può trasmettere fino a un numero massimo di trame prima di inoltrarlo al nodo successivo."
+        },
+        {
+          "origKey": "d",
+          "text": "Ogni stazione trasmette esclusivamente nel proprio slot temporale fisso assegnato dal token all'avvio della rete."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Slide 3.2 (L2-MAC) / Kurose-Ross Cap. 6.3",
+      "explanation": [
+        "Il Token Passing decentralizza il controllo rispetto al Polling facendo circolare una speciale trama di controllo (token) da un nodo al successivo in un anello fisico o logico. Il possesso del token conferisce il diritto esclusivo di trasmettere (entro un tempo o numero massimo di trame), garantendo assenza di collisioni ed equità."
+      ],
+      "wrongReasons": {
+        "a": "Descrive il Polling centralizzato, non il Token Passing decentralizzato.",
+        "b": "Descrive il CSMA/CD (accesso casuale), non un protocollo a turno.",
+        "d": "Descrive il TDMA (partizionamento temporale statico), non il passaggio dinamico del token."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 375,
+      "title": "Confronto tra classi di protocolli MAC al variare del carico",
+      "topic": "collegamento",
+      "question": "Considerando le tre grandi famiglie di protocolli MAC (a partizionamento di canale, ad accesso casuale, a turno), quale affermazione confronta correttamente le loro prestazioni rispetto ai requisiti ideali (efficienza R con un solo nodo attivo, efficienza R/M con M nodi attivi)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "I protocolli a partizionamento sono efficienti ad alto carico ma inefficienti a basso carico; quelli ad accesso casuale sono efficienti a basso carico ma soffrono di collisioni ad alto carico; i protocolli a turno cercano di combinare entrambi i vantaggi."
+        },
+        {
+          "origKey": "b",
+          "text": "I protocolli ad accesso casuale garantiscono efficienza prossima al 100% ad alto carico, mentre TDMA e FDMA raggiungono la massima efficienza quando un solo nodo è attivo."
+        },
+        {
+          "origKey": "c",
+          "text": "I protocolli a turno offrono sempre ritardo di accesso inferiore a quelli ad accesso casuale quando la rete ha moltissimi nodi quasi tutti inattivi."
+        },
+        {
+          "origKey": "d",
+          "text": "I protocolli a partizionamento offrono sempre throughput superiore a CSMA/CD indipendentemente dal numero di stazioni attive."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Slide 3.2 (L2-MAC) / Kurose-Ross Cap. 6.3",
+      "explanation": [
+        "I protocolli a partizionamento (TDMA/FDMA) dividono equamente il canale ad alto carico ma sprecano banda quando pochi nodi trasmettono. I protocolli ad accesso casuale (ALOHA/CSMA) danno piena velocità R a un singolo nodo con ritardo minimo a basso carico, ma degradano per collisioni ad alto carico. I protocolli a turno (Polling/Token) mirano a preservare sia l'efficienza a basso carico sia l'equità senza collisioni ad alto carico."
+      ],
+      "wrongReasons": {
+        "b": "Inverte completamente il comportamento di accesso casuale e partizionamento rispetto al carico.",
+        "c": "Con molti nodi quasi tutti inattivi, il passaggio del token o il polling introduce latenza non nulla rispetto alla trasmissione immediata del CSMA.",
+        "d": "Con un solo nodo attivo su N, il partizionamento è bloccato a R/N mentre CSMA/CD si avvicina alla piena velocità R."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 376,
+      "title": "Gestione dei guasti e vulnerabilità nel Token Passing",
+      "topic": "collegamento",
+      "question": "Sebbene il protocollo Token Passing elimini il nodo master del Polling, quale criticità operativa richiede apposite procedure di ripristino (recovery) per evitare il blocco completo della rete?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "La saturazione della tabella ARP dovuta alle continue richieste broadcast del token."
+        },
+        {
+          "origKey": "b",
+          "text": "La perdita accidentale del token (per errore di trasmissione o guasto del nodo che lo detiene) oppure la duplicazione del token, che possono rispettivamente paralizzare l'anello o causare collisioni."
+        },
+        {
+          "origKey": "c",
+          "text": "L'impossibilità di trasmettere trame più corte di 64 byte a causa del vincolo T_tx >= 2T_p."
+        },
+        {
+          "origKey": "d",
+          "text": "Il problema del terminale nascosto causato dall'attenuazione del segnale sul cavo."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Slide 3.2 (L2-MAC) / Kurose-Ross Cap. 6.3",
+      "explanation": [
+        "Nel Token Passing, se il nodo che detiene il token si guasta o il token viene corrotto dal rumore, nessuno può più trasmettere fino a quando una stazione di monitoraggio non rigenera un nuovo token dopo un timeout. Analogamente, se esistono due token duplicati, due stazioni possono trasmettere insieme corrompendo i dati."
+      ],
+      "wrongReasons": {
+        "a": "Il token è una trama di controllo L2 e non genera richieste ARP.",
+        "c": "Il vincolo T_tx >= 2T_p è specifico del CSMA/CD, non del Token Passing.",
+        "d": "Il terminale nascosto è un fenomeno delle reti wireless (802.11), non degli anelli cablati Token Passing."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 377,
+      "title": "Confronto quantitativo di throughput tra Pure ALOHA e Slotted ALOHA a G = 1",
+      "topic": "collegamento",
+      "question": "Sotto le ipotesi classiche di popolazione infinita con traffico offerto totale di Poisson pari a G = 1 trama per tempo di trama T, quali sono i valori approssimati del throughput S (trame trasmesse con successo per tempo di trama) in ALOHA puro e in Slotted ALOHA?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "S ≈ 0,184 (18,4%) in ALOHA puro e S ≈ 0,368 (36,8%) in Slotted ALOHA."
+        },
+        {
+          "origKey": "b",
+          "text": "S ≈ 0,368 (36,8%) in ALOHA puro e S ≈ 0,736 (73,6%) in Slotted ALOHA."
+        },
+        {
+          "origKey": "c",
+          "text": "S ≈ 0,135 (13,5%) in ALOHA puro e S ≈ 0,368 (36,8%) in Slotted ALOHA."
+        },
+        {
+          "origKey": "d",
+          "text": "S ≈ 0,500 (50%) in ALOHA puro e S ≈ 1,000 (100%) in Slotted ALOHA."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Slide 3.2 (L2-MAC) / Kurose-Ross Cap. 6.3",
+      "explanation": [
+        "In ALOHA puro il throughput è S = G·e^(-2G): per G = 1 si ottiene S = 1·e^(-2) ≈ 0,135 (inferiore al massimo 0,184 che si raggiunge invece a G = 0,5). In Slotted ALOHA il throughput è S = G·e^(-G): per G = 1 si raggiunge proprio il massimo S = 1·e^(-1) ≈ 0,368."
+      ],
+      "wrongReasons": {
+        "a": "0,184 è il throughput massimo di ALOHA puro, ma si ottiene per G = 0,5, non per G = 1.",
+        "b": "Sovrastima entrambi i protocolli: Slotted ALOHA non può mai superare 1/e ≈ 36,8%.",
+        "d": "Ignora completamente le collisioni tra le trasmissioni di Poisson."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 378,
+      "title": "Efficienza dello Slotted ALOHA con numero finito N di nodi",
+      "topic": "collegamento",
+      "question": "Si consideri una rete Slotted ALOHA con un numero finito di N nodi sempre attivi (ciascuno ha sempre una trama pronta) e ciascun nodo trasmette in ogni slot indipendentemente con probabilità p. Qual è la probabilità che uno qualsiasi degli N nodi trasmetta con successo in un dato slot, e quale valore di p la massimizza?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Probabilità p·(1-p)^(N-1), massimizzata per p = 1/2."
+        },
+        {
+          "origKey": "b",
+          "text": "Probabilità N·p·(1-p)^(N-1), massimizzata per p = 1/N."
+        },
+        {
+          "origKey": "c",
+          "text": "Probabilità N·p·(1-p)^N, massimizzata per p = 1/(N+1)."
+        },
+        {
+          "origKey": "d",
+          "text": "Probabilità 1 - (1-p)^N, massimizzata per p = 1."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Slide 3.2 (L2-MAC) / Kurose-Ross Cap. 6.3",
+      "explanation": [
+        "La probabilità che un nodo specifico trasmetta con successo (cioè lui trasmette e gli altri N-1 tacciono) è p·(1-p)^(N-1). Poiché gli N eventi di successo dei singoli nodi sono mutuamente esclusivi, la probabilità complessiva di successo nello slot è N·p·(1-p)^(N-1). Derivando rispetto a p e annullando la derivata si trova il massimo esattamente per p = 1/N (che per N -> infinito tende a 1/e)."
+      ],
+      "wrongReasons": {
+        "a": "p·(1-p)^(N-1) è la probabilità di successo di un singolo nodo fissato, non di uno qualsiasi degli N nodi; inoltre il massimo non è a p = 1/2 (salvo N = 2).",
+        "c": "L'esponente dei nodi silenti è N-1 (tutti gli altri nodi), non N.",
+        "d": "1 - (1-p)^N è la probabilità che trasmetta almeno un nodo (includendo quindi tutte le collisioni)."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 379,
+      "title": "Meccanismo fisico dell'instabilità nei protocolli ad accesso casuale",
+      "topic": "collegamento",
+      "question": "Nei protocolli ad accesso casuale come ALOHA e Slotted ALOHA, perché un aumento temporaneo del carico offerto G oltre il punto di massimo throughput innesca un fenomeno di instabilità (collasso del throughput)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Perché gli switch iniziano a scartare le trame per riempimento della tabella MAC."
+        },
+        {
+          "origKey": "b",
+          "text": "Perché le stazioni aumentano automaticamente la lunghezza delle trame riducendo la banda utile."
+        },
+        {
+          "origKey": "c",
+          "text": "Perché l'aumento delle collisioni genera nuove ritrasmissioni che incrementano ulteriormente il carico offerto G in un ciclo di retroazione positiva, spingendo S verso zero."
+        },
+        {
+          "origKey": "d",
+          "text": "Perché il ritardo di propagazione cresce linearmente con il numero di stazioni attive."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Slide 3.2 (L2-MAC)",
+      "explanation": [
+        "Oltre il valore ottimo di G (0,5 per Pure ALOHA, 1 per Slotted ALOHA), la curva S(G) ha pendenza negativa: ogni incremento di traffico aumenta le collisioni, generando nuove ritrasmissioni che si sommano al nuovo traffico e fanno crescere ancora di più G. Senza meccanismi adattivi di backoff, questo feedback positivo fa collassare il throughput effettivo S verso zero."
+      ],
+      "wrongReasons": {
+        "a": "L'instabilità MAC è una proprietà intrinseca del canale condiviso, indipendente dalla dimensione della tabella MAC degli switch.",
+        "b": "I protocolli ALOHA non aumentano la lunghezza delle trame in caso di collisione.",
+        "d": "Il ritardo di propagazione dipende solo dalla distanza fisica e dalla velocità di propagazione del mezzo, non dal numero di stazioni."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 380,
+      "title": "Effetto del ritardo di propagazione sul Carrier Sense in CSMA",
+      "topic": "collegamento",
+      "question": "Nei protocolli CSMA (Carrier Sense Multiple Access), ogni stazione ascolta il canale prima di trasmettere. Perché le collisioni non vengono comunque azzerate del tutto?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "A causa del ritardo di propagazione Tp: una stazione può rilevare erroneamente il canale libero mentre una trama trasmessa da un'altra stazione remota è già in viaggio ma non l'ha ancora raggiunta."
+        },
+        {
+          "origKey": "b",
+          "text": "Perché il ricevitore non riesce a decodificare l'indirizzo MAC destinazione prima della fine della trama."
+        },
+        {
+          "origKey": "c",
+          "text": "Perché il carrier sense viene effettuato soltanto dopo aver terminato la trasmissione della trama."
+        },
+        {
+          "origKey": "d",
+          "text": "Perché i protocolli CSMA impongono sempre un'attesa casuale anche quando il canale è libero."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Slide 3.2 (L2-MAC) / Kurose-Ross Cap. 6.3",
+      "explanation": [
+        "Anche ascoltando il canale prima di trasmettere, la propagazione del segnale elettromagnetico avviene a velocità finita v. Se la stazione A inizia a trasmettere all'istante t0, una stazione B posta a distanza d continuerà a percepire il canale libero fino a t0 + Tp (dove Tp = d/v): se B inizia a trasmettere in questo intervallo di vulnerabilità Tp, si produce una collisione."
+      ],
+      "wrongReasons": {
+        "b": "Il carrier sense opera a livello fisico rilevando la presenza di segnale (energia/portante), senza bisogno di leggere indirizzi MAC.",
+        "c": "Il carrier sense ('listen before talk') viene eseguito prima di iniziare la trasmissione.",
+        "d": "Nel CSMA 1-persistente e non-persistente, se il canale è rilevato libero la stazione trasmette immediatamente."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 381,
+      "title": "Comportamento di CSMA non-persistente, 1-persistente e p-persistente",
+      "topic": "collegamento",
+      "question": "Quale delle seguenti affermazioni descrive correttamente il comportamento del CSMA non-persistente rispetto al CSMA 1-persistente quando una stazione pronta a trasmettere rileva il canale occupato?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Il CSMA non-persistente continua ad ascoltare il canale ininterrottamente e trasmette subito appena si libera, mentre l'1-persistente si addormenta per un tempo casuale."
+        },
+        {
+          "origKey": "b",
+          "text": "Il CSMA non-persistente sospende l'ascolto e attende un tempo casuale prima di riascoltare il canale, riducendo la probabilità di collisione al termine della trasmissione corrente a costo di un maggiore ritardo medio."
+        },
+        {
+          "origKey": "c",
+          "text": "Entrambi trasmettono immediatamente ignorando il segnale sul canale e affidandosi al Collision Detection."
+        },
+        {
+          "origKey": "d",
+          "text": "Il CSMA non-persistente trasmette con probabilità p nello slot successivo non appena il canale diventa libero."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Slide 3.2 (L2-MAC)",
+      "explanation": [
+        "Nel CSMA non-persistente, se il canale è occupato, la stazione non resta 'incollata' al canale ma attende un intervallo casuale prima di effettuare un nuovo carrier sense. Ciò evita che più stazioni in attesa scattino tutte insieme al termine della trama corrente (difetto tipico dell'1-persistente), migliorando il throughput ad alto carico a scapito di una maggiore latenza a basso carico."
+      ],
+      "wrongReasons": {
+        "a": "Inverte esattamente i due comportamenti: è l'1-persistente a rimanere in ascolto continuo e trasmettere con probabilità 1 appena il canale si libera.",
+        "c": "Trasmettere ignorando lo stato del canale è il comportamento di ALOHA, non di CSMA.",
+        "d": "Descrive il CSMA p-persistente (su canale slottizzato), non il CSMA non-persistente."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 382,
+      "title": "Ruolo del Jam Signal in Ethernet CSMA/CD",
+      "topic": "collegamento",
+      "question": "In Ethernet CSMA/CD, non appena una stazione in trasmissione rileva una collisione sul mezzo condiviso, interrompe l'invio dei dati e trasmette un breve segnale speciale chiamato Jam Signal (32-48 bit). Qual è la sua funzione?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Sincronizzare il clock delle stazioni prima della procedura di Binary Exponential Backoff."
+        },
+        {
+          "origKey": "b",
+          "text": "Prenotare il canale per la ritrasmissione immediata impedendo alle altre stazioni di accedere al mezzo."
+        },
+        {
+          "origKey": "c",
+          "text": "Rinforzare e prolungare l'energia della collisione sul canale per assicurarsi che tutte le altre stazioni (in particolare l'altra stazione in collisione) rilevino con certezza l'evento di collisione."
+        },
+        {
+          "origKey": "d",
+          "text": "Trasportare il valore di checksum CRC-32 parziale affinché il ricevitore possa correggere i bit corrotti."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IEEE 802.3 / Slide 3.2 (L2-MAC)",
+      "explanation": [
+        "Quando una stazione rileva una collisione, potrebbe aver appena iniziato a trasmettere e spegnere subito il trasmettitore rischierebbe di produrre un impulso troppo breve perché le altre stazioni sul bus lo riconoscano come collisione. L'invio del Jam Signal garantisce che tutte le stazioni in ascolto e in trasmissione percepiscano in modo inequivocabile la collisione e scartino il frammento."
+      ],
+      "wrongReasons": {
+        "a": "La sincronizzazione del clock è svolta dal Preambolo di 7 byte, non dal Jam Signal.",
+        "b": "Dopo il Jam Signal la stazione entra in backoff casuale e non prenota affatto il canale.",
+        "d": "Il Jam Signal è una sequenza fittizia di rinforzo collisione e non contiene alcun codice di correzione."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 383,
+      "title": "Calcolo della lunghezza minima della trama in CSMA/CD",
+      "topic": "collegamento",
+      "question": "Una rete locale CSMA/CD opera a una velocità di trasmissione R = 100 Mbit/s su un cavo coassiale di lunghezza massima d = 2000 m, con velocità di propagazione v = 2·10^8 m/s. Trascurando i ritardi dei dispositivi attivi, quale deve essere la lunghezza minima della trama L_min (in byte) affinché ogni stazione possa rilevare qualsiasi collisione prima di terminare la trasmissione?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "64 byte"
+        },
+        {
+          "origKey": "b",
+          "text": "125 byte"
+        },
+        {
+          "origKey": "c",
+          "text": "500 byte"
+        },
+        {
+          "origKey": "d",
+          "text": "250 byte"
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 3.2 (L2-MAC) / IEEE 802.3",
+      "explanation": [
+        "Il ritardo di propagazione massimo è Tp = d / v = 2000 / (2·10^8) = 10 µs, quindi il tempo di andata e ritorno (RTT) sul bus è 2·Tp = 20 µs. Imponendo T_tx = L_min / R >= 2·Tp si ricava L_min = R · 2·Tp = 10^8 bit/s · 20·10^-6 s = 2000 bit = 250 byte."
+      ],
+      "wrongReasons": {
+        "a": "64 byte (512 bit) corrisponde a una distanza massima di 512 m a 100 Mbit/s, insufficiente per 2000 m.",
+        "b": "125 byte (1000 bit) corrisponde a un solo tempo di propagazione Tp invece di 2·Tp.",
+        "c": "500 byte (4000 bit) corrisponde erroneamente a 4·Tp invece di 2·Tp."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 384,
+      "title": "Calcolo della distanza massima in Ethernet 100 Mbps CSMA/CD",
+      "topic": "collegamento",
+      "question": "In una rete Ethernet half-duplex con CSMA/CD operante a R = 100 Mbit/s, la lunghezza minima della trama standard è L_min = 64 byte (512 bit) e la velocità di propagazione sul mezzo è v = 2·10^8 m/s. Trascurando i ritardi introdotti da ripetitori e transceiver, qual è la massima estensione fisica teorica d_max del dominio di collisione?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "512 m"
+        },
+        {
+          "origKey": "b",
+          "text": "1024 m"
+        },
+        {
+          "origKey": "c",
+          "text": "256 m"
+        },
+        {
+          "origKey": "d",
+          "text": "2500 m"
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Slide 3.2 (L2-MAC) / IEEE 802.3u",
+      "explanation": [
+        "Il tempo di trasmissione di una trama minima è T_tx = L_min / R = 512 bit / (10^8 bit/s) = 5,12 µs. Per rispettare la condizione fondamentale del CSMA/CD (2·d_max / v <= T_tx) si ricava d_max = (v · T_tx) / 2 = (2·10^8 · 5,12·10^-6) / 2 = 512 m."
+      ],
+      "wrongReasons": {
+        "b": "1024 m dimentica il fattore 2 del percorso di andata e ritorno (2·Tp).",
+        "c": "256 m divide erroneamente per 4 anziché per 2.",
+        "d": "2500 m è l'ordine di grandezza del dominio di collisione a 10 Mbit/s (con L_min = 64 byte), dieci volte più lungo rispetto a 100 Mbit/s."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 385,
+      "title": "Limiti della finestra nel Binary Exponential Backoff di Ethernet",
+      "topic": "collegamento",
+      "question": "Nell'algoritmo di Binary Exponential Backoff (BEB) di Ethernet IEEE 802.3, dopo la k-esima collisione consecutiva della stessa trama la scheda estrae uniformemente un intero K in {0, 1, ..., 2^m - 1} e attende K slot time (512 bit time). Cosa accade all'esponente m al crescere di k e dopo quanti tentativi falliti la trama viene scartata?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "m cresce illimitatamente come m = k finché la trama non viene trasmessa con successo, senza mai scartarla."
+        },
+        {
+          "origKey": "b",
+          "text": "m = min(k, 10), bloccando l'ampiezza massima dell'intervallo a [0, 1023]; dopo 16 collisioni consecutive la scheda abbandona la trasmissione e segnala errore al livello superiore."
+        },
+        {
+          "origKey": "c",
+          "text": "m = min(k, 16), portando l'intervallo fino a [0, 65535]; dopo 32 collisioni la scheda riavvia l'interfaccia."
+        },
+        {
+          "origKey": "d",
+          "text": "m rimane fisso a 5 (intervallo [0, 31]) per tutte le collisioni e la trama viene scartata dopo 10 tentativi."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IEEE 802.3 / Slide 3.2 (L2-MAC)",
+      "explanation": [
+        "Per evitare attese esponenzialmente enormi, lo standard Ethernet 802.3 impone il tetto m = min(k, 10), fissando la finestra massima di estrazione a [0, 2^10 - 1] = [0, 1023] slot time. Se la stessa trama subisce 16 collisioni consecutive, la NIC interrompe i tentativi (abort) e notifica l'errore di eccesso di collisioni."
+      ],
+      "wrongReasons": {
+        "a": "Una crescita illimitata causerebbe ritardi inaccettabili e un blocco permanente in caso di guasto fisico del mezzo.",
+        "c": "Il tetto dell'esponente è 10 (non 16) e il limite di tentativi è 16 (non 32).",
+        "d": "Una finestra fissa a [0, 31] non sarebbe un backoff esponenziale e non si adatterebbe al numero di stazioni in contesa."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 386,
+      "title": "Efficienza asintotica del CSMA/CD in funzione di a = Tp / Ttx",
+      "topic": "collegamento",
+      "question": "Nel protocollo Ethernet CSMA/CD, l'efficienza massima teorica del canale può essere approssimata dalla relazione η ≈ 1 / (1 + 5·a), dove a = Tp / T_tx è il rapporto tra ritardo di propagazione massimo e durata di trasmissione della trama. Come varia l'efficienza η al raddoppiare della velocità di trasmissione R (a parità di lunghezza della trama L e distanza d)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Aumenta, perché T_tx si dimezza e quindi il parametro a si dimezza."
+        },
+        {
+          "origKey": "b",
+          "text": "Rimane invariata, perché sia Tp sia T_tx si dimezzano proporzionalmente a R."
+        },
+        {
+          "origKey": "c",
+          "text": "Diminuisce, perché T_tx = L/R si dimezza mentre Tp = d/v resta costante, raddoppiando il parametro a e quindi il peso relativo dei tempi di contesa."
+        },
+        {
+          "origKey": "d",
+          "text": "Tende immediatamente a 1 indipendentemente da d e L."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Slide 3.2 (L2-MAC) / Kurose-Ross Cap. 6.3",
+      "explanation": [
+        "Poiché Tp = d/v non dipende dal bit rate R mentre T_tx = L/R è inversamente proporzionale a R, raddoppiando R il parametro a = Tp/T_tx = (d·R)/(v·L) raddoppia. Di conseguenza il denominatore 1 + 5·a cresce e l'efficienza η di CSMA/CD diminuisce: è questo il motivo per cui Ethernet ad alta velocità (1 Gbps e oltre) abbandona CSMA/CD in favore di switch full-duplex."
+      ],
+      "wrongReasons": {
+        "a": "Se T_tx si dimezza, a = Tp/T_tx raddoppia (non si dimezza), riducendo l'efficienza.",
+        "b": "Il ritardo di propagazione Tp = d/v dipende solo dalle proprietà fisiche del mezzo e non dalla velocità di trasmissione R.",
+        "d": "L'efficienza tende a 1 solo quando a -> 0 (cioè per trame molto lunghe o distanze/velocità molto ridotte)."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 387,
+      "title": "Il problema del Terminale Esposto in IEEE 802.11",
+      "topic": "collegamento",
+      "question": "Nelle reti wireless IEEE 802.11, si considerino quattro stazioni allineate A, B, C, D in cui ciascuna stazione è nel raggio radio solo delle stazioni immediatamente adiacenti. In cosa consiste il 'Problema del Terminale Esposto' (Exposed Terminal Problem)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "A e C non si sentono reciprocamente e trasmettono entrambe verso B causando una collisione su B."
+        },
+        {
+          "origKey": "b",
+          "text": "Mentre B trasmette verso A, C ascolta il segnale di B e ritiene erroneamente occupato il canale, rinunciando a trasmettere verso D anche se le due comunicazioni (B->A e C->D) non interferirebbero ai rispettivi ricevitori."
+        },
+        {
+          "origKey": "c",
+          "text": "Una stazione esposta fuori dal raggio dell'Access Point non riesce a ricevere i frame Beacon."
+        },
+        {
+          "origKey": "d",
+          "text": "Due stazioni adiacenti B e C scambiano RTS/CTS e collidono sistematicamente sull'ACK finale."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Slide 3.3 (ARP-Ethernet-WiFi) / IEEE 802.11",
+      "explanation": [
+        "Nel problema del terminale esposto, C è nel raggio trasmissivo di B (che sta trasmettendo ad A), quindi il carrier sense di C rileva il canale occupato e blocca la trasmissione di C verso D. Tuttavia A è fuori dal raggio di C e D è fuori dal raggio di B: le due trasmissioni potrebbero avvenire in parallelo senza collisioni ai ricevitori, causando quindi una perdita di efficienza spaziale."
+      ],
+      "wrongReasons": {
+        "a": "Descrive il problema del terminale nascosto (Hidden Terminal Problem), non del terminale esposto.",
+        "c": "Una stazione fuori copertura dell'AP è semplicemente scollegata dal BSS, non è un terminale esposto.",
+        "d": "Il terminale esposto riguarda il blocco conservativo di trasmissioni compatibili, non una collisione sugli ACK."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 388,
+      "title": "Meccanismo del NAV (Network Allocation Vector) in 802.11",
+      "topic": "collegamento",
+      "question": "Nello standard Wi-Fi IEEE 802.11, che cos'è il NAV (Network Allocation Vector) e come contribuisce al meccanismo di Virtual Carrier Sense?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "È un vettore di instradamento L3 usato dall'Access Point per scegliere il percorso ottimo verso il default gateway."
+        },
+        {
+          "origKey": "b",
+          "text": "È un timer interno mantenuto da ciascuna stazione e aggiornato leggendo il campo Duration presente nelle trame 802.11 (in particolare RTS/CTS), che indica per quanto tempo il canale va considerato virtualmente occupato."
+        },
+        {
+          "origKey": "c",
+          "text": "È un elenco degli indirizzi MAC bloccati dall'Access Point per prevenire attacchi di spoofing."
+        },
+        {
+          "origKey": "d",
+          "text": "È il contatore degli slot di backoff casuale estratto dalla finestra di contesa CW."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IEEE 802.11 / Slide 3.3 (ARP-Ethernet-WiFi)",
+      "explanation": [
+        "Oltre al rilevamento fisico della portante (Physical Carrier Sense), ogni stazione 802.11 implementa il Virtual Carrier Sense tramite il NAV. Quando una stazione riceve un frame RTS, CTS o dati destinato ad altri, legge il campo Duration (che copre il tempo residuo della transazione incluso l'ACK) e imposta il proprio NAV, astenendosi dal trasmettere finché il timer non si azzera."
+      ],
+      "wrongReasons": {
+        "a": "Il NAV opera a livello MAC (L2) e non svolge funzioni di routing IP.",
+        "c": "Non è una lista di controllo accessi (ACL), ma un meccanismo temporale di prenotazione del mezzo.",
+        "d": "Il contatore di backoff è separato dal NAV e viene addirittura congelato mentre il NAV è maggiore di zero."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 389,
+      "title": "Congelamento (freeze) del contatore di backoff in 802.11 DCF",
+      "topic": "collegamento",
+      "question": "In IEEE 802.11 DCF, una stazione A ha estratto un contatore di backoff pari a 12 slot. Dopo 4 slot di canale libero (contatore sceso a 8), un'altra stazione B inizia a trasmettere occupando il canale. Cosa fa la stazione A al termine della trasmissione di B?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Azzera il contatore e trasmette immediatamente allo scadere di un SIFS."
+        },
+        {
+          "origKey": "b",
+          "text": "Scarta il vecchio valore, raddoppia la finestra di contesa CW ed estrae un nuovo contatore di backoff."
+        },
+        {
+          "origKey": "c",
+          "text": "Congela il contatore al valore 8 mentre il canale è occupato; quando il canale torna libero per un DIFS, riprende il conteggio alla rovescia da 8."
+        },
+        {
+          "origKey": "d",
+          "text": "Riparte dal valore iniziale 12 senza raddoppiare la finestra di contesa."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IEEE 802.11 / Slide 3.3 (ARP-Ethernet-WiFi)",
+      "explanation": [
+        "In 802.11 DCF il contatore di backoff viene decrementato di 1 per ogni slot in cui il canale è libero e congelato (frozen) non appena il canale diventa occupato. Quando il mezzo torna libero per almeno un intervallo DIFS, la stazione riprende il decremento dal valore residuo (8): ciò migliora l'equità garantendo priorità a chi ha già atteso più a lungo, senza raddoppiare CW (poiché non c'è stata alcuna collisione per A)."
+      ],
+      "wrongReasons": {
+        "a": "SIFS è riservato a frame di controllo ad alta priorità come ACK e CTS, non all'accesso di una nuova trama dati.",
+        "b": "La finestra CW raddoppia solo in caso di trasmissione fallita (mancato ACK), non quando il canale viene occupato da un'altra stazione durante il backoff.",
+        "d": "Ripartire da 12 penalizzerebbe ingiustamente la stazione A (causando potenziale starvation) e non corrisponde allo standard 802.11."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 390,
+      "title": "Obbligatorietà dell'ACK a livello Data Link in IEEE 802.11",
+      "topic": "collegamento",
+      "question": "A differenza di Ethernet cablata (dove il livello MAC non prevede riscontri), lo standard Wi-Fi IEEE 802.11 prevede un frame ACK esplicito a livello Data Link dopo ogni trama dati unicast ricevuta correttamente. Perché tale meccanismo è essenziale e dopo quale intervallo temporale viene inviato l'ACK?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Perché in radio il trasmettitore non può rilevare le collisioni né le interferenze sul ricevitore; l'ACK viene inviato dopo un SIFS (più breve del DIFS) per garantirgli precedenza sulle altre stazioni."
+        },
+        {
+          "origKey": "b",
+          "text": "Perché il protocollo TCP non funziona su reti wireless e richiede che il livello MAC sostituisca completamente i riscontri end-to-end; l'ACK viene inviato dopo un DIFS."
+        },
+        {
+          "origKey": "c",
+          "text": "Per misurare il Round Trip Time tra client e server applicativo; l'ACK viene inviato dopo un backoff casuale."
+        },
+        {
+          "origKey": "d",
+          "text": "Solo per le trame broadcast, mentre le trame unicast non richiedono riscontro; l'ACK viene inviato dopo un SIFS."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IEEE 802.11 / Slide 3.3 (ARP-Ethernet-WiFi)",
+      "explanation": [
+        "Su canale wireless il trasmettitore non può usare CSMA/CD e il mezzo è soggetto a fading e interferenze: l'unico modo per sapere che la trama è arrivata integra al destinatario è ricevere un ACK L2. Inviandolo dopo un intervallo SIFS (< DIFS), il ricevitore accede al canale prima che qualunque altra stazione possa terminare l'attesa DIFS e contendere il mezzo."
+      ],
+      "wrongReasons": {
+        "b": "TCP continua a operare normalmente su Wi-Fi; l'ACK L2 serve a recuperare rapidamente gli errori sul singolo hop radio, e utilizza SIFS (non DIFS).",
+        "c": "L'ACK 802.11 è locale al singolo collegamento wireless e non usa backoff casuale.",
+        "d": "È esattamente l'opposto: le trame unicast richiedono ACK, mentre le trame broadcast/multicast in 802.11 non vengono riscontrate con ACK per evitare tempeste di riscontri."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 391,
+      "title": "Scansione passiva vs scansione attiva in Wi-Fi 802.11",
+      "topic": "collegamento",
+      "question": "Prima di associarsi a un Access Point (AP) in una rete IEEE 802.11, un host wireless esegue la scansione dei canali radio. Qual è la differenza tra scansione passiva (passive scanning) e scansione attiva (active scanning)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Nella scansione passiva l'host invia frame Probe Request su tutti i canali; in quella attiva rimane in silenzio ascoltando i frame Beacon inviati periodicamente dagli AP."
+        },
+        {
+          "origKey": "b",
+          "text": "Nella scansione passiva l'host rimane in ascolto sui vari canali per ricevere i frame Beacon periodici trasmessi dagli AP; nella scansione attiva l'host trasmette in broadcast frame Probe Request e attende i Probe Response dagli AP."
+        },
+        {
+          "origKey": "c",
+          "text": "La scansione passiva funziona solo con reti crittografate WPA3, mentre la scansione attiva è riservata alle reti aperte prive di SSID."
+        },
+        {
+          "origKey": "d",
+          "text": "La scansione attiva utilizza richieste ARP per scoprire l'indirizzo IP dell'Access Point prima dell'associazione."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IEEE 802.11 / Slide 3.3 (ARP-Ethernet-WiFi)",
+      "explanation": [
+        "Nella scansione passiva la stazione scorre i canali ascoltando i frame Beacon emessi periodicamente dagli AP (contenenti SSID e indirizzo MAC dell'AP), risparmiando energia di trasmissione ma impiegando più tempo. Nella scansione attiva la stazione invia attivamente frame Probe Request sui canali e riceve rapidamente i Probe Response dagli AP in copertura."
+      ],
+      "wrongReasons": {
+        "a": "Inverte esattamente le definizioni di scansione passiva e attiva.",
+        "c": "Entrambe le modalità sono indipendenti dallo schema di cifratura; la scansione attiva è utile anche per reti con SSID nascosto.",
+        "d": "ARP opera solo dopo che l'associazione a livello L2 con l'AP è già stata completata."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 392,
+      "title": "Architettura IEEE 802.11: BSS, IBSS (Ad-Hoc) ed ESS",
+      "topic": "collegamento",
+      "question": "Nell'architettura delle reti wireless IEEE 802.11, quale delle seguenti descrizioni distingue correttamente le configurazioni IBSS (Independent BSS), BSS infrastrutturato ed ESS (Extended Service Set)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Un IBSS è formato da più Access Point interconnessi da uno switch Ethernet, mentre un ESS è una rete peer-to-peer priva di Access Point."
+        },
+        {
+          "origKey": "b",
+          "text": "Un BSS infrastrutturato comprende un singolo Access Point e le stazioni ad esso associate; un IBSS (ad-hoc) consente la comunicazione diretta tra stazioni senza AP; un ESS interconnette più BSS tramite un Distribution System (es. LAN Ethernet) sotto lo stesso SSID."
+        },
+        {
+          "origKey": "c",
+          "text": "Un ESS richiede obbligatoriamente che tutti gli Access Point trasmettano esattamente sullo stesso canale radio per consentire il roaming."
+        },
+        {
+          "origKey": "d",
+          "text": "Un BSS può contenere al massimo due stazioni wireless collegate in modalità punto-punto."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IEEE 802.11 / Slide 3.3 (ARP-Ethernet-WiFi)",
+      "explanation": [
+        "L'unità base di 802.11 è il BSS: in modalità infrastrutturata include un AP e le stazioni associate, mentre in modalità ad-hoc (IBSS) le stazioni comunicano direttamente senza AP. Più BSS collegati da un Distribution System (tipicamente switch/router Ethernet) che condividono lo stesso SSID formano un ESS, permettendo la copertura di aree estese e il roaming."
+      ],
+      "wrongReasons": {
+        "a": "Inverte esattamente le definizioni di IBSS ed ESS.",
+        "c": "Al contrario, in un ESS gli AP adiacenti usano preferibilmente canali non sovrapposti (es. 1, 6, 11 a 2,4 GHz) per evitare interferenze co-canale.",
+        "d": "Un BSS infrastrutturato supporta decine o centinaia di stazioni wireless associate allo stesso AP."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 393,
+      "title": "Campi indirizzo MAC nella trama dati 802.11 (Address 1, 2, 3)",
+      "topic": "collegamento",
+      "question": "Una stazione wireless H1 associata all'Access Point AP1 invia un datagramma IP verso un host remoto passando attraverso il router R1 collegato via Ethernet ad AP1 (trama in uplink da H1 ad AP1, con ToDS=1, FromDS=0). Cosa contengono rispettivamente i campi Address 1, Address 2 e Address 3 dell'header 802.11?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Address 1 = MAC di R1, Address 2 = MAC di H1, Address 3 = MAC di AP1."
+        },
+        {
+          "origKey": "b",
+          "text": "Address 1 = MAC di H1, Address 2 = MAC di AP1, Address 3 = MAC di R1."
+        },
+        {
+          "origKey": "c",
+          "text": "Address 1 = MAC di AP1 (ricevitore radio), Address 2 = MAC di H1 (trasmettitore radio), Address 3 = MAC dell'interfaccia di R1 (destinazione finale sulla LAN Ethernet)."
+        },
+        {
+          "origKey": "d",
+          "text": "Address 1 = indirizzo IP di R1, Address 2 = MAC di H1, Address 3 = MAC di AP1."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IEEE 802.11 / Kurose-Ross Cap. 7.3 / Slide 3.3",
+      "explanation": [
+        "In IEEE 802.11, Address 1 indica sempre il ricevitore wireless immediato (in uplink è il BSSID/MAC di AP1) e Address 2 indica sempre il trasmettitore wireless immediato (H1). Poiché l'AP opera come bridge trasparente verso la LAN Ethernet, Address 3 trasporta il MAC di destinazione finale nella subnet (l'interfaccia del router R1) affinché AP1 possa costruire la trama Ethernet 802.3 con MAC Dest = R1 e MAC Src = H1."
+      ],
+      "wrongReasons": {
+        "a": "Address 1 deve essere il destinatario dell'hop radio (AP1), non il router R1 sulla rete cablata.",
+        "b": "Scambia trasmettitore e ricevitore radio (Address 1 e Address 2).",
+        "d": "Tutti i campi Address nell'header 802.11 contengono indirizzi MAC a 48 bit, mai indirizzi IP."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 394,
+      "title": "Indirizzamento MAC di ARP Request e ARP Reply",
+      "topic": "collegamento",
+      "question": "Un host A deve risolvere l'indirizzo MAC dell'host B, appartenente alla sua stessa sottorete Ethernet, non presente nella propria ARP cache. Con quali indirizzi MAC di destinazione vengono incapsulate rispettivamente la richiesta ARP (ARP Request) e la risposta ARP (ARP Reply)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Entrambe vengono inviate all'indirizzo MAC di broadcast FF:FF:FF:FF:FF:FF affinché tutti gli host aggiornino la cache."
+        },
+        {
+          "origKey": "b",
+          "text": "La richiesta ARP viene inviata in unicast al default gateway, mentre la risposta ARP viene inviata in broadcast."
+        },
+        {
+          "origKey": "c",
+          "text": "La richiesta ARP viene inviata all'indirizzo MAC di broadcast FF:FF:FF:FF:FF:FF, mentre la risposta ARP viene inviata in unicast direttamente al MAC sorgente dell'host A."
+        },
+        {
+          "origKey": "d",
+          "text": "La richiesta ARP usa un indirizzo MAC multicast riservato (01:00:5E:00:00:01) e la risposta usa l'indirizzo 00:00:00:00:00:00."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "RFC 826 / Slide 3.3 (ARP-Ethernet-WiFi)",
+      "explanation": [
+        "Poiché A non conosce ancora il MAC di B, incapsula l'ARP Request in una trama Ethernet con MAC destinazione di broadcast FF:FF:FF:FF:FF:FF, raggiungendo tutti i nodi della LAN. Solo B riconosce il proprio IP target e, conoscendo già il MAC di A contenuto nella richiesta, risponde con un'ARP Reply standard in unicast destinata al MAC di A."
+      ],
+      "wrongReasons": {
+        "a": "La risposta ARP è normalmente unicast, non broadcast (a differenza del Gratuitous ARP).",
+        "b": "Inverte i ruoli e coinvolge erroneamente il default gateway per una comunicazione intra-LAN.",
+        "d": "ARP utilizza il broadcast Ethernet FF:FF:FF:FF:FF:FF; 01:00:5E:... è usato per il multicast IPv4."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 395,
+      "title": "Indirizzi IP e MAC nella comunicazione inter-LAN attraverso un router",
+      "topic": "collegamento",
+      "question": "Un host A (IP_A, MAC_A) vuole inviare un datagramma IP a un host B (IP_B, MAC_B) situato in una sottorete diversa, raggiungibile tramite il router R (interfaccia lato A: IP_R1, MAC_R1; interfaccia lato B: IP_R2, MAC_R2). Quali indirizzi compaiono nella trama Ethernet trasmessa da A verso R, e quali nella trama ritrasmessa da R verso B (in assenza di NAT)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Da A a R: IP_src=IP_A, IP_dst=IP_R1, MAC_src=MAC_A, MAC_dst=MAC_R1; da R a B: IP_src=IP_R2, IP_dst=IP_B, MAC_src=MAC_R2, MAC_dst=MAC_B."
+        },
+        {
+          "origKey": "b",
+          "text": "Da A a R: IP_src=IP_A, IP_dst=IP_B, MAC_src=MAC_A, MAC_dst=MAC_B; da R a B: gli indirizzi restano identici perché il router opera in modo trasparente."
+        },
+        {
+          "origKey": "c",
+          "text": "Da A a R: IP_src=IP_A, IP_dst=IP_B, MAC_src=MAC_A, MAC_dst=MAC_R1; da R a B: IP_src=IP_A, IP_dst=IP_B, MAC_src=MAC_R2, MAC_dst=MAC_B."
+        },
+        {
+          "origKey": "d",
+          "text": "Da A a R: IP_src=IP_A, IP_dst=IP_B, MAC_src=MAC_A, MAC_dst=MAC_R1; da R a B: IP_src=IP_A, IP_dst=IP_B, MAC_src=MAC_A, MAC_dst=MAC_B."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "RFC 826 / Slide 3.3 (ARP-Ethernet-WiFi) / Kurose-Ross Cap. 6.4",
+      "explanation": [
+        "Gli indirizzi IP hanno portata end-to-end e restano invariati (IP_A -> IP_B) in assenza di NAT. Gli indirizzi MAC hanno invece portata locale al singolo link: A incapsula il datagramma verso il MAC del default gateway (MAC_A -> MAC_R1); il router R decapsula il pacchetto IP, consulta la tabella di inoltro e crea una nuova trama Ethernet sulla seconda LAN con MAC_src = MAC_R2 e MAC_dst = MAC_B."
+      ],
+      "wrongReasons": {
+        "a": "Gli indirizzi IP sorgente e destinazione non vengono riscritti con quelli del router a ogni hop (in assenza di NAT).",
+        "b": "Un host non può risolvere né raggiungere direttamente via L2 il MAC_B di un host su un'altra sottorete, e il router riscrive sempre l'header L2.",
+        "d": "Sul secondo collegamento il router inserisce come MAC sorgente il proprio MAC_R2, non MAC_A."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 396,
+      "title": "Scopo e funzionamento del Gratuitous ARP",
+      "topic": "collegamento",
+      "question": "Che cos'è un pacchetto di 'Gratuitous ARP' (ARP gratuito) e per quale scopo pratico viene utilizzato nelle reti IP/Ethernet?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "È una richiesta ARP inviata in broadcast in cui l'IP sorgente e l'IP target coincidono con l'IP dell'host stesso, usata per rilevare indirizzi IP duplicati nella LAN o aggiornare le cache ARP altrui dopo un cambio di scheda/failover."
+        },
+        {
+          "origKey": "b",
+          "text": "È una risposta ARP generata automaticamente da uno switch per rispondere a richieste destinate a host spenti."
+        },
+        {
+          "origKey": "c",
+          "text": "È un pacchetto ARP privo di payload usato dai router per misurare il ritardo verso il server DNS."
+        },
+        {
+          "origKey": "d",
+          "text": "È una richiesta ARP inviata con TTL infinito affinché attraversi i router verso altre sottoreti."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "RFC 5227 / Slide 3.3 (ARP-Ethernet-WiFi)",
+      "explanation": [
+        "Nel Gratuitous ARP un host trasmette una richiesta ARP broadcast ponendo il proprio indirizzo IP sia come Sender IP sia come Target IP. Se un altro host risponde, viene rilevato un conflitto di indirizzi IP (Duplicate Address Detection); inoltre tutti gli host e switch della LAN aggiornano immediatamente la propria cache/tabella MAC in caso di failover o sostituzione della NIC."
+      ],
+      "wrongReasons": {
+        "b": "Descrive impropriamente una variante di Proxy ARP, non il Gratuitous ARP.",
+        "c": "ARP non ha alcuna relazione con il DNS né con la misura del ritardo.",
+        "d": "I pacchetti ARP sono incapsulati direttamente in Ethernet (senza header IP né TTL) e non attraversano mai i router."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 397,
+      "title": "Dimensione minima, padding e MTU nella trama Ethernet 802.3",
+      "topic": "collegamento",
+      "question": "Considerando una trama Ethernet standard (esclusi gli 8 byte di Preambolo + SFD e senza tag VLAN 802.1Q), quali sono gli intervalli ammessi per la dimensione del campo Payload e per la dimensione complessiva della trama?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Payload da 0 a 1500 byte; trama complessiva da 18 a 1518 byte."
+        },
+        {
+          "origKey": "b",
+          "text": "Payload da 46 a 1500 byte (con inserimento di byte di padding se il pacchetto IP è inferiore a 46 byte); trama complessiva da 64 a 1518 byte."
+        },
+        {
+          "origKey": "c",
+          "text": "Payload da 64 a 1518 byte; trama complessiva da 82 a 1536 byte."
+        },
+        {
+          "origKey": "d",
+          "text": "Payload fisso di 512 byte; trama complessiva fissa di 530 byte."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IEEE 802.3 / Slide 3.3 (ARP-Ethernet-WiFi)",
+      "explanation": [
+        "L'intestazione + trailer Ethernet occupa 18 byte (6B MAC Dest + 6B MAC Src + 2B EtherType + 4B FCS). Poiché la trama minima storica per CSMA/CD è 64 byte, il payload deve essere di almeno 64 - 18 = 46 byte (aggiungendo byte di padding se necessario). Il payload massimo (MTU standard Ethernet) è 1500 byte, portando la trama massima a 1518 byte."
+      ],
+      "wrongReasons": {
+        "a": "Un payload inferiore a 46 byte viene sempre esteso con padding per raggiungere il minimo di 64 byte di trama.",
+        "c": "Confonde le dimensioni complessive della trama (64-1518 byte) con quelle del solo payload (46-1500 byte).",
+        "d": "Ethernet utilizza trame di lunghezza variabile, non fissa."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 398,
+      "title": "Bit I/G (Unicast/Multicast) e U/L negli indirizzi MAC IEEE 802",
+      "topic": "collegamento",
+      "question": "In un indirizzo MAC Ethernet a 48 bit (6 ottetti), come viene distinto a livello di bit un indirizzo unicast da un indirizzo multicast/broadcast?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Dal bit più significativo dell'ultimo ottetto: 0 per unicast, 1 per multicast."
+        },
+        {
+          "origKey": "b",
+          "text": "Dal bit meno significativo del primo ottetto (bit I/G, Individual/Group): 0 indica un indirizzo unicast, 1 indica un indirizzo multicast (e il caso speciale con tutti i 48 bit a 1 è il broadcast)."
+        },
+        {
+          "origKey": "c",
+          "text": "Dai primi 4 bit del primo ottetto: se valgono 1110 (come la classe D IPv4) l'indirizzo MAC è multicast."
+        },
+        {
+          "origKey": "d",
+          "text": "Non esiste distinzione a livello di bit nell'indirizzo MAC: lo switch lo deduce leggendo l'indirizzo IP destinazione."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IEEE 802 / Slide 3.3 (ARP-Ethernet-WiFi)",
+      "explanation": [
+        "Nel primo byte dell'indirizzo MAC (parte dell'OUI), il bit meno significativo (il primo bit trasmesso sul filo in ordine canonico Ethernet) è il bit I/G (Individual/Group): se vale 0 l'indirizzo è unicast, se vale 1 è multicast/gruppo (incluso il broadcast FF:FF:FF:FF:FF:FF). Il secondo bit meno significativo (U/L) distingue invece indirizzi amministrati universalmente (0) da quelli localmente amministrati (1)."
+      ],
+      "wrongReasons": {
+        "a": "Il bit I/G si trova nel primo ottetto (all'interno dell'OUI), non nell'ultimo.",
+        "c": "Il prefisso binario 1110 identifica il multicast IPv4 (224.0.0.0/4), non il formato generico dei bit MAC.",
+        "d": "Uno switch L2 puro non ispeziona l'header IP; la distinzione unicast/multicast è codificata direttamente nel bit I/G dell'indirizzo MAC."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 399,
+      "title": "Confronto tra Hub (Livello 1) e Switch (Livello 2) in Ethernet",
+      "topic": "collegamento",
+      "question": "Quale delle seguenti affermazioni confronta correttamente un Hub Ethernet (ripetitore multiporta) e uno Switch Ethernet in termini di domini di collisione, domini di broadcast e capacità aggregata?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Sia l'Hub sia lo Switch separano i domini di collisione, ma solo lo Switch separa i domini di broadcast."
+        },
+        {
+          "origKey": "b",
+          "text": "L'Hub opera a livello Fisico creando un unico dominio di collisione condiviso (banda condivisa tra tutte le porte); lo Switch opera a livello Data Link isolando ogni porta in un dominio di collisione separato (consentendo trasmissioni simultanee full-duplex senza collisioni), pur mantenendo un unico dominio di broadcast (senza VLAN)."
+        },
+        {
+          "origKey": "c",
+          "text": "Lo Switch isola sia i domini di collisione sia i domini di broadcast su ogni singola porta per impostazione predefinita, esattamente come un router."
+        },
+        {
+          "origKey": "d",
+          "text": "L'Hub utilizza una tabella di forwarding MAC per inoltrare le trame solo verso la porta corretta, mentre lo Switch ripete il segnale elettrico su tutte le porte."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Slide 3.3 (ARP-Ethernet-WiFi) / Kurose-Ross Cap. 6.4",
+      "explanation": [
+        "Un Hub è un dispositivo di livello 1 che ripete elettricamente ogni bit in ingresso su tutte le altre porte, formando un unico dominio di collisione half-duplex. Uno Switch di livello 2 esamina gli indirizzi MAC e isola ciascuna porta in un dominio di collisione dedicato (eliminando le collisioni in full-duplex e moltiplicando il throughput aggregato), ma inoltra comunque le trame broadcast su tutte le porte della stessa VLAN."
+      ],
+      "wrongReasons": {
+        "a": "L'Hub non separa i domini di collisione, e uno Switch senza VLAN non separa i domini di broadcast.",
+        "c": "La separazione dei domini di broadcast è svolta dai router (livello 3) o dalla configurazione di VLAN logiche, non automaticamente da ogni porta di uno switch.",
+        "d": "Inverte completamente il funzionamento di Hub e Switch."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 400,
+      "title": "Algoritmo di Self-Learning e Forwarding di uno Switch Ethernet",
+      "topic": "collegamento",
+      "question": "Uno switch Ethernet con tabella di inoltro inizialmente vuota riceve sulla porta 1 una trama con MAC sorgente A e MAC destinazione B. Quale sequenza di azioni esegue lo switch?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Registra nella tabella l'associazione (B -> porta 1) e scarta la trama perché non conosce A."
+        },
+        {
+          "origKey": "b",
+          "text": "Invia una richiesta ARP su tutte le porte per scoprire dove si trova B prima di inoltrare la trama."
+        },
+        {
+          "origKey": "c",
+          "text": "Registra nella tabella l'associazione (A -> porta 1) con un timer di invecchiamento (aging time) e, non trovando B in tabella, inoltra la trama in flooding su tutte le porte eccetto la porta 1."
+        },
+        {
+          "origKey": "d",
+          "text": "Registra (A -> porta 1) e inoltra la trama in flooding su tutte le porte, inclusa la porta 1 di provenienza."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IEEE 802.1D / Slide 3.3 (ARP-Ethernet-WiFi)",
+      "explanation": [
+        "L'auto-apprendimento (self-learning) dello switch ispeziona sempre il campo MAC sorgente della trama in arrivo associandolo alla porta d'ingresso (A -> porta 1) con un TTL (aging time). Poi cerca il MAC destinazione B in tabella: essendo sconosciuto (unknown unicast), esegue il flooding copiando la trama su tutte le altre porte tranne quella da cui è arrivata."
+      ],
+      "wrongReasons": {
+        "a": "Lo switch apprende sempre dall'indirizzo MAC sorgente, mai dal MAC destinazione.",
+        "b": "Uno switch Ethernet è trasparente e non genera richieste ARP per costruire la propria tabella di inoltro L2.",
+        "d": "Lo switch non ritrasmette mai una trama sulla stessa porta da cui l'ha ricevuta."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 401,
+      "title": "Switch Store-and-Forward vs Switch Cut-Through",
+      "topic": "collegamento",
+      "question": "Nel confronto tra uno switch Ethernet di tipo Store-and-Forward e uno switch di tipo Cut-Through, quale affermazione evidenzia correttamente il compromesso tecnico tra le due architetture?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Lo switch Cut-Through attende l'intera trama e verifica il CRC-32 prima di inoltrarla, garantendo latenza maggiore ma zero errori propagati."
+        },
+        {
+          "origKey": "b",
+          "text": "Lo switch Store-and-Forward memorizza l'intera trama e verifica l'FCS (CRC-32) scartando le trame corrotte, a costo di una latenza maggiore; lo switch Cut-Through inizia l'inoltro appena letto il MAC destinazione, riducendo la latenza ma potendo propagare trame con errori di CRC."
+        },
+        {
+          "origKey": "c",
+          "text": "Lo switch Cut-Through funziona solo su collegamenti a velocità diverse (es. da 100 Mbps a 1 Gbps), mentre lo Store-and-Forward richiede velocità identiche su tutte le porte."
+        },
+        {
+          "origKey": "d",
+          "text": "Lo switch Store-and-Forward non utilizza una tabella MAC ma instrada i pacchetti in base all'indirizzo IP."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Slide 3.3 (ARP-Ethernet-WiFi) / Kurose-Ross Cap. 6.4",
+      "explanation": [
+        "Lo switch Store-and-Forward riceve completamente la trama in buffer e controlla il campo FCS alla fine della trama prima di trasmetterla, evitando di propagare errori e gestendo facilmente porte a velocità diverse. Lo switch Cut-Through avvia l'inoltro dopo i primi 6 byte dell'header (MAC Dest), minimizzando la latenza di attraversamento ma senza poter verificare l'FCS prima della trasmissione."
+      ],
+      "wrongReasons": {
+        "a": "Inverte le due modalità: è lo Store-and-Forward a verificare il CRC-32 sull'intera trama.",
+        "c": "È vero l'opposto: il Cut-Through diretto richiede porte alla stessa velocità (o bufferizzazione), mentre lo Store-and-Forward gestisce naturalmente velocità eterogenee.",
+        "d": "Entrambi sono switch di livello 2 basati su indirizzi MAC."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 402,
+      "title": "VLAN (IEEE 802.1Q): tag da 4 byte e collegamenti Trunk",
+      "topic": "collegamento",
+      "question": "Nello standard IEEE 802.1Q per le Virtual LAN (VLAN), come viene modificata la trama Ethernet quando attraversa un collegamento trunk tra due switch e qual è l'effetto principale delle VLAN sui domini di broadcast?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Viene inserito un tag 802.1Q di 4 byte (contenente TPID 0x8100 e un VLAN ID a 12 bit) tra MAC sorgente ed EtherType, con ricalcolo dell'FCS; ogni VLAN definisce un dominio di broadcast logico isolato."
+        },
+        {
+          "origKey": "b",
+          "text": "Il VLAN ID viene scritto dentro il campo TTL dell'header IPv4 e non altera in alcun modo la trama Ethernet."
+        },
+        {
+          "origKey": "c",
+          "text": "Le VLAN unificano più sottoreti IP in un unico dominio di broadcast globale senza bisogno di routing."
+        },
+        {
+          "origKey": "d",
+          "text": "Il tag 802.1Q sostituisce i 6 byte del MAC sorgente, riducendo la dimensione della trama Ethernet."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IEEE 802.1Q / Kurose-Ross Cap. 6.4 / Slide 3.3",
+      "explanation": [
+        "Lo standard 802.1Q inserisce 4 byte aggiuntivi nell'header Ethernet (2 byte TPID = 0x8100 e 2 byte TCI contenenti priorità PCP, DEI e il VLAN ID a 12 bit, fino a 4094 VLAN utilizzabili), richiedendo il ricalcolo del CRC-32 (FCS). Le VLAN partizionano logicamente uno o più switch fisici in domini di broadcast distinti e isolati a livello 2."
+      ],
+      "wrongReasons": {
+        "b": "Le VLAN operano a livello Data Link (L2) e modificano esplicitamente l'header Ethernet sui trunk.",
+        "c": "Al contrario, le VLAN segmentano una rete locale in più domini di broadcast separati, richiedendo un router (o switch L3) per comunicare tra VLAN diverse.",
+        "d": "Il tag 802.1Q si aggiunge all'header (portando la trama massima da 1518 a 1522 byte) e non sostituisce il MAC sorgente."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 403,
+      "title": "Elezione del Root Bridge e stati delle porte nello Spanning Tree Protocol",
+      "topic": "collegamento",
+      "question": "In una LAN Ethernet ridondata con cicli fisici tra switch, lo Spanning Tree Protocol (STP, IEEE 802.1D) costruisce un albero logico privo di loop. Come viene eletto il Root Bridge e quale ruolo svolgono le porte poste in stato di Blocking?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Viene eletto Root Bridge lo switch con il Bridge ID numericamente più alto; le porte in Blocking scartano sia le trame dati sia i messaggi BPDU."
+        },
+        {
+          "origKey": "b",
+          "text": "Viene eletto Root Bridge lo switch con il Bridge ID numericamente più basso (priorità + indirizzo MAC); le porte in Blocking non inoltrano trame dati utente ma continuano ad ascoltare i BPDU per reagire a eventuali guasti dei link attivi."
+        },
+        {
+          "origKey": "c",
+          "text": "Il Root Bridge è scelto casualmente ogni 30 secondi per bilanciare il traffico su tutti i percorsi ridondanti contemporaneamente."
+        },
+        {
+          "origKey": "d",
+          "text": "STP assegna un TTL a livello Ethernet per eliminare le trame che girano in loop senza disabilitare alcuna porta."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IEEE 802.1D / Slide 3.3 (ARP-Ethernet-WiFi)",
+      "explanation": [
+        "Nello STP tutti gli switch scambiano messaggi BPDU (Bridge Protocol Data Unit) ed eleggono come Root Bridge lo switch con il Bridge ID più basso (composto da priorità configurabile + indirizzo MAC). Per interrompere i cicli, le porte ridondanti non scelte come Root Port o Designated Port vengono messe in stato Blocking: bloccano il traffico dati per evitare broadcast storm, ma continuano a ricevere BPDU per riattivarsi automaticamente in caso di guasto."
+      ],
+      "wrongReasons": {
+        "a": "Vince il Bridge ID più basso (non più alto) e le porte in Blocking continuano sempre a ricevere BPDU per monitorare la topologia.",
+        "c": "Il Root Bridge è deterministico e stabile finché non cambia la topologia o la priorità; STP non fa bilanciamento di carico sui cicli.",
+        "d": "Le trame Ethernet non possiedono alcun campo TTL: proprio per questo i cicli L2 vanno prevenuti strutturalmente con STP."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 404,
+      "title": "Funzione della porta (16 bit) e associazione ai processi",
+      "topic": "trasporto",
+      "question": "Qual è la funzione della porta (campo 'port'), rappresentata da un numero di 16 bit?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Identifica il processo di livello applicativo che ha invocato l'entità di trasporto. L'identificazione tra processo e porta deve essere uno-a-uno."
+        },
+        {
+          "origKey": "b",
+          "text": "Identifica il protocollo di livello applicativo utilizzato da un processo. Ogni porta è associata ad un particolare protocollo."
+        },
+        {
+          "origKey": "c",
+          "text": "Identifica il processo di livello applicativo che ha invocato l'entità di trasporto. Un processo può essere associato a più porte."
+        },
+        {
+          "origKey": "d",
+          "text": "Identifica l'entità di trasporto invocata da un processo di livello applicativo. Ogni porta è sempre associata ad un particolare protocollo di livello applicativo."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Slide 4.1 — Trasporto introduzione e UDP; IETF RFC 768 / RFC 9293",
+      "explanation": [
+        "Il numero di porta a 16 bit consente al livello trasporto di effettuare multiplexing e demultiplexing consegnando i segmenti al processo applicativo corretto sull'host. Un singolo processo può aprire contemporaneamente più socket e risultare quindi associato a più porte diverse (ad esempio un browser con più schede o un server multi-servizio)."
+      ],
+      "wrongReasons": {
+        "a": "Il vincolo uno-a-uno è falso: un singolo processo applicativo può aprire e gestire simultaneamente più socket associati a porte differenti.",
+        "b": "Le porte well-known sono convenzioni IANA per facilitare il contatto iniziale dei server, ma il campo porta identifica il socket/processo locale, non il protocollo applicativo in senso stretto.",
+        "d": "L'entità di trasporto (TCP o UDP) è identificata dal campo Protocol dell'header IP (6 per TCP, 17 per UDP), non dal numero di porta."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 405,
+      "title": "Differenza strutturale tra livello Trasporto e livello Rete",
+      "topic": "trasporto",
+      "question": "Quale affermazione descrive correttamente la relazione architetturale tra il livello Trasporto e il livello Rete nella pila protocollare di Internet?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Il livello Rete fornisce comunicazione logica tra host, mentre il livello Trasporto fornisce comunicazione logica end-to-end tra processi applicativi ed è implementato esclusivamente nei sistemi terminali (end-system)."
+        },
+        {
+          "origKey": "b",
+          "text": "Il livello Trasporto opera hop-by-hop in ogni router intermedio per garantire l'integrità dei segmenti, mentre il livello Rete opera solo nei sistemi terminali."
+        },
+        {
+          "origKey": "c",
+          "text": "Entrambi i livelli operano esclusivamente tra processi applicativi, ma il livello Rete gestisce il traffico locale nella LAN e il livello Trasporto l'instradamento inter-dominio."
+        },
+        {
+          "origKey": "d",
+          "text": "Il livello Trasporto sostituisce l'indirizzamento IP quando la connessione è orientata alla connessione (TCP), rendendo opzionale l'header di rete nei router."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Slide 4.1 — Trasporto introduzione e UDP; Kurose-Ross Cap. 3.1",
+      "explanation": [
+        "Il livello Rete (IP) si occupa della consegna logica dei datagrammi tra host attraversando i router della rete, mentre il livello Trasporto estende tale servizio alla comunicazione logica tra processi in esecuzione su host diversi. I protocolli di trasporto (TCP, UDP) girano soltanto sugli end-system e sono trasparenti ai router intermedi."
+      ],
+      "wrongReasons": {
+        "b": "I ruoli sono invertiti: i router operano fino al livello Rete (IP) e non implementano la macchina a stati dei protocolli di trasporto.",
+        "c": "Il livello Rete non conosce i processi applicativi e gestisce proprio l'instradamento globale fra sottoreti, non il solo traffico locale LAN.",
+        "d": "Ogni segmento TCP viene sempre incapsulato in un datagramma IP: i router utilizzano l'header IP per l'inoltro e non possono farne a meno."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 406,
+      "title": "Servizi che il livello Trasporto non può garantire su IP",
+      "topic": "trasporto",
+      "question": "Considerando che il livello Rete sottostante (IP) offre un servizio best-effort senza garanzie, quale delle seguenti prestazioni NON può essere garantita da un protocollo di livello Trasporto come TCP?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "La consegna affidabile e ordinata dei byte trasmessi in presenza di perdite e riordini nella rete."
+        },
+        {
+          "origKey": "b",
+          "text": "La protezione del buffer del processo ricevente da eventuali saturazioni dovute a un mittente troppo veloce."
+        },
+        {
+          "origKey": "c",
+          "text": "Il multiplexing e demultiplexing dei flussi verso più processi applicativi sullo stesso host."
+        },
+        {
+          "origKey": "d",
+          "text": "Un limite massimo garantito al ritardo di consegna end-to-end e una banda minima garantita."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 4.1 — Trasporto introduzione e UDP; Kurose-Ross Cap. 3.1",
+      "explanation": [
+        "Un protocollo di trasporto può aggiungere affidabilità, consegna ordinata, controllo di flusso e di congestione sopra IP best-effort tramite ritrasmissioni e finestre. Tuttavia, operando solo agli estremi senza prenotazione di risorse nei router, non può mai garantire una banda minima né un ritardo massimo deterministico."
+      ],
+      "wrongReasons": {
+        "a": "L'affidabilità e la consegna ordinata sono esattamente i servizi aggiunti da TCP mediante numeri di sequenza, ACK e ritrasmissioni.",
+        "b": "Il controllo di flusso end-to-end tramite Receive Window (rwnd) è una funzione pienamente garantita da TCP.",
+        "c": "Il multiplexing/demultiplexing mediante numeri di porta è la funzione di base offerta da tutti i protocolli di trasporto (sia TCP sia UDP)."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 407,
+      "title": "Demultiplexing UDP (2-tupla) vs Demultiplexing TCP (4-tupla)",
+      "topic": "trasporto",
+      "question": "Qual è la differenza fondamentale nel criterio di demultiplexing utilizzato da un host destinatario per indirizzare un segmento in ingresso al socket corretto in UDP rispetto a TCP?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "UDP identifica il socket tramite la 4-tupla completa (IP sorgente, porta sorgente, IP destinazione, porta destinazione), mentre TCP utilizza solo la porta di destinazione."
+        },
+        {
+          "origKey": "b",
+          "text": "UDP identifica il socket tramite la 2-tupla (IP destinazione, porta destinazione), mentre TCP utilizza la 4-tupla (IP sorgente, porta sorgente, IP destinazione, porta destinazione)."
+        },
+        {
+          "origKey": "c",
+          "text": "Sia UDP sia TCP utilizzano esclusivamente il numero di porta di destinazione a 16 bit, ignorando gli indirizzi IP."
+        },
+        {
+          "origKey": "d",
+          "text": "UDP utilizza l'indirizzo MAC sorgente e la porta destinazione, mentre TCP utilizza l'indirizzo IP sorgente e il Sequence Number iniziale."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Slide 4.1 — Multiplexing e Demultiplexing; RFC 768 / RFC 9293",
+      "explanation": [
+        "Un socket UDP è connectionless ed è identificato dalla sola coppia (IP destinazione, porta destinazione): segmenti provenienti da mittenti diversi diretti alla stessa porta finiscono nello stesso socket. Un socket TCP connesso è invece identificato univocamente dalla 4-tupla completa, permettendo al server di mantenere canali separati per ogni client sulla stessa porta di servizio."
+      ],
+      "wrongReasons": {
+        "a": "I ruoli sono esattamente invertiti: è TCP a richiedere la 4-tupla per distinguere le singole connessioni, non UDP.",
+        "c": "In TCP l'uso della sola porta di destinazione impedirebbe di separare i flussi di client diversi connessi alla stessa porta (es. porta 80).",
+        "d": "Il livello trasporto non usa indirizzi MAC (livello 2) né l'ISN come chiave primaria di demultiplexing del socket."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 408,
+      "title": "Gestione di client concorrenti su un Web Server TCP",
+      "topic": "trasporto",
+      "question": "Un Web Server con indirizzo IP 198.51.100.10 ascolta sulla porta TCP 80 e serve simultaneamente due client distinti: Client A (203.0.113.5, porta effimera 51200) e Client B (203.0.113.9, porta effimera 51200). Come gestisce lo stack TCP del server i segmenti provenienti dai due client?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Si verifica un conflitto di porte perché entrambi i client usano la porta sorgente 51200 e la porta destinazione 80, costringendo il server a rifiutare Client B con RST."
+        },
+        {
+          "origKey": "b",
+          "text": "Il server convoglia entrambi i flussi nello stesso socket TCP di ascolto sulla porta 80, lasciando ad HTTP il compito di separare i byte dei due client."
+        },
+        {
+          "origKey": "c",
+          "text": "Il server assegna automaticamente a Client B una porta server libera diversa dalla 80 (es. 8080) durante il 3-way handshake."
+        },
+        {
+          "origKey": "d",
+          "text": "Il server crea due socket TCP di connessione distinti, entrambi con porta locale 80, che il livello trasporto distingue grazie al diverso IP sorgente nella 4-tupla."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 4.1 — Demultiplexing orientato alla connessione; RFC 9293",
+      "explanation": [
+        "In TCP ogni connessione accettata dal socket di ascolto genera un nuovo socket dedicato identificato dalla 4-tupla completa. Anche se la porta sorgente (51200) e la porta destinazione (80) coincidono, le due 4-tuple differiscono nell'indirizzo IP sorgente (203.0.113.5 vs 203.0.113.9), evitando qualunque conflitto."
+      ],
+      "wrongReasons": {
+        "a": "Non esiste alcun conflitto: la 4-tupla comprende l'IP sorgente, quindi due host diversi possono usare tranquillamente la stessa porta effimera verso la stessa porta 80.",
+        "b": "TCP non mescola mai i byte-stream di connessioni diverse nello stesso socket: il socket di ascolto accetta i SYN e crea socket dedicati per ogni connessione.",
+        "c": "La porta lato server resta 80 per tutte le connessioni HTTP accettate; il server non rinegozia una nuova porta locale."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 409,
+      "title": "Ricezione multi-client su un singolo socket UDP",
+      "topic": "trasporto",
+      "question": "Due client distinti, Host A (IP_A, porta 41000) e Host B (IP_B, porta 42000), inviano ciascuno un datagramma UDP allo stesso server DNS (IP_S, porta 53). Come vengono recapitati i due datagrammi al processo server e come fa quest'ultimo a rispondere al mittente corretto?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Entrambi i datagrammi vengono consegnati allo stesso socket UDP legato a (IP_S, 53); il server legge indirizzo IP sorgente e porta sorgente allegati a ciascun datagramma ricevuto per indirizzare la rispettiva risposta."
+        },
+        {
+          "origKey": "b",
+          "text": "Lo stack UDP del server crea automaticamente due socket separati, uno per la 4-tupla di Host A e uno per la 4-tupla di Host B."
+        },
+        {
+          "origKey": "c",
+          "text": "Il server invia sempre la risposta in broadcast sulla sottorete, poiché i datagrammi UDP non includono la porta sorgente nell'header."
+        },
+        {
+          "origKey": "d",
+          "text": "Il secondo datagramma viene scartato finché il server non chiude formalmente la sessione UDP con il primo client."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Slide 4.1 — Demultiplexing connectionless (UDP); RFC 768",
+      "explanation": [
+        "Poiché il demultiplexing UDP si basa sulla sola 2-tupla di destinazione (IP_S, 53), entrambi i datagrammi convergono sul medesimo socket. Il livello trasporto consegna però all'applicazione (tramite chiamate come recvfrom) anche IP sorgente e porta sorgente estratti dagli header IP/UDP, consentendo al server di indirizzare correttamente ogni risposta."
+      ],
+      "wrongReasons": {
+        "b": "La creazione di socket dedicati per ogni 4-tupla è propria di TCP, non di UDP che è privo di connessione.",
+        "c": "L'header UDP contiene esplicitamente il campo Source Port a 16 bit proprio per consentire l'invio delle risposte unicast al mittente.",
+        "d": "UDP è stateless e non prevede alcuna apertura o chiusura di sessione; i datagrammi vengono accodati e serviti indipendentemente."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 410,
+      "title": "Struttura dell'header UDP e valore minimo di Length",
+      "topic": "trasporto",
+      "question": "Qual è la composizione esatta dell'intestazione (header) di un segmento UDP secondo la RFC 768 e qual è il valore minimo valido del campo Length?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "20 byte composti da porte, numeri di sequenza, finestra e checksum; valore minimo di Length pari a 20 byte."
+        },
+        {
+          "origKey": "b",
+          "text": "8 byte composti da Source Port (16 bit), Destination Port (16 bit), Length (16 bit) e Checksum (16 bit); valore minimo di Length pari a 8 byte."
+        },
+        {
+          "origKey": "c",
+          "text": "8 byte composti dagli stessi quattro campi da 16 bit, ma il campo Length misura esclusivamente il payload applicativo, quindi ha valore minimo 0 byte."
+        },
+        {
+          "origKey": "d",
+          "text": "12 byte fissi comprendenti porte, lunghezza, checksum e TTL di trasporto; valore minimo di Length pari a 12 byte."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IETF RFC 768; Slide 4.1 — Struttura del segmento UDP",
+      "explanation": [
+        "L'header UDP ha dimensione fissa di 8 byte suddivisi in quattro campi da 16 bit: Source Port, Destination Port, Length e Checksum. Il campo Length esprime la lunghezza totale in byte dell'intero segmento UDP (header + payload), per cui anche con payload vuoto vale almeno 8 byte."
+      ],
+      "wrongReasons": {
+        "a": "20 byte è la dimensione base dell'header TCP (e IPv4), non dell'header UDP che non ha numeri di sequenza né finestra.",
+        "c": "Il campo Length di UDP include sempre gli 8 byte dell'header UDP oltre ai dati applicativi, quindi non può mai valere 0.",
+        "d": "Non esiste alcun campo TTL nell'header UDP (il TTL appartiene all'header IP) e la dimensione dell'header UDP è 8 byte, non 12."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 411,
+      "title": "Calcolo numerico della lunghezza UDP e IPv4",
+      "topic": "trasporto",
+      "question": "Un'applicazione invia un messaggio di 1200 byte tramite un socket UDP su rete IPv4 (header IPv4 standard senza opzioni). Quali saranno rispettivamente i valori del campo Length nell'header UDP e del campo Total Length nell'header IPv4?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "UDP Length = 1200 byte; IPv4 Total Length = 1220 byte."
+        },
+        {
+          "origKey": "b",
+          "text": "UDP Length = 1208 byte; IPv4 Total Length = 1228 byte."
+        },
+        {
+          "origKey": "c",
+          "text": "UDP Length = 1220 byte; IPv4 Total Length = 1240 byte."
+        },
+        {
+          "origKey": "d",
+          "text": "UDP Length = 1208 byte; IPv4 Total Length = 1242 byte."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IETF RFC 768; IETF RFC 791; Slide 4.1",
+      "explanation": [
+        "Il segmento UDP somma gli 8 byte del proprio header ai 1200 byte di payload applicativo, ottenendo UDP Length = 1208 byte. L'incapsulamento in IPv4 aggiunge i 20 byte dell'header IPv4 standard, portando il campo IPv4 Total Length a 1208 + 20 = 1228 byte."
+      ],
+      "wrongReasons": {
+        "a": "Dimentica di includere gli 8 byte dell'header UDP sia nel campo UDP Length sia nel calcolo del datagramma IPv4.",
+        "c": "Somma erroneamente 20 byte di header (tipici di TCP) al livello trasporto invece degli 8 byte di UDP.",
+        "d": "Include erroneamente i 14 byte dell'header Ethernet all'interno del campo IPv4 Total Length, che invece non conteggia gli header di livello 2."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 412,
+      "title": "Calcolo del Checksum UDP in complemento a uno",
+      "topic": "trasporto",
+      "question": "Si debba calcolare il checksum Internet a 16 bit (usato in UDP e TCP) sulle seguenti tre parole esadecimali da 16 bit: 0x6660, 0x5555 e 0x8F0C. Applicando la somma in complemento a uno (con riporto ciclico end-around carry) e l'inversione finale bit a bit, qual è il valore esadecimale del checksum?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "0x4AC2"
+        },
+        {
+          "origKey": "b",
+          "text": "0xB53E"
+        },
+        {
+          "origKey": "c",
+          "text": "0xB53D"
+        },
+        {
+          "origKey": "d",
+          "text": "0x4AC1"
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IETF RFC 1071; Slide 4.1 — Calcolo del Checksum UDP",
+      "explanation": [
+        "Sommando le prime due parole si ottiene 0x6660 + 0x5555 = 0xBBB5. Aggiungendo la terza parola si ha 0xBBB5 + 0x8F0C = 0x14AC1: il bit di riporto (carry = 1) va sommato al bit meno significativo (end-around carry), ottenendo 0x4AC1 + 1 = 0x4AC2. Eseguendo infine il complemento a uno bit a bit (0xFFFF - 0x4AC2), il checksum risultante è 0xB53D."
+      ],
+      "wrongReasons": {
+        "a": "0x4AC2 è la somma finale prima dell'inversione bit a bit (complemento a uno): manca il passaggio finale di negazione.",
+        "b": "0xB53E è il complemento a uno di 0x4AC1, ossia il risultato errato che si ottiene dimenticando di sommare il riporto ciclico (end-around carry).",
+        "d": "0x4AC1 è la somma troncata a 16 bit senza riporto ciclico e senza inversione finale."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 413,
+      "title": "Valore 0x0000 del Checksum UDP in IPv4 vs IPv6",
+      "topic": "trasporto",
+      "question": "Nel protocollo UDP su IPv4 il campo Checksum è opzionale e il valore 0x0000 indica che il mittente non lo ha calcolato. Cosa accade se il calcolo effettivo del checksum produce tutti zeri (0x0000), e come cambia questa regola su IPv6?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Il risultato 0x0000 viene trasmesso come 0xFFFF (rappresentazione equivalente dello zero in complemento a uno); su IPv6 il checksum UDP è invece obbligatorio perché l'header IPv6 non possiede un proprio checksum."
+        },
+        {
+          "origKey": "b",
+          "text": "Il risultato 0x0000 viene trasmesso tale e quale e il ricevitore deduce dal bit DF dell'header IP se verificarlo o meno; su IPv6 resta ugualmente opzionale."
+        },
+        {
+          "origKey": "c",
+          "text": "Il mittente aggiunge un byte di padding al payload per cambiare il checksum; su IPv6 il checksum UDP è disabilitato perché sostituito dal CRC del livello rete."
+        },
+        {
+          "origKey": "d",
+          "text": "Il segmento viene scartato prima della trasmissione perché 0x0000 è riservato ai pacchetti di errore ICMP; su IPv6 vale la stessa regola."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 768; IETF RFC 8200 (IPv6); Slide 4.1",
+      "explanation": [
+        "In aritmetica in complemento a uno esistono due rappresentazioni dello zero (0x0000 e 0xFFFF): per evitare che un checksum calcolato pari a zero venga scambiato per 'checksum assente', la RFC 768 impone di trasmettere 0xFFFF. In IPv6 l'header di rete è stato snellito rimuovendo il checksum IP, quindi la RFC 8200 rende il checksum UDP obbligatorio (salvo eccezioni di tunneling esplicitamente autorizzate)."
+      ],
+      "wrongReasons": {
+        "b": "Il bit DF (Don't Fragment) di IPv4 riguarda la frammentazione IP e non ha alcun legame con il checksum UDP; inoltre su IPv6 il checksum UDP non è opzionale.",
+        "c": "Non si altera mai il payload applicativo con padding arbitrario, e IPv6 non possiede alcun CRC a livello rete.",
+        "d": "Il valore 0x0000 non ha alcuna relazione con ICMP e nessun segmento valido viene scartato per via del valore del suo checksum."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 414,
+      "title": "Motivazioni della scelta di UDP per applicazioni real-time",
+      "topic": "trasporto",
+      "question": "Perché molte applicazioni interattive in tempo reale (come telefonia VoIP, videoconferenza o query DNS) preferiscono utilizzare UDP rispetto a TCP?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Perché UDP garantisce per specifica una priorità più alta nei router di Internet rispetto ai pacchetti TCP."
+        },
+        {
+          "origKey": "b",
+          "text": "Perché UDP elimina il ritardo del 3-way handshake, non mantiene stato di connessione, ha header ridotto (8 byte) e non subisce i rallentamenti o le ritrasmissioni tardive imposti dal controllo di congestione TCP."
+        },
+        {
+          "origKey": "c",
+          "text": "Perché UDP implementa una correzione automatica degli errori (FEC) che evita completamente la perdita di pacchetti."
+        },
+        {
+          "origKey": "d",
+          "text": "Perché UDP consente di trasmettere pacchetti di dimensione illimitata senza mai incorrere nella frammentazione IP."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Slide 4.1 — Vantaggi di UDP; Kurose-Ross Cap. 3.3",
+      "explanation": [
+        "UDP offre un controllo fine a livello applicativo su quali dati inviare e quando inviarli: evita la latenza iniziale dell'handshake, riduce l'overhead per segmento a soli 8 byte, scala facilmente su server con moltissimi client (es. DNS) non allocando stato di connessione e impedisce al congestion control TCP di strozzare flussi real-time sensibili al ritardo."
+      ],
+      "wrongReasons": {
+        "a": "I router IP standard trattano i datagrammi IP contenenti UDP e TCP con la stessa politica best-effort, senza priorità intrinseche per UDP.",
+        "c": "UDP offre solo un checksum di rilevamento errori (opzionale in IPv4) e nessuna correzione automatica FEC né recupero di perdite.",
+        "d": "Il campo Length di UDP è di 16 bit (max 65535 byte) e segmenti più grandi dell'MTU subiscono normalmente frammentazione IP (o vengono scartati se DF=1)."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 415,
+      "title": "Trasferimento affidabile costruito sopra UDP",
+      "topic": "trasporto",
+      "question": "Un'applicazione necessita di trasferimento dati affidabile e controllo di congestione, ma sceglie comunque di poggiarsi su UDP anziché su TCP (come nel caso di HTTP/3 con QUIC). Questa scelta è architetturalmente possibile?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "No, perché il livello applicativo non può in alcun modo numerare i messaggi o gestire timer di ritrasmissione."
+        },
+        {
+          "origKey": "b",
+          "text": "Sì, ma solo all'interno di reti locali LAN prive di router intermedi."
+        },
+        {
+          "origKey": "c",
+          "text": "Sì, implementando numeri di sequenza, riscontri, ritrasmissioni e controllo di congestione direttamente a livello applicativo (spazio utente) sopra il servizio base di UDP."
+        },
+        {
+          "origKey": "d",
+          "text": "No, perché UDP scarta automaticamente qualsiasi pacchetto che contenga header aggiuntivi definiti dall'applicazione."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Slide 4.1 — UDP e affidabilità applicativa; IETF RFC 9000 (QUIC)",
+      "explanation": [
+        "UDP trasporta in modo trasparente il payload applicativo: nulla vieta a un protocollo superiore (come QUIC per HTTP/3) di implementare nello spazio utente affidabilità, stream multipli indipendenti, crittografia e controllo di congestione personalizzato, beneficiando della flessibilità e dell'evolvibilità svincolata dal kernel del sistema operativo."
+      ],
+      "wrongReasons": {
+        "a": "L'applicazione ha pieno controllo sul proprio payload e può introdurre liberamente numeri di sequenza, ACK e timer.",
+        "b": "I protocolli affidabili sopra UDP (come QUIC) operano normalmente sull'intera Internet globale attraverso router e NAT.",
+        "d": "UDP non ispeziona il contenuto del proprio payload e non può distinguere né scartare header di protocolli superiori."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 416,
+      "title": "Assegnazione delle porte effimere lato client",
+      "topic": "trasporto",
+      "question": "Quando un utente apre sullo stesso PC due schede del browser che si collegano contemporaneamente allo stesso server Web HTTPS (porta 443), in che modo il sistema operativo del client garantisce che le risposte del server vengano consegnate alla scheda corretta?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Assegnando a ciascun socket client una diversa porta sorgente effimera (tipicamente nell'intervallo 49152–65535), così da creare due 4-tuple distinte."
+        },
+        {
+          "origKey": "b",
+          "text": "Richiedendo al server Web di rispondere su due indirizzi IP diversi dello stesso PC."
+        },
+        {
+          "origKey": "c",
+          "text": "Usando la stessa porta sorgente 443 per entrambe le schede e distinguendole tramite il campo TTL dell'header IP."
+        },
+        {
+          "origKey": "d",
+          "text": "Alternando le connessioni in mutua esclusione: la seconda scheda può inviare richieste solo dopo la chiusura della prima connessione."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Slide 4.1 — Multiplexing e porte; IANA Port Registry (RFC 6335)",
+      "explanation": [
+        "Per ogni nuova connessione in uscita il sistema operativo assegna automaticamente una porta sorgente effimera libera (intervallo IANA Dynamic/Private 49152–65535). In questo modo i due socket locali hanno porte diverse e, quando tornano i segmenti dal server (porta sorgente 443), il campo porta destinazione identifica univocamente il socket della rispettiva scheda."
+      ],
+      "wrongReasons": {
+        "b": "Un client ha normalmente un solo indirizzo IP per interfaccia; non occorrono più indirizzi IP per gestire connessioni parallele.",
+        "c": "I client non usano la porta well-known 443 come porta sorgente e il TTL è un contatore di hop IP, non un identificatore di flusso.",
+        "d": "I browser aprono abitualmente molte connessioni TCP concorrenti verso lo stesso server senza mutua esclusione."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 417,
+      "title": "Pseudo-header IP, stratificazione e impatto dei NAT",
+      "topic": "trasporto",
+      "question": "Il calcolo del checksum UDP e TCP include uno pseudo-header contenente gli indirizzi IP sorgente e destinazione. Quale conseguenza operativa diretta ha questa scelta architetturale quando un segmento attraversa un dispositivo NAT?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Nessuna conseguenza, poiché lo pseudo-header viene trasmesso separatamente in un pacchetto di controllo."
+        },
+        {
+          "origKey": "b",
+          "text": "Poiché il NAT riscrive l'indirizzo IP (e spesso il numero di porta), esso è costretto a ricalcolare e aggiornare anche il checksum TCP/UDP nell'header di trasporto, altrimenti il destinatario scarterebbe il segmento."
+        },
+        {
+          "origKey": "c",
+          "text": "Il NAT deve disabilitare permanentemente il checksum TCP azzerandolo a 0x0000 per tutti i pacchetti tradotti."
+        },
+        {
+          "origKey": "d",
+          "text": "Lo pseudo-header impedisce tecnicamente il funzionamento del NAT con qualsiasi protocollo basato su TCP."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IETF RFC 768 / RFC 9293 / RFC 3022 (NAT); Slide 4.1",
+      "explanation": [
+        "Sebbene lo pseudo-header non venga trasmesso in rete, i suoi campi (IP sorgente, IP destinazione, protocollo e lunghezza) entrano nel calcolo del checksum di trasporto. Di conseguenza, quando un router NAT modifica l'IP o la porta sorgente/destinazione, deve aggiornare anche il checksum IP e il checksum TCP/UDP (eventualmente in modo incrementale), altrimenti la verifica al destinatario fallirebbe."
+      ],
+      "wrongReasons": {
+        "a": "Lo pseudo-header non è un pacchetto separato, ma una struttura virtuale usata localmente al mittente e al ricevitore durante il calcolo del checksum.",
+        "c": "In TCP il checksum è obbligatorio e non può essere disabilitato azzerandolo; un checksum errato provoca lo scarto silenzioso del segmento.",
+        "d": "Il NAT funziona normalmente con TCP proprio perché i dispositivi NAT sono progettati per aggiornare porte e checksum di livello 4."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 418,
+      "title": "Meccanismi ARQ introdotti nel passaggio da rdt1.0 a rdt2.0",
+      "topic": "trasporto",
+      "question": "Nel modello incrementale dei protocolli di trasferimento dati affidabile (RDT), quale insieme minimo di meccanismi viene introdotto nel passaggio da rdt1.0 (canale perfettamente affidabile) a rdt2.0 (canale con possibili errori sui bit, ma senza perdite)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Timer di ritrasmissione, finestre scorrevoli e controllo di congestione."
+        },
+        {
+          "origKey": "b",
+          "text": "Rilevamento degli errori (checksum), feedback esplicito dal ricevitore (ACK/NAK) e ritrasmissione da parte del mittente."
+        },
+        {
+          "origKey": "c",
+          "text": "Numeri di sequenza a 32 bit, bufferizzazione fuori ordine e ACK selettivi."
+        },
+        {
+          "origKey": "d",
+          "text": "Esclusivamente il rilevamento degli errori tramite CRC senza necessità di canali di ritorno."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Slide 4.2 — Principi di trasporto affidabile (rdt1.0 -> rdt2.0); Kurose-Ross Cap. 3.4",
+      "explanation": [
+        "Quando il canale sottostante può corrompere i bit ma non perde pacchetti, rdt2.0 introduce i tre pilastri dei protocolli ARQ (Automatic Repeat reQuest): codici di rilevamento errori (checksum), messaggi di riscontro positivo/negativo (ACK/NAK) dal ricevitore al mittente e ritrasmissione del pacchetto corrotto."
+      ],
+      "wrongReasons": {
+        "a": "I timer servono per gestire le perdite (introdotti in rdt3.0), mentre finestre e congestion control riguardano pipelining e rete condivisa.",
+        "c": "I numeri di sequenza vengono introdotti solo in rdt2.1 per gestire la corruzione degli ACK/NAK; la bufferizzazione fuori ordine non serve in Stop-and-Wait.",
+        "d": "Senza un canale di feedback (ACK/NAK), il mittente non saprebbe mai se un pacchetto è arrivato corrotto e non potrebbe ritrasmetterlo."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 419,
+      "title": "Il difetto fatale di rdt2.0 su ACK/NAK corrotti",
+      "topic": "trasporto",
+      "question": "Qual è il limite strutturale che rende il protocollo rdt2.0 non corretto in un canale reale soggetto a errori sui bit, e come viene risolto in rdt2.1?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "In rdt2.0 non esiste gestione della corruzione dei pacchetti ACK/NAK: se il mittente ritrasmette nel dubbio, il ricevitore non può distinguere se il pacchetto arrivato sia un duplicato o un nuovo pacchetto; rdt2.1 risolve il problema aggiungendo numeri di sequenza."
+        },
+        {
+          "origKey": "b",
+          "text": "In rdt2.0 il checksum rileva solo errori singoli; rdt2.1 risolve il problema sostituendo il checksum con il CRC-32."
+        },
+        {
+          "origKey": "c",
+          "text": "In rdt2.0 il mittente invia più pacchetti in parallelo saturando il ricevitore; rdt2.1 introduce la finestra di ricezione rwnd."
+        },
+        {
+          "origKey": "d",
+          "text": "In rdt2.0 i pacchetti possono arrivare fuori ordine; rdt2.1 introduce un buffer di riordinamento al ricevitore."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Slide 4.2 — Da rdt2.0 a rdt2.1; Kurose-Ross Cap. 3.4.1",
+      "explanation": [
+        "Se anche gli ACK/NAK possono corrompersi, il mittente di rdt2.0 non sa se il ricevitore ha ricevuto correttamente il pacchetto precedente. Ritrasmettendo il pacchetto corrente senza un numero di sequenza, il ricevitore non ha modo di capire se si tratti di una ritrasmissione (da scartare) o di dati nuovi (da consegnare); rdt2.1 elimina questa ambiguità numerando i pacchetti."
+      ],
+      "wrongReasons": {
+        "b": "Il difetto di rdt2.0 è logico (ambiguità dei duplicati su ACK/NAK corrotti), non legato alla forza del codice di rilevamento errori.",
+        "c": "rdt2.0 e rdt2.1 sono entrambi protocolli Stop-and-Wait: inviano un solo pacchetto alla volta.",
+        "d": "Il modello di canale di rdt2.0/2.1 è FIFO e con un solo pacchetto in volo non può verificarsi alcun riordino."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 420,
+      "title": "Sufficienza di 1 bit di sequenza in rdt2.1",
+      "topic": "trasporto",
+      "question": "Nel protocollo Stop-and-Wait affidabile rdt2.1, perché è sufficiente un solo bit per il campo del numero di sequenza (valori alternati 0 e 1)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Perché il canale può corrompere al massimo un bit per ogni pacchetto trasmesso."
+        },
+        {
+          "origKey": "b",
+          "text": "Perché essendoci al massimo un pacchetto non riscontrato alla volta, il ricevitore deve soltanto distinguere se il pacchetto ricevuto è una ritrasmissione del precedente oppure il nuovo pacchetto successivo."
+        },
+        {
+          "origKey": "c",
+          "text": "Perché i numeri di sequenza servono solo per i pacchetti NAK e non vengono mai inseriti nei pacchetti dati."
+        },
+        {
+          "origKey": "d",
+          "text": "Perché un bit permette di numerare fino a 4 pacchetti contemporaneamente in pipelining."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Slide 4.2 — rdt2.1 (Alternating-Bit); Kurose-Ross Cap. 3.4.1",
+      "explanation": [
+        "In uno schema Stop-and-Wait il mittente non trasmette il pacchetto k+1 finché non ha ricevuto conferma del pacchetto k. Di conseguenza, al ricevitore può giungere soltanto una copia del pacchetto appena consegnato oppure il pacchetto immediatamente successivo: due soli valori (0 e 1) bastano a distinguerli senza ambiguità."
+      ],
+      "wrongReasons": {
+        "a": "Il numero di bit del numero di sequenza dipende dalla dimensione della finestra di trasmissione, non dal numero di errori sul canale.",
+        "c": "I numeri di sequenza 0 e 1 sono inseriti proprio nei pacchetti dati in rdt2.1 (e anche negli ACK a partire da rdt2.2).",
+        "d": "Con 1 bit si rappresentano solo 2^1 = 2 valori distinti, sufficienti per W = 1 (Stop-and-Wait), mai per 4 pacchetti in pipelining."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 421,
+      "title": "Eliminazione dei NAK in rdt2.2 tramite ACK duplicati",
+      "topic": "trasporto",
+      "question": "In che modo il protocollo rdt2.2 riesce a garantire la stessa affidabilità di rdt2.1 eliminando completamente i messaggi di riscontro negativo (NAK)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Il ricevitore inserisce in ogni ACK il numero di sequenza dell'ultimo pacchetto ricevuto correttamente: la ricezione da parte del mittente di un ACK duplicato per il pacchetto precedente ha lo stesso significato operativo di un NAK."
+        },
+        {
+          "origKey": "b",
+          "text": "Il ricevitore non invia alcun riscontro per i pacchetti corrotti, affidandosi esclusivamente a un timer di ritrasmissione lato mittente."
+        },
+        {
+          "origKey": "c",
+          "text": "Il mittente invia sempre due copie identiche di ogni pacchetto così da eliminare la necessità di segnalare errori."
+        },
+        {
+          "origKey": "d",
+          "text": "Il ricevitore corregge autonomamente i bit errati usando il checksum, rendendo superfluo qualsiasi messaggio di errore."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Slide 4.2 — rdt2.2 (protocollo NAK-free); Kurose-Ross Cap. 3.4.1",
+      "explanation": [
+        "In rdt2.2 il ricevitore risponde sempre con un ACK recante il numero di sequenza dell'ultimo pacchetto ricevuto integro. Se il mittente sta attendendo ACK(1) ma riceve nuovamente ACK(0) (ACK duplicato), deduce che il pacchetto 1 è arrivato corrotto (o fuori sequenza) e lo ritrasmette, esattamente come farebbe ricevendo un NAK."
+      ],
+      "wrongReasons": {
+        "b": "L'uso del countdown timer per gestire l'assenza di riscontro viene introdotto nel passo successivo (rdt3.0) per gestire le perdite di pacchetti.",
+        "c": "La trasmissione cieca di copie duplicate raddoppierebbe l'overhead senza comunque garantire l'assenza di errori su entrambe le copie.",
+        "d": "Il checksum permette di rilevare gli errori, non di correggerli."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 422,
+      "title": "Gestione delle perdite in rdt3.0 e taratura del timer",
+      "topic": "trasporto",
+      "question": "Nel protocollo rdt3.0 (canale soggetto sia a errori sui bit sia a perdite di pacchetti), viene introdotto un countdown timer al mittente. Qual è la conseguenza di scegliere un valore di timeout eccessivamente breve rispetto al vero RTT?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Il protocollo perde la correttezza funzionale e consegna inevitabilmente dati duplicati all'applicazione ricevente."
+        },
+        {
+          "origKey": "b",
+          "text": "Il mittente effettua ritrasmissioni premature di pacchetti non persi generando duplicati in rete e sprecando banda, ma i numeri di sequenza 0/1 consentono al ricevitore di scartare i duplicati preservando la correttezza."
+        },
+        {
+          "origKey": "c",
+          "text": "La connessione va immediatamente in deadlock perché il ricevitore rifiuta di inviare ACK per i pacchetti ritrasmessi."
+        },
+        {
+          "origKey": "d",
+          "text": "L'efficienza del canale aumenta perché vengono inviati più pacchetti nell'unità di tempo."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Slide 4.2 — rdt3.0 (Alternating-Bit Protocol); Kurose-Ross Cap. 3.4.1",
+      "explanation": [
+        "Se il timeout è troppo breve rispetto all'RTT effettivo, scade prima che l'ACK ritorni al mittente, innescando ritrasmissioni non necessarie che sprecano capacità di rete. Tuttavia, su un canale che non riordina arbitrariamente i pacchetti, i numeri di sequenza alternati (0 e 1) permettono al ricevitore di riconoscere e filtrare i duplicati, mantenendo intatta la correttezza."
+      ],
+      "wrongReasons": {
+        "a": "I duplicati non vengono consegnati all'applicazione: il ricevitore controlla il numero di sequenza atteso, scarta il payload duplicato e reinvia l'ACK.",
+        "c": "Il ricevitore rdt3.0 riscontra sempre anche i pacchetti duplicati proprio per evitare deadlock nel caso in cui l'ACK originale sia andato perso.",
+        "d": "Inviare copie duplicate dello stesso pacchetto consuma banda utile senza aumentare il goodput, riducendo l'efficienza effettiva."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 423,
+      "title": "Tracciamento di rdt3.0 con ACK ritardato (timeout prematuro)",
+      "topic": "trasporto",
+      "question": "In rdt3.0 il mittente invia pkt0; pkt0 arriva correttamente al ricevitore che consegna i dati e invia ACK0. A causa di congestione, ACK0 subisce un forte ritardo e il timer del mittente scade prima del suo arrivo, provocando la ritrasmissione di pkt0. Cosa accade quando arrivano in sequenza al mittente prima il vecchio ACK0 e poi il secondo ACK0 (generato dal duplicato)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Al ricevimento del primo ACK0 il mittente invia pkt1; al ricevimento del secondo ACK0 (mentre attende ACK1) il mittente interpreta l'ACK0 duplicato come un segnale di errore e ritrasmette subito pkt1, oppure (nella FSM standard di rdt3.0) lo ignora attendendo ACK1 o timeout."
+        },
+        {
+          "origKey": "b",
+          "text": "Al ricevimento del secondo ACK0 il mittente scambia ACK0 per ACK1 e passa erroneamente a inviare pkt2 senza che pkt1 sia stato riscontrato."
+        },
+        {
+          "origKey": "c",
+          "text": "Il ricevitore consegna due volte il contenuto di pkt0 all'applicazione perché il timer del mittente è scaduto."
+        },
+        {
+          "origKey": "d",
+          "text": "Il protocollo entra in uno stato di errore irreversibile e richiede il riavvio della connessione."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Slide 4.2 — Comportamento di rdt3.0 con timeout prematuro; Kurose-Ross Fig. 3.16(d)",
+      "explanation": [
+        "Nella macchina a stati di rdt3.0, quando il mittente riceve il primo ACK0 avanza allo stato 'Attesa ACK1' e trasmette pkt1. Quando giunge il secondo ACK0 (prodotto dal ricevitore in risposta al duplicato di pkt0), il mittente si trova in attesa di ACK1: nella FSM standard di rdt3.0 gli ACK con numero di sequenza errato (o corrotti) vengono semplicemente ignorati (do nothing), lasciando che sia ACK1 o il timer a completare lo stato, evitando comunque qualsiasi errore di consegna."
+      ],
+      "wrongReasons": {
+        "b": "Ogni ACK porta esplicitamente il numero di sequenza (0 o 1), quindi ACK0 non può mai essere confuso con ACK1.",
+        "c": "Quando il duplicato di pkt0 arriva al ricevitore, quest'ultimo attende pkt1: riconosce pkt0 come duplicato, non lo consegna all'applicazione e si limita a reinviare ACK0.",
+        "d": "rdt3.0 gestisce fisiologicamente i timeout prematuri senza mai bloccarsi né richiedere riavvii."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 424,
+      "title": "Formula dell'efficienza di Stop-and-Wait",
+      "topic": "trasporto",
+      "question": "In un protocollo Stop-and-Wait che trasmette pacchetti di lunghezza L bit su un collegamento di capacità R bit/s con Round-Trip Time pari a RTT (trascurando il tempo di trasmissione degli ACK e di elaborazione), qual è l'espressione dell'utilizzazione del mittente U_sender?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "U_sender = RTT / (RTT + L/R)"
+        },
+        {
+          "origKey": "b",
+          "text": "U_sender = (L/R) / (RTT + L/R)"
+        },
+        {
+          "origKey": "c",
+          "text": "U_sender = (L * R) / RTT"
+        },
+        {
+          "origKey": "d",
+          "text": "U_sender = (L/R) / (2 * RTT)"
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Slide 4.2 — Prestazioni di rdt3.0 (Stop-and-Wait); Kurose-Ross Cap. 3.4.2",
+      "explanation": [
+        "L'utilizzazione del mittente è la frazione di tempo in cui esso è effettivamente impegnato a immettere bit sul canale. Per ogni pacchetto il mittente trasmette per un tempo d_trans = L/R e poi resta inattivo per un intero RTT in attesa dell'ACK: il ciclo totale dura RTT + L/R, da cui U_sender = (L/R) / (RTT + L/R)."
+      ],
+      "wrongReasons": {
+        "a": "Questa espressione rappresenta la frazione di tempo in cui il mittente rimane inattivo (in attesa), cioè 1 - U_sender.",
+        "c": "Dimensionamento errato: il prodotto L*R non è un tempo e non fornisce una grandezza adimensionale compresa tra 0 e 1.",
+        "d": "L'attesa per l'ACK è pari a un singolo RTT (andata + ritorno), non a 2*RTT, e manca il termine L/R al denominatore."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 425,
+      "title": "Calcolo efficienza Stop-and-Wait su link a 1 Gbps",
+      "topic": "trasporto",
+      "question": "Un protocollo Stop-and-Wait opera su un collegamento ad alta velocità con capacità R = 1 Gbit/s e RTT = 30 ms, inviando pacchetti di dimensione L = 1000 byte (8000 bit). Quanto valgono approssimativamente l'utilizzazione del mittente U_sender e il throughput effettivo ottenuto?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "U_sender ≈ 2,7% e throughput ≈ 26,7 Mbit/s."
+        },
+        {
+          "origKey": "b",
+          "text": "U_sender ≈ 26,7% e throughput ≈ 267 Mbit/s."
+        },
+        {
+          "origKey": "c",
+          "text": "U_sender ≈ 0,027% e throughput ≈ 267 kbit/s."
+        },
+        {
+          "origKey": "d",
+          "text": "U_sender ≈ 0,27% e throughput ≈ 2,67 Mbit/s."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Slide 4.2 — Esempio numerico Stop-and-Wait; Kurose-Ross Cap. 3.4.2",
+      "explanation": [
+        "Il tempo di trasmissione di un pacchetto è d_trans = L/R = 8000 bit / 10^9 bit/s = 8 µs = 0,008 ms. L'utilizzazione vale U_sender = 0,008 / (30 + 0,008) ≈ 0,000267, ovvero circa lo 0,027%. Moltiplicando per R = 1 Gbit/s (o dividendo 8000 bit per 30,008 ms), il throughput effettivo è appena ~267 kbit/s, dimostrando il crollo di Stop-and-Wait su link ad alto BDP."
+      ],
+      "wrongReasons": {
+        "a": "Sovrastima il risultato di due ordini di grandezza (errore di conversione tra ms e µs o tra byte e bit).",
+        "b": "Sovrastima il risultato di tre ordini di grandezza, come se d_trans fosse 10 ms anziché 8 µs.",
+        "d": "Sovrastima il risultato di un fattore 10 (come se RTT fosse 3 ms invece di 30 ms)."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 426,
+      "title": "Dimensionamento della finestra minima di pipelining",
+      "topic": "trasporto",
+      "question": "Un collegamento punto-punto ha capacità R = 100 Mbit/s e Round-Trip Time RTT = 40 ms. Si trasmettono pacchetti di lunghezza fissa L = 1250 byte (10.000 bit) tramite un protocollo a finestra (pipelining) senza errori né perdite. Qual è il numero minimo W di pacchetti nella finestra di trasmissione necessario per raggiungere il 100% di utilizzazione del canale?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "W = 41 pacchetti"
+        },
+        {
+          "origKey": "b",
+          "text": "W = 201 pacchetti"
+        },
+        {
+          "origKey": "c",
+          "text": "W = 4000 pacchetti"
+        },
+        {
+          "origKey": "d",
+          "text": "W = 401 pacchetti"
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 4.2 — Pipelining e Prodotto Banda-Ritardo (BDP)",
+      "explanation": [
+        "Il tempo di trasmissione di ciascun pacchetto è L/R = 10.000 bit / 10^8 bit/s = 0,1 ms. L'utilizzazione con finestra W è U = min(1, W·(L/R) / (RTT + L/R)): per ottenere U = 1 occorre W >= (RTT + L/R) / (L/R) = (40 + 0,1) / 0,1 = 401 pacchetti (400 pacchetti pari al BDP più 1 pacchetto per coprire il tempo di trasmissione del primo pacchetto)."
+      ],
+      "wrongReasons": {
+        "a": "Corrisponde a un errore di un fattore 10 nel calcolo di L/R (1 ms invece di 0,1 ms).",
+        "b": "Usa il tempo di propagazione one-way (20 ms) anziché l'intero RTT (40 ms) in cui il mittente attende il rientro dell'ACK.",
+        "c": "Corrisponde a un errore di conversione da byte a bit (dividendo il BDP in bit per 1250 byte invece di 10.000 bit, oppure sbagliando un fattore 10)."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 427,
+      "title": "Impatto del raddoppio della banda su Stop-and-Wait vs Pipelining",
+      "topic": "trasporto",
+      "question": "Si consideri un collegamento a lunga distanza dove RTT >> L/R. Cosa accade al throughput effettivo se si raddoppia la capacità fisica R del collegamento (mantenendo invariati L e RTT) usando Stop-and-Wait rispetto a un protocollo con pipelining dimensionato al BDP?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "In entrambi i casi il throughput raddoppia esattamente perché la velocità di trasmissione L/R si dimezza."
+        },
+        {
+          "origKey": "b",
+          "text": "In Stop-and-Wait il throughput resta pressoché invariato (≈ L/RTT) mentre l'utilizzazione U si dimezza; con pipelining dimensionato al nuovo BDP il throughput raddoppia."
+        },
+        {
+          "origKey": "c",
+          "text": "In Stop-and-Wait il throughput raddoppia, mentre con pipelining resta bloccato dal tempo di propagazione."
+        },
+        {
+          "origKey": "d",
+          "text": "In entrambi i casi il throughput resta invariato perché l'RTT non cambia."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Slide 4.2 — Motivazione del Pipelining; Kurose-Ross Cap. 3.4.2",
+      "explanation": [
+        "Quando RTT >> L/R, il throughput di Stop-and-Wait è L / (RTT + L/R) ≈ L / RTT, praticamente indipendente dalla capacità R: raddoppiare R dimezza quasi l'efficienza U senza migliorare sensibilmente la velocità reale. Con il pipelining, raddoppiando la finestra W in proporzione al nuovo BDP, il mittente mantiene il canale pieno e il throughput raddoppia."
+      ],
+      "wrongReasons": {
+        "a": "In Stop-and-Wait il tempo di ciclo è dominato da RTT, non da L/R, quindi dimezzare L/R produce un beneficio trascurabile sul throughput.",
+        "c": "È esattamente il contrario: Stop-and-Wait è intrappolato dal limite L/RTT, mentre il pipelining sfrutta l'aumento di R.",
+        "d": "Il pipelining consente proprio di superare il vincolo dell'RTT mantenendo più pacchetti in volo contemporaneamente."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 428,
+      "title": "Requisiti architetturali introdotti dal Pipelining",
+      "topic": "trasporto",
+      "question": "Passando da un protocollo affidabile Stop-and-Wait (rdt3.0) a un protocollo con Pipelining (Go-Back-N o Selective Repeat), quali due modifiche strutturali diventano strettamente necessarie?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "L'eliminazione del checksum di trasporto e l'adozione di pacchetti di dimensione fissa pari a 64 byte."
+        },
+        {
+          "origKey": "b",
+          "text": "L'ampliamento dello spazio dei numeri di sequenza oltre il singolo bit e l'introduzione di buffer di memorizzazione al mittente (e al ricevitore nel caso di Selective Repeat)."
+        },
+        {
+          "origKey": "c",
+          "text": "La sostituzione degli ACK con soli NAK e la rimozione di tutti i timer di ritrasmissione."
+        },
+        {
+          "origKey": "d",
+          "text": "L'introduzione di router stateful che memorizzano i pacchetti in volo lungo il percorso di rete."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Slide 4.2 — Protocolli con Pipelining; Kurose-Ross Cap. 3.4.2",
+      "explanation": [
+        "Consentendo più pacchetti in volo contemporaneamente senza attendere l'ACK di ciascuno, 1 solo bit di sequenza non basta più a distinguerli: serve un intervallo di numeri di sequenza più ampio. Inoltre il mittente deve bufferizzare tutti i pacchetti trasmessi ma non ancora riscontrati per poterli ritrasmettere in caso di perdita (e in Selective Repeat anche il ricevitore deve bufferizzare quelli ricevuti fuori ordine)."
+      ],
+      "wrongReasons": {
+        "a": "Il checksum resta indispensabile per rilevare errori sui bit e non esiste alcun vincolo di pacchetti da 64 byte.",
+        "c": "Sia GBN sia SR utilizzano ACK e timer di ritrasmissione per recuperare le perdite di pacchetti.",
+        "d": "La bufferizzazione per l'affidabilità end-to-end avviene negli end-system, mai nei router intermedi."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 429,
+      "title": "Tempo totale di trasferimento Stop-and-Wait con perdita",
+      "topic": "trasporto",
+      "question": "Un mittente trasmette 3 pacchetti consecutivi tramite un protocollo Stop-and-Wait (rdt3.0) su un canale con tempo di trasmissione L/R = 1 ms, RTT = 20 ms (tempo di trasmissione degli ACK trascurabile) e timeout fisso pari a 30 ms avviato al termine della trasmissione di ciascun pacchetto. Supponendo che il 1° e il 3° pacchetto vadano a buon fine al primo tentativo, mentre il 2° pacchetto vada perso al primo invio e giunga integro alla prima ritrasmissione, a quale istante il mittente riceve l'ACK del 3° pacchetto (con inizio trasmissione a t = 0 ms)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "t = 63 ms"
+        },
+        {
+          "origKey": "b",
+          "text": "t = 84 ms"
+        },
+        {
+          "origKey": "c",
+          "text": "t = 94 ms"
+        },
+        {
+          "origKey": "d",
+          "text": "t = 104 ms"
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Slide 4.2 — Esercizi numerici su rdt3.0 / Stop-and-Wait",
+      "explanation": [
+        "Il 1° pacchetto viene trasmesso in [0, 1] ms e il suo ACK arriva a t = 1 + 20 = 21 ms. Il 2° pacchetto viene trasmesso in [21, 22] ms ma va perso: il timer di 30 ms scade a t = 22 + 30 = 52 ms. La ritrasmissione del 2° pacchetto avviene in [52, 53] ms con ACK a t = 53 + 20 = 73 ms. Infine il 3° pacchetto viene trasmesso in [73, 74] ms e il suo ACK giunge al mittente a t = 74 + 20 = 94 ms."
+      ],
+      "wrongReasons": {
+        "a": "63 ms è il tempo totale in assenza di perdite (3 × 21 ms), ignorando lo smarrimento del 2° pacchetto.",
+        "b": "84 ms corrisponde all'istante di arrivo del 3° pacchetto al ricevitore (74 + 10 ms), non all'arrivo del suo ACK al mittente.",
+        "d": "104 ms aggiunge erroneamente un extra ritardo di mezzo RTT (10 ms) al conteggio corretto."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 430,
+      "title": "Correttezza vs efficienza del timer in rdt3.0",
+      "topic": "trasporto",
+      "question": "Quale affermazione sintetizza correttamente l'influenza della scelta del valore di timeout nel protocollo rdt3.0 su un canale soggetto a perdite e ritardi variabili (ma senza riordino arbitrario)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Un timeout troppo lungo compromette la correttezza perché i pacchetti scaduti vengono scartati dal ricevitore."
+        },
+        {
+          "origKey": "b",
+          "text": "Esiste un unico valore esatto di timeout pari a RTT/2 sotto il quale il protocollo funziona senza duplicati."
+        },
+        {
+          "origKey": "c",
+          "text": "La scelta del timeout determina la correttezza del protocollo ma non ha alcun impatto sul throughput."
+        },
+        {
+          "origKey": "d",
+          "text": "La scelta del timeout influisce sulle prestazioni (troppo breve causa duplicati e spreco di banda, troppo lungo rallenta il recupero delle perdite), ma non compromette la correttezza logica garantita dai numeri di sequenza."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 4.2 — rdt3.0; Kurose-Ross Cap. 3.4.1",
+      "explanation": [
+        "In rdt3.0 il timer è un meccanismo di liveness e prestazioni: un timeout troppo piccolo genera traffico superfluo di ritrasmissioni premature, mentre uno troppo grande introduce lunghe pause inattive dopo ogni perdita. In entrambi i casi i numeri di sequenza alternati preservano la correttezza della consegna (assenza di duplicati e integrità dei dati)."
+      ],
+      "wrongReasons": {
+        "a": "Un timeout lungo rallenta semplicemente la reazione alle perdite, ma non provoca scarti di pacchetti validi né viola la correttezza.",
+        "b": "Un timeout pari a RTT/2 scadrebbe sistematicamente prima del rientro di ogni ACK, provocando duplicati su ogni singolo pacchetto.",
+        "c": "È vero l'opposto: il timeout incide pesantemente sul throughput e sulla latenza di recupero, non sulla correttezza logica."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 431,
+      "title": "Gestione dei pacchetti fuori ordine nel ricevitore Go-Back-N",
+      "topic": "trasporto",
+      "question": "Nel protocollo a finestra scorrevole Go-Back-N (GBN), il ricevitore attende il pacchetto con numero di sequenza n = 5, ma riceve integro il pacchetto n = 6 (poiché il 5 è andato perso). Quale azione compie il ricevitore GBN?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Bufferizza il pacchetto 6, invia un ACK selettivo per 6 e attende il pacchetto 5."
+        },
+        {
+          "origKey": "b",
+          "text": "Consegna immediatamente il pacchetto 6 all'applicazione e richiede il 5 tramite un messaggio NAK."
+        },
+        {
+          "origKey": "c",
+          "text": "Scarta il pacchetto 6 senza bufferizzarlo e reinvia un ACK cumulativo per il pacchetto 4 (l'ultimo ricevuto correttamente in sequenza)."
+        },
+        {
+          "origKey": "d",
+          "text": "Azzera la propria finestra di ricezione e chiude il canale fino alla scadenza del timer del mittente."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Slide 4.2 — Go-Back-N (GBN); Kurose-Ross Cap. 3.4.3",
+      "explanation": [
+        "Il ricevitore Go-Back-N è progettato per essere estremamente semplice (finestra di ricezione W_R = 1): accetta soltanto il pacchetto atteso `expectedseqnum`. Ogni pacchetto ricevuto fuori ordine (come il 6 quando si attende il 5) viene scartato e il ricevitore invia nuovamente l'ACK cumulativo dell'ultimo pacchetto ricevuto in sequenza (ACK 4)."
+      ],
+      "wrongReasons": {
+        "a": "La bufferizzazione dei pacchetti fuori ordine e l'invio di ACK selettivi caratterizzano Selective Repeat, non Go-Back-N.",
+        "b": "Consegnare il pacchetto 6 prima del 5 violerebbe la consegna ordinata richiesta dal servizio di trasporto affidabile.",
+        "d": "GBN non chiude mai il canale su una perdita: continua a rispondere con ACK(4) fino a quando il mittente non ritrasmette da 5 in poi."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 432,
+      "title": "Gestione del singolo timer nel mittente Go-Back-N",
+      "topic": "trasporto",
+      "question": "Come viene gestito il timer di ritrasmissione dal mittente nel protocollo Go-Back-N (GBN) e cosa succede al suo scadere?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Il mittente mantiene un unico timer associato al pacchetto più vecchio trasmesso e non ancora riscontrato (base); allo scadere ritrasmette tutti i pacchetti attualmente nella finestra da base fino a nextseqnum - 1."
+        },
+        {
+          "origKey": "b",
+          "text": "Il mittente avvia un timer separato per ogni pacchetto trasmesso e allo scadere di uno di essi ritrasmette esclusivamente quel singolo pacchetto."
+        },
+        {
+          "origKey": "c",
+          "text": "Il mittente mantiene un unico timer associato all'ultimo pacchetto inviato (nextseqnum - 1) e allo scadere ritrasmette solo il pacchetto più vecchio."
+        },
+        {
+          "origKey": "d",
+          "text": "Il mittente non utilizza alcun timer ma si affida esclusivamente alla ricezione di NAK da parte del ricevitore."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Slide 4.2 — Go-Back-N (mittente); Kurose-Ross Cap. 3.4.3",
+      "explanation": [
+        "In GBN esiste un solo timer logico riferito al pacchetto più vecchio non riscontrato (`base`): quando arriva un ACK cumulativo che fa avanzare `base`, il timer viene fermato se non restano pacchetti in volo oppure riavviato per il nuovo `base`. Se il timer scade, il mittente torna indietro a `base` e ritrasmette l'intera coda di pacchetti non riscontrati (`base` .. `nextseqnum - 1`)."
+      ],
+      "wrongReasons": {
+        "b": "Mantenere un timer individuale per ogni pacchetto e ritrasmettere solo quello scaduto è il meccanismo di Selective Repeat, non di GBN.",
+        "c": "Il timer di GBN traccia sempre il pacchetto più vecchio (`base`), non l'ultimo inviato, e allo scadere ritrasmette tutti i pacchetti non riscontrati.",
+        "d": "GBN standard non usa NAK e richiede obbligatoriamente un timer per rilevare la perdita di pacchetti o di ACK."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 433,
+      "title": "Bufferizzazione e consegna in blocco nel ricevitore Selective Repeat",
+      "topic": "trasporto",
+      "question": "In Selective Repeat (SR) con finestra di ricezione W = 4 e rcv_base = 10, il ricevitore riceve correttamente i pacchetti 11, 12 e 13 mentre il pacchetto 10 è andato perso. Cosa accade nel momento in cui finalmente arriva integro il pacchetto 10 ritrasmesso?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Il ricevitore consegna solo il pacchetto 10 all'applicazione e scarta 11, 12 e 13 chiedendone la ritrasmissione."
+        },
+        {
+          "origKey": "b",
+          "text": "Il ricevitore invia un unico ACK cumulativo pari a 13 e lascia rcv_base fermo a 10."
+        },
+        {
+          "origKey": "c",
+          "text": "Il ricevitore consegna i pacchetti in ordine inverso (13, 12, 11, 10) per svuotare rapidamente il buffer."
+        },
+        {
+          "origKey": "d",
+          "text": "Il ricevitore invia ACK(10), consegna in blocco e in ordine i pacchetti 10, 11, 12 e 13 all'applicazione e fa avanzare rcv_base a 14."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 4.2 — Selective Repeat (SR); Kurose-Ross Cap. 3.4.4",
+      "explanation": [
+        "In Selective Repeat i pacchetti fuori ordine compresi nella finestra `[rcv_base, rcv_base + W - 1]` (cioè 11, 12 e 13) vengono singolarmente riscontrati e memorizzati nel buffer del ricevitore. Appena arriva il pacchetto mancante `rcv_base` (10), il ricevitore lo riscontra con ACK(10), consegna consecutivamente l'intera sequenza contigua (10, 11, 12, 13) al livello superiore e sposta `rcv_base` al primo pacchetto non ancora ricevuto (14)."
+      ],
+      "wrongReasons": {
+        "a": "Scartare 11, 12 e 13 è il comportamento di Go-Back-N; SR li aveva già bufferizzati proprio per evitare ritrasmissioni.",
+        "b": "SR puro usa ACK selettivi individuali e soprattutto fa avanzare immediatamente `rcv_base` a 14 dopo la consegna.",
+        "c": "Un protocollo di trasporto affidabile deve sempre preservare l'ordine originale (10, 11, 12, 13), mai consegnare in ordine inverso."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 434,
+      "title": "Riscontro di pacchetti già consegnati in Selective Repeat",
+      "topic": "trasporto",
+      "question": "Nel protocollo Selective Repeat con dimensione della finestra W, perché il ricevitore deve inviare comunque un ACK quando riceve un pacchetto con numero di sequenza compreso nella finestra precedente [rcv_base - W, rcv_base - 1] (cioè un pacchetto già ricevuto e consegnato)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Per segnalare al mittente che il pacchetto è stato consegnato una seconda volta all'applicazione."
+        },
+        {
+          "origKey": "b",
+          "text": "Per costringere il mittente a riavviare il numero di sequenza da zero."
+        },
+        {
+          "origKey": "c",
+          "text": "Perché l'ACK precedente potrebbe essere andato perso: senza questo nuovo ACK il mittente non potrebbe mai far avanzare send_base, provocando un blocco permanente (deadlock) della finestra."
+        },
+        {
+          "origKey": "d",
+          "text": "Non deve farlo: in Selective Repeat i pacchetti con numero di sequenza inferiore a rcv_base vengono sempre ignorati silenziosamente senza inviare ACK."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Slide 4.2 — Selective Repeat (regole del ricevitore); Kurose-Ross Cap. 3.4.4",
+      "explanation": [
+        "Se il ricevitore ha già ricevuto il pacchetto `k` (facendo avanzare `rcv_base` oltre `k`), ma l'ACK(k) è andato perso in rete, il mittente mantiene ancora `k` nella propria finestra e continua a ritrasmetterlo allo scadere del timer. Se il ricevitore non rigenerasse ACK(k) per i pacchetti in `[rcv_base - W, rcv_base - 1]`, `send_base` non avanzerebbe mai bloccando il trasferimento."
+      ],
+      "wrongReasons": {
+        "a": "Il pacchetto duplicato NON viene riconsegnato all'applicazione, ma deve comunque essere riscontrato per sbloccare il mittente.",
+        "b": "L'invio di un ACK conferma semplicemente la ricezione di quel pacchetto, senza resettare lo spazio di numerazione.",
+        "d": "Ignorare silenziosamente i pacchetti nella finestra precedente è un errore classico di implementazione che conduce al deadlock in caso di perdita di ACK."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 435,
+      "title": "Scenario di ambiguità in Go-Back-N con W = 2^k",
+      "topic": "trasporto",
+      "question": "Si consideri Go-Back-N con numeri di sequenza su k = 2 bit (spazio di 4 numeri: 0, 1, 2, 3) e si violi il vincolo standard impostando la finestra W = 4 (= 2^k). Il mittente invia i pacchetti 0, 1, 2, 3 che arrivano tutti integri al ricevitore, ma tutti e quattro gli ACK vanno persi. Cosa accade quando scade il timer del mittente?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Il ricevitore riconosce che il pacchetto 0 ritrasmesso è un duplicato, lo scarta e reinvia ACK(3)."
+        },
+        {
+          "origKey": "b",
+          "text": "Il mittente rileva automaticamente la violazione di W e riduce la finestra a W = 3 prima di ritrasmettere."
+        },
+        {
+          "origKey": "c",
+          "text": "Il protocollo entra in deadlock perché il ricevitore attende il pacchetto 4 che non esiste."
+        },
+        {
+          "origKey": "d",
+          "text": "Il ricevitore sta ora attendendo il nuovo pacchetto 0 (dopo aver consegnato 0, 1, 2, 3): scambia quindi il vecchio pacchetto 0 ritrasmesso dal mittente per un nuovo pacchetto, consegnando dati duplicati all'applicazione."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 4.2 — Limite sulla finestra GBN (W <= 2^k - 1); Kurose-Ross Cap. 3.4.3",
+      "explanation": [
+        "Dopo aver ricevuto 0, 1, 2 e 3, `expectedseqnum` al ricevitore passa a (3 + 1) mod 4 = 0. Se tutti gli ACK vengono persi, il mittente ritrasmette il vecchio pacchetto 0; poiché il ricevitore si aspetta proprio il numero di sequenza 0, lo accetta come nuovo pacchetto e consegna dati duplicati! Per questo in GBN occorre rigorosamente W <= 2^k - 1 (qui al massimo W = 3)."
+      ],
+      "wrongReasons": {
+        "a": "Il ricevitore non ha alcun modo di distinguere il vecchio 0 dal nuovo 0 perché lo spazio modulo 4 ha completato un giro esatto.",
+        "b": "GBN non dispone di alcun meccanismo per rilevare a runtime un errato dimensionamento della finestra rispetto a 2^k.",
+        "c": "Lo spazio di numerazione è modulo 4, quindi dopo 3 il ricevitore attende 0, non 4: non c'è deadlock, ma corruzione silenziosa del flusso con duplicati."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 436,
+      "title": "Scenario di ambiguità in Selective Repeat con W > 2^(k-1)",
+      "topic": "trasporto",
+      "question": "Si consideri Selective Repeat con numeri di sequenza su k = 2 bit (numeri 0, 1, 2, 3) e finestra W = 3 (violando il vincolo W <= 2^(k-1) = 2). Il mittente invia i pacchetti 0, 1 e 2 che giungono tutti integri al ricevitore, ma tutti gli ACK (0, 1, 2) vanno persi. Quale guasto critico si verifica allo scadere del timer di pkt0?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Il ricevitore scarta pkt0 perché la sua finestra è ora [3, 0, 1] e 0 appartiene alla finestra precedente."
+        },
+        {
+          "origKey": "b",
+          "text": "Il mittente ritrasmette pkt0, pkt1 e pkt2 contemporaneamente violando la logica selettiva di SR."
+        },
+        {
+          "origKey": "c",
+          "text": "Avendo già consegnato 0, 1 e 2, la finestra del ricevitore è avanzata a [3, 0, 1]: quando arriva il vecchio pkt0 ritrasmesso, il ricevitore lo trova dentro la propria finestra attiva e lo bufferizza erroneamente come NUOVO pacchetto 0."
+        },
+        {
+          "origKey": "d",
+          "text": "Il protocollo funziona comunque correttamente finché almeno uno tra pkt1 e pkt2 non viene ritrasmesso."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Slide 4.2 — Dilemma di Selective Repeat (W <= 2^(k-1)); Kurose-Ross Fig. 3.27",
+      "explanation": [
+        "Dopo aver ricevuto 0, 1 e 2, il ricevitore SR fa avanzare la propria finestra di ampiezza W = 3 a `[3, 0, 1]`. Poiché tutti gli ACK sono andati persi, il mittente è ancora fermo su `[0, 1, 2]` e ritrasmette il vecchio pacchetto 0. Il ricevitore, vedendo il numero di sequenza 0 all'interno della sua finestra attiva `[3, 0, 1]`, non può distinguerlo dal nuovo 0 e lo accetta come dati freschi, corrompendo il flusso."
+      ],
+      "wrongReasons": {
+        "a": "Il problema è proprio che 0 appartiene SIA alla vecchia finestra del mittente `[0, 1, 2]` SIA alla nuova finestra del ricevitore `[3, 0, 1]` (sovrapposizione non nulla).",
+        "b": "Allo scadere del timer di pkt0 il mittente SR ritrasmette solo pkt0, e questo singolo pacchetto è già sufficiente a provocare l'errore di ambiguità.",
+        "d": "L'errore si verifica immediatamente già alla ritrasmissione del solo pkt0, indipendentemente da pkt1 e pkt2."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 437,
+      "title": "Numero minimo di bit di sequenza in GBN vs SR per W = 10",
+      "topic": "trasporto",
+      "question": "Si vuole progettare un protocollo a finestra scorrevole con dimensione della finestra di trasmissione W = 10 pacchetti. Qual è il numero minimo di bit k necessari per il campo Sequence Number rispettivamente nel caso di Go-Back-N (GBN) e nel caso di Selective Repeat (SR)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "k = 4 bit per Go-Back-N; k = 5 bit per Selective Repeat."
+        },
+        {
+          "origKey": "b",
+          "text": "k = 4 bit per Go-Back-N; k = 4 bit per Selective Repeat."
+        },
+        {
+          "origKey": "c",
+          "text": "k = 5 bit per Go-Back-N; k = 5 bit per Selective Repeat."
+        },
+        {
+          "origKey": "d",
+          "text": "k = 5 bit per Go-Back-N; k = 6 bit per Selective Repeat."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Slide 4.2 — Dimensionamento spazio di numerazione GBN vs SR",
+      "explanation": [
+        "Per Go-Back-N il vincolo è W &lt;= 2^k - 1: con k = 4 si ottiene 2^4 - 1 = 15 &gt;= 10 (mentre k = 3 darebbe solo 7), quindi bastano k = 4 bit. Per Selective Repeat il vincolo è W &lt;= 2^(k-1) (cioè 2^k &gt;= 2W = 20): con k = 4 si avrebbe 2^3 = 8 &lt; 10 (insufficiente), mentre con k = 5 si ottiene 2^4 = 16 &gt;= 10, quindi servono k = 5 bit."
+      ],
+      "wrongReasons": {
+        "b": "Con k = 4 bit Selective Repeat supporta al massimo una finestra W = 2^(4-1) = 8 pacchetti, insufficiente per W = 10.",
+        "c": "Per GBN 4 bit bastano già fino a W = 15; usarne 5 non è il valore minimo richiesto.",
+        "d": "Sovrastima entrambi i requisiti di 1 bit rispetto ai vincoli matematici esatti."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 438,
+      "title": "Confronto pacchetti ritrasmessi tra GBN e SR su singola perdita",
+      "topic": "trasporto",
+      "question": "Un mittente trasmette in pipelining 8 pacchetti consecutivi (numerati da 0 a 7) con finestra W = 8. Il pacchetto 2 va perso in rete, mentre i pacchetti 0, 1, 3, 4, 5, 6 e 7 arrivano tutti integri al ricevitore e nessun ACK va perso. Quanti pacchetti verranno ritrasmessi allo scadere del timeout rispettivamente in Go-Back-N e in Selective Repeat?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "8 pacchetti in Go-Back-N; 1 pacchetto in Selective Repeat."
+        },
+        {
+          "origKey": "b",
+          "text": "6 pacchetti in Go-Back-N (dal 2 al 7); 1 pacchetto in Selective Repeat (solo il 2)."
+        },
+        {
+          "origKey": "c",
+          "text": "6 pacchetti in Go-Back-N; 6 pacchetti in Selective Repeat."
+        },
+        {
+          "origKey": "d",
+          "text": "5 pacchetti in Go-Back-N (dal 3 al 7); 2 pacchetti in Selective Repeat (il 2 e il 3)."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Slide 4.2 — Confronto efficienza GBN vs SR; Kurose-Ross Cap. 3.4",
+      "explanation": [
+        "I pacchetti 0 e 1 sono già stati riscontrati regolarmente, quindi `base` avanza a 2. In Go-Back-N il ricevitore ha scartato 3, 4, 5, 6 e 7 perché fuori ordine, quindi allo scadere del timer di `base = 2` il mittente ritrasmette tutti e 6 i pacchetti da 2 a 7. In Selective Repeat il ricevitore ha già bufferizzato e riscontrato 3..7, quindi scade solo il timer del pacchetto 2 e viene ritrasmesso unicamente 1 pacchetto."
+      ],
+      "wrongReasons": {
+        "a": "I pacchetti 0 e 1 hanno già ricevuto ACK e sono usciti dalla finestra del mittente, quindi non vengono ritrasmessi neppure in GBN.",
+        "c": "Il vantaggio principale di Selective Repeat è proprio evitare la ritrasmissione dei pacchetti 3..7 già ricevuti correttamente.",
+        "d": "In GBN occorre ritrasmettere anche il pacchetto 2 perduto (6 in totale), mentre in SR il pacchetto 3 è già stato ricevuto e riscontrato."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 439,
+      "title": "Resilienza degli ACK cumulativi di GBN alla perdita di un ACK",
+      "topic": "trasporto",
+      "question": "In un trasferimento pipelining senza perdite sul canale dati (tutti i pacchetti 0, 1, 2, 3 arrivano correttamente al ricevitore), va perso unicamente il pacchetto di riscontro ACK(1), mentre ACK(0), ACK(2) e ACK(3) arrivano regolarmente prima di qualsiasi timeout. Cosa accade in Go-Back-N rispetto a Selective Repeat puro?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "In entrambi i protocolli il pacchetto 1 viene ritrasmesso allo scadere del proprio timer."
+        },
+        {
+          "origKey": "b",
+          "text": "In entrambi i protocolli non avviene alcuna ritrasmissione perché ACK(2) conferma automaticamente anche il pacchetto 1."
+        },
+        {
+          "origKey": "c",
+          "text": "In Go-Back-N vengono ritrasmessi i pacchetti 1, 2 e 3, mentre in Selective Repeat non avviene alcuna ritrasmissione."
+        },
+        {
+          "origKey": "d",
+          "text": "In Go-Back-N non avviene alcuna ritrasmissione perché ACK(2) è cumulativo e conferma implicitamente anche il pacchetto 1; in Selective Repeat puro, essendo gli ACK individuali, scade il timer del pacchetto 1 provocandone la ritrasmissione."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 4.2 — ACK cumulativi (GBN) vs ACK selettivi (SR)",
+      "explanation": [
+        "In Go-Back-N gli ACK sono cumulativi: ricevere ACK(2) garantisce che tutti i pacchetti fino a 2 incluso (quindi anche 1) sono stati ricevuti in sequenza, facendo avanzare `base` a 3 senza alcuna ritrasmissione. In Selective Repeat puro ogni ACK riscontra soltanto il singolo pacchetto nominato, per cui la perdita di ACK(1) lascia attivo il timer del pacchetto 1 fino alla sua ritrasmissione."
+      ],
+      "wrongReasons": {
+        "a": "In GBN l'arrivo di ACK(2) fa avanzare `base` oltre 1 e riavvia/ferma il timer, evitando la ritrasmissione del pacchetto 1.",
+        "b": "In Selective Repeat puro ACK(2) non è cumulativo e non fornisce alcuna informazione sullo stato del pacchetto 1.",
+        "c": "Il comportamento dei due protocolli in caso di perdita di un singolo ACK è esattamente l'opposto di quanto affermato."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 440,
+      "title": "Relazione tra send_base e rcv_base in Selective Repeat",
+      "topic": "trasporto",
+      "question": "Durante il funzionamento corretto di Selective Repeat con finestra di ampiezza W sia al mittente sia al ricevitore (senza considerare il wrap-around modulo 2^k), quale invariante lega sempre la base della finestra del mittente (send_base) e quella del ricevitore (rcv_base)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "rcv_base == send_base in ogni istante di tempo."
+        },
+        {
+          "origKey": "b",
+          "text": "send_base - W <= rcv_base <= send_base."
+        },
+        {
+          "origKey": "c",
+          "text": "send_base <= rcv_base <= send_base + W."
+        },
+        {
+          "origKey": "d",
+          "text": "rcv_base può precedere o superare send_base di un numero arbitrario di pacchetti."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Slide 4.2 — Mancata sincronizzazione delle finestre in SR; Kurose-Ross Cap. 3.4.4",
+      "explanation": [
+        "Il mittente non può avanzare `send_base` oltre un pacchetto finché il ricevitore non lo ha ricevuto e riscontrato (quindi `send_base <= rcv_base`). D'altro canto, il mittente può trasmettere al massimo W pacchetti a partire da `send_base` (da `send_base` a `send_base + W - 1`), quindi il ricevitore può ricevere e far avanzare `rcv_base` al massimo fino a `send_base + W` prima che gli ACK raggiungano il mittente."
+      ],
+      "wrongReasons": {
+        "a": "A causa dei ritardi di propagazione e delle perdite di ACK, le due finestre non sono quasi mai sincronizzate istante per istante.",
+        "b": "Implica che `send_base` possa superare `rcv_base`, cosa impossibile perché il mittente non riceve ACK per pacchetti non ancora arrivati al ricevitore.",
+        "d": "Lo scostamento massimo è strettamente limitato superiormente da W (proprio da questa disuguaglianza nasce il requisito 2^k >= 2W)."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 441,
+      "title": "Necessità del limite di vita dei pacchetti (MSL) su reti con riordino",
+      "topic": "trasporto",
+      "question": "In una rete a commutazione di pacchetto come Internet, dove i pacchetti possono essere ritardati arbitrariamente e consegnati fuori ordine, perché il solo vincolo W <= 2^(k-1) di Selective Repeat non è teoricamente sufficiente a impedire il riutilizzo ambiguo di un numero di sequenza?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Perché un vecchio pacchetto rimasto intrappolato in rete molto a lungo potrebbe riemergere quando lo spazio dei numeri di sequenza ha già compiuto un intero giro (wrap-around), risultando indistinguibile da un nuovo pacchetto con lo stesso numero; occorre quindi un tempo massimo di vita del pacchetto (MSL)."
+        },
+        {
+          "origKey": "b",
+          "text": "Perché il riordino dei pacchetti trasforma automaticamente Selective Repeat in Go-Back-N."
+        },
+        {
+          "origKey": "c",
+          "text": "Perché i numeri di sequenza vengono decrementati dai router a ogni hop esattamente come il campo TTL."
+        },
+        {
+          "origKey": "d",
+          "text": "Perché la finestra W deve essere sempre uguale a 1 su qualsiasi rete con più di un router."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Slide 4.2 — Riordino e tempo di vita massimo dei pacchetti; Kurose-Ross Cap. 3.4.4",
+      "explanation": [
+        "Il vincolo W <= 2^(k-1) protegge solo dall'ambiguità tra finestre adiacenti su un canale FIFO. Se un pacchetto antico può riapparire dopo che sono stati inviati più di 2^k pacchetti, esso ricadrà nella finestra attiva del ricevitore come se fosse nuovo: per evitarlo si assume che i pacchetti non vivano in rete oltre un tempo massimo (Maximum Segment Lifetime, es. 2-3 minuti in TCP) e si dimensiona lo spazio di sequenza affinché non si ricicli entro quel tempo."
+      ],
+      "wrongReasons": {
+        "b": "Il riordino dei pacchetti non modifica la logica interna di SR, che anzi è progettato per gestire arrivi fuori ordine dentro la finestra.",
+        "c": "I router non toccano i numeri di sequenza di livello trasporto; decrementano solo il TTL/Hop Limit nell'header IP.",
+        "d": "Su Internet si usano finestre di centinaia o migliaia di segmenti, purché protette da uno spazio di numerazione ampio (32 bit in TCP) e da limiti di vita."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 442,
+      "title": "Dimensionamento dei bit di sequenza SR su canale a 10 Mbps",
+      "topic": "trasporto",
+      "question": "Un collegamento punto-punto ha capacità R = 10 Mbit/s e RTT = 100 ms. Si trasmettono pacchetti di lunghezza L = 1250 byte (10.000 bit) utilizzando il protocollo Selective Repeat. Qual è il numero minimo di bit k per il campo Sequence Number affinché sia possibile scegliere una finestra W grande abbastanza da saturare al 100% il collegamento senza violare la correttezza di SR?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "k = 6 bit"
+        },
+        {
+          "origKey": "b",
+          "text": "k = 7 bit"
+        },
+        {
+          "origKey": "c",
+          "text": "k = 9 bit"
+        },
+        {
+          "origKey": "d",
+          "text": "k = 8 bit"
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 4.2 — Esercizi integrati BDP + Selective Repeat",
+      "explanation": [
+        "Il tempo di trasmissione di un pacchetto è L/R = 10.000 / 10^7 = 1 ms. Per saturare il collegamento occorre W >= (RTT + L/R) / (L/R) = (100 + 1) / 1 = 101 pacchetti (o BDP = 100 pacchetti). In Selective Repeat lo spazio dei numeri di sequenza deve soddisfare 2^k >= 2W >= 202 (oppure 200): poiché 2^7 = 128 &lt; 200 mentre 2^8 = 256 &gt;= 202, il numero minimo di bit è k = 8."
+      ],
+      "wrongReasons": {
+        "a": "Con 6 bit si hanno solo 64 numeri di sequenza (W_max = 32), circa un terzo della finestra necessaria a riempire il canale.",
+        "b": "7 bit bastano per rappresentare 101 pacchetti in Go-Back-N (2^7 - 1 = 127), ma in Selective Repeat limitano la finestra a W_max = 64.",
+        "c": "9 bit (512 numeri) sono sufficienti ma non rappresentano il minimo necessario, poiché 8 bit coprono già fino a W = 128."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 443,
+      "title": "Natura ibrida di TCP rispetto a Go-Back-N e Selective Repeat",
+      "topic": "trasporto",
+      "question": "Confrontando il meccanismo di recupero errori di TCP con i protocolli teorici Go-Back-N (GBN) e Selective Repeat (SR), quale descrizione caratterizza più fedelmente il funzionamento reale di TCP?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "TCP è un'implementazione pura di Go-Back-N: scarta sempre tutti i segmenti fuori ordine e non utilizza mai buffer al ricevitore."
+        },
+        {
+          "origKey": "b",
+          "text": "TCP è un'implementazione pura di Selective Repeat: mantiene un timer separato per ogni singolo byte trasmesso e usa solo ACK non cumulativi."
+        },
+        {
+          "origKey": "c",
+          "text": "TCP è un ibrido tra GBN e SR: impiega ACK cumulativi e un solo timer sul segmento più vecchio non riscontrato (come GBN), ma bufferizza i segmenti fuori ordine al ricevitore e ritrasmette in genere il solo segmento mancante (come SR)."
+        },
+        {
+          "origKey": "d",
+          "text": "TCP è un protocollo Stop-and-Wait che invia un solo segmento per volta per evitare qualsiasi problema di riordino."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Slide 4.3 — TCP affidabilità; Kurose-Ross Cap. 3.5.4",
+      "explanation": [
+        "TCP combina gli aspetti più vantaggiosi di entrambi i modelli: utilizza ACK cumulativi e un singolo timer di ritrasmissione associato al segmento più vecchio non riscontrato (basso overhead gestionale come GBN), ma le implementazioni TCP bufferizzano i segmenti ricevuti fuori ordine e ritrasmettono solo il segmento mancante (specialmente con Fast Retransmit e l'opzione SACK), evitando gli sprechi di banda di GBN puro."
+      ],
+      "wrongReasons": {
+        "a": "I ricevitori TCP reali bufferizzano i segmenti fuori ordine (entro rwnd) e non li scartano come farebbe un GBN puro.",
+        "b": "TCP usa ACK cumulativi (il campo Acknowledgment Number indica il prossimo byte atteso) e un unico timer RTO per connessione, non un timer per byte.",
+        "d": "TCP utilizza finestre scorrevoli con pipelining di decine o migliaia di segmenti in volo."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 444,
+      "title": "Proprietà fondamentali del servizio TCP (RFC 9293)",
+      "topic": "trasporto",
+      "question": "Quale combinazione di caratteristiche definisce esattamente il modello di servizio offerto dal protocollo TCP alle applicazioni secondo la RFC 9293?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Connectionless, multicast, orientato ai messaggi, non affidabile."
+        },
+        {
+          "origKey": "b",
+          "text": "Orientato alla connessione, multicast, half-duplex, con garanzia di banda minima."
+        },
+        {
+          "origKey": "c",
+          "text": "Orientato alla connessione, point-to-point, orientato ai datagrammi (preserva i confini dei messaggi applicativi), half-duplex."
+        },
+        {
+          "origKey": "d",
+          "text": "Orientato alla connessione, point-to-point (un mittente e un destinatario), full-duplex, affidabile e orientato al flusso di byte (byte-stream)."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "IETF RFC 9293; Slide 4.3 — Panoramica su TCP",
+      "explanation": [
+        "TCP stabilisce una connessione punto-punto (non supporta multicast né broadcast) tramite handshake, permette lo scambio simultaneo bidirezionale di dati (full-duplex) e presenta all'applicazione un flusso continuo, ordinato e affidabile di byte privo di delimitatori di messaggio (byte-stream)."
+      ],
+      "wrongReasons": {
+        "a": "Descrive un servizio di tipo UDP/IP multicast, non TCP.",
+        "b": "TCP non supporta il multicast, è full-duplex (non half-duplex) e non garantisce mai una banda minima.",
+        "c": "TCP è full-duplex e NON preserva i confini delle singole scritture applicative (è byte-stream, non message-oriented)."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 445,
+      "title": "Semantica byte-stream di TCP e framing applicativo",
+      "topic": "trasporto",
+      "question": "Un processo client invoca due volte di seguito la primitiva write()/send() su un socket TCP connesso, scrivendo prima 300 byte e subito dopo 500 byte. Cosa è garantito che legga il processo server sul proprio socket TCP?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Riceverà esattamente gli 800 byte nello stesso ordine in cui sono stati scritti, ma potrebbe leggerli in un'unica read() da 800 byte oppure in un numero arbitrario di blocchi parziali (es. 100 + 700 byte), poiché TCP non preserva i confini dei messaggi."
+        },
+        {
+          "origKey": "b",
+          "text": "Riceverà obbligatoriamente esattamente due blocchi distinti: prima una read() da 300 byte e poi una read() da 500 byte."
+        },
+        {
+          "origKey": "c",
+          "text": "Potrebbe ricevere i 500 byte prima dei 300 byte se il secondo segmento IP percorre una rotta più veloce."
+        },
+        {
+          "origKey": "d",
+          "text": "TCP inserisce automaticamente un byte delimitatore di fine messaggio tra i 300 e i 500 byte per consentire al server di separarli."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 9293; Slide 4.3 — TCP come servizio byte-stream",
+      "explanation": [
+        "TCP tratta i dati come un flusso continuo e non strutturato di byte: i buffer di invio e ricezione possono aggregare più scritture in un unico segmento o suddividere una scrittura in più segmenti. Per questo motivo i protocolli applicativi su TCP (come HTTP) devono definire un proprio meccanismo di framing (delimitatori o campo Content-Length)."
+      ],
+      "wrongReasons": {
+        "b": "La preservazione dei confini dei messaggi è tipica dei protocolli datagram-oriented (come UDP), non di TCP.",
+        "c": "TCP garantisce sempre la consegna ordinata: anche se i pacchetti IP arrivano fuori ordine, lo stack TCP li riordina prima di consegnarli all'applicazione.",
+        "d": "TCP non altera mai il contenuto del flusso di byte né inserisce delimitatori invisibili tra le chiamate write()."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 446,
+      "title": "Relazione numerica tra MTU Ethernet e MSS TCP",
+      "topic": "trasporto",
+      "question": "Su una rete Ethernet con MTU (Maximum Transmission Unit) standard pari a 1500 byte, utilizzando IPv4 senza opzioni (header 20 byte) e TCP senza opzioni (header 20 byte), qual è il valore massimo del parametro MSS (Maximum Segment Size) negoziabile e cosa rappresenta esattamente?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "MSS = 1500 byte, che rappresenta la dimensione massima del datagramma IP comprensivo di header IP e TCP."
+        },
+        {
+          "origKey": "b",
+          "text": "MSS = 1460 byte, che rappresenta la quantità massima di dati applicativi (payload) trasportabili in un singolo segmento TCP, esclusi gli header TCP e IP."
+        },
+        {
+          "origKey": "c",
+          "text": "MSS = 1480 byte, che rappresenta la dimensione massima del segmento TCP comprensivo dei 20 byte dell'header TCP ma escluso l'header IP."
+        },
+        {
+          "origKey": "d",
+          "text": "MSS = 1446 byte, poiché dall'MTU Ethernet di 1500 byte occorre sottrarre anche i 14 byte dell'header Ethernet."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IETF RFC 9293 / RFC 6691; Slide 4.3 — MSS e MTU",
+      "explanation": [
+        "L'MTU Ethernet di 1500 byte corrisponde al payload massimo della trama Ethernet (escluso l'header Ethernet di 14 byte e l'FCS di 4 byte), ovvero alla dimensione massima del datagramma IP. Sottraendo 20 byte di header IPv4 e 20 byte di header TCP si ottiene MSS = 1500 - 20 - 20 = 1460 byte di puro payload applicativo TCP."
+      ],
+      "wrongReasons": {
+        "a": "1500 byte è l'MTU (dimensione massima del datagramma IP), non l'MSS TCP.",
+        "c": "1480 byte è lo spazio disponibile per l'intero segmento TCP (header + dati), mentre l'MSS per definizione esclude l'header TCP.",
+        "d": "L'header Ethernet (14 byte) non è conteggiato dentro l'MTU di 1500 byte, quindi sottrarlo nuovamente è un errore."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 447,
+      "title": "Tracciamento di Sequence Number e Acknowledgment Number TCP",
+      "topic": "trasporto",
+      "question": "Durante una connessione TCP già stabilita tra Host A e Host B, Host A invia un segmento con Seq = 42, Ack = 79 contenente 10 byte di payload applicativo. Host B riceve correttamente il segmento e risponde immediatamente inviando un segmento contenente 25 byte di dati applicativi (piggybacking). Infine Host A riscontra i dati di B con un puro ACK (0 byte di dati). Quali saranno i valori (Seq, Ack) rispettivamente nel segmento di B e nel successivo ACK di A?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Segmento di B: Seq = 79, Ack = 51; ACK di A: Seq = 51, Ack = 103."
+        },
+        {
+          "origKey": "b",
+          "text": "Segmento di B: Seq = 80, Ack = 52; ACK di A: Seq = 52, Ack = 105."
+        },
+        {
+          "origKey": "c",
+          "text": "Segmento di B: Seq = 79, Ack = 52; ACK di A: Seq = 52, Ack = 104."
+        },
+        {
+          "origKey": "d",
+          "text": "Segmento di B: Seq = 52, Ack = 79; ACK di A: Seq = 104, Ack = 52."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Slide 4.3 — Numeri di sequenza e riscontro TCP; Kurose-Ross Fig. 3.31",
+      "explanation": [
+        "Il segmento di A trasporta 10 byte numerati da 42 a 51 inclusi: il prossimo byte che B attende da A è quindi 42 + 10 = 52 (Ack = 52). Il prossimo byte che B deve inviare era indicato dall'Ack di A (79), quindi B trasmette con Seq = 79 i 25 byte numerati da 79 a 103 inclusi. Infine A riscontra indicando il prossimo byte atteso da B (79 + 25 = 104) e il proprio prossimo numero di sequenza (Seq = 52)."
+      ],
+      "wrongReasons": {
+        "a": "Commette un errore off-by-one: in TCP l'Ack indica il PROSSIMO byte atteso (ultimo ricevuto + 1), non l'ultimo byte ricevuto (51 e 103).",
+        "b": "Sbaglia il primo byte inviato da B (parte da 80 anziché 79, saltando il byte 79 atteso da A).",
+        "d": "Scambia tra loro i campi Sequence Number e Acknowledgment Number nei segmenti di B e A."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 448,
+      "title": "Scelta pseudo-casuale dell'Initial Sequence Number (ISN)",
+      "topic": "trasporto",
+      "question": "Nel 3-way handshake di TCP, perché client e server non inizializzano sistematicamente il proprio Initial Sequence Number (ISN) al valore fisso 0, ma lo scelgono mediante una funzione pseudo-casuale/crittografica?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Perché il valore 0 nel campo Sequence Number è riservato per indicare un segmento UDP incapsulato."
+        },
+        {
+          "origKey": "b",
+          "text": "Perché i router IP scartano qualsiasi pacchetto TCP con Sequence Number inferiore a 1024."
+        },
+        {
+          "origKey": "c",
+          "text": "Per ridurre la dimensione dell'header TCP da 20 byte a 16 byte durante l'handshake."
+        },
+        {
+          "origKey": "d",
+          "text": "Per evitare che vecchi segmenti ritardati di una precedente connessione sulla stessa 4-tupla vengano accettati erroneamente nella nuova connessione e per difendersi da attacchi di TCP spoofing / sequence prediction."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "IETF RFC 9293 / RFC 6528; Slide 4.3 — Gestione della connessione TCP",
+      "explanation": [
+        "L'uso di un ISN variabile e imprevedibile (basato su un orologio monotono e un hash crittografico secondo RFC 6528) risponde a due esigenze: impedisce che segmenti ritardati di una connessione chiusa da poco ricadano nella finestra valida di una nuova connessione con la stessa 4-tupla, e rende impraticabili gli attacchi di blind spoofing/hijacking in cui un attaccante indovina l'ISN del server."
+      ],
+      "wrongReasons": {
+        "a": "Il valore 0 è un numero di sequenza sintatticamente lecito (ad esempio dopo wrap-around) e non ha alcun legame con UDP.",
+        "b": "I router IP non ispezionano né filtrano i Sequence Number TCP (1024 è il confine delle porte well-known, non dei numeri di sequenza).",
+        "c": "Il campo Sequence Number ha sempre lunghezza fissa di 32 bit indipendentemente dal suo valore."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 449,
+      "title": "Consumo di numeri di sequenza da parte dei flag SYN e FIN",
+      "topic": "trasporto",
+      "question": "Durante l'apertura di una connessione TCP, il client invia un segmento SYN (0 byte di dati) con Seq = 1000. Il server risponde con un segmento SYN-ACK (0 byte di dati) con Seq = 5000. Quale valore di Acknowledgment Number contiene il SYN-ACK del server e quali (Seq, Ack) avrà il terzo segmento (puro ACK) inviato dal client?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "SYN-ACK del server: Ack = 1001; terzo segmento del client: Seq = 1001, Ack = 5001 (e il puro ACK non consuma ulteriori numeri di sequenza)."
+        },
+        {
+          "origKey": "b",
+          "text": "SYN-ACK del server: Ack = 1000; terzo segmento del client: Seq = 1000, Ack = 5000, poiché nessuno dei segmenti trasporta dati applicativi."
+        },
+        {
+          "origKey": "c",
+          "text": "SYN-ACK del server: Ack = 1020; terzo segmento del client: Seq = 1020, Ack = 5020, perché vengono conteggiati i 20 byte dell'header TCP."
+        },
+        {
+          "origKey": "d",
+          "text": "SYN-ACK del server: Ack = 1001; terzo segmento del client: Seq = 1002, Ack = 5002, perché anche il flag ACK consuma un numero di sequenza."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 9293; Slide 4.3 — Three-Way Handshake TCP",
+      "explanation": [
+        "In TCP i flag di controllo SYN e FIN consumano ciascuno 1 unità nello spazio dei numeri di sequenza anche in assenza di payload, così da poter essere riscontrati esplicitamente e affidabilmente. Perciò il server riscontra il SYN (1000) con Ack = 1001, e il client riscontra il SYN-ACK (5000) con Ack = 5001 inviando Seq = 1001; il puro ACK non consuma alcun numero di sequenza, quindi il primo byte di dati del client avrà ancora Seq = 1001."
+      ],
+      "wrongReasons": {
+        "b": "Ignora il consumo di 1 numero di sequenza virtuale da parte dei flag SYN (e FIN), che è necessario per confermare l'handshake.",
+        "c": "I numeri di sequenza TCP numerano i byte del flusso dati (più i flag SYN/FIN), mai i byte dell'header TCP.",
+        "d": "I segmenti di puro ACK senza dati né SYN/FIN non consumano numeri di sequenza: Seq del client resta 1001."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 450,
+      "title": "Chiusura unidirezionale (Half-Close) in TCP",
+      "topic": "trasporto",
+      "question": "In una connessione TCP full-duplex tra Client A e Server B, Client A invoca la chiusura del proprio canale di invio trasmettendo un segmento con flag FIN = 1 e riceve l'ACK corrispondente da Server B (mentre B non ha ancora inviato il proprio FIN). Cosa è consentito fare in questa fase (half-close)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "La connessione è immediatamente terminata in entrambe le direzioni e qualsiasi dato inviato da Server B verrà rifiutato con RST."
+        },
+        {
+          "origKey": "b",
+          "text": "Client A non può più inviare dati applicativi verso B (stato FIN_WAIT_2), ma può continuare a ricevere dati applicativi da Server B (stato CLOSE_WAIT) e inviare i relativi ACK finché anche B non invia il proprio FIN."
+        },
+        {
+          "origKey": "c",
+          "text": "Client A può continuare a inviare dati verso B, mentre Server B non può più trasmettere verso A."
+        },
+        {
+          "origKey": "d",
+          "text": "Entrambi gli host restano bloccati senza poter inviare né dati né ACK finché non scade il timer 2*MSL."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IETF RFC 9293; Slide 4.3 — Chiusura della connessione TCP",
+      "explanation": [
+        "Poiché TCP è full-duplex, le due direzioni del flusso di byte si chiudono in modo indipendente tramite due coppie FIN/ACK (4-way teardown). Dopo che A ha inviato FIN e ricevuto ACK, A entra in FIN_WAIT_2 (chiusura in uscita) mentre B è in CLOSE_WAIT e può continuare a trasmettere tutti i dati residui verso A (che li riscontra normalmente) prima di inviare a sua volta il proprio FIN."
+      ],
+      "wrongReasons": {
+        "a": "L'invio di un singolo FIN chiude soltanto il flusso dati del mittente del FIN, non l'intera connessione bidirezionale.",
+        "c": "Inverte i ruoli delle due direzioni: è chi invia il FIN (Client A) a smettere di inviare dati, non chi lo riceve (Server B).",
+        "d": "Lo stato TIME_WAIT (2*MSL) viene raggiunto solo dopo che ENTRAMBI i FIN sono stati scambiati e riscontrati."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 451,
+      "title": "Doppia motivazione dello stato TIME_WAIT (2*MSL)",
+      "topic": "trasporto",
+      "question": "Al termine della chiusura di una connessione TCP, l'host che ha inviato il primo FIN entra nello stato TIME_WAIT per una durata pari a 2*MSL (Maximum Segment Lifetime) dopo aver inviato l'ultimo ACK. Quali sono le DUE ragioni tecniche fondamentali di questa attesa?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Ricalcolare il valore di RTTVAR per la connessione successiva e svuotare la cache ARP della LAN."
+        },
+        {
+          "origKey": "b",
+          "text": "Attendere che i router intermedi eliminino le rotte della connessione e rilasciare l'indirizzo IP al server DHCP."
+        },
+        {
+          "origKey": "c",
+          "text": "(1) Consentire la ritrasmissione dell'ultimo ACK nel caso questo vada perso e il peer ritrasmetta il proprio FIN; (2) garantire che tutti i segmenti duplicati ritardati della connessione appena conclusa spirino in rete prima che la stessa 4-tupla venga riutilizzata."
+        },
+        {
+          "origKey": "d",
+          "text": "Impedire al peer di entrare nello stato CLOSED prima che sia trascorso almeno un intervallo RTO."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IETF RFC 9293; Slide 4.3 — Macchina a stati TCP e TIME_WAIT",
+      "explanation": [
+        "Lo stato TIME_WAIT ha una duplice funzione essenziale: in primo luogo, se l'ultimo ACK va perso, il peer ritrasmetterà il proprio FIN entro un RTT e l'host in TIME_WAIT potrà riscontrarlo nuovamente anziché rispondere con RST; in secondo luogo, attendere 2*MSL assicura che eventuali segmenti vecchi ancora vaganti nella rete vengano eliminati prima che una nuova connessione riutilizzi la medesima 4-tupla."
+      ],
+      "wrongReasons": {
+        "a": "TIME_WAIT non serve né a stimare RTTVAR né a gestire la cache ARP di livello 2.",
+        "b": "I router IP non mantengono stato sulle singole connessioni TCP e DHCP non è coinvolto nella chiusura di un socket.",
+        "d": "Al contrario, se l'ultimo ACK arriva correttamente, il peer entra immediatamente in CLOSED senza attendere 2*MSL."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 452,
+      "title": "Calcolo numerico di SRTT, RTTVAR e RTO in TCP",
+      "topic": "trasporto",
+      "question": "In una connessione TCP lo stato corrente dello stimatore RTT è SRTT = 100 ms e RTTVAR = 10 ms. Arriva un nuovo campione misurato SampleRTT = 140 ms. Utilizzando i pesi standard α = 1/8 = 0,125 e β = 1/4 = 0,25, aggiornando nell'ordine prima SRTT = (1-α)·SRTT + α·SampleRTT, poi RTTVAR = (1-β)·RTTVAR + β·|SRTT - SampleRTT|, e calcolando infine RTO = SRTT + 4·RTTVAR, quanto vale il nuovo RTO?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "SRTT = 105 ms; RTTVAR = 16,25 ms; RTO = 170 ms."
+        },
+        {
+          "origKey": "b",
+          "text": "SRTT = 105 ms; RTTVAR = 17,5 ms; RTO = 175 ms."
+        },
+        {
+          "origKey": "c",
+          "text": "SRTT = 120 ms; RTTVAR = 15 ms; RTO = 180 ms."
+        },
+        {
+          "origKey": "d",
+          "text": "SRTT = 105 ms; RTTVAR = 16,25 ms; RTO = 121,25 ms."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 6298; Slide 4.3 — Stima di RTT e calcolo di RTO",
+      "explanation": [
+        "Applicando le formule nell'ordine indicato: SRTT_new = 0,875 × 100 + 0,125 × 140 = 87,5 + 17,5 = 105 ms. Quindi |105 - 140| = 35 ms e RTTVAR_new = 0,75 × 10 + 0,25 × 35 = 7,5 + 8,75 = 16,25 ms. Infine RTO = 105 + 4 × 16,25 = 105 + 65 = 170 ms."
+      ],
+      "wrongReasons": {
+        "b": "Calcola |SampleRTT - SRTT_old| = 40 ms (ottenendo RTTVAR = 17,5 ms e RTO = 175 ms) invece di usare il nuovo SRTT appena aggiornato come richiesto esplicitamente dalla traccia.",
+        "c": "Usa una semplice media aritmetica (100+140)/2 = 120 ms anziché la media mobile esponenziale EWMA con α = 0,125.",
+        "d": "Calcola RTO = SRTT + RTTVAR dimenticando il fattore moltiplicativo 4 davanti a RTTVAR."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 453,
+      "title": "Backoff esponenziale del Timeout TCP su ritrasmissioni consecutive",
+      "topic": "trasporto",
+      "question": "In TCP, quando il timer di ritrasmissione (RTO) scade per un segmento senza che sia arrivato alcun ACK e il mittente lo ritrasmette, come viene impostato il nuovo intervallo di timeout per il segmento appena ritrasmesso secondo la RFC 6298?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Viene ridotto alla metà (RTO / 2) per accelerare il recupero della perdita."
+        },
+        {
+          "origKey": "b",
+          "text": "Viene raddoppiato (2 × RTO, exponential backoff) senza ricalcolarlo da SRTT e RTTVAR, per evitare di aggravare una probabile congestione di rete."
+        },
+        {
+          "origKey": "c",
+          "text": "Viene mantenuto identico al valore precedente finché non arrivano almeno 3 ACK duplicati."
+        },
+        {
+          "origKey": "d",
+          "text": "Viene impostato automaticamente a 2 × MSL (circa 4 minuti) per qualsiasi ritrasmissione."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IETF RFC 6298 (Sez. 5.5); Slide 4.3 — Ritrasmissioni TCP",
+      "explanation": [
+        "La scadenza di un RTO è un forte segnale di congestione severa o perdita di connettività: secondo l'algoritmo di Karn/RFC 6298, TCP non campiona l'RTT sui segmenti ritrasmessi e raddoppia l'intervallo di timeout (es. 0,75 s → 1,5 s → 3 s, fino a un tetto massimo) a ogni timeout consecutivo. Solo quando verrà ricevuto un ACK per un segmento non ritrasmesso, l'RTO tornerà a essere calcolato da SRTT e RTTVAR."
+      ],
+      "wrongReasons": {
+        "a": "Dimezzare l'RTO durante una congestione scatenerebbe una tempesta di ritrasmissioni peggiorando il collasso congestivo.",
+        "c": "Mantenere l'RTO costante non attua il backoff esponenziale richiesto dalla RFC 6298 per stabilizzare la rete sotto congestione.",
+        "d": "2*MSL è la durata dello stato TIME_WAIT alla chiusura della connessione, non il valore dell'RTO di ritrasmissione."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 454,
+      "title": "Ruolo del margine di sicurezza 4*DevRTT nell'RTO",
+      "topic": "trasporto",
+      "question": "Nella formula TCP TimeoutInterval = EstimatedRTT + 4 · DevRTT (RFC 6298), qual è la funzione specifica del termine additivo 4 · DevRTT?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Compensare il tempo di elaborazione dell'applicazione sul server web, assunto costante e pari a 4 ms."
+        },
+        {
+          "origKey": "b",
+          "text": "Sottrarre la componente di ritardo di accodamento così da mantenere l'RTO inferiore al ritardo di propagazione."
+        },
+        {
+          "origKey": "c",
+          "text": "Imporre che l'RTO sia sempre esattamente uguale a 4 volte l'ultimo SampleRTT misurato."
+        },
+        {
+          "origKey": "d",
+          "text": "Aggiungere un margine di sicurezza proporzionale alla variabilità (fluttuazione/jitter) dell'RTT: piccolo quando l'RTT è stabile, ampio quando l'RTT oscilla fortemente, per evitare ritrasmissioni premature."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "IETF RFC 6298; Slide 4.3 — Stima dell'RTT e margine di sicurezza",
+      "explanation": [
+        "Se l'RTO coincidesse con il solo EstimatedRTT (la media), circa metà dei segmenti subirebbe un timeout prematuro a causa delle naturali oscillazioni del ritardo in rete. Il termine 4·DevRTT (dove DevRTT stima la deviazione media di SampleRTT da EstimatedRTT) adatta dinamicamente il margine di sicurezza alla varianza effettiva del percorso."
+      ],
+      "wrongReasons": {
+        "a": "DevRTT non è una costante di 4 ms né misura il tempo applicativo, bensì la variabilità dinamica dell'RTT di rete.",
+        "b": "Il termine è positivo e viene SOMMATO (non sottratto) per mantenere l'RTO sempre superiore a EstimatedRTT.",
+        "c": "Il fattore 4 moltiplica DevRTT (la deviazione), non SampleRTT né EstimatedRTT."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 455,
+      "title": "Motivazione della soglia dei 3 ACK duplicati nel Fast Retransmit",
+      "topic": "trasporto",
+      "question": "Nel meccanismo di Fast Retransmit di TCP, perché il mittente attende la ricezione di 3 ACK duplicati (cioè 4 ACK complessivi recanti lo stesso Acknowledgment Number) prima di ritrasmettere il segmento mancante, invece di ritrasmettere già al primo ACK duplicato?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Perché il primo e il secondo ACK duplicato non contengono il campo Acknowledgment Number nell'header TCP."
+        },
+        {
+          "origKey": "b",
+          "text": "Perché il ricevitore TCP invia sempre automaticamente due copie di ogni ACK anche in assenza di errori."
+        },
+        {
+          "origKey": "c",
+          "text": "Perché 1 o 2 ACK duplicati possono essere causati da un lieve riordino dei pacchetti IP su percorsi diversi, mentre 3 ACK duplicati segnalano con elevata probabilità una reale perdita, consentendo un recupero rapido prima dello scadere dell'RTO."
+        },
+        {
+          "origKey": "d",
+          "text": "Perché il protocollo IPv4 non consente di ritrasmettere un segmento TCP prima che siano stati ricevuti almeno 3 pacchetti ICMP."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IETF RFC 5681; Slide 4.3 — Fast Retransmit",
+      "explanation": [
+        "In una rete IP a commutazione di pacchetto è fisiologico che due segmenti consecutivi vengano leggermente riordinati generando 1 o 2 ACK duplicati pur senza alcuna perdita. Fissare la soglia a 3 ACK duplicati (detta DupThresh = 3) offre un compromesso ottimale: evita false ritrasmissioni da lieve riordino ma consente di ritrasmettere il segmento perso molto prima dello scadere del timer RTO."
+      ],
+      "wrongReasons": {
+        "a": "Tutti i segmenti TCP con flag ACK=1 includono sempre il campo Acknowledgment Number a 32 bit.",
+        "b": "Il ricevitore TCP non duplica mai gli ACK in condizioni normali (anzi, usa Delayed ACK per ridurli).",
+        "d": "Fast Retransmit è un meccanismo puramente TCP end-to-end che non coinvolge messaggi ICMP."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 456,
+      "title": "Scenario numerico di ACK duplicati e Fast Retransmit",
+      "topic": "trasporto",
+      "question": "Un mittente TCP trasmette in sequenza 5 segmenti da 100 byte ciascuno con numeri di sequenza iniziali Seq = 100, 200, 300, 400 e 500. Il segmento Seq = 200 viene perso in rete, mentre gli altri 4 arrivano integri e in ordine al ricevitore (che adotta riscontro immediato per semplicità). Quale sequenza di Acknowledgment Number restituirà il ricevitore e quale evento scatterà al mittente?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "ACK = 200, 400, 500, 600; il mittente non attiva Fast Retransmit e attende l'RTO."
+        },
+        {
+          "origKey": "b",
+          "text": "ACK = 100, 100, 100, 100; il mittente attiva Fast Retransmit sul segmento Seq = 100."
+        },
+        {
+          "origKey": "c",
+          "text": "ACK = 200, 200, 200; il mittente riceve solo 2 ACK duplicati, quindi non attiva Fast Retransmit."
+        },
+        {
+          "origKey": "d",
+          "text": "ACK = 200 (per Seq=100), seguito da tre ACK duplicati pari a 200 (per Seq=300, 400 e 500); al terzo ACK duplicato il mittente esegue Fast Retransmit del segmento Seq = 200."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "IETF RFC 5681; Slide 4.3 — Generazione di ACK e Fast Retransmit",
+      "explanation": [
+        "Alla ricezione di Seq=100 (byte 100..199) il ricevitore risponde con ACK=200 (prossimo byte atteso). Poiché Seq=200 è perso, ciascuno dei tre segmenti fuori ordine Seq=300, Seq=400 e Seq=500 trova un 'buco' a partire dal byte 200: il ricevitore li bufferizza e per ognuno invia immediatamente un ACK duplicato con Ack=200. Il mittente riceve così 1 ACK originale + 3 ACK duplicati per 200 e innesca Fast Retransmit sul segmento Seq=200."
+      ],
+      "wrongReasons": {
+        "a": "Gli ACK TCP sono cumulativi: non possono avanzare a 400, 500 o 600 finché non è stato colmato il buco al byte 200.",
+        "b": "Seq=100 è stato ricevuto correttamente (byte 100..199), quindi il primo ACK vale 200, non 100.",
+        "c": "I segmenti ricevuti dopo il buco sono tre (300, 400, 500), quindi gli ACK con valore 200 sono in totale quattro (1 originale + 3 duplicati), sufficienti per Fast Retransmit."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 457,
+      "title": "Comportamento del Delayed ACK su segmenti fuori ordine",
+      "topic": "trasporto",
+      "question": "Un ricevitore TCP implementa l'algoritmo di Delayed ACK (attesa fino a 500 ms prima di riscontrare un singolo segmento in sequenza). Come deve comportarsi invece quando riceve un segmento fuori ordine (con Sequence Number maggiore di quello atteso, creando un gap) oppure quando riceve un segmento che colma un gap esistente?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Deve disabilitare il ritardo e inviare immediatamente un ACK (ACK duplicato nel caso del gap; ACK cumulativo aggiornato nel caso in cui il gap venga colmato)."
+        },
+        {
+          "origKey": "b",
+          "text": "Deve raddoppiare il timer di Delayed ACK a 1000 ms per dare tempo ai segmenti mancanti di arrivare."
+        },
+        {
+          "origKey": "c",
+          "text": "Non deve inviare alcun ACK finché tutti i segmenti fuori ordine non sono stati completati."
+        },
+        {
+          "origKey": "d",
+          "text": "Deve attendere comunque i 500 ms standard del Delayed ACK per ridurre il traffico di rete."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 5681 (Sez. 4.2); Slide 4.3 — Regole di generazione ACK TCP (Tabella RFC 5681)",
+      "explanation": [
+        "La RFC 5681 prescrive espressamente che il Delayed ACK si applica solo agli arrivi in sequenza: alla ricezione di un segmento fuori ordine il ricevitore DEVE inviare immediatamente un ACK duplicato per permettere al mittente di attivare rapidamente il Fast Retransmit. Analogamente, quando arriva un segmento che riempie parzialmente o totalmente un gap, l'ACK va inviato subito per sbloccare la finestra del mittente."
+      ],
+      "wrongReasons": {
+        "b": "Ritardare gli ACK duplicati impedirebbe o ritarderebbe gravemente il Fast Retransmit, provocando inutili scadenze dell'RTO.",
+        "c": "Senza ACK duplicati il mittente non potrebbe mai rilevare la perdita tramite Fast Retransmit.",
+        "d": "Attendere 500 ms su ogni segmento fuori ordine o di recupero introdurrebbe latenze artificiali gravissime."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 458,
+      "title": "Campo Header Length (Data Offset) nell'header TCP",
+      "topic": "trasporto",
+      "question": "Nell'header TCP il campo Header Length (Data Offset) occupa 4 bit ed esprime la lunghezza dell'header TCP in parole da 32 bit (4 byte). Quali sono rispettivamente la lunghezza minima e la lunghezza massima in byte di un header TCP valido?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Minimo 8 byte (valore 2); massimo 64 byte (valore 16)."
+        },
+        {
+          "origKey": "b",
+          "text": "Minimo 20 byte (valore 20); massimo 40 byte (valore 40)."
+        },
+        {
+          "origKey": "c",
+          "text": "Minimo 20 byte (valore 5, senza opzioni); massimo 60 byte (valore 15, con fino a 40 byte di opzioni TCP)."
+        },
+        {
+          "origKey": "d",
+          "text": "Lunghezza fissa e invariabile di 20 byte, perché le opzioni TCP vengono inserite nel payload applicativo."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IETF RFC 9293; Slide 4.3 — Struttura del segmento TCP",
+      "explanation": [
+        "Poiché il campo Data Offset è su 4 bit (valori 0..15) e conta parole da 4 byte, il valore minimo valido è 5 (5 × 4 = 20 byte, corrispondenti all'header TCP base senza opzioni) e il valore massimo è 15 (15 × 4 = 60 byte), il che lascia fino a 60 - 20 = 40 byte per le opzioni TCP (come MSS, Window Scale, SACK e Timestamps)."
+      ],
+      "wrongReasons": {
+        "a": "8 byte è la lunghezza dell'header UDP; inoltre su 4 bit il valore massimo rappresentabile è 15 (non 16), pari a 60 byte.",
+        "b": "Su 4 bit non è possibile codificare i numeri 20 o 40; il campo è espresso in parole da 4 byte, non in singoli byte.",
+        "d": "L'header TCP ha lunghezza variabile (da 20 a 60 byte) proprio per ospitare il campo Options prima del payload applicativo."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 459,
+      "title": "Distinzione tra Controllo di Flusso e Controllo di Congestione",
+      "topic": "trasporto",
+      "question": "Qual è la differenza concettuale fondamentale tra il Controllo di Flusso (Flow Control) e il Controllo di Congestione (Congestion Control) nel protocollo TCP?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Il controllo di flusso opera solo su reti Wi-Fi, mentre il controllo di congestione opera solo su reti cablate in fibra ottica."
+        },
+        {
+          "origKey": "b",
+          "text": "Il controllo di flusso protegge il buffer di ricezione del singolo destinatario da un mittente troppo veloce (mediante rwnd), mentre il controllo di congestione protegge i router e i link condivisi della rete dal sovraccarico (mediante cwnd)."
+        },
+        {
+          "origKey": "c",
+          "text": "Il controllo di flusso agisce sulla finestra cwnd stimata dal mittente, mentre il controllo di congestione agisce sulla finestra rwnd annunciata dal ricevitore."
+        },
+        {
+          "origKey": "d",
+          "text": "Sono due sinonimi che indicano lo stesso meccanismo di limitazione della velocità basato sull'algoritmo AIMD."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Slide 4.3 — Controllo di flusso vs Controllo di congestione; Kurose-Ross Cap. 3.5–3.6",
+      "explanation": [
+        "Il controllo di flusso è un meccanismo punto-punto fra mittente e ricevitore: impedisce al mittente di riempire e far traboccare il buffer del processo applicativo ricevente tramite il campo esplicito rwnd nell'header TCP. Il controllo di congestione riguarda invece la rete condivisa nel suo complesso: regola la finestra cwnd per evitare la saturazione delle code nei router intermedi."
+      ],
+      "wrongReasons": {
+        "a": "Entrambi i meccanismi appartengono al livello trasporto end-to-end e operano indipendentemente dalla tecnologia di livello fisico/MAC.",
+        "c": "I ruoli delle due variabili sono invertiti: rwnd appartiene al controllo di flusso, cwnd al controllo di congestione.",
+        "d": "Hanno obiettivi, segnali di controllo e meccanismi completamente distinti, sebbene entrambi vincolino la finestra effettiva di trasmissione."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 460,
+      "title": "Calcolo numerico della finestra di ricezione rwnd",
+      "topic": "trasporto",
+      "question": "Un ricevitore TCP ha allocato un buffer di ricezione RcvBuffer = 64.000 byte. In un determinato istante l'ultimo byte ricevuto e memorizzato nel buffer è LastByteRcvd = 120.000, mentre l'ultimo byte già letto e rimosso dal buffer dal processo applicativo è LastByteRead = 96.000. Quale valore di Receive Window (rwnd) annuncerà il ricevitore al mittente?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "rwnd = 24.000 byte"
+        },
+        {
+          "origKey": "b",
+          "text": "rwnd = 64.000 byte"
+        },
+        {
+          "origKey": "c",
+          "text": "rwnd = 32.000 byte"
+        },
+        {
+          "origKey": "d",
+          "text": "rwnd = 40.000 byte"
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 4.3 — Controllo di flusso TCP; Kurose-Ross Cap. 3.5.5",
+      "explanation": [
+        "Lo spazio attualmente occupato nel buffer di ricezione da byte già arrivati ma non ancora letti dall'applicazione è pari a LastByteRcvd - LastByteRead = 120.000 - 96.000 = 24.000 byte. Lo spazio libero residuo da annunciare nel campo rwnd è quindi rwnd = RcvBuffer - (LastByteRcvd - LastByteRead) = 64.000 - 24.000 = 40.000 byte."
+      ],
+      "wrongReasons": {
+        "a": "24.000 byte rappresenta lo spazio già OCCUPATO nel buffer, non lo spazio libero residuo (rwnd).",
+        "b": "64.000 byte è la capacità totale del buffer (RcvBuffer), valida solo se il buffer fosse completamente vuoto.",
+        "c": "32.000 byte non corrisponde alla sottrazione corretta 64.000 - 24.000."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 461,
+      "title": "Risoluzione del deadlock con rwnd = 0 (Zero-Window Probe)",
+      "topic": "trasporto",
+      "question": "Supponiamo che il buffer del ricevitore TCP si riempia completamente e il ricevitore invii un ACK con rwnd = 0 bloccando il mittente. Successivamente l'applicazione ricevente svuota il buffer e il ricevitore invia un ACK di aggiornamento con rwnd > 0, ma questo ACK va perso in rete (e il ricevitore non ha dati propri da inviare). Come evita TCP un deadlock permanente?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Quando rwnd = 0 il mittente avvia un Persist Timer e invia periodicamente segmenti di sonda (Zero-Window Probe) contenenti 1 byte di dati: il ricevitore è costretto a riscontrarli con un ACK aggiornato che riporta il nuovo valore di rwnd."
+        },
+        {
+          "origKey": "b",
+          "text": "Il ricevitore attiva un timer RTO sull'ACK di aggiornamento e lo ritrasmette finché il mittente non conferma l'ACK con un secondo ACK."
+        },
+        {
+          "origKey": "c",
+          "text": "Il mittente ignora il valore rwnd = 0 dopo 1 secondo e invia comunque un'intera finestra cwnd."
+        },
+        {
+          "origKey": "d",
+          "text": "TCP chiude la connessione con un segmento RST e la riapre tramite un nuovo 3-way handshake."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 9293 (Sez. 3.8.6.1); Slide 4.3 — Controllo di flusso (caso rwnd = 0)",
+      "explanation": [
+        "In TCP i puri ACK non vengono riscontrati né protetti da ritrasmissioni affidabili: se l'ACK di riapertura finestra si perde, il ricevitore attenderebbe dati e il mittente attenderebbe un ACK (deadlock). Per evitarlo, la specifica TCP impone al mittente di inviare periodicamente (tramite Persist Timer) segmenti probe da 1 byte quando rwnd = 0, costringendo il ricevitore a rispondere con lo stato aggiornato della finestra."
+      ],
+      "wrongReasons": {
+        "b": "I segmenti di puro ACK non vengono mai riscontrati da altri ACK e non sono protetti da timer RTO al ricevitore.",
+        "c": "Inviare una finestra piena quando rwnd = 0 violerebbe il controllo di flusso provocando scarti massicci al ricevitore.",
+        "d": "Una temporanea saturazione del buffer applicativo è un evento normale e non comporta la chiusura della connessione con RST."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 462,
+      "title": "Calcolo dei byte trasmissibili con vincolo min(cwnd, rwnd)",
+      "topic": "trasporto",
+      "question": "Una connessione TCP con MSS = 1000 byte ha attualmente cwnd = 20 MSS, rwnd = 14.000 byte, LastByteSent = 50.000 e LastByteAcked = 41.000. Quanti ulteriori byte (e al massimo quanti segmenti interi da 1 MSS) può trasmettere immediatamente il mittente prima di dover attendere un nuovo ACK?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "11.000 byte (11 MSS), poiché la finestra di congestione cwnd è 20.000 byte e i byte in volo sono 9.000."
+        },
+        {
+          "origKey": "b",
+          "text": "14.000 byte (14 MSS), pari all'intera finestra di ricezione rwnd annunciata dal destinatario."
+        },
+        {
+          "origKey": "c",
+          "text": "5.000 byte (5 MSS), poiché la finestra effettiva è min(20.000, 14.000) = 14.000 byte e ci sono già 9.000 byte in volo non ancora riscontrati."
+        },
+        {
+          "origKey": "d",
+          "text": "0 byte, poiché LastByteSent supera sia cwnd sia rwnd."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IETF RFC 5681; Slide 4.3 — Finestra effettiva di trasmissione TCP",
+      "explanation": [
+        "Il vincolo di trasmissione TCP è LastByteSent - LastByteAcked <= min(cwnd, rwnd). Qui i byte già in volo sono 50.000 - 41.000 = 9.000 byte, mentre la finestra effettiva è min(20 × 1000, 14.000) = 14.000 byte (limitata dal controllo di flusso). Il mittente può dunque inviare subito al massimo 14.000 - 9.000 = 5.000 byte, pari a 5 segmenti da 1 MSS."
+      ],
+      "wrongReasons": {
+        "a": "Ignora il limite più restrittivo imposto dal controllo di flusso (rwnd = 14.000 byte < cwnd = 20.000 byte).",
+        "b": "Dimentica di sottrarre i 9.000 byte già trasmessi e non ancora riscontrati (in volo).",
+        "d": "Il vincolo si applica alla DIFFERENZA (LastByteSent - LastByteAcked = 9.000), non al valore assoluto di LastByteSent (50.000)."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 463,
+      "title": "Legge di crescita di cwnd nella fase di Slow Start",
+      "topic": "trasporto",
+      "question": "Durante la fase di Slow Start del controllo di congestione TCP (assumendo assenza di perdite e di Delayed ACK), in che modo il mittente aggiorna la finestra di congestione cwnd alla ricezione di ogni nuovo ACK che conferma 1 MSS di dati?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Aumenta cwnd di 1 MSS al termine di ogni intero RTT (crescita lineare)."
+        },
+        {
+          "origKey": "b",
+          "text": "Raddoppia cwnd a ogni singolo ACK ricevuto (crescita doppiamente esponenziale)."
+        },
+        {
+          "origKey": "c",
+          "text": "Mantiene cwnd costante pari a ssthresh fino alla prima perdita di pacchetto."
+        },
+        {
+          "origKey": "d",
+          "text": "Aumenta cwnd di 1 MSS per ogni nuovo ACK ricevuto, ottenendo così il raddoppio di cwnd a ogni RTT (crescita esponenziale in funzione degli RTT)."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "IETF RFC 5681; Slide 4.3 — TCP Slow Start",
+      "explanation": [
+        "In Slow Start, per ogni ACK che riscontra nuovi dati (1 MSS), il mittente incrementa cwnd di 1 MSS. Poiché in un RTT vengono inviati e riscontrati cwnd/MSS segmenti, al termine di quell'RTT la finestra cwnd è aumentata di un valore pari a sé stessa, raddoppiando a ogni RTT (1 → 2 → 4 → 8 → ... MSS) finché non raggiunge ssthresh."
+      ],
+      "wrongReasons": {
+        "a": "L'incremento di 1 MSS per intero RTT è la legge della fase di Congestion Avoidance (AIMD), non di Slow Start.",
+        "b": "Raddoppiare cwnd per ogni singolo ACK porterebbe a una crescita esplosiva (2^(cwnd) per RTT) anziché al raddoppio per RTT.",
+        "c": "Slow Start parte da un valore basso (tipicamente 1 MSS o Initial Window) e cresce verso ssthresh, non parte da ssthresh."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 464,
+      "title": "Origine del nome Slow Start nonostante la crescita esponenziale",
+      "topic": "trasporto",
+      "question": "Per quale motivo la fase iniziale del controllo di congestione TCP viene chiamata 'Slow Start' (partenza lenta) pur avendo una legge di crescita esponenziale di cwnd?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Perché nei primi RTT il protocollo disabilita il pipelining e rallenta intenzionalmente il clock della scheda di rete."
+        },
+        {
+          "origKey": "b",
+          "text": "Perché inizia trasmettendo a un tasso molto basso (tipicamente cwnd = 1 MSS, lento rispetto alla banda del collegamento) per sondare con cautela una rete di capacità ignota, ma poi raddoppia a ogni RTT per raggiungere rapidamente il punto operativo."
+        },
+        {
+          "origKey": "c",
+          "text": "Perché impiega una crescita logaritmica molto più lenta della crescita lineare della fase di Congestion Avoidance."
+        },
+        {
+          "origKey": "d",
+          "text": "Perché attende sempre la scadenza di un RTO prima di inviare il secondo segmento."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Slide 4.3 — TCP Slow Start; Kurose-Ross Cap. 3.7",
+      "explanation": [
+        "Storicamente, prima dell'introduzione del controllo di congestione di Jacobson (1988), TCP poteva immettere fin da subito un'intera finestra `rwnd` in rete causando collasso congestivo. 'Slow Start' indica il fatto di partire da un valore iniziale molto conservativo (1 MSS), pur compensando la partenza cauta con un raddoppio a ogni RTT fino a `ssthresh`."
+      ],
+      "wrongReasons": {
+        "a": "Slow Start non modifica il clock hardware della NIC e attiva il pipelining già dal secondo RTT (2 segmenti in volo).",
+        "c": "La crescita di Slow Start è esponenziale rispetto agli RTT, quindi molto più RAPIDA della crescita lineare di Congestion Avoidance.",
+        "d": "Il secondo segmento (e i successivi) vengono inviati non appena arriva l'ACK del primo, dopo un solo RTT e non dopo un RTO."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 465,
+      "title": "Aggiornamento di cwnd in Congestion Avoidance (AIMD)",
+      "topic": "trasporto",
+      "question": "Quando in TCP la finestra di congestione raggiunge o supera la soglia ssthresh (cwnd >= ssthresh), il mittente entra nella fase di Congestion Avoidance. Come viene aggiornata cwnd alla ricezione di ciascun nuovo ACK (che conferma 1 MSS)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "cwnd viene incrementata di circa MSS · (MSS / cwnd) per ogni ACK ricevuto, in modo da ottenere un incremento additivo complessivo di circa 1 MSS per ogni intero RTT."
+        },
+        {
+          "origKey": "b",
+          "text": "cwnd viene incrementata di 1 MSS per ogni singolo ACK ricevuto, raddoppiando a ogni RTT."
+        },
+        {
+          "origKey": "c",
+          "text": "cwnd viene dimezzata a ogni RTT per prevenire preventivamente qualsiasi perdita di pacchetti."
+        },
+        {
+          "origKey": "d",
+          "text": "cwnd rimane bloccata esattamente uguale a ssthresh fino alla chiusura della connessione."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 5681; Slide 4.3 — Congestion Avoidance (AIMD)",
+      "explanation": [
+        "In Congestion Avoidance TCP adotta un sondaggio prudente della banda residua (Additive Increase): poiché in un RTT completo arrivano circa `cwnd / MSS` ACK, incrementando `cwnd` di `MSS * (MSS / cwnd)` (cioè `1 / cwnd_in_MSS` segmenti) a ogni ACK, l'aumento totale dopo un intero RTT è esattamente +1 MSS."
+      ],
+      "wrongReasons": {
+        "b": "L'incremento di +1 MSS per ogni ACK è la regola di Slow Start, non di Congestion Avoidance.",
+        "c": "Il dimezzamento (Multiplicative Decrease) avviene solo in risposta a un evento di congestione (perdita/ECN), non a ogni RTT.",
+        "d": "In Congestion Avoidance `cwnd` continua a crescere linearmente oltre `ssthresh` fino a rilevare la congestione."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 466,
+      "title": "Tracciamento numerico di TCP Reno fino a 3 ACK duplicati",
+      "topic": "trasporto",
+      "question": "Una connessione TCP Reno inizia al round 1 con cwnd = 1 MSS e ssthresh = 8 MSS (assumendo rwnd non limitante e assenza di Delayed ACK). Nessun segmento va perso fino al round 8, in cui il mittente rileva una perdita tramite 3 ACK duplicati. Quali sono i valori di cwnd al round 8 (appena prima della perdita) e i valori di ssthresh e cwnd immediatamente dopo il completamento del Fast Recovery (al rientro in Congestion Avoidance)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Al round 8: cwnd = 128 MSS; dopo Fast Recovery: ssthresh = 64 MSS, cwnd = 64 MSS."
+        },
+        {
+          "origKey": "b",
+          "text": "Al round 8: cwnd = 12 MSS; dopo Fast Recovery: ssthresh = 6 MSS, cwnd = 1 MSS."
+        },
+        {
+          "origKey": "c",
+          "text": "Al round 8: cwnd = 12 MSS; dopo Fast Recovery: ssthresh = 6 MSS, cwnd = 6 MSS (dopo l'inflazione temporanea a 9 MSS durante Fast Recovery)."
+        },
+        {
+          "origKey": "d",
+          "text": "Al round 8: cwnd = 16 MSS; dopo Fast Recovery: ssthresh = 8 MSS, cwnd = 8 MSS."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IETF RFC 5681; Slide 4.3 — Esercizio di tracciamento TCP Reno",
+      "explanation": [
+        "In Slow Start `cwnd` raddoppia fino a `ssthresh = 8`: Round 1 → 1, Round 2 → 2, Round 3 → 4, Round 4 → 8. Dal round 4 entra in Congestion Avoidance (+1 MSS/RTT): Round 5 → 9, Round 6 → 10, Round 7 → 11, Round 8 → 12 MSS. Alla ricezione dei 3 ACK duplicati, TCP Reno imposta `ssthresh = cwnd/2 = 6 MSS`, entra in Fast Recovery (`cwnd = ssthresh + 3 = 9 MSS`) e all'arrivo dell'ACK per il segmento ritrasmesso esce in Congestion Avoidance con `cwnd = ssthresh = 6 MSS`."
+      ],
+      "wrongReasons": {
+        "a": "Continua erroneamente a raddoppiare in Slow Start anche dopo aver superato `ssthresh = 8` (1, 2, 4, 8, 16, 32, 64, 128).",
+        "b": "Riportare `cwnd = 1 MSS` dopo 3 ACK duplicati è il comportamento di TCP Tahoe (o di un Timeout), non di TCP Reno.",
+        "d": "Sbaglia il conteggio dei round lineari dopo aver raggiunto 8 MSS al round 4 (da 4 a 8 ci sono 4 round di +1, quindi 8 + 4 = 12, non 16)."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 467,
+      "title": "Confronto numerico TCP Tahoe vs TCP Reno su Timeout e 3 Dup ACK",
+      "topic": "trasporto",
+      "question": "Nel momento in cui cwnd = 16 MSS, si verifica una perdita di pacchetto. Quali saranno i nuovi valori di (ssthresh, cwnd) e la fase successiva rispettivamente in TCP Tahoe e TCP Reno nei due casi distinti: (Caso 1) perdita rilevata da scadenza Timeout; (Caso 2) perdita rilevata da 3 ACK duplicati (al termine del Fast Recovery per Reno)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Caso 1 (Timeout): Tahoe (8, 1) Slow Start, Reno (8, 8) Congestion Avoidance; Caso 2 (3 Dup ACK): Tahoe (8, 8) Congestion Avoidance, Reno (8, 8) Congestion Avoidance."
+        },
+        {
+          "origKey": "b",
+          "text": "Caso 1 (Timeout): entrambi (16, 1) Slow Start; Caso 2 (3 Dup ACK): entrambi (8, 1) Slow Start."
+        },
+        {
+          "origKey": "c",
+          "text": "Caso 1 (Timeout): Tahoe (8, 1) Slow Start, Reno (8, 1) Slow Start; Caso 2 (3 Dup ACK): Tahoe (8, 8) Congestion Avoidance, Reno (8, 1) Slow Start."
+        },
+        {
+          "origKey": "d",
+          "text": "Caso 1 (Timeout): entrambi pongono ssthresh = 8 MSS, cwnd = 1 MSS (Slow Start); Caso 2 (3 Dup ACK): Tahoe pone ssthresh = 8, cwnd = 1 (Slow Start), mentre Reno pone ssthresh = 8 e riparte in Congestion Avoidance da cwnd = 8 MSS."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "IETF RFC 5681; Slide 4.3 — TCP Tahoe vs TCP Reno",
+      "explanation": [
+        "Sia TCP Tahoe sia TCP Reno considerano lo scadere del Timeout (Caso 1) un segnale di congestione grave e reagiscono allo stesso modo: `ssthresh = cwnd/2 = 8 MSS` e `cwnd = 1 MSS` rientrando in Slow Start. Su 3 ACK duplicati (Caso 2, congestione moderata perché altri pacchetti stanno ancora arrivando), TCP Tahoe crolla comunque a `cwnd = 1` (Slow Start), mentre TCP Reno dimezza soltanto la finestra (`ssthresh = 8`, `cwnd = 8` in Congestion Avoidance dopo Fast Recovery)."
+      ],
+      "wrongReasons": {
+        "a": "Attribuisce erroneamente a Reno il dimezzamento senza crollo anche su Timeout e a Tahoe il Fast Recovery su 3 ACK duplicati.",
+        "b": "Sbaglia il calcolo di `ssthresh` su Timeout (deve essere dimezzato a 8, non mantenuto a 16) e ignora il Fast Recovery di Reno.",
+        "c": "Inverte esattamente i comportamenti di Tahoe e Reno nel Caso 2 (3 ACK duplicati)."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 468,
+      "title": "Calcolo dei round di Slow Start e dei segmenti trasmessi",
+      "topic": "trasporto",
+      "question": "Una connessione TCP parte in Slow Start con cwnd = 1 MSS e ssthresh = 64 MSS (senza perdite, rwnd illimitata e senza Delayed ACK). Quanti RTT completi occorrono affinché cwnd raggiunga esattamente 64 MSS, e quanti segmenti (MSS) complessivi sono stati trasmessi e riscontrati durante questi RTT?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "6 RTT; 63 segmenti trasmessi e riscontrati."
+        },
+        {
+          "origKey": "b",
+          "text": "6 RTT; 64 segmenti trasmessi e riscontrati."
+        },
+        {
+          "origKey": "c",
+          "text": "63 RTT; 63 segmenti trasmessi e riscontrati."
+        },
+        {
+          "origKey": "d",
+          "text": "7 RTT; 127 segmenti trasmessi e riscontrati."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Slide 4.3 — Analisi quantitativa di Slow Start",
+      "explanation": [
+        "Poiché `cwnd` raddoppia a ogni RTT in Slow Start (1 → 2 → 4 → 8 → 16 → 32 → 64), servono log2(64) = 6 RTT completi per portare `cwnd` da 1 a 64 MSS. I segmenti inviati e riscontrati in ciascuno dei 6 RTT formano la serie geometrica 1 + 2 + 4 + 8 + 16 + 32 = 2^6 - 1 = 63 segmenti (il 64° burst da 64 segmenti inizia al 7° RTT)."
+      ],
+      "wrongReasons": {
+        "b": "Confonde il valore finale di `cwnd` (64 MSS) con la somma dei segmenti trasmessi nei primi 6 RTT (che è 2^6 - 1 = 63).",
+        "c": "63 RTT corrisponderebbe a una crescita lineare (+1 MSS/RTT) anziché esponenziale.",
+        "d": "Dopo 7 RTT completi `cwnd` avrebbe raggiunto 128 MSS (con 127 segmenti trasmessi), superando il target di 64 MSS."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 469,
+      "title": "Calcolo del throughput medio a regime di TCP Reno (dente di sega)",
+      "topic": "trasporto",
+      "question": "Una connessione TCP Reno a regime (con perdite rilevate esclusivamente tramite 3 ACK duplicati) oscilla periodicamente tra W_max/2 e W_max con W_max = 40 MSS. Sapendo che MSS = 1500 byte e RTT = 60 ms (costante), quanto vale il throughput medio a regime della connessione?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "4 Mbit/s"
+        },
+        {
+          "origKey": "b",
+          "text": "8 Mbit/s"
+        },
+        {
+          "origKey": "c",
+          "text": "6 Mbit/s"
+        },
+        {
+          "origKey": "d",
+          "text": "750 kbit/s"
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Slide 4.3 — Throughput medio di TCP; Kurose-Ross Cap. 3.7.1",
+      "explanation": [
+        "Nel modello a dente di sega di TCP Reno, la finestra varia linearmente tra W_max/2 e W_max con valore medio W_avg = 0,75 · W_max = 0,75 × 40 = 30 MSS. In byte ciò corrisponde a 30 × 1500 = 45.000 byte = 360.000 bit per RTT. Dividendo per RTT = 0,06 s si ottiene Throughput = 360.000 / 0,06 = 6.000.000 bit/s = 6 Mbit/s."
+      ],
+      "wrongReasons": {
+        "a": "4 Mbit/s è il throughput minimo (ottenuto con W_max/2 = 20 MSS), non il throughput medio.",
+        "b": "8 Mbit/s è il throughput di picco (ottenuto con W_max = 40 MSS), non il throughput medio.",
+        "d": "750 kbit/s commette un errore di conversione da byte/s a bit/s (45.000 / 0,06 = 750.000 byte/s = 750 kB/s, non kbit/s)."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 470,
+      "title": "Legge di scala del throughput TCP rispetto al tasso di perdita L",
+      "topic": "trasporto",
+      "question": "Secondo il modello analitico macroscopico di TCP Reno in stato stazionario, il throughput medio segue la relazione approssimata Throughput ≈ (1,22 · MSS) / (RTT · √L), dove L è il tasso di perdita dei segmenti. Se su una connessione TCP il tasso di perdita L aumenta di un fattore 4 (ad esempio passando da 10^-4 a 4·10^-4) a parità di MSS e RTT, come varia il throughput medio?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Si riduce di un fattore 4 (diventa un quarto del valore iniziale)."
+        },
+        {
+          "origKey": "b",
+          "text": "Si riduce di un fattore 16 (scala come 1 / L^2)."
+        },
+        {
+          "origKey": "c",
+          "text": "Resta invariato perché il controllo di congestione compensa la perdita raddoppiando la frequenza degli ACK."
+        },
+        {
+          "origKey": "d",
+          "text": "Si dimezza (si riduce di un fattore √4 = 2), poiché il throughput medio scala inversamente alla radice quadrata del tasso di perdita L."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Mathis et al. (1997); Slide 4.3 — Modello di throughput TCP",
+      "explanation": [
+        "Dalla formula di Mathis Throughput ≈ (1,22 · MSS) / (RTT · √L) segue che il throughput è inversamente proporzionale a √L. Quadruplicando il tasso di perdita L (L' = 4L), il denominatore cresce di un fattore √4 = 2, dimezzando quindi il throughput medio della connessione."
+      ],
+      "wrongReasons": {
+        "a": "Confonde la dipendenza 1/√L con una proporzionalità inversa lineare 1/L.",
+        "b": "Applica il quadrato anziché la radice quadrata al fattore di variazione di L.",
+        "c": "Un aumento delle perdite innesca dimezzamenti più frequenti di `cwnd`, riducendo drasticamente il throughput medio."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 471,
+      "title": "Limite di TCP Reno su reti ad altissima velocità (10 Gbps)",
+      "topic": "trasporto",
+      "question": "Si consideri una connessione TCP Reno su un collegamento ad altissima velocità a 10 Gbit/s con MSS = 1500 byte (12.000 bit) e RTT = 100 ms. Applicando la formula macroscopica Throughput ≈ (1,22 · MSS) / (RTT · √L), quale ordine di grandezza del tasso di perdita L è necessario non superare per sostenere 10 Gbit/s, e quale implicazione architetturale ne deriva?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "L ≈ 10^-2 (1% di perdite); TCP Reno satura senza difficoltà i collegamenti a 10 Gbit/s."
+        },
+        {
+          "origKey": "b",
+          "text": "L ≈ 2 · 10^-10 (circa 1 pacchetto perso ogni 5 miliardi di pacchetti, valore irrealistico sulle reti reali); questo dimostra l'inadeguatezza della crescita lineare +1 MSS/RTT di TCP Reno sulle reti LFN e motiva algoritmi moderni come TCP CUBIC."
+        },
+        {
+          "origKey": "c",
+          "text": "L ≈ 10^-4 (1 pacchetto perso ogni 10.000); sufficiente per saturare 10 Gbit/s con l'AIMD classico."
+        },
+        {
+          "origKey": "d",
+          "text": "Il tasso di perdita L non influisce sul raggiungimento dei 10 Gbit/s se l'opzione Window Scale è attiva."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Slide 4.3 — TCP su percorsi ad alto BDP (LFN); Kurose-Ross Cap. 3.7.1",
+      "explanation": [
+        "Invertendo la formula di Mathis: √L = (1,22 × 12.000) / (0,1 × 10^10) = 1,464 × 10^-5, da cui L ≈ 2,14 × 10^-10 (circa una perdita ogni 5 miliardi di segmenti, ossia quasi 100 minuti di trasmissione ininterrotta senza una singola perdita!). Questo risultato evidenzia il limite strutturale dell'AIMD classico (+1 MSS/RTT) su reti ad alto BDP, superato da algoritmi non lineari come TCP CUBIC."
+      ],
+      "wrongReasons": {
+        "a": "Con L = 10^-2 (1%) su RTT = 100 ms, il throughput di TCP Reno crolla a circa 1,46 Mbit/s, quasi quattro ordini di grandezza sotto 10 Gbit/s.",
+        "c": "Con L = 10^-4 il throughput di TCP Reno con RTT = 100 ms è di soli ~14,6 Mbit/s.",
+        "d": "Window Scale rimuove il limite di 64 KB del campo rwnd, ma non cambia la lentezza di recupero di `cwnd` (+1 MSS/RTT) di TCP Reno dopo una perdita."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 472,
+      "title": "Controllo di congestione assistito dalla rete: ECN",
+      "topic": "trasporto",
+      "question": "In che modo il meccanismo ECN (Explicit Congestion Notification, RFC 3168) migliora il controllo di congestione di TCP rispetto all'approccio puramente end-to-end basato sul rilevamento delle perdite?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "I router congruamente caricati marcano due bit nell'header IP (CE, Congestion Experienced) prima di scartare pacchetti; il ricevitore TCP notifica il mittente tramite il flag ECE nell'header TCP, permettendo al mittente di ridurre cwnd senza subire perdite né ritrasmissioni."
+        },
+        {
+          "origKey": "b",
+          "text": "I router inviano direttamente un segmento TCP RST al mittente ogni volta che la propria coda supera il 50% di riempimento."
+        },
+        {
+          "origKey": "c",
+          "text": "I router modificano direttamente il campo Sequence Number dell'header TCP per avvisare il ricevitore della congestione."
+        },
+        {
+          "origKey": "d",
+          "text": "ECN elimina completamente la necessità della finestra cwnd affidando il controllo della velocità ai soli switch Ethernet."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 3168; Slide 4.3 — Approccio end-to-end vs network-assisted (ECN)",
+      "explanation": [
+        "Con ECN i router segnalano l'incipiente congestione impostando il codice CE nei 2 bit ECN dell'header IP invece di attendere l'overflow del buffer e scartare pacchetti. Il ricevitore TCP legge il segnale CE e imposta il flag ECE (ECN-Echo) negli ACK di ritorno verso il mittente, il quale dimezza `cwnd` (e conferma con il flag CWR) evitando perdite di pacchetti e ritrasmissioni."
+      ],
+      "wrongReasons": {
+        "b": "I router non generano segmenti TCP RST per segnalare congestione (un RST abbatterebbe la connessione).",
+        "c": "I router operano a livello IP e non manipolano i numeri di sequenza TCP; marcano soltanto i bit ECN nell'header IP.",
+        "d": "ECN lavora in sinergia con `cwnd` (fornendo un segnale anticipato per ridurla), non la sostituisce."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 473,
+      "title": "Convergenza grafica dell'AIMD alla retta di equità (TCP Fairness)",
+      "topic": "trasporto",
+      "question": "Due connessioni TCP con lo stesso RTT condividono un singolo collegamento collo di bottiglia di capacità R, partendo da quote di banda iniziali molto sbilanciate (es. connessione 1 a 0,8R e connessione 2 a 0,1R). Perché la dinamica AIMD (Additive Increase, Multiplicative Decrease) fa convergere il sistema verso l'equa spartizione (R/2, R/2)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Perché il router misura il throughput di ciascuna connessione TCP e scarta pacchetti solo dalla connessione più veloce."
+        },
+        {
+          "origKey": "b",
+          "text": "Perché durante la fase di incremento additivo la connessione più lenta aumenta la finestra il doppio più velocemente della connessione più veloce."
+        },
+        {
+          "origKey": "c",
+          "text": "Perché l'incremento additivo (+1, +1) sposta lo stato lungo una retta di pendenza 1 (parallela alla bisettrice di equità), mentre il decremento moltiplicativo (/2, /2) lo sposta verso l'origine riducendo maggiormente in valore assoluto la quota della connessione più grande, avvicinando progressivamente il punto alla bisettrice."
+        },
+        {
+          "origKey": "d",
+          "text": "Perché il decremento additivo (-1, -1) annulla la connessione più veloce mentre l'incremento moltiplicativo favorisce quella più lenta."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Chiu & Jain (1989); Slide 4.3 — TCP Fairness; Kurose-Ross Fig. 3.56",
+      "explanation": [
+        "Nel piano (R1, R2), ogni incremento additivo (+1, +1) muove il punto parallelamente alla bisettrice R1 = R2 senza variare la differenza |R1 - R2|, finché R1 + R2 supera la capacità R. Al verificarsi della perdita, il dimezzamento moltiplicativo (R1/2, R2/2) dimezza anche la distanza dalla bisettrice (|R1 - R2| / 2): iterando i cicli AIMD, il sistema converge quindi al punto di massima efficienza ed equità (R/2, R/2)."
+      ],
+      "wrongReasons": {
+        "a": "I router FIFO standard (Drop-Tail) non tracciano lo stato né le quote delle singole connessioni TCP.",
+        "b": "Con lo stesso RTT, durante l'incremento additivo entrambe le connessioni crescono esattamente dello stesso passo (+1 MSS/RTT).",
+        "d": "AIMD usa incremento additivo e decremento moltiplicativo; uno schema MIAD (incremento moltiplicativo, decremento additivo) divergerebbe invece dall'equità."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 474,
+      "title": "Fattori che violano la TCP Fairness (RTT diversi, flussi paralleli, UDP)",
+      "topic": "trasporto",
+      "question": "In quali condizioni reali la proprietà di equità (Fairness) del controllo di congestione TCP viene sistematicamente violata su un collegamento collo di bottiglia condiviso?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Solo quando le due connessioni TCP utilizzano numeri di porta sorgente appartenenti a intervalli diversi."
+        },
+        {
+          "origKey": "b",
+          "text": "Solo quando una connessione trasferisce dati binari e l'altra testo ASCII."
+        },
+        {
+          "origKey": "c",
+          "text": "Mai: l'algoritmo AIMD di TCP garantisce matematicamente la stessa quota di banda a ogni applicazione su Internet indipendentemente da RTT, numero di socket o protocollo di trasporto."
+        },
+        {
+          "origKey": "d",
+          "text": "Quando le connessioni hanno RTT diversi (quella con RTT minore cresce più in fretta e ottiene più banda), quando un'applicazione apre più connessioni TCP parallele (ottenendo una quota proporzionale al numero di connessioni) o quando flussi UDP privi di congestion control competono con TCP."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 4.3 — Equità di TCP e limiti pratici; Kurose-Ross Cap. 3.7.2",
+      "explanation": [
+        "L'equità TCP vale solo per singole connessioni TCP con RTT comparabile. In pratica: (1) una connessione con RTT più breve riceve ACK più spesso e conquista più banda (bias RTT); (2) un'applicazione che apre k connessioni TCP parallele ottiene circa k volte la quota di una singola connessione; (3) i flussi UDP a tasso costante non riducono la velocità in congestione e possono schiacciare i flussi TCP concorrenti."
+      ],
+      "wrongReasons": {
+        "a": "I numeri di porta sono usati solo per il demultiplexing e non hanno alcun effetto sul controllo di congestione.",
+        "b": "TCP è agnostico rispetto al contenuto del flusso di byte (testo o binario).",
+        "c": "AIMD garantisce equità solo tra singole connessioni TCP omogenee con uguale RTT, non a livello di applicazione né in presenza di UDP."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 475,
+      "title": "Vantaggi di TCP CUBIC rispetto a TCP Reno sulle reti moderne",
+      "topic": "trasporto",
+      "question": "I moderni sistemi operativi (Linux, Windows, macOS) adottano TCP CUBIC come algoritmo di controllo di congestione predefinito al posto del classico TCP Reno. Come modifica TCP CUBIC la crescita della finestra cwnd in Congestion Avoidance?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Disabilita completamente il controllo di congestione e trasmette sempre alla velocità massima dell'interfaccia di rete."
+        },
+        {
+          "origKey": "b",
+          "text": "Sostituisce la crescita lineare dipendente dall'RTT con una funzione cubica del tempo reale trascorso dall'ultima perdita: cresce rapidamente quando è lontana da W_max, si appiattisce con cautela vicino a W_max e torna a sondare velocemente se non avvengono perdite, migliorando sia l'utilizzo su link ad alto BDP sia l'equità tra RTT diversi."
+        },
+        {
+          "origKey": "c",
+          "text": "Aumenta cwnd di 3 MSS per ogni singolo ACK ricevuto anche dopo aver superato ssthresh."
+        },
+        {
+          "origKey": "d",
+          "text": "Richiede obbligatoriamente che ogni router di Internet implementi ECN e prenotazione RSVP."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IETF RFC 9438 (CUBIC); Slide 4.3 — Evoluzione del controllo di congestione TCP",
+      "explanation": [
+        "TCP CUBIC memorizza il valore di finestra `W_max` raggiunto prima dell'ultima perdita e modella `cwnd(t)` come funzione cubica del tempo reale `t` trascorso dall'evento di congestione (non del numero di RTT). Così recupera velocemente la banda su collegamenti ad alto BDP, sonda delicatamente attorno al punto di flesso `W_max` per stabilità e riduce fortemente il bias a sfavore delle connessioni con RTT elevato."
+      ],
+      "wrongReasons": {
+        "a": "TCP CUBIC esegue pienamente il controllo di congestione riducendo la finestra (tipicamente di un fattore β = 0,7) a ogni perdita.",
+        "c": "Una crescita di +3 MSS per ACK sarebbe addirittura più aggressiva di Slow Start e provocherebbe collasso congestivo.",
+        "d": "TCP CUBIC è un algoritmo puramente end-to-end lato mittente e non richiede alcuna modifica ai router intermedi."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 476,
+      "title": "Limite di throughput TCP senza Window Scale su rete LFN",
+      "topic": "trasporto",
+      "question": "Una connessione TCP standard opera su un collegamento in fibra ottica con capacità R = 1 Gbit/s e RTT = 100 ms, ma uno degli host NON supporta l'opzione TCP Window Scale (RFC 7323), limitando il campo Receive Window dell'header TCP ai 16 bit standard (valore massimo 65.535 byte). Qual è il throughput massimo teorico raggiungibile da questa connessione TCP?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "1 Gbit/s, perché il campo Window Scale influisce solo sulle connessioni UDP."
+        },
+        {
+          "origKey": "b",
+          "text": "Circa 52,4 Mbit/s."
+        },
+        {
+          "origKey": "c",
+          "text": "Circa 5,24 Mbit/s, poiché si possono mantenere in volo al massimo 65.535 byte (524.280 bit) per ogni RTT di 0,1 s."
+        },
+        {
+          "origKey": "d",
+          "text": "Circa 655 kbit/s."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IETF RFC 7323; Slide 4.3 — TCP su Long Fat Networks (LFN)",
+      "explanation": [
+        "Senza l'opzione Window Scale il ricevitore può annunciare al massimo rwnd = 2^16 - 1 = 65.535 byte, ovvero 65.535 × 8 = 524.280 bit in volo per ogni RTT. Con RTT = 100 ms = 0,1 s, il throughput è strettamente limitato superiormente da rwnd / RTT = 524.280 bit / 0,1 s ≈ 5,24 Mbit/s, sfruttando appena lo 0,5% del collegamento da 1 Gbit/s."
+      ],
+      "wrongReasons": {
+        "a": "Window Scale è un'opzione specifica di TCP (UDP non ha campo finestra) ed è indispensabile per superare il limite di 64 KB in volo.",
+        "b": "52,4 Mbit/s corrisponde a un errore di un fattore 10 (come se RTT fosse 10 ms invece di 100 ms).",
+        "d": "655 kbit/s dimentica di convertire i 65.535 byte in bit (65.535 / 0,1 = 655 kB/s, non kbit/s)."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 477,
+      "title": "Wrap-around dei numeri di sequenza TCP a 32 bit su link a 10 Gbps",
+      "topic": "trasporto",
+      "question": "Lo spazio dei numeri di sequenza di TCP è di 32 bit (2^32 byte ≈ 4,29 GB). Su un collegamento ad altissima velocità che trasmette in continuo a 10 Gbit/s (1,25 GB/s), dopo quanto tempo circa si verifica il wrap-around completo dei numeri di sequenza, e quale meccanismo RFC 7323 risolve l'ambiguità con vecchi segmenti ancora in rete (MSL ≈ 120 s)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Circa 3,4 secondi (molto inferiore all'MSL di 120 s); il problema viene risolto dall'opzione TCP Timestamps tramite l'algoritmo PAWS (Protection Against Wrapped Sequences)."
+        },
+        {
+          "origKey": "b",
+          "text": "Circa 34 minuti (molto superiore all'MSL); quindi non si verifica mai alcun problema di wrap-around a 10 Gbit/s."
+        },
+        {
+          "origKey": "c",
+          "text": "Circa 3,4 secondi; il problema viene risolto aumentando il campo Sequence Number a 64 bit nell'header TCP base."
+        },
+        {
+          "origKey": "d",
+          "text": "Circa 27 secondi; il problema viene risolto imponendo la chiusura e riapertura della connessione TCP ogni 20 secondi."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 7323 (PAWS); Slide 4.3 — TCP ad alte velocità",
+      "explanation": [
+        "A 10 Gbit/s = 1,25 × 10^9 byte/s, lo spazio a 32 bit (4.294.967.296 byte) viene percorso interamente in 4,295 × 10^9 / 1,25 × 10^9 ≈ 3,44 secondi. Poiché questo tempo è molto inferiore all'MSL (~120 s), un vecchio segmento ritardato potrebbe ripresentarsi con un Sequence Number valido: l'opzione TCP Timestamps (PAWS, RFC 7323) affianca un timestamp monotono a 32 bit al Sequence Number, consentendo al ricevitore di scartare i segmenti obsoleti."
+      ],
+      "wrongReasons": {
+        "b": "34 minuti corrisponde grossolanamente a un link da ~16 Mbit/s, non da 10 Gbit/s.",
+        "c": "Il campo Sequence Number nell'header TCP base è rimasto fisso a 32 bit per retrocompatibilità; PAWS usa invece l'opzione TCP Timestamps.",
+        "d": "Sbaglia il calcolo (confonde bit e byte per un fattore 8: 2^32 / 10^9 ≈ 4,3 o simile) e non esiste alcuna chiusura periodica forzata."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 478,
+      "title": "Scelta del Window Scale Shift Count per saturare un link ad alto BDP",
+      "topic": "trasporto",
+      "question": "Si desidera saturare un collegamento punto-punto con capacità R = 1 Gbit/s e RTT = 80 ms tramite una singola connessione TCP utilizzando l'opzione Window Scale (RFC 7323), che moltiplica il campo Receive Window a 16 bit (valore massimo 65.535 byte) per un fattore 2^S (dove S è lo shift count negoziato nel 3-way handshake). Qual è il valore intero minimo dello shift count S necessario?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "S = 4 (fattore 16)"
+        },
+        {
+          "origKey": "b",
+          "text": "S = 6 (fattore 64)"
+        },
+        {
+          "origKey": "c",
+          "text": "S = 7 (fattore 128)"
+        },
+        {
+          "origKey": "d",
+          "text": "S = 8 (fattore 256)"
+        }
+      ],
+      "correctKey": "d",
+      "refs": "IETF RFC 7323; Slide 4.3 — Dimensionamento TCP Window Scale",
+      "explanation": [
+        "Il Prodotto Banda-Ritardo (BDP) del collegamento è BDP = R × RTT = 10^9 bit/s × 0,08 s = 80.000.000 bit = 10.000.000 byte (10 MB). Con shift count S = 7, la finestra massima annunciabile è 65.535 × 2^7 = 65.535 × 128 = 8.388.480 byte (&lt; 10 MB, insufficiente). Con S = 8 si raggiunge 65.535 × 2^8 = 65.535 × 256 = 16.776.960 byte (&gt;= 10 MB), quindi il minimo shift count richiesto è S = 8."
+      ],
+      "wrongReasons": {
+        "a": "Con S = 4 la finestra massima è appena ~1,05 MB, circa un decimo del BDP di 10 MB.",
+        "b": "Con S = 6 la finestra massima è ~4,19 MB, meno della metà del BDP necessario.",
+        "c": "Con S = 7 la finestra massima è ~8,39 MB, ancora inferiore ai 10 MB richiesti per saturare il collegamento."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 479,
+      "title": "Auto-scalabilità nell'architettura Peer-to-Peer (P2P)",
+      "topic": "applicazione",
+      "question": "Qual è la proprietà fondamentale che rende un'architettura applicativa Peer-to-Peer (P2P) pura intrinsecamente auto-scalabile (self-scaling) rispetto a un'architettura Client/Server?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "I peer comunicano tramite indirizzi IP statici sempre attivi, eliminando la necessità di protocolli di instradamento dinamico nella rete di trasporto."
+        },
+        {
+          "origKey": "b",
+          "text": "Ogni nuovo peer che entra nel sistema non genera solo domanda di servizio (download), ma contribuisce anche con la propria capacità di upload a distribuire i contenuti agli altri peer."
+        },
+        {
+          "origKey": "c",
+          "text": "Il protocollo P2P comprime automaticamente i pacchetti IP nei router intermedi, riducendo il traffico complessivo sulla dorsale di Internet."
+        },
+        {
+          "origKey": "d",
+          "text": "Un server centrale ad altissima capacità replica il file su tutti i router di bordo prima che i peer richiedano la risorsa."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Slide 5.1 (Livello Applicazione) / Kurose-Ross Cap. 2",
+      "explanation": [
+        "Nell'architettura P2P ogni host (peer) funge sia da client sia da server: quando aumenta il numero N di partecipanti, cresce sì il volume totale di dati da distribuire, ma aumenta proporzionalmente anche la capacità aggregata di upload disponibile nella rete, garantendo l'auto-scalabilità."
+      ],
+      "wrongReasons": {
+        "a": "Al contrario, una caratteristica tipica dei peer è la connessione intermittente e l'uso di indirizzi IP dinamici (spesso dietro NAT).",
+        "c": "Il P2P opera esclusivamente a livello applicativo sugli end-system e non modifica il funzionamento o la compressione nei router intermedi.",
+        "d": "Questa descrizione si avvicina semmai a una CDN (Content Delivery Network), non a un'architettura P2P pura priva di server sempre attivi."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 480,
+      "title": "Tempo minimo di distribuzione Client/Server",
+      "topic": "applicazione",
+      "question": "Un server deve distribuire un file di dimensione F = 10 Gbit a N = 50 client in architettura Client/Server. La capacità di upload del server è u_s = 100 Mbit/s e la capacità minima di download tra tutti i client è d_min = 5 Mbit/s. Trascurando latenze di propagazione e overhead protocollari, qual è il tempo minimo teorico D_CS di distribuzione?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "2000 secondi, poiché il collo di bottiglia è sempre il client con la velocità di download minima."
+        },
+        {
+          "origKey": "b",
+          "text": "5000 secondi, determinati da max(N*F/u_s, F/d_min) = max(5000 s, 2000 s)."
+        },
+        {
+          "origKey": "c",
+          "text": "7000 secondi, pari alla somma tra il tempo di invio del server e il tempo di ricezione del client più lento."
+        },
+        {
+          "origKey": "d",
+          "text": "100 secondi, poiché il server trasmette il file una sola volta in broadcast a tutti i 50 client."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Slide 5.1 (Livello Applicazione) / Kurose-Ross Cap. 2.6",
+      "explanation": [
+        "In architettura Client/Server il server deve trasmettere N copie complete del file (tempo minimo N*F/u_s = 50 * 10000 Mbit / 100 Mbit/s = 5000 s) e il client più lento non può ricevere il file in meno di F/d_min = 10000 / 5 = 2000 s. Il tempo minimo complessivo è il massimo tra i due vincoli: D_CS = max(5000, 2000) = 5000 s."
+      ],
+      "wrongReasons": {
+        "a": "2000 s è solo il vincolo del client più lento (F/d_min), ma il server impiega 5000 s per caricare tutte le 50 copie.",
+        "c": "I due vincoli agiscono in parallelo (pipelining tra invio e ricezione), quindi si prende il massimo e non la somma.",
+        "d": "100 s è il tempo per inviare una sola copia (F/u_s); in unicast Client/Server il server deve trasmettere N copie distinte."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 481,
+      "title": "Calcolo del tempo minimo di distribuzione P2P",
+      "topic": "applicazione",
+      "question": "Si consideri la distribuzione di un file di dimensione F = 10 Gbit a N = 50 peer in architettura P2P. Il server iniziale ha capacità di upload u_s = 100 Mbit/s, mentre ciascuno dei 50 peer ha download d_i = 5 Mbit/s e upload u_i = 2 Mbit/s. Qual è il tempo minimo teorico D_P2P per completare la distribuzione a tutti i peer?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "100 secondi, perché dopo l'invio della prima copia da parte del server i peer scambiano i blocchi istantaneamente."
+        },
+        {
+          "origKey": "b",
+          "text": "2000 secondi, poiché la banda aggregata di upload supera sempre il vincolo di download del singolo peer."
+        },
+        {
+          "origKey": "c",
+          "text": "5000 secondi, esattamente identico al caso Client/Server perché la velocità di upload del singolo peer è inferiore a quella del server."
+        },
+        {
+          "origKey": "d",
+          "text": "2500 secondi, pari a max(F/u_s, F/d_min, N*F/(u_s + somma u_i)) = max(100 s, 2000 s, 2500 s)."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 5.1 (Livello Applicazione) / Kurose-Ross Cap. 2.6",
+      "explanation": [
+        "In P2P valgono tre limiti inferiori: il server deve inviare almeno una copia (F/u_s = 10000/100 = 100 s), il peer più lento deve scaricare F bit (F/d_min = 10000/5 = 2000 s) e l'intera rete deve caricare N*F bit usando la capacità aggregata u_s + somma(u_i) = 100 + 50*2 = 200 Mbit/s, richiedendo 500000/200 = 2500 s. Il massimo dei tre è 2500 s."
+      ],
+      "wrongReasons": {
+        "a": "100 s considera solo il primo termine F/u_s ignorando sia il download minimo dei peer sia la capacità di upload aggregata.",
+        "b": "La capacità aggregata di upload è 200 Mbit/s, che impone un limite di 2500 s, superiore al limite di download F/d_min = 2000 s.",
+        "c": "Anche se ogni singolo peer ha u_i = 2 Mbit/s, la somma dei 50 peer aggiunge 100 Mbit/s di upload, dimezzando il tempo rispetto ai 5000 s del Client/Server."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 482,
+      "title": "Comportamento asintotico Client/Server vs P2P",
+      "topic": "applicazione",
+      "question": "Si confronti il tempo minimo di distribuzione di un file di dimensione F a N client identici (ciascuno con upload u e download d) al tendere di N all'infinito tra architettura Client/Server e architettura P2P. Quale affermazione è matematicamente corretta?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "In entrambi i modelli il tempo minimo cresce linearmente con N, differendo solo per un fattore costante moltiplicativo."
+        },
+        {
+          "origKey": "b",
+          "text": "In entrambi i modelli il tempo minimo tende asintoticamente a F/d, indipendentemente dal numero di client N."
+        },
+        {
+          "origKey": "c",
+          "text": "In Client/Server il tempo cresce in modo logaritmico O(log N), mentre in P2P rimane costante pari a F/u_s."
+        },
+        {
+          "origKey": "d",
+          "text": "In Client/Server il tempo cresce linearmente senza limite superiore (O(N)), mentre in P2P rimane limitato superiormente da max(F/u_s, F/d, F/u) anche per N che tende all'infinito."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 5.1 (Livello Applicazione) / Kurose-Ross Cap. 2.6",
+      "explanation": [
+        "In Client/Server il termine N*F/u_s diverge linearmente al crescere di N. In P2P il terzo termine è N*F/(u_s + N*u), che per N tendente a infinito converge al valore finito F/u; di conseguenza il tempo minimo P2P è sempre superiormente limitato da max(F/u_s, F/d, F/u)."
+      ],
+      "wrongReasons": {
+        "a": "Nel P2P il fattore N appare sia al numeratore sia al denominatore (N*F / (u_s + N*u)), quindi il tempo non cresce linearmente con N.",
+        "b": "In Client/Server, appena N*F/u_s supera F/d, il tempo cresce linearmente con N e non converge a F/d.",
+        "c": "In Client/Server la crescita è lineare (N*F/u_s), non logaritmica; inoltre in P2P il limite asintotico coinvolge anche F/d e F/u."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 483,
+      "title": "Identificazione dei processi tramite Socket",
+      "topic": "applicazione",
+      "question": "Nell'architettura di Internet, in che modo un processo applicativo in esecuzione su un host invia e riceve messaggi attraverso la rete e come viene identificato univocamente?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Attraverso un'interfaccia software chiamata socket, identificata a livello di rete dall'indirizzo IP dell'host e dal numero di porta a 16 bit associato al processo."
+        },
+        {
+          "origKey": "b",
+          "text": "Attraverso il PID (Process Identifier) del sistema operativo, che viene inserito direttamente nell'intestazione IPv4 di ogni datagramma."
+        },
+        {
+          "origKey": "c",
+          "text": "Attraverso l'indirizzo MAC della scheda di rete associato al nome simbolico DNS del processo applicativo."
+        },
+        {
+          "origKey": "d",
+          "text": "Attraverso un circuito virtuale di livello fisico dedicato esclusivamente a ciascun processo per l'intera durata della sessione."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Slide 5.1 (Livello Applicazione) / Kurose-Ross Cap. 2.1",
+      "explanation": [
+        "Il socket rappresenta la porta software tra il livello applicativo e il livello di trasporto sottostante. Per indirizzare univocamente un processo su Internet sono necessari due identificatori: l'indirizzo IP dell'host e il numero di porta associato al processo di destinazione."
+      ],
+      "wrongReasons": {
+        "b": "Il PID è un identificatore locale al sistema operativo e non viene mai trasmesso negli header di rete o di trasporto.",
+        "c": "L'indirizzo MAC ha validità solo sul singolo collegamento locale (LAN) e non identifica processi applicativi end-to-end.",
+        "d": "Internet è una rete a commutazione di pacchetto e non alloca circuiti virtuali fisici per i singoli processi."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 484,
+      "title": "Applicazioni elastiche e tolleranti alle perdite",
+      "topic": "applicazione",
+      "question": "Classificando i requisiti di trasporto delle applicazioni di rete, quale coppia descrive correttamente un'applicazione 'elastica' rispetto alla banda e una 'tollerante alle perdite' (loss-tolerant) ma sensibile al ritardo?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Telefonia VoIP (elastica, tollera zero perdite) e trasferimento file FTP (tollerante alle perdite, richiede latenza inferiore a 50 ms)."
+        },
+        {
+          "origKey": "b",
+          "text": "Gaming interattivo in tempo reale (elastico e insensibile alla latenza) e transazioni bancarie (loss-tolerant)."
+        },
+        {
+          "origKey": "c",
+          "text": "Posta elettronica / Web browsing (elastiche, richiedono trasferimento dati affidabile senza perdite) e audio/video conversazionale in tempo reale (loss-tolerant, sensibile al ritardo)."
+        },
+        {
+          "origKey": "d",
+          "text": "DNS (elastico su TCP) e Telnet/SSH (loss-tolerant su UDP)."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Slide 5.1 (Livello Applicazione) / Kurose-Ross Cap. 2.1.3",
+      "explanation": [
+        "Le applicazioni elastiche (Web, email, trasferimento file) sfruttano qualunque throughput disponibile senza un minimo rigido ma richiedono zero perdite di dati (affidabilità TCP). Al contrario, applicazioni multimediali interattive (VoIP, videoconferenza) tollerano piccole perdite di pacchetti ma hanno vincoli stringenti su ritardo e jitter."
+      ],
+      "wrongReasons": {
+        "a": "I ruoli sono invertiti: il VoIP è sensibile al ritardo e tollera lievi perdite, mentre FTP è elastico e non tollera perdite.",
+        "b": "Il gaming interattivo è fortemente sensibile alla latenza, mentre le transazioni bancarie richiedono integrità assoluta (zero perdite).",
+        "d": "Telnet e SSH non tollerano la perdita di caratteri/comandi e usano TCP; DNS non è un'applicazione di trasferimento massivo elastico."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 485,
+      "title": "Collocazione e servizi di TLS nello stack Internet",
+      "topic": "applicazione",
+      "question": "Poiché né TCP né UDP offrono nativamente cifratura o autenticazione, come si integra TLS (Transport Layer Security) nell'architettura protocollare di Internet?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "TLS sostituisce completamente il protocollo IP nei router di dorsale, cifrando anche gli indirizzi sorgente e destinazione."
+        },
+        {
+          "origKey": "b",
+          "text": "TLS è implementato direttamente dentro l'hardware delle schede Ethernet al posto del CRC-32."
+        },
+        {
+          "origKey": "c",
+          "text": "TLS opera a livello applicativo sopra TCP (fornito tramite librerie come OpenSSL), offrendo confidenzialità (cifratura), integrità dei dati e autenticazione degli endpoint."
+        },
+        {
+          "origKey": "d",
+          "text": "TLS è una modalità opzionale del protocollo ARP usata esclusivamente per proteggere le tabelle degli switch locali."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "RFC 8446 / Slide 5.1 (Livello Applicazione) / Kurose-Ross Cap. 2.1.4",
+      "explanation": [
+        "TLS arricchisce il servizio affidabile di TCP aggiungendo cifratura end-to-end, integrità dei messaggi e autenticazione tramite certificati digitali. Dal punto di vista dello stack operativo, TLS risiede nello spazio applicativo (sopra i socket TCP), incapsulando protocolli come HTTP (diventando HTTPS)."
+      ],
+      "wrongReasons": {
+        "a": "TLS non sostituisce IP e non cifra gli indirizzi IP nei pacchetti, altrimenti i router non potrebbero instradarli.",
+        "b": "TLS è un protocollo software end-to-end e non ha nulla a che vedere con il controllo d'errore Ethernet di livello 2.",
+        "d": "ARP opera a livello 2 nella LAN locale e non utilizza TLS."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 486,
+      "title": "Architetture applicative ibride Client/Server e P2P",
+      "topic": "applicazione",
+      "question": "Molti sistemi reali (come sistemi di file sharing con tracker o servizi di messaggistica/chiamata vocale) adottano un'architettura ibrida Client/Server + P2P. Qual è tipicamente la divisione dei compiti tra i due paradigmi?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "I server centralizzati gestiscono il trasferimento massivo dei file multimediali, mentre i peer gestiscono l'autenticazione degli utenti."
+        },
+        {
+          "origKey": "b",
+          "text": "Il paradigma Client/Server si usa solo su IPv4, mentre il paradigma P2P si attiva automaticamente solo su reti IPv6."
+        },
+        {
+          "origKey": "c",
+          "text": "I server centralizzati gestiscono funzioni leggere di controllo (ricerca, autenticazione, tracciamento degli indirizzi IP correnti dei peer), mentre il trasferimento pesante dei dati avviene direttamente tra peer."
+        },
+        {
+          "origKey": "d",
+          "text": "I peer si occupano di risolvere i nomi DNS, mentre i server centralizzati si limitano a inoltrare frame Ethernet."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Slide 5.1 (Livello Applicazione) / Slide 5.3 / Kurose-Ross Cap. 2.1",
+      "explanation": [
+        "Le architetture ibride combinano l'affidabilità di server always-on per le operazioni di segnalazione, directory e discovery (che richiedono poca banda ma disponibilità costante) con la scalabilità del P2P per lo scambio diretto di flussi dati voluminosi tra gli utenti."
+      ],
+      "wrongReasons": {
+        "a": "È l'esatto opposto: scaricare i dati pesanti sul server centrale annullerebbe il vantaggio di scalabilità del P2P.",
+        "b": "I paradigmi Client/Server e P2P sono indipendenti dalla versione del protocollo di rete (IPv4 o IPv6).",
+        "d": "La risoluzione DNS e l'inoltro di frame Ethernet non definiscono la ripartizione funzionale di un'architettura applicativa ibrida."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 487,
+      "title": "Resource Record DNS di tipo CNAME",
+      "topic": "applicazione",
+      "question": "I Resource Record DNS (Domain Name System) hanno la forma RR(name, value, type, ttl). In un record di tipo CNAME, cosa rappresentano i campi name e value?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Il campo name è un nome alias dell'host; il campo value è il nome canonico (autentico) dell'host a cui l'alias punta."
+        },
+        {
+          "origKey": "b",
+          "text": "Il campo name è il nome del dominio; il campo value è il nome del server DNS autoritativo per quel dominio."
+        },
+        {
+          "origKey": "c",
+          "text": "Il campo name è il nome del dominio; il campo value è il nome dell'host che ospita il server di posta elettronica per quel dominio."
+        },
+        {
+          "origKey": "d",
+          "text": "Il campo name è un indirizzo IPv4; il campo value è il nome simbolico corrispondente per la risoluzione inversa."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 1034 / RFC 1035 / Slide 5.1 (Livello Applicazione)",
+      "explanation": [
+        "Un record CNAME (Canonical Name) mappa un nome simbolico alias (campo name, es. www.azienda.com) al nome canonico reale dell'host (campo value, es. server12.cdn-provider.net). Per ottenere l'indirizzo IP finale il resolver dovrà poi risolvere il record A/AAAA del nome canonico."
+      ],
+      "wrongReasons": {
+        "b": "Questa è la definizione del record di tipo NS (Name Server), non CNAME.",
+        "c": "Questa è la definizione del record di tipo MX (Mail Exchanger), non CNAME.",
+        "d": "Questa è la definizione del record di tipo PTR (Pointer) usato nel reverse DNS lookup."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 488,
+      "title": "Record DNS di tipo AAAA e PTR",
+      "topic": "applicazione",
+      "question": "Nel Domain Name System (DNS), a cosa servono rispettivamente i Resource Record di tipo AAAA e di tipo PTR?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "AAAA associa un hostname a un indirizzo IPv6 (128 bit); PTR associa un indirizzo IP (in formato inverso, es. in-addr.arpa) a un nome di dominio canonico (reverse DNS)."
+        },
+        {
+          "origKey": "b",
+          "text": "AAAA contiene quattro indirizzi IPv4 per il bilanciamento del carico; PTR indica il percorso (path) dei router verso l'host."
+        },
+        {
+          "origKey": "c",
+          "text": "AAAA autentica i certificati TLS del server Web; PTR specifica la priorità dei server di posta elettronica."
+        },
+        {
+          "origKey": "d",
+          "text": "AAAA identifica un Root Name Server autoritativo; PTR definisce il Time-To-Live massimo consentito nella cache."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 3596 / RFC 1035 / Slide 5.1 (Livello Applicazione)",
+      "explanation": [
+        "Il record AAAA (quad-A) svolge per IPv6 (128 bit, quattro volte i 32 bit di IPv4) la stessa funzione del record A per IPv4. Il record PTR (Pointer) consente invece la risoluzione inversa (Reverse DNS), traducendo un indirizzo IP nel nome di dominio associato tramite i domini speciali in-addr.arpa (IPv4) o ip6.arpa (IPv6)."
+      ],
+      "wrongReasons": {
+        "b": "AAAA non memorizza quattro indirizzi IPv4 ma un singolo indirizzo IPv6 a 128 bit; PTR non ha nulla a che fare con il routing dei pacchetti.",
+        "c": "I certificati TLS non sono gestiti da AAAA, e la priorità dei server di posta è gestita dal campo preference dei record MX.",
+        "d": "I Root Server sono individuati tramite record NS/A/AAAA (root hints) e il TTL è un campo comune a tutti i Resource Record."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 489,
+      "title": "Risoluzione completa di un record DNS di tipo MX",
+      "topic": "applicazione",
+      "question": "Un mail server mittente deve consegnare un messaggio a un destinatario del dominio esempio.it e interroga il DNS per il record MX. Perché il solo record MX non è sufficiente per aprire la connessione TCP verso il server di posta destinatario?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Perché il campo value di un record MX contiene il nome canonico (hostname) del mail server (e una priorità), non il suo indirizzo IP; occorre quindi anche il corrispondente record A/AAAA (spesso allegato nella sezione Additional)."
+        },
+        {
+          "origKey": "b",
+          "text": "Perché il record MX restituisce solo la porta TCP del server di posta e non il suo nome simbolico."
+        },
+        {
+          "origKey": "c",
+          "text": "Perché il record MX è cifrato con la chiave pubblica del destinatario e richiede una query TXT per essere decifrato."
+        },
+        {
+          "origKey": "d",
+          "text": "Perché il record MX contiene sempre e solo un indirizzo MAC locale che va convertito tramite ARP."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 1035 / RFC 5321 / Slide 5.1 (Livello Applicazione)",
+      "explanation": [
+        "Il record MX associa un dominio (es. esempio.it) al nome simbolico dell'host che ospita il mail server (es. mail.esempio.it) accompagnato da un valore numerico di preferenza. Per stabilire la connessione TCP sulla porta 25, il mittente necessita dell'indirizzo IP di mail.esempio.it, ottenuto tramite un record A/AAAA (che il server DNS spesso include direttamente nella sezione Additional)."
+      ],
+      "wrongReasons": {
+        "b": "Il record MX non specifica la porta TCP (SMTP usa per default la porta 25), bensì il nome simbolico del mail exchanger e la sua preferenza.",
+        "c": "I record MX sono trasmessi in chiaro nel DNS e non sono cifrati tramite record TXT.",
+        "d": "Il DNS non memorizza indirizzi MAC di livello 2."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 490,
+      "title": "Root Name Server e impiego di IP Anycast",
+      "topic": "applicazione",
+      "question": "La radice della gerarchia DNS è identificata da soli 13 nomi logici (da a.root-servers.net a m.root-servers.net), eppure gestisce miliardi di richieste globali con altissima affidabilità e bassa latenza. Quale meccanismo rende possibile questa scalabilità?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Ciascuno dei 13 Root Server è un singolo supercomputer centralizzato negli Stati Uniti collegato direttamente a ogni ISP tramite fibra dedicata."
+        },
+        {
+          "origKey": "b",
+          "text": "Ogni browser memorizza permanentemente in locale l'intera tabella dei domini di Internet, evitando di interrogare i Root Server."
+        },
+        {
+          "origKey": "c",
+          "text": "I 13 indirizzi IP logici sono replicati fisicamente in centinaia di istanze distribuite nel mondo tramite routing IP Anycast, instradando ogni query verso l'istanza topologicamente più vicina."
+        },
+        {
+          "origKey": "d",
+          "text": "I Root Server vengono interrogati solo una volta all'anno durante la registrazione dei nuovi domini e non partecipano mai alla risoluzione delle query."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IETF RFC 4786 / Slide 5.1 (Livello Applicazione) / Kurose-Ross Cap. 2.4",
+      "explanation": [
+        "I 13 identificatori logici dei Root Server (limitati storicamente a 13 per far rientrare la risposta root-hints nei 512 byte di un pacchetto UDP DNS standard) corrispondono in realtà a oltre mille server fisici distribuiti globalmente che annunciano gli stessi indirizzi IP via BGP Anycast, garantendo ridondanza, difesa da DDoS e bassa latenza."
+      ],
+      "wrongReasons": {
+        "a": "Non esistono solo 13 macchine fisiche: sarebbero un single point of failure catastrofico e avrebbero latenze proibitive a livello globale.",
+        "b": "I browser non possiedono la tabella globale di Internet (che contiene centinaia di milioni di domini); si appoggiano alla cache del resolver DNS.",
+        "d": "Ogni volta che un resolver locale ha un cache miss sul TLD, interroga effettivamente un Root Server per ottenere i record NS del TLD."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 491,
+      "title": "Ruolo del Local DNS Server (Resolver) nella risoluzione",
+      "topic": "applicazione",
+      "question": "Nella pratica operativa di Internet, quando un host richiede la risoluzione di un nome di dominio non presente in cache, come combinano risoluzione ricorsiva e iterativa l'host e il suo Local DNS Server (dell'ISP o aziendale)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "L'host esegue direttamente query iterative verso Root, TLD e Authoritative, mentre il Local DNS Server si limita a loggare il traffico."
+        },
+        {
+          "origKey": "b",
+          "text": "L'host invia una query ricorsiva al Local DNS Server; quest'ultimo esegue tipicamente una sequenza di query iterative verso Root, TLD e Authoritative Server per conto dell'host."
+        },
+        {
+          "origKey": "c",
+          "text": "L'host invia una query iterativa al Local DNS Server, che poi invia una query ricorsiva al Root Server delegandogli l'intera risoluzione."
+        },
+        {
+          "origKey": "d",
+          "text": "Sia l'host sia i Root Server operano esclusivamente in modalità ricorsiva per minimizzare il numero di pacchetti UDP scambiati."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IETF RFC 1034 / Slide 5.1 (Livello Applicazione) / Kurose-Ross Cap. 2.4",
+      "explanation": [
+        "In Internet il modello standard è ibrido: il stub resolver sull'host delega completamente il lavoro al Local DNS Server tramite una richiesta ricorsiva. Il Local DNS Server, invece, interroga iterativamente Root, TLD e Authoritative Server per non sovraccaricare i server di livello superiore con richieste ricorsive."
+      ],
+      "wrongReasons": {
+        "a": "Gli end-host implementano stub resolver minimali e non interrogano direttamente Root e TLD.",
+        "c": "I Root Server e i TLD Server non accettano query ricorsive (sarebbero facilmente saturabili); restituiscono invece referral iterativi.",
+        "d": "I Root Server rispondono solo in modo iterativo fornendo i riferimenti ai TLD Server."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 492,
+      "title": "Calcolo del ritardo combinato DNS e HTTP/1.0",
+      "topic": "applicazione",
+      "question": "Un client apre una pagina HTML piccola su un server Web il cui IP non è presente in alcuna cache DNS. Il Round-Trip Time tra client e Local DNS Server è RTT_0 = 5 ms. Il Local DNS esegue 3 query iterative sequenziali con RTT pari a 30 ms (Root), 40 ms (TLD) e 50 ms (Authoritative). Infine, l'RTT tra client e server Web è RTT_w = 60 ms. Trascurando i tempi di trasmissione e elaborazione, qual è il tempo totale per ricevere l'oggetto HTML con HTTP/1.0?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "185 ms (125 ms per la risoluzione DNS + 60 ms per il trasferimento HTTP)."
+        },
+        {
+          "origKey": "b",
+          "text": "245 ms (5 + 30 + 40 + 50 = 125 ms per il DNS + 2 * 60 = 120 ms per handshake TCP e richiesta/risposta HTTP)."
+        },
+        {
+          "origKey": "c",
+          "text": "240 ms (trascurando RTT_0 poiché il Local DNS è nella stessa rete del client)."
+        },
+        {
+          "origKey": "d",
+          "text": "305 ms (125 ms per il DNS + 3 * 60 ms per il 3-way handshake TCP e la chiusura FIN)."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Slide 5.1-5.2 / Kurose-Ross Cap. 2.2-2.4",
+      "explanation": [
+        "La risoluzione DNS richiede RTT_0 (client &lt;-&gt; Local DNS) più la somma dei 3 RTT iterativi: 5 + 30 + 40 + 50 = 125 ms. Ottenuto l'IP, il trasferimento del singolo oggetto piccolo via HTTP/1.0 richiede 2 RTT_w (1 RTT per SYN/SYN-ACK e 1 RTT per ACK+HTTP GET/Risposta HTTP): 2 * 60 = 120 ms. Il tempo totale è 125 + 120 = 245 ms."
+      ],
+      "wrongReasons": {
+        "a": "Considera un solo RTT_w (60 ms) verso il server Web, dimenticando l'RTT necessario per l'handshake TCP iniziale.",
+        "c": "Anche se RTT_0 = 5 ms è piccolo, il testo fornisce esplicitamente il suo valore e va sommato al ritardo DNS.",
+        "d": "L'HTTP GET viene inviato in piggybacking sul terzo segmento (ACK) del 3-way handshake, quindi servono 2 RTT_w (non 3) per ricevere l'oggetto."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 493,
+      "title": "Formato e sezioni del messaggio DNS (RFC 1035)",
+      "topic": "applicazione",
+      "question": "Nel protocollo DNS (RFC 1035), sia le query sia le risposte condividono lo stesso formato di messaggio. Quale affermazione descrive correttamente l'intestazione a 12 byte e le sezioni del messaggio DNS?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Le query DNS hanno un formato binario compatto, mentre le risposte DNS utilizzano sempre documenti XML incapsulati in TCP."
+        },
+        {
+          "origKey": "b",
+          "text": "I messaggi DNS sono interamente testuali in formato ASCII simile a HTTP, con righe separate da CRLF e senza campi binari a lunghezza fissa."
+        },
+        {
+          "origKey": "c",
+          "text": "L'intestazione contiene solo l'indirizzo IP sorgente e il TTL del record richiesto, mentre il tipo di record è codificato nel numero di porta UDP."
+        },
+        {
+          "origKey": "d",
+          "text": "L'intestazione contiene un campo Identification (16 bit) per abbinare risposte e richieste, vari flag (Query/Reply, Authoritative, Recursion Desired/Available) e 4 contatori per le sezioni Questions, Answers, Authority e Additional."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "IETF RFC 1035 Sec. 4.1 / Slide 5.1 (Livello Applicazione)",
+      "explanation": [
+        "Ogni messaggio DNS inizia con un header binario fisso di 12 byte: Identification (16 bit), Flags (16 bit, tra cui QR, AA, RD, RA), e quattro contatori a 16 bit (QDCOUNT, ANCOUNT, NSCOUNT, ARCOUNT) che indicano il numero di voci presenti nelle sezioni Questions, Answers, Authority e Additional."
+      ],
+      "wrongReasons": {
+        "a": "Query e risposte DNS usano esattamente lo stesso formato binario definito dalla RFC 1035, non XML.",
+        "b": "A differenza di HTTP e SMTP, il DNS utilizza messaggi binari compatti per minimizzare l'overhead e rientrare in un singolo datagramma UDP.",
+        "c": "Gli indirizzi IP appartengono all'header IP e il tipo di record (A, MX, NS, ecc.) è codificato nel campo QTYPE/TYPE dentro il messaggio DNS, non nella porta UDP (sempre 53)."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 494,
+      "title": "Ruolo dei Glue Record nella sezione Additional DNS",
+      "topic": "applicazione",
+      "question": "Quando un server TLD (es. per il dominio .it) risponde a una query per www.unipd.it indicando che il server autoritativo è dns1.unipd.it (record NS nella sezione Authority), perché è indispensabile includere anche un 'Glue Record' (record A) nella sezione Additional?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Per evitare una dipendenza circolare (deadlock): poiché dns1.unipd.it appartiene allo stesso dominio unipd.it, il resolver non potrebbe risolverne l'IP senza già conoscere l'IP di dns1.unipd.it."
+        },
+        {
+          "origKey": "b",
+          "text": "Per cifrare la comunicazione successiva tra il Local DNS Server e il server autoritativo."
+        },
+        {
+          "origKey": "c",
+          "text": "Perché lo standard DNS vieta di inviare record NS senza allegare l'intero contenuto della zona del dominio."
+        },
+        {
+          "origKey": "d",
+          "text": "Per indicare al browser del client l'indirizzo IP della pagina Web www.unipd.it evitando di contattare il server autoritativo."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 1034 / RFC 1035 / Kurose-Ross Cap. 2.4",
+      "explanation": [
+        "Se il nameserver autoritativo di un dominio risiede all'interno del dominio stesso (in-bailiwick, es. dns1.unipd.it per unipd.it), il resolver entrerebbe in un ciclo infinito tentando di risolvere dns1.unipd.it. Il server padre (TLD) rompe la circolarità fornendo l'indirizzo IP di dns1.unipd.it come Glue Record nella sezione Additional."
+      ],
+      "wrongReasons": {
+        "b": "Il Glue Record è un normale record A/AAAA in chiaro e non svolge funzioni crittografiche.",
+        "c": "Un referral non invia mai l'intera zona del dominio, ma solo i record NS delegati e gli eventuali Glue Record necessari.",
+        "d": "Il Glue Record fornisce l'IP del nameserver autoritativo (dns1.unipd.it), non dell'host finale www.unipd.it."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 495,
+      "title": "Bilanciamento del carico tramite DNS (Round-Robin)",
+      "topic": "applicazione",
+      "question": "Oltre alla traduzione hostname-IP, il DNS viene comunemente utilizzato per la distribuzione del carico (Load Distribution) tra server Web replicati. Come funziona questa tecnica?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "A un singolo nome canonico vengono associati più record A con indirizzi IP diversi; il server DNS risponde con l'insieme degli IP ruotandone l'ordine (round-robin) a ogni query, e i client contattano tipicamente il primo indirizzo della lista."
+        },
+        {
+          "origKey": "b",
+          "text": "Il server DNS autoritativo misura in tempo reale l'utilizzo della CPU di ciascun server Web e riscrive gli indirizzi IP nei pacchetti TCP già attivi."
+        },
+        {
+          "origKey": "c",
+          "text": "Il DNS divide ogni file richiesto in più frammenti e li invia contemporaneamente da server diversi al client tramite porta 53."
+        },
+        {
+          "origKey": "d",
+          "text": "Il client invia la richiesta HTTP a tutti gli indirizzi IP elencati nei record NS e tiene solo la risposta più veloce."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 1794 / Slide 5.1 (Livello Applicazione) / Kurose-Ross Cap. 2.4",
+      "explanation": [
+        "Per distribuire il traffico tra più repliche di un sito ad alto traffico, il DNS associa più record A (indirizzi IP distinti) allo stesso hostname. Ad ogni risposta il server DNS permuta ciclicamente l'ordine dei record: poiché i client usano normalmente il primo IP restituito, le nuove connessioni si ripartiscono equamente tra le repliche."
+      ],
+      "wrongReasons": {
+        "b": "Il DNS non interviene mai su connessioni TCP già instaurate né riscrive i pacchetti in transito.",
+        "c": "Il DNS gestisce solo la risoluzione dei nomi, non il trasferimento o la frammentazione dei contenuti applicativi.",
+        "d": "I record NS identificano i server DNS del dominio, non i server Web, e i client HTTP non aprono connessioni a tutti gli IP simultaneamente."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 496,
+      "title": "Attacco DNS Amplification (DRDoS) su UDP",
+      "topic": "applicazione",
+      "question": "Perché il protocollo DNS su UDP è particolarmente vulnerabile agli attacchi di tipo Reflected/Amplified DDoS (DNS Amplification)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Perché UDP richiede un 3-way handshake che satura la memoria dei router di dorsale."
+        },
+        {
+          "origKey": "b",
+          "text": "Perché UDP non verifica l'indirizzo IP sorgente tramite handshake: un attaccante può inviare brevi query (es. ANY/DNSSEC) con IP sorgente falsificato (spoofed) pari a quello della vittima verso open resolver, che inviano alla vittima risposte molto più grandi della richiesta."
+        },
+        {
+          "origKey": "c",
+          "text": "Perché i server DNS ritrasmettono automaticamente ogni pacchetto UDP in broadcast su tutta Internet se non ricevono un ACK HTTP."
+        },
+        {
+          "origKey": "d",
+          "text": "Perché il campo TTL del DNS permette all'attaccante di far ciclare all'infinito un singolo pacchetto IP tra due server autoritativi."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IETF RFC 5358 / Sicurezza DNS",
+      "explanation": [
+        "In UDP non esiste alcun handshake che confermi l'identità del mittente. Un attaccante può quindi falsificare l'IP sorgente impostando quello della vittima e inviare piccole query DNS (60-70 byte) a molti open resolver: le risposte (spesso > 3000 byte con EDNS0/DNSSEC) vengono riflesse e amplificate verso la vittima, saturandone la banda."
+      ],
+      "wrongReasons": {
+        "a": "UDP è un protocollo connectionless e non esegue alcun 3-way handshake (caratteristica di TCP).",
+        "c": "I server DNS non usano broadcast su Internet né attendono ACK HTTP.",
+        "d": "Il TTL di un record DNS indica il tempo di permanenza in cache (in secondi), distinto dal TTL del pacchetto IP che invece previene i loop di routing."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 497,
+      "title": "Sicurezza e idempotenza dei metodi HTTP",
+      "topic": "applicazione",
+      "question": "Secondo la specifica HTTP (RFC 9110), qual è la differenza tra un metodo 'sicuro' (safe) e un metodo 'idempotente', e quale classificazione è corretta?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Un metodo sicuro (es. GET, HEAD) non modifica lo stato delle risorse sul server; un metodo idempotente (es. GET, PUT, DELETE) produce lo stesso stato finale sul server sia se eseguito una volta sia se ripetuto più volte; POST non è né sicuro né idempotente."
+        },
+        {
+          "origKey": "b",
+          "text": "POST è sia sicuro sia idempotente, mentre GET non è idempotente perché aggiorna i contatori di accesso sul server."
+        },
+        {
+          "origKey": "c",
+          "text": "Un metodo sicuro usa sempre HTTPS (TLS); un metodo idempotente usa sempre HTTP/2."
+        },
+        {
+          "origKey": "d",
+          "text": "Tutti i metodi HTTP sono idempotenti per definizione, poiché HTTP è un protocollo stateless."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 9110 Sec. 9.2 / Slide 5.2 (HTTP)",
+      "explanation": [
+        "Un metodo è 'safe' se è di sola lettura (GET, HEAD). È 'idempotente' se l'invio ripetuto della stessa richiesta ha lo stesso effetto sullo stato del server di una singola esecuzione (GET, HEAD, PUT, DELETE). POST invece può creare una nuova risorsa o eseguire una nuova transazione a ogni invio, quindi non è né sicuro né idempotente."
+      ],
+      "wrongReasons": {
+        "b": "È l'opposto: GET è sicuro e idempotente, mentre POST non è né sicuro né idempotente.",
+        "c": "La sicurezza semantica di un metodo HTTP riguarda l'assenza di effetti collaterali sullo stato delle risorse, non la cifratura TLS.",
+        "d": "Essere stateless significa che il protocollo non conserva stato di sessione tra richieste, ma le richieste possono comunque modificare lo stato delle risorse sul server (es. POST)."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 498,
+      "title": "Funzionamento e casi d'uso del metodo HTTP HEAD",
+      "topic": "applicazione",
+      "question": "Nel protocollo HTTP, come risponde un server Web quando riceve una richiesta con metodo HEAD anziché GET?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Restituisce esclusivamente i primi 1024 byte del file richiesto per permetterne l'anteprima rapida."
+        },
+        {
+          "origKey": "b",
+          "text": "Restituisce la Status Line e tutti gli header HTTP che restituirebbe a una GET equivalente, ma omette completamente il corpo del messaggio (message body)."
+        },
+        {
+          "origKey": "c",
+          "text": "Invia solo il codice di stato 200 OK senza alcuno header HTTP e chiude immediatamente la connessione TCP."
+        },
+        {
+          "origKey": "d",
+          "text": "Modifica gli header della risorsa memorizzata sul server sostituendoli con quelli inviati dal client."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IETF RFC 9110 Sec. 9.3.2 / Slide 5.2 (HTTP)",
+      "explanation": [
+        "Il metodo HEAD richiede i soli metadati di una risorsa: il server genera la stessa Status Line e gli stessi header (es. Content-Length, Content-Type, Last-Modified, ETag) di una richiesta GET, ma non trasmette il body. È ideale per debugging, verifica di link o controllo della dimensione e freschezza di una risorsa."
+      ],
+      "wrongReasons": {
+        "a": "HEAD non restituisce una porzione del body (per quello esiste l'header Range con GET), ma zero byte di body.",
+        "c": "Lo scopo di HEAD è proprio ricevere gli header di risposta; inoltre su HTTP/1.1 persistente non obbliga a chiudere la connessione TCP.",
+        "d": "HEAD è un metodo di sola lettura (safe) e non modifica mai la risorsa sul server."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 499,
+      "title": "Differenza tra codici HTTP 301, 302 e 304",
+      "topic": "applicazione",
+      "question": "All'interno della classe 3xx dei codici di stato HTTP, quale affermazione distingue correttamente 301 Moved Permanently, 302 Found e 304 Not Modified?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "301 e 302 indicano errori di sintassi nell'URL, mentre 304 indica che il server è temporaneamente sovraccarico."
+        },
+        {
+          "origKey": "b",
+          "text": "304 obbliga il browser a svuotare completamente la propria cache locale e riscaricare tutti gli oggetti della pagina."
+        },
+        {
+          "origKey": "c",
+          "text": "301 reindirizza solo su HTTP/1.1, 302 solo su HTTP/2 e 304 solo quando si utilizza un server Proxy trasparente."
+        },
+        {
+          "origKey": "d",
+          "text": "301 indica un reindirizzamento permanente verso il nuovo URL nell'header Location (cacheabile), 302 indica un reindirizzamento temporaneo, mentre 304 conferma a un Conditional GET che la copia in cache è ancora valida e omette il body."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "IETF RFC 9110 Sec. 15.4 / Slide 5.2 (HTTP)",
+      "explanation": [
+        "I codici 301 e 302 istruiscono il client a recuperare la risorsa dall'URI indicato nell'header Location (rispettivamente in modo permanente o temporaneo). Il codice 304 Not Modified viene invece restituito in risposta a un Conditional GET quando la risorsa non è cambiata, consentendo al client/cache di riusare la copia locale senza ritrasmettere il body."
+      ],
+      "wrongReasons": {
+        "a": "Gli errori di sintassi sono 400 Bad Request e il sovraccarico del server è 503 Service Unavailable.",
+        "b": "È l'esatto opposto: 304 conferma che la copia in cache è ancora aggiornata e utilizzabile.",
+        "c": "Tutti e tre i codici sono indipendenti dalla versione di HTTP e funzionano sia con cache del browser sia con proxy."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 500,
+      "title": "Distinzione tra errori HTTP 401, 403, 404 e 503",
+      "topic": "applicazione",
+      "question": "Un client HTTP riceve dal server una risposta con codice di stato 403 Forbidden invece di 401 Unauthorized. Qual è la differenza semantica precisa tra i due codici secondo RFC 9110?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "401 indica che il server è in manutenzione, mentre 403 indica che la risorsa richiesta non esiste sul filesystem del server."
+        },
+        {
+          "origKey": "b",
+          "text": "401 indica che mancano (o non sono valide) le credenziali di autenticazione per accedere alla risorsa; 403 indica che il server ha compreso la richiesta ma rifiuta di autorizzarla (permessi insufficienti), indipendentemente dall'autenticazione."
+        },
+        {
+          "origKey": "c",
+          "text": "401 e 403 sono sinonimi perfetti introdotti rispettivamente in HTTP/1.0 e HTTP/1.1."
+        },
+        {
+          "origKey": "d",
+          "text": "403 significa che la versione di HTTP usata dal client non è supportata, mentre 401 segnala un timeout del gateway."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IETF RFC 9110 Sec. 15.5 / Slide 5.2 (HTTP)",
+      "explanation": [
+        "Nonostante il nome storico 'Unauthorized', il codice 401 segnala un fallimento di autenticazione (identità sconosciuta o credenziali mancanti, accompagnato dall'header WWW-Authenticate). Il codice 403 Forbidden segnala invece un diniego di autorizzazione: anche autenticandosi nuovamente, il client non ha il permesso di accedere alla risorsa."
+      ],
+      "wrongReasons": {
+        "a": "La manutenzione/sovraccarico corrisponde a 503 Service Unavailable e la risorsa inesistente a 404 Not Found.",
+        "c": "Hanno significati distinti (autenticazione vs autorizzazione) e coesistono in tutte le versioni di HTTP.",
+        "d": "La versione HTTP non supportata è 505 HTTP Version Not Supported e il timeout del gateway è 504 Gateway Timeout."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 501,
+      "title": "Obbligatorietà dell'header Host in HTTP/1.1",
+      "topic": "applicazione",
+      "question": "Perché nel protocollo HTTP/1.1 l'header 'Host:' è l'unico campo d'intestazione strettamente obbligatorio in ogni richiesta inviata dal client (pena risposta 400 Bad Request)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Perché HTTP/1.1 non utilizza il protocollo IP sottostante e necessita del nome host per instradare il pacchetto nei router."
+        },
+        {
+          "origKey": "b",
+          "text": "Per negoziare automaticamente l'aggiornamento della connessione TCP a TLS 1.3."
+        },
+        {
+          "origKey": "c",
+          "text": "Per comunicare al server l'indirizzo IP privato del client dietro NAT."
+        },
+        {
+          "origKey": "d",
+          "text": "Per consentire il Virtual Hosting basato su nome: un singolo server con un solo indirizzo IP può ospitare più siti Web con domini diversi e distinguere a quale dominio è destinata la richiesta."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "IETF RFC 9112 Sec. 3.2 / Slide 5.2 (HTTP)",
+      "explanation": [
+        "Nella Request Line HTTP viene tipicamente indicato solo il percorso relativo (es. GET /index.html HTTP/1.1). Quando più domini condividono lo stesso indirizzo IP pubblico (Name-based Virtual Hosting), l'header Host: www.dominio.it permette al Web server (o al reverse proxy) di selezionare il sito corretto."
+      ],
+      "wrongReasons": {
+        "a": "HTTP/1.1 opera sempre sopra TCP/IP; i router instradano i pacchetti usando l'header IP, non l'header HTTP Host.",
+        "b": "L'header Host non esegue alcuna negoziazione crittografica TLS.",
+        "c": "L'header Host contiene il nome di dominio (e opzionalmente la porta) del server destinatario, non l'IP del client."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 502,
+      "title": "Pipelining HTTP/1.1 e Head-of-Line Blocking applicativo",
+      "topic": "applicazione",
+      "question": "In HTTP/1.1 con connessione persistente e pipelining attivo, un client può inviare più richieste consecutive senza attendere le risposte precedenti. Quale problema architetturale ne ha tuttavia limitato drasticamente l'adozione nei browser moderni?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Il pipelining richiede una connessione TCP separata per ogni richiesta, annullando i benefici della persistenza."
+        },
+        {
+          "origKey": "b",
+          "text": "Il pipelining funziona esclusivamente con il protocollo UDP e non è compatibile con TCP."
+        },
+        {
+          "origKey": "c",
+          "text": "Il pipelining impedisce l'utilizzo dei Cookie e del metodo Conditional GET."
+        },
+        {
+          "origKey": "d",
+          "text": "Le risposte devono essere restituite dal server rigorosamente nello stesso ordine FIFO delle richieste: una singola richiesta lenta o un oggetto molto grande blocca tutte le risposte successive già pronte (HTTP Head-of-Line Blocking)."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "IETF RFC 9112 Sec. 9.3.2 / Slide 5.2 (HTTP)",
+      "explanation": [
+        "Poiché HTTP/1.1 non dispone di identificatori di stream per associare in modo disordinato risposte e richieste su una stessa connessione TCP, il server deve inviare le risposte in stretto ordine FIFO. Se la prima richiesta richiede un'elaborazione lunga o trasferisce un file enorme, tutte le risposte successive restano accodate (Head-of-Line Blocking applicativo)."
+      ],
+      "wrongReasons": {
+        "a": "Al contrario, il pipelining invia più richieste sulla stessa singola connessione TCP persistente.",
+        "b": "HTTP/1.1 opera esclusivamente su TCP, non su UDP.",
+        "c": "Cookie e Conditional GET sono del tutto compatibili con il pipelining."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 503,
+      "title": "Calcolo RTT totale in HTTP/1.0 non persistente sequenziale",
+      "topic": "applicazione",
+      "question": "Un browser scarica una pagina Web composta da un file HTML base e 10 immagini referenziate, tutte ospitate sullo stesso server. Utilizzando HTTP/1.0 non persistente senza connessioni parallele e trascurando i tempi di trasmissione e la risoluzione DNS, quanti RTT sono necessari per scaricare l'intera pagina?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "11 RTT (1 RTT per ciascun oggetto)."
+        },
+        {
+          "origKey": "b",
+          "text": "12 RTT (1 RTT per TCP + 11 RTT per gli oggetti)."
+        },
+        {
+          "origKey": "c",
+          "text": "20 RTT (2 RTT per ciascuna delle 10 immagini, poiché l'HTML viaggia nel SYN-ACK)."
+        },
+        {
+          "origKey": "d",
+          "text": "22 RTT (2 RTT per l'HTML base + 10 * 2 RTT per le 10 immagini, aprendo una nuova connessione TCP per ogni oggetto)."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 5.2 (HTTP) / Kurose-Ross Cap. 2.2.2",
+      "explanation": [
+        "In HTTP/1.0 non persistente senza parallelismo, ogni singolo oggetto (l'HTML base più ciascuna delle 10 immagini, per un totale di 11 oggetti) richiede una connessione TCP dedicata: 1 RTT per l'handshake TCP + 1 RTT per la richiesta/risposta HTTP = 2 RTT per oggetto. Quindi 11 * 2 = 22 RTT."
+      ],
+      "wrongReasons": {
+        "a": "Dimentica 1 RTT per ogni handshake TCP necessario a stabilire le 11 connessioni distinte.",
+        "b": "12 RTT corrisponde invece al caso HTTP/1.1 persistente senza pipelining (una sola connessione TCP per tutti gli 11 oggetti).",
+        "c": "Il file HTML non viaggia mai nel segmento SYN-ACK; richiede anch'esso 2 RTT (1 per TCP + 1 per GET/risposta)."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 504,
+      "title": "Calcolo RTT in HTTP/1.0 con connessioni TCP parallele",
+      "topic": "applicazione",
+      "question": "Si consideri nuovamente una pagina Web composta da un file HTML base e 10 immagini sullo stesso server. Il browser utilizza HTTP/1.0 non persistente ma può aprire al massimo M = 5 connessioni TCP parallele contemporaneamente. Trascurando i tempi di trasmissione e il DNS, quanti RTT servono in totale?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "12 RTT (2 RTT per l'HTML base + 10 RTT per le immagini)."
+        },
+        {
+          "origKey": "b",
+          "text": "4 RTT (2 RTT per l'HTML base + 2 RTT per tutte e 10 le immagini contemporaneamente)."
+        },
+        {
+          "origKey": "c",
+          "text": "6 RTT (2 RTT per scaricare l'HTML base + 2 batch da 5 connessioni parallele da 2 RTT ciascuno)."
+        },
+        {
+          "origKey": "d",
+          "text": "5 RTT (1 RTT per l'HTML + 4 RTT per le immagini)."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Slide 5.2 (HTTP) / Kurose-Ross Cap. 2.2.2",
+      "explanation": [
+        "Prima il browser deve scaricare il file HTML base per scoprire gli URL delle 10 immagini (2 RTT). Successivamente può aprire M = 5 connessioni TCP parallele per scaricare le prime 5 immagini (2 RTT) e poi un secondo batch di 5 connessioni parallele per le restanti 5 immagini (altri 2 RTT). In totale: 2 + 2 + 2 = 6 RTT."
+      ],
+      "wrongReasons": {
+        "a": "12 RTT ignora il parallelismo e corrisponde invece a HTTP/1.1 persistente sequenziale.",
+        "b": "Con M = 5 connessioni parallele non è possibile scaricare 10 immagini in un unico batch: occorrono ceil(10/5) = 2 batch.",
+        "d": "L'HTML base in HTTP/1.0 richiede 2 RTT (handshake TCP + GET/risposta), non 1 RTT."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 505,
+      "title": "Confronto RTT in HTTP/1.1 persistente con e senza pipelining",
+      "topic": "applicazione",
+      "question": "Una pagina Web è composta da un file HTML base e 10 immagini ospitate sullo stesso server. Usando una singola connessione TCP persistente HTTP/1.1 e trascurando i tempi di trasmissione e il DNS, quanti RTT occorrono rispettivamente SENZA pipelining e CON pipelining?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "22 RTT senza pipelining e 12 RTT con pipelining."
+        },
+        {
+          "origKey": "b",
+          "text": "12 RTT senza pipelining (1 TCP + 1 HTML + 10 immagini in serie) e 3 RTT con pipelining (1 TCP + 1 HTML + 1 RTT per le 10 richieste inviate in blocco)."
+        },
+        {
+          "origKey": "c",
+          "text": "11 RTT senza pipelining e 2 RTT con pipelining (poiché HTTP/1.1 elimina l'handshake TCP)."
+        },
+        {
+          "origKey": "d",
+          "text": "12 RTT in entrambi i casi, poiché la singola connessione TCP serializza comunque gli RTT."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Slide 5.2 (HTTP) / Kurose-Ross Cap. 2.2.2",
+      "explanation": [
+        "Con una singola connessione TCP persistente l'handshake costa 1 RTT una sola volta, seguito da 1 RTT per scaricare l'HTML base. Senza pipelining le 10 immagini vengono richieste una dopo l'altra (10 RTT), totalizzando 1 + 1 + 10 = 12 RTT. Con pipelining tutte le 10 GET vengono spedite subito dopo aver parsato l'HTML, aggiungendo 1 solo RTT: 1 + 1 + 1 = 3 RTT."
+      ],
+      "wrongReasons": {
+        "a": "22 RTT è il caso HTTP/1.0 non persistente senza connessioni parallele.",
+        "c": "HTTP/1.1 opera sempre su TCP, quindi il primo RTT per il 3-way handshake è sempre presente.",
+        "d": "Il pipelining consente di inviare le 10 richieste back-to-back senza attendere le risposte intermedie, riducendo da 10 RTT a 1 RTT l'attesa di rete."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 506,
+      "title": "Impatto di una Web Cache sull'intensità di traffico",
+      "topic": "applicazione",
+      "question": "Una rete universitaria accede a Internet tramite un link di accesso da R = 15 Mbit/s. I client generano in media 15 richieste HTTP al secondo per oggetti di dimensione media L = 1 Mbit. Installando una Web Cache (Proxy HTTP) nella rete locale con un tasso di successo (hit rate) del 40%, come varia l'intensità di traffico I sul link di accesso verso Internet?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Senza cache I = 1,0 (link saturo con ritardi divergenti); con la cache solo il 60% delle richieste attraversa il link di accesso, riducendo l'intensità di traffico a I = 0,6 e stabilizzando il ritardo di accodamento."
+        },
+        {
+          "origKey": "b",
+          "text": "Senza cache I = 0,4; con la cache I sale a 1,0 perché il proxy duplica tutte le richieste HTTP verso il server d'origine."
+        },
+        {
+          "origKey": "c",
+          "text": "L'intensità di traffico sul link di accesso scende a I = 0,4, pari esattamente al tasso di hit rate della cache."
+        },
+        {
+          "origKey": "d",
+          "text": "La Web Cache non modifica l'intensità di traffico sul link di accesso, ma raddoppia la velocità fisica del link portandola a 30 Mbit/s."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Slide 5.2 (HTTP) / Kurose-Ross Cap. 2.2.5",
+      "explanation": [
+        "Senza cache il traffico medio verso Internet è 15 richieste/s * 1 Mbit = 15 Mbit/s su un link da 15 Mbit/s, ovvero intensità di traffico I = 15/15 = 1,0 (coda instabile). Con una cache locale al 40% di hit rate, il 40% delle richieste viene servito sulla LAN e solo il 60% (9 Mbit/s) attraversa il link di accesso: I = 9/15 = 0,6, abbattendo drasticamente il ritardo."
+      ],
+      "wrongReasons": {
+        "b": "La cache riduce il traffico sul link esterno intercettando gli hit nella LAN, non lo aumenta.",
+        "c": "Il 40% è la frazione servita localmente (hit); sul link di accesso passa la frazione complementare di miss (1 - 0,4 = 0,6).",
+        "d": "Una cache applicativa non modifica la capacità fisica del link, bensì riduce il tasso medio di traffico che lo attraversa."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 507,
+      "title": "Validazione cache HTTP con ETag e If-None-Match",
+      "topic": "applicazione",
+      "question": "Nel protocollo HTTP, quale vantaggio offre la validazione condizionale basata su 'ETag' / 'If-None-Match' rispetto a quella basata esclusivamente su 'Last-Modified' / 'If-Modified-Since'?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "ETag cifra il contenuto dell'oggetto in cache, mentre Last-Modified trasmette il file in chiaro."
+        },
+        {
+          "origKey": "b",
+          "text": "If-None-Match funziona solo su connessioni UDP, mentre If-Modified-Since funziona solo su TCP."
+        },
+        {
+          "origKey": "c",
+          "text": "ETag permette di evitare completamente l'invio di richieste HTTP al server d'origine anche dopo la scadenza del TTL."
+        },
+        {
+          "origKey": "d",
+          "text": "ETag identifica in modo univoco una specifica versione del contenuto (es. tramite hash), superando la risoluzione al secondo di Last-Modified e rilevando modifiche anche quando il timestamp non cambia o un file viene rigenerato identico."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "IETF RFC 9110 Sec. 8.8.3 / 13.1.2 / Slide 5.2 (HTTP)",
+      "explanation": [
+        "L'header Last-Modified ha una granularità di un solo secondo e può produrre falsi positivi/negativi se una risorsa cambia più volte al secondo o se il timestamp viene aggiornato senza cambiare i byte. L'ETag (Entity Tag) è un identificatore opaco (spesso un digest del contenuto) inviato dal client in If-None-Match per una validazione forte e precisa."
+      ],
+      "wrongReasons": {
+        "a": "ETag non cifra il payload; è un'etichetta di versione inviata nell'header HTTP.",
+        "b": "Entrambi sono header HTTP standard indipendenti dal livello di trasporto.",
+        "c": "Come If-Modified-Since, anche If-None-Match richiede comunque una richiesta di validazione al server (che risponderà 304 o 200)."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 508,
+      "title": "Attributi di sicurezza dei Cookie HTTP",
+      "topic": "applicazione",
+      "question": "Nell'header HTTP 'Set-Cookie', a quale scopo vengono impostati gli attributi di sicurezza 'HttpOnly', 'Secure' e 'SameSite'?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "HttpOnly forza l'uso di HTTP/1.0 in chiaro; Secure abilita la compressione gzip; SameSite limita la dimensione massima del cookie a 4 KB."
+        },
+        {
+          "origKey": "b",
+          "text": "HttpOnly impedisce l'accesso al cookie da script JavaScript lato client (mitigando XSS); Secure ne consente l'invio solo su connessioni cifrate HTTPS; SameSite limita l'invio del cookie nelle richieste cross-site (mitigando CSRF)."
+        },
+        {
+          "origKey": "c",
+          "text": "Servono a sincronizzare automaticamente i cookie tra browser diversi installati sullo stesso sistema operativo."
+        },
+        {
+          "origKey": "d",
+          "text": "Consentono al server DNS di memorizzare lo stato della sessione utente insieme ai record A."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IETF RFC 6265bis / Slide 5.2 (HTTP)",
+      "explanation": [
+        "I cookie di sessione sono bersagli privilegiati di attacchi Web. L'attributo HttpOnly blocca la lettura via document.cookie (riducendo l'impatto di XSS), Secure impedisce la trasmissione su canali HTTP non cifrati e SameSite (Strict/Lax) controlla l'invio del cookie in contesti di terze parti, proteggendo da attacchi Cross-Site Request Forgery (CSRF)."
+      ],
+      "wrongReasons": {
+        "a": "HttpOnly non significa 'HTTP in chiaro', ma 'accessibile solo tramite richieste HTTP e non da API JavaScript del DOM'.",
+        "c": "I cookie sono isolati per profilo/browser e questi attributi non effettuano sincronizzazione.",
+        "d": "Il DNS non gestisce né memorizza mai cookie HTTP."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 509,
+      "title": "Invio di parametri form via HTTP GET vs HTTP POST",
+      "topic": "applicazione",
+      "question": "Quando un utente compila un modulo (form) su una pagina Web, qual è la differenza tecnica tra l'invio dei dati tramite metodo GET e tramite metodo POST?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "GET cifra automaticamente i parametri inseriti dall'utente, mentre POST li trasmette sempre in formato binario non leggibile."
+        },
+        {
+          "origKey": "b",
+          "text": "GET invia i parametri codificati nella query string dell'URL (Request Line) con corpo vuoto; POST inserisce i dati nel corpo del messaggio (entity body) della richiesta HTTP."
+        },
+        {
+          "origKey": "c",
+          "text": "POST non utilizza gli header HTTP, mentre GET richiede obbligatoriamente l'header Content-Length."
+        },
+        {
+          "origKey": "d",
+          "text": "GET può inviare solo dati testuali ASCII, mentre POST può inviare dati solo attraverso una seconda connessione TCP su porta 20."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IETF RFC 9110 Sec. 9.3.1-9.3.3 / Slide 5.2 (HTTP)",
+      "explanation": [
+        "Con GET i parametri del form vengono accodati all'URI dopo il carattere '?' (es. /search?q=reti&lang=it), risultando visibili nella barra indirizzi, nella cronologia e nei log dei server. Con POST i parametri viaggiano invece nel body della richiesta HTTP (descritti da Content-Type e Content-Length), consentendo payload arbitrariamente grandi e operazioni non idempotenti."
+      ],
+      "wrongReasons": {
+        "a": "Né GET né POST cifrano i dati da soli: la cifratura dipende unicamente dall'uso di HTTPS (TLS).",
+        "c": "Entrambi i metodi utilizzano header HTTP; anzi, Content-Length è tipicamente richiesto in POST (che ha un body) e non in GET.",
+        "d": "POST usa la stessa connessione TCP HTTP (porta 80/443); la porta 20 è tipica della connessione dati di FTP."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 510,
+      "title": "Framing binario in HTTP/2 (RFC 9113)",
+      "topic": "applicazione",
+      "question": "A differenza di HTTP/1.1 che utilizza messaggi testuali ASCII delimitati da CRLF, HTTP/2 introduce un 'binary framing layer'. Qual è il principale vantaggio architetturale di questa scelta?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Rende il parsing più efficiente, compatto e meno soggetto ad ambiguità/attacchi di parsing, consentendo di suddividere messaggi in frame binari (HEADERS, DATA, ecc.) e multiplarli in modo interlacciato su più stream sulla stessa connessione TCP."
+        },
+        {
+          "origKey": "b",
+          "text": "Permette di abbandonare completamente i metodi GET/POST e i codici di stato come 200 e 404."
+        },
+        {
+          "origKey": "c",
+          "text": "Elimina la necessità di cifratura TLS perché il formato binario non è leggibile ad occhio nudo."
+        },
+        {
+          "origKey": "d",
+          "text": "Consente di trasmettere pacchetti HTTP/2 direttamente dentro frame Ethernet senza intestazioni IP e TCP."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 9113 Sec. 4 / Slide 5.2 (HTTP)",
+      "explanation": [
+        "HTTP/2 mantiene invariata la semantica HTTP (metodi, URI, header, status code), ma incapsula i messaggi in frame binari tipizzati e associati a uno Stream Identifier. Ciò consente un parsing deterministico e veloce, nonché la multiplazione bidirezionale di molti stream contemporanei su una singola connessione TCP."
+      ],
+      "wrongReasons": {
+        "b": "La semantica di HTTP (metodi, codici di stato, header) resta pienamente preservata in HTTP/2.",
+        "c": "Il formato binario non offre alcuna sicurezza crittografica; nei browser HTTP/2 viene anzi negoziato praticamente sempre su TLS (h2 via ALPN).",
+        "d": "HTTP/2 opera comunque sopra TCP/IP (tipicamente con TLS)."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 511,
+      "title": "Compressione degli header HPACK in HTTP/2",
+      "topic": "applicazione",
+      "question": "In HTTP/1.1 gli header testuali (come User-Agent, Cookie, Accept) vengono ripetuti in chiaro a ogni richiesta, generando notevole overhead. Come risolve questo problema HTTP/2 tramite HPACK?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Eliminando completamente il supporto ai Cookie e agli header personalizzati."
+        },
+        {
+          "origKey": "b",
+          "text": "Applicando l'algoritmo gzip all'intero pacchetto TCP inclusi gli indirizzi IP."
+        },
+        {
+          "origKey": "c",
+          "text": "Mantenendo una tabella statica di header comuni e una tabella dinamica sincronizzata tra client e server, così da sostituire header ripetuti con brevi indici numerici e comprimere i valori tramite codifica di Huffman."
+        },
+        {
+          "origKey": "d",
+          "text": "Inviando gli header su una connessione UDP parallela separata dalla connessione TCP dei dati."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IETF RFC 7541 (HPACK) / Slide 5.2 (HTTP)",
+      "explanation": [
+        "HPACK (RFC 7541) comprime gli header HTTP/2 mediante tre meccanismi: una tabella statica predefinita per le coppie nome-valore più frequenti, una tabella dinamica FIFO aggiornata durante la connessione per gli header ripetuti (come Cookie o Authorization), e la codifica statica di Huffman per i campi letterali (evitando vulnerabilità di tipo CRIME tipiche di gzip/DEFLATE su TLS)."
+      ],
+      "wrongReasons": {
+        "a": "HTTP/2 supporta integralmente Cookie e header personalizzati.",
+        "b": "HPACK non usa gzip (che fu scartato per l'attacco crittografico CRIME) e non comprime header TCP/IP.",
+        "d": "In HTTP/2 sia i frame HEADERS sia i frame DATA viaggiano sulla stessa connessione TCP."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 512,
+      "title": "Prioritizzazione degli stream e Server Push in HTTP/2",
+      "topic": "applicazione",
+      "question": "Qual è lo scopo del meccanismo 'Server Push' introdotto nelle specifiche originali di HTTP/2 (RFC 7540 / 9113)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Forzare il client a svuotare la memoria RAM prima di scaricare oggetti multimediali di grandi dimensioni."
+        },
+        {
+          "origKey": "b",
+          "text": "Permettere al server di aprire autonomamente una connessione TCP verso il browser dell'utente anche quando il browser è chiuso."
+        },
+        {
+          "origKey": "c",
+          "text": "Consentire al server di inviare proattivamente al client risorse secondarie (es. fogli di stile CSS o script JS) associate a una richiesta HTML prima che il client le richieda esplicitamente, annunciandole tramite un frame PUSH_PROMISE."
+        },
+        {
+          "origKey": "d",
+          "text": "Sostituire il protocollo SMTP per la consegna istantanea della posta elettronica verso i server di destinazione."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IETF RFC 9113 Sec. 8.4 / Slide 5.2 (HTTP)",
+      "explanation": [
+        "Con HTTP/2 Server Push, quando il server riceve la richiesta di una pagina HTML può anticipare l'invio di risorse che sa essere necessarie al rendering (CSS, JS), inviando prima un frame PUSH_PROMISE (così il client può rifiutarlo con RST_STREAM se possiede già la risorsa in cache) per risparmiare un RTT."
+      ],
+      "wrongReasons": {
+        "a": "Non gestisce la memoria RAM del client.",
+        "b": "Il Server Push avviene esclusivamente all'interno di una connessione HTTP/2 già aperta dal client in risposta a una sua richiesta.",
+        "d": "Non ha alcuna relazione con il protocollo SMTP."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 513,
+      "title": "Head-of-Line Blocking residuo in HTTP/2 su TCP",
+      "topic": "applicazione",
+      "question": "HTTP/2 elimina l'Head-of-Line (HOL) Blocking a livello applicativo multiplando più stream indipendenti su una singola connessione TCP. Cosa accade però se nella rete viene perso un singolo segmento TCP contenente un frame dello Stream 1?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Poiché TCP garantisce la consegna ordinata di un unico flusso di byte, lo stack TCP del ricevitore blocca nel buffer di ricezione tutti i segmenti successivi (anche se appartengono agli Stream 2, 3 e 4) finché il segmento perso non viene ritrasmesso e ricevuto."
+        },
+        {
+          "origKey": "b",
+          "text": "Lo stack HTTP/2 consegna immediatamente i frame degli Stream 2, 3 e 4 all'applicazione, mentre TCP ritrasmette in parallelo solo lo Stream 1."
+        },
+        {
+          "origKey": "c",
+          "text": "Il protocollo HTTP/2 apre automaticamente una connessione UDP di backup per lo Stream 1."
+        },
+        {
+          "origKey": "d",
+          "text": "La connessione TCP viene resettata con un flag RST e tutti gli stream devono ricominciare dall'inizio."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 9113 / Slide 5.2 (HTTP) / Kurose-Ross Cap. 2.2",
+      "explanation": [
+        "TCP non conosce la nozione di stream applicativi HTTP/2: vede un singolo flusso continuo di byte ordinati. La perdita di un solo pacchetto TCP blocca la consegna al livello applicativo di tutti i dati arrivati successivamente finché non avviene il recupero tramite ritrasmissione TCP, reintroducendo l'HOL Blocking a livello di trasporto (motivo principale della nascita di QUIC/HTTP/3)."
+      ],
+      "wrongReasons": {
+        "b": "Lo stack TCP del sistema operativo non consegna i byte fuori ordine all'applicazione, quindi HTTP/2 non può leggere nemmeno i frame degli altri stream arrivati nei pacchetti successivi.",
+        "c": "HTTP/2 opera esclusivamente su TCP e non effettua alcun fallback automatico su UDP.",
+        "d": "Una normale perdita di pacchetto viene recuperata tramite ritrasmissione TCP, non provoca un RST."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 514,
+      "title": "Handshake e trasporto in HTTP/3 su QUIC",
+      "topic": "applicazione",
+      "question": "Quale delle seguenti affermazioni descrive correttamente l'architettura di trasporto e la fase di instaurazione della connessione in HTTP/3 su QUIC (RFC 9000 / RFC 9114)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "QUIC opera sopra TCP aggiungendo un ulteriore handshake di 2 RTT per garantire la cifratura."
+        },
+        {
+          "origKey": "b",
+          "text": "HTTP/3 rinuncia del tutto all'affidabilità e al controllo di congestione, affidandosi a UDP puro per massimizzare la velocità."
+        },
+        {
+          "origKey": "c",
+          "text": "QUIC opera sopra UDP (tipicamente porta 443), integra nativamente l'handshake crittografico TLS 1.3 con la negoziazione del trasporto riducendo l'avvio a 1-RTT (o 0-RTT su riconnessione) e implementa affidabilità e controllo di congestione in user-space."
+        },
+        {
+          "origKey": "d",
+          "text": "QUIC sostituisce il protocollo IP a livello di rete, richiedendo l'aggiornamento del firmware di tutti i router di Internet."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IETF RFC 9000 / RFC 9114 / Slide 5.2 (HTTP)",
+      "explanation": [
+        "QUIC è costruito sopra UDP (per attraversare senza ostacoli NAT e firewall esistenti), ma re-implementa affidabilità, controllo di flusso e controllo di congestione. Integrando TLS 1.3 nel proprio handshake iniziale, abbatte la latenza di setup a 1-RTT per nuove connessioni e 0-RTT per sessioni riprese (resumption)."
+      ],
+      "wrongReasons": {
+        "a": "QUIC non opera sopra TCP ma sopra UDP, e riduce (non aumenta) il numero di RTT rispetto a TCP+TLS.",
+        "b": "HTTP/3 mantiene piena affidabilità, controllo di congestione e cifratura obbligatoria, implementati all'interno di QUIC.",
+        "d": "QUIC è incapsulato in pacchetti UDP/IP standard proprio per funzionare sull'infrastruttura di router esistente senza alcuna modifica."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 515,
+      "title": "Eliminazione del TCP HOL Blocking mediante stream QUIC",
+      "topic": "applicazione",
+      "question": "In che modo HTTP/3 su QUIC elimina definitivamente il problema dell'Head-of-Line (HOL) Blocking a livello di trasporto che affliggeva HTTP/2 su TCP?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Disabilitando completamente le ritrasmissioni dei pacchetti persi."
+        },
+        {
+          "origKey": "b",
+          "text": "Gestendo la multiplazione degli stream direttamente nel livello di trasporto QUIC: ogni stream ha consegna ordinata indipendente, quindi la perdita di un pacchetto QUIC blocca solo gli stream i cui frame erano in quel pacchetto, senza fermare gli altri stream."
+        },
+        {
+          "origKey": "c",
+          "text": "Aprendo una connessione UDP separata su una porta diversa per ogni singolo oggetto HTML, CSS o immagine."
+        },
+        {
+          "origKey": "d",
+          "text": "Trasmettendo ogni pacchetto due volte contemporaneamente su percorsi IP diversi."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IETF RFC 9000 Sec. 2 / RFC 9114 / Slide 5.2 (HTTP)",
+      "explanation": [
+        "In QUIC gli stream sono entità native del protocollo di trasporto, non un'astrazione sovrapposta a un flusso monolitico di byte. Ogni stream possiede il proprio spazio di offset: se un pacchetto QUIC contenente dati dello stream A viene perso, i pacchetti successivi contenenti dati degli stream B e C vengono comunque decifrati e consegnati subito all'applicazione."
+      ],
+      "wrongReasons": {
+        "a": "QUIC garantisce consegna affidabile ritrasmettendo i frame persi.",
+        "c": "Tutti gli stream di una sessione HTTP/3 condividono la stessa singola connessione QUIC (su un'unica coppia di porte UDP).",
+        "d": "QUIC non duplica sistematicamente tutti i pacchetti."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 516,
+      "title": "Connection Migration in QUIC tramite Connection ID",
+      "topic": "applicazione",
+      "question": "Uno smartphone sta scaricando un file tramite HTTP/3 su QUIC e passa improvvisamente dalla rete Wi-Fi domestica alla rete cellulare 5G, cambiando il proprio indirizzo IP sorgente. Come si comporta la sessione QUIC rispetto a una connessione TCP tradizionale?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Come in TCP, la connessione QUIC si interrompe e deve ripetere da capo l'handshake crittografico."
+        },
+        {
+          "origKey": "b",
+          "text": "Il server HTTP/3 converte automaticamente la connessione in HTTP/1.0 per gestire la mobilità."
+        },
+        {
+          "origKey": "c",
+          "text": "QUIC invia un pacchetto ARP globale per mantenere il vecchio indirizzo IP Wi-Fi sulla rete 5G."
+        },
+        {
+          "origKey": "d",
+          "text": "Poiché QUIC identifica la connessione tramite un Connection ID (CID) a 64 bit (o variabile) indipendente dalla 4-tupla IP/porta, la sessione sopravvive al cambio di indirizzo IP (Connection Migration) senza interrompere il trasferimento."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "IETF RFC 9000 Sec. 9 (Connection Migration)",
+      "explanation": [
+        "Una connessione TCP è legata rigidamente alla 4-tupla (IP sorgente, porta sorgente, IP destinazione, porta destinazione): al cambio di rete/IP la connessione cade. QUIC disaccoppia invece l'identità della connessione dalla rete sottostante mediante un Connection ID esplicito nell'header QUIC, permettendo una migrazione trasparente previa validazione del nuovo percorso (PATH_CHALLENGE/PATH_RESPONSE)."
+      ],
+      "wrongReasons": {
+        "a": "La sopravvivenza al cambio di IP/NAT rebinding è proprio uno dei vantaggi distintivi di QUIC rispetto a TCP.",
+        "b": "Non avviene alcun downgrade a HTTP/1.0.",
+        "c": "ARP funziona solo all'interno di una singola LAN locale e non può migrare un IP tra Wi-Fi e rete cellulare."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 517,
+      "title": "Compressione degli header QPACK in HTTP/3",
+      "topic": "applicazione",
+      "question": "Perché HTTP/3 sostituisce lo schema di compressione degli header HPACK (usato in HTTP/2) con un nuovo schema chiamato QPACK (RFC 9204)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Perché HPACK presupponeva la consegna strettamente ordinata di tutti i frame HEADERS su TCP; su QUIC gli stream possono arrivare fuori ordine, e l'uso diretto di HPACK avrebbe reintrodotto l'Head-of-Line Blocking per mantenere sincronizzata la tabella dinamica."
+        },
+        {
+          "origKey": "b",
+          "text": "Perché HPACK non supportava caratteri ASCII maiuscoli nei nomi degli header."
+        },
+        {
+          "origKey": "c",
+          "text": "Perché QPACK elimina completamente gli header HTTP sostituendoli con opzioni IPv6."
+        },
+        {
+          "origKey": "d",
+          "text": "Perché HPACK era un algoritmo proprietario non standardizzato dall'IETF."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 9204 (QPACK) / RFC 9114",
+      "explanation": [
+        "In HTTP/2 la tabella dinamica di HPACK viene aggiornata in modo strettamente sequenziale lungo il flusso TCP. In HTTP/3 gli stream QUIC sono indipendenti e possono arrivare in ordine arbitrario: QPACK gestisce quindi gli aggiornamenti della tabella dinamica tramite due stream unidirezionali dedicati (encoder/decoder) e riferimenti sicuri per evitare dipendenze bloccanti tra stream."
+      ],
+      "wrongReasons": {
+        "b": "In entrambi HTTP/2 e HTTP/3 i nomi degli header sono convertiti in minuscolo; non è questo il motivo del passaggio a QPACK.",
+        "c": "QPACK comprime gli stessi header HTTP, non li sposta nell'header IPv6.",
+        "d": "HPACK è uno standard aperto IETF (RFC 7541)."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 518,
+      "title": "Sequenza dei comandi nel dialogo SMTP",
+      "topic": "applicazione",
+      "question": "Durante il trasferimento di un messaggio di posta elettronica tramite SMTP (RFC 5321) sulla porta TCP 25, qual è la sequenza corretta dei comandi inviati dal client SMTP dopo l'apertura della connessione TCP?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "HELO (o EHLO) -> MAIL FROM -> RCPT TO -> DATA -> corpo del messaggio terminato da &lt;CRLF&gt;.&lt;CRLF&gt; -> QUIT"
+        },
+        {
+          "origKey": "b",
+          "text": "GET -> AUTH -> SEND -> END -> CLOSE"
+        },
+        {
+          "origKey": "c",
+          "text": "USER -> PASS -> LIST -> RETR -> DELE -> QUIT"
+        },
+        {
+          "origKey": "d",
+          "text": "INVITE -> 200 OK -> ACK -> BYE"
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 5321 / Slide 5.3 (Cenni Altri Protocolli) / Kurose-Ross Cap. 2.3",
+      "explanation": [
+        "Dopo il saluto 220 del server, il client SMTP si presenta con HELO/EHLO, specifica il mittente (MAIL FROM:) e uno o più destinatari (RCPT TO:), avvia l'invio del messaggio con DATA (ricevendo risposta 354), trasmette intestazioni e corpo terminandoli con una riga contenente un singolo punto (&lt;CRLF&gt;.&lt;CRLF&gt;), e chiude con QUIT."
+      ],
+      "wrongReasons": {
+        "b": "Questa sequenza di comandi non appartiene al protocollo SMTP.",
+        "c": "USER, PASS, LIST, RETR, DELE e QUIT sono i comandi del protocollo di accesso POP3, non SMTP.",
+        "d": "INVITE, 200 OK, ACK e BYE sono i messaggi di segnalazione del protocollo SIP."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 519,
+      "title": "Confronto architetturale tra SMTP e HTTP",
+      "topic": "applicazione",
+      "question": "Confrontando il protocollo SMTP (posta elettronica) e il protocollo HTTP (Web), quale insieme di differenze è tecnicamente esatto?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "SMTP è un protocollo pull su UDP, mentre HTTP è un protocollo push su TCP."
+        },
+        {
+          "origKey": "b",
+          "text": "Entrambi trasferiscono ogni oggetto multimediale (es. immagini) in una risposta separata e richiedono connessioni non persistenti."
+        },
+        {
+          "origKey": "c",
+          "text": "SMTP è stateless e binario, mentre HTTP è stateful e limitato al solo testo ASCII a 7 bit."
+        },
+        {
+          "origKey": "d",
+          "text": "HTTP è prevalentemente un protocollo pull che incapsula ogni oggetto in un proprio messaggio di risposta, mentre SMTP è un protocollo push che inserisce tutti gli oggetti (testo e allegati codificati in ASCII 7-bit tramite MIME) in un unico messaggio."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 5.2-5.3 / Kurose-Ross Cap. 2.3.1",
+      "explanation": [
+        "Entrambi usano interazioni comando/risposta in ASCII su connessioni TCP persistenti, ma HTTP è fondamentalmente pull (il client preleva oggetti dal server, ciascuno nel proprio messaggio di risposta) mentre SMTP è push (il server mittente spinge il messaggio verso il server destinatario, raggruppando testo e allegati MIME in un unico messaggio ASCII 7-bit)."
+      ],
+      "wrongReasons": {
+        "a": "Entrambi operano su TCP, e la direzione push/pull è esattamente invertita.",
+        "b": "In SMTP tutti gli allegati viaggiano all'interno dello stesso messaggio email (multipart MIME) e SMTP usa connessioni persistenti.",
+        "c": "HTTP è stateless e supporta payload binari nativi nel body, mentre SMTP (di base) è testuale ASCII 7-bit."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 520,
+      "title": "Codifica Base64 in MIME e overhead dimensionale",
+      "topic": "applicazione",
+      "question": "Quando un client di posta elettronica allega un file binario (es. un documento PDF o un'immagine JPEG) di dimensione 3 Mbyte utilizzando le estensioni MIME con 'Content-Transfer-Encoding: base64', cosa accade alla dimensione dei dati trasmessi via SMTP?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "La dimensione si riduce del 25% grazie alla compressione integrata in Base64."
+        },
+        {
+          "origKey": "b",
+          "text": "La dimensione resta esattamente 3 Mbyte perché Base64 rimappa ogni byte 1-a-1."
+        },
+        {
+          "origKey": "c",
+          "text": "La dimensione raddoppia esattamente a 6 Mbyte perché ogni bit viene duplicato per rilevare errori su SMTP."
+        },
+        {
+          "origKey": "d",
+          "text": "La dimensione aumenta di circa il 33% (a circa 4 Mbyte), poiché Base64 trasforma ogni blocco di 3 byte (24 bit) in 4 caratteri stampabili ASCII a 7 bit (ciascuno codificante 6 bit)."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "IETF RFC 2045 / RFC 4648 / Slide 5.3 (Cenni Altri Protocolli)",
+      "explanation": [
+        "Per attraversare in sicurezza server SMTP progettati per testo ASCII a 7 bit, la codifica Base64 suddivide il flusso binario in gruppi di 6 bit (2^6 = 64 simboli ASCII sicuri). Di conseguenza 3 byte binari (24 bit) diventano 4 caratteri ASCII (32 bit), introducendo un overhead fisso di 4/3 (circa +33,3%, più i caratteri di fine riga)."
+      ],
+      "wrongReasons": {
+        "a": "Base64 non è un algoritmo di compressione, bensì una codifica di rappresentazione che aumenta la dimensione.",
+        "b": "Un mapping 1-a-1 non è possibile perché un byte ha 256 valori mentre l'alfabeto ASCII sicuro ne usa 64.",
+        "c": "Il raddoppio (+100%) avviene con la codifica esadecimale (Base16), non con Base64 (+33%)."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 521,
+      "title": "Fasi e modalità operative del protocollo POP3",
+      "topic": "applicazione",
+      "question": "Nel protocollo di accesso alla posta POP3 (porta TCP 110, RFC 1939), come si articola una sessione e quando avviene l'effettiva cancellazione dei messaggi marcati con il comando DELE nella modalità 'download-and-delete'?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "POP3 non supporta la cancellazione dei messaggi dal server, ma solo la sincronizzazione di cartelle gerarchiche."
+        },
+        {
+          "origKey": "b",
+          "text": "Ogni messaggio viene cancellato istantaneamente dal server non appena il client invia il comando RETR, prima ancora che il trasferimento sia completato."
+        },
+        {
+          "origKey": "c",
+          "text": "La sessione prevede tre fasi (Authorization, Transaction, Update); i messaggi marcati con DELE durante la fase Transaction vengono rimossi fisicamente dal server solo al termine della sessione, nella fase Update dopo il comando QUIT."
+        },
+        {
+          "origKey": "d",
+          "text": "La sessione POP3 non prevede autenticazione perché sfrutta la connessione SMTP già autenticata."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IETF RFC 1939 / Slide 5.3 / Kurose-Ross Cap. 2.3.4",
+      "explanation": [
+        "POP3 progredisce in tre fasi: Authorization (USER/PASS), Transaction (LIST, RETR, DELE, RSET) e Update (dopo QUIT). La cancellazione è differita alla fase Update per proteggere l'utente: se la connessione cade prima di QUIT o se il client invia RSET, i messaggi marcati non vengono persi."
+      ],
+      "wrongReasons": {
+        "a": "La gestione di cartelle gerarchiche lato server è propria di IMAP, non di POP3; POP3 invece nasce proprio con modalità download-and-delete.",
+        "b": "Cancellare il messaggio prima del completamento del download causerebbe la perdita definitiva dell'email in caso di caduta della rete.",
+        "d": "POP3 richiede una propria fase di autenticazione (Authorization) sulla porta 110 (o 995 con TLS)."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 522,
+      "title": "Consegna asincrona e coda in uscita in SMTP",
+      "topic": "applicazione",
+      "question": "Quando lo User Agent di Alice invia un'email a Bob, ma il mail server di destinazione di Bob è temporaneamente irraggiungibile (offline), come gestisce la situazione il protocollo SMTP?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Lo User Agent di Alice rimane bloccato fino al ritorno online del server di Bob, ritentando la connessione TCP ogni secondo."
+        },
+        {
+          "origKey": "b",
+          "text": "Il mail server di Alice accetta il messaggio, lo inserisce nella propria coda in uscita (message queue) e tenta periodicamente di consegnarlo al server di Bob (es. ogni 30 minuti); solo dopo alcuni giorni di fallimenti rimuove il messaggio e notifica Alice."
+        },
+        {
+          "origKey": "c",
+          "text": "Il protocollo SMTP instrada il messaggio tramite i Root Server DNS affinché lo conservino finché Bob non si collega."
+        },
+        {
+          "origKey": "d",
+          "text": "Il messaggio viene scartato silenziosamente dal mail server di Alice senza alcuna ritrasmissione né notifica."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IETF RFC 5321 Sec. 4.5.4 / Slide 5.3 / Kurose-Ross Cap. 2.3",
+      "explanation": [
+        "L'architettura della posta elettronica è asincrona: lo User Agent consegna subito il messaggio al proprio mail server di partenza, che lo accoda nella message queue locale. Un processo client SMTP sul server di Alice ritenta la consegna al server di Bob a intervalli regolari per diversi giorni prima di restituire un messaggio di errore (bounce/DSN)."
+      ],
+      "wrongReasons": {
+        "a": "Lo User Agent non contatta mai direttamente il mail server del destinatario, ma solo il proprio mail server.",
+        "c": "I server DNS non memorizzano né inoltrano messaggi di posta elettronica.",
+        "d": "SMTP prevede ritrasmissioni persistenti dalla coda e notifica di mancata consegna (Delivery Status Notification) al mittente."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 523,
+      "title": "Sicurezza nella posta: STARTTLS vs TLS implicito e SPF/DKIM",
+      "topic": "applicazione",
+      "question": "Nell'ecosistema moderno della posta elettronica, quale affermazione distingue correttamente l'uso di STARTTLS (su porta 25/587) dalla cifratura TLS implicita (porte 465/993) e dal ruolo di SPF/DKIM?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "STARTTLS avvia la connessione in chiaro e negozia l'upgrade a TLS a livello applicativo, mentre TLS implicito avvia subito l'handshake TLS prima di qualsiasi comando; SPF e DKIM servono invece ad autenticare il dominio mittente contro lo spoofing."
+        },
+        {
+          "origKey": "b",
+          "text": "STARTTLS cifra il messaggio end-to-end tra i due utenti in modo che nemmeno i mail server possano leggerlo, mentre SPF comprime gli allegati MIME."
+        },
+        {
+          "origKey": "c",
+          "text": "TLS implicito funziona solo con POP3, mentre STARTTLS funziona solo con HTTP."
+        },
+        {
+          "origKey": "d",
+          "text": "SPF e DKIM sostituiscono completamente il protocollo TCP nella consegna delle email."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 3207 / RFC 8314 / RFC 7208 (SPF) / RFC 6376 (DKIM)",
+      "explanation": [
+        "STARTTLS (RFC 3207) consente di promuovere opportunistically una connessione SMTP/IMAP inizialmente in chiaro a canale cifrato TLS. Il TLS implicito (es. SMTPS porta 465, IMAPS porta 993) protegge invece il canale fin dal primo byte, evitando attacchi di downgrade. Poiché TLS protegge solo il trasporto hop-by-hop, meccanismi basati su DNS come SPF (IP autorizzati all'invio) e DKIM (firma crittografica del messaggio) combattono lo spoofing del mittente."
+      ],
+      "wrongReasons": {
+        "b": "STARTTLS cifra solo il trasporto tra due nodi (hop-by-hop), non è cifratura end-to-end (per la quale servono PGP o S/MIME); SPF non comprime allegati.",
+        "c": "Entrambi i meccanismi TLS si applicano a SMTP, IMAP e POP3.",
+        "d": "SPF e DKIM sono meccanismi di autenticazione basati su record DNS TXT, non protocolli di trasporto."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 524,
+      "title": "Gestione dello stato e download parziale in IMAP vs POP3",
+      "topic": "applicazione",
+      "question": "Un utente legge la propria posta elettronica da tre dispositivi diversi (smartphone, laptop e tablet) e desidera mantenere sincronizzate le cartelle e lo stato di lettura dei messaggi, oltre a poter scaricare su rete mobile solo le intestazioni prima degli allegati pesanti. Perché deve usare IMAP (porta 143/993) invece di POP3?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Perché IMAP utilizza UDP e quindi consuma meno dati su rete mobile rispetto a POP3."
+        },
+        {
+          "origKey": "b",
+          "text": "Perché IMAP consente di inviare la posta direttamente ai server destinatari eliminando del tutto SMTP."
+        },
+        {
+          "origKey": "c",
+          "text": "Perché POP3 permette di ricevere messaggi solo da un singolo indirizzo email mittente per volta."
+        },
+        {
+          "origKey": "d",
+          "text": "Perché IMAP mantiene lo stato dell'utente sul server (cartelle, flag di lettura/risposta) sincronizzato tra tutti i dispositivi e offre comandi per scaricare selettivamente singoli componenti del messaggio (es. solo header o solo testo senza allegati)."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "IETF RFC 9051 (IMAP4rev2) / Slide 5.3 / Kurose-Ross Cap. 2.3.4",
+      "explanation": [
+        "POP3 è essenzialmente stateless tra sessioni: non gestisce cartelle lato server e scarica i messaggi interi, rendendo scomodo l'accesso multi-dispositivo. IMAP mantiene invece le mailbox, la gerarchia delle cartelle e i flag sul server, e permette il recupero parziale (es. intestazioni o singole parti MIME), ottimizzando la banda sui dispositivi mobili."
+      ],
+      "wrongReasons": {
+        "a": "Anche IMAP opera esclusivamente su TCP (porta 143 o 993 con TLS), non su UDP.",
+        "b": "IMAP è un protocollo di accesso/lettura (pull); l'invio della posta continua ad affidarsi a SMTP.",
+        "c": "POP3 non ha alcuna limitazione sul numero di mittenti."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 525,
+      "title": "Connessioni out-of-band e stato nel protocollo FTP",
+      "topic": "applicazione",
+      "question": "Nel protocollo FTP (File Transfer Protocol, RFC 959), cosa si intende per invio delle informazioni di controllo 'out-of-band' e quale durata hanno le due connessioni TCP impiegate?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Sia i comandi sia i file viaggiano sulla stessa connessione TCP (porta 21), esattamente come avviene in HTTP."
+        },
+        {
+          "origKey": "b",
+          "text": "I comandi di controllo vengono inviati via UDP sulla porta 53, mentre i dati vengono inviati tramite HTTP sulla porta 80."
+        },
+        {
+          "origKey": "c",
+          "text": "I comandi di controllo viaggiano su una connessione TCP persistente (porta 21 del server) per tutta la sessione, mentre i file vengono trasferiti su una connessione TCP dati separata (tipicamente porta 20 in modalità attiva) non persistente, aperta e chiusa per ogni singolo file."
+        },
+        {
+          "origKey": "d",
+          "text": "La connessione di controllo è non persistente (chiusa dopo ogni comando), mentre la connessione dati resta aperta indefinitamente per tutti i file."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IETF RFC 959 / Slide 5.3 (Cenni Altri Protocolli) / Kurose-Ross Cap. 2.3",
+      "explanation": [
+        "A differenza di HTTP (che invia header di controllo 'in-band' sulla stessa connessione dei dati), FTP separa nettamente i due flussi: una connessione di controllo persistente sulla porta 21 (che mantiene lo stato della sessione, come autenticazione e directory corrente) e una connessione dati non persistente aperta ad hoc per ciascun file o elenco directory."
+      ],
+      "wrongReasons": {
+        "a": "Questo descrive il controllo in-band (come HTTP), non il controllo out-of-band di FTP.",
+        "b": "Entrambe le connessioni FTP sono TCP e non coinvolgono DNS (porta 53) né HTTP (porta 80).",
+        "d": "È esattamente il contrario: la connessione di controllo è persistente per l'intera sessione, quella dati è non persistente."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 526,
+      "title": "Architettura di BitTorrent: Torrent, Tracker e Chunk",
+      "topic": "applicazione",
+      "question": "Nel sistema Peer-to-Peer BitTorrent, qual è il ruolo del 'Tracker' e in che modo viene gestito il trasferimento del file all'interno di un 'Torrent' (o swarm)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Il Tracker memorizza l'intero file e lo invia in streaming ai peer, mentre i chunk servono solo per la cifratura."
+        },
+        {
+          "origKey": "b",
+          "text": "In BitTorrent ogni peer scarica l'intero file in sequenza ordinata dal primo all'ultimo byte da un unico seeder prima di poter condividere qualunque dato."
+        },
+        {
+          "origKey": "c",
+          "text": "Il Tracker è un router di dorsale che assegna priorità QoS ai pacchetti P2P."
+        },
+        {
+          "origKey": "d",
+          "text": "Il file viene suddiviso in chunk di dimensione fissa (tipicamente 256 KB); il Tracker è un server di infrastruttura che tiene traccia dei peer attualmente attivi nello swarm e restituisce a un nuovo peer un sottoinsieme casuale di indirizzi IP di altri peer con cui connettersi."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 5.3 (Cenni Altri Protocolli) / Kurose-Ross Cap. 2.6",
+      "explanation": [
+        "In BitTorrent lo swarm (torrent) è l'insieme di peer che si scambiano chunk (tipicamente da 256 KB) dello stesso file. Il Tracker non ospita il file ma coordina la scoperta dei peer: quando un nuovo peer entra nello swarm, si registra sul Tracker e riceve una lista di peer vicini con cui stabilire connessioni TCP parallele e scambiare chunk."
+      ],
+      "wrongReasons": {
+        "a": "Il Tracker non distribuisce mai il contenuto del file, altrimenti diventerebbe un collo di bottiglia Client/Server.",
+        "b": "I peer scaricano i chunk in ordine non sequenziale (rarest-first) e iniziano a fare upload dei chunk già posseduti ben prima di aver completato il file.",
+        "c": "Il Tracker è un normale server applicativo, non un router di rete."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 527,
+      "title": "Politiche Rarest-First e Tit-for-Tat in BitTorrent",
+      "topic": "applicazione",
+      "question": "In BitTorrent, quali due meccanismi determinano rispettivamente QUALI chunk richiedere per primi e A QUALI peer vicini concedere la propria banda di upload (prevenendo il fenomeno del free-riding)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Selezione sequenziale (dal primo all'ultimo chunk) e upload concesso in ordine alfabetico degli indirizzi IP."
+        },
+        {
+          "origKey": "b",
+          "text": "Politica Most-Common-First per saturare i seeder e blocco permanente di tutti i peer che non possiedono il 100% del file."
+        },
+        {
+          "origKey": "c",
+          "text": "Politica Rarest-First (richiedere prima i chunk meno diffusi tra i vicini per equalizzarne la disponibilità) e meccanismo Tit-for-Tat (unchoking periodico ogni 10 s dei 4 peer che inviano dati più velocemente, più 1 optimistic unchoking ogni 30 s per scoprire nuovi peer)."
+        },
+        {
+          "origKey": "d",
+          "text": "Assegnazione centralizzata dei chunk da parte del Tracker tramite asta basata sull'RTT."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "Slide 5.3 / Kurose-Ross Cap. 2.6",
+      "explanation": [
+        "La strategia Rarest-First richiede per primi i chunk più rari tra i vicini, massimizzando la diversità dei pezzi nello swarm ed evitando che i chunk rari spariscano. Il meccanismo Tit-for-Tat (reciprocità) incentiva la condivisione sbloccando (unchoking) i top-4 peer per tasso di upload ricevuto (ricalcolati ogni 10 s), mentre un peer scelto casualmente ogni 30 s (optimistic unchoking) consente ai nuovi arrivati di iniziare a scaricare e di scoprire partner più veloci."
+      ],
+      "wrongReasons": {
+        "a": "La selezione sequenziale riduce drasticamente l'efficienza dello swarm e non esiste alcun ordinamento alfabetico per IP.",
+        "b": "Richiedere i chunk più comuni peggiorerebbe la sopravvivenza dei pezzi rari, e bloccare i leecher impedirebbe lo scambio reciproco.",
+        "d": "Il Tracker non gestisce la distribuzione dei singoli chunk né esegue aste."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 528,
+      "title": "Streaming video adattivo DASH e file manifest MPD",
+      "topic": "applicazione",
+      "question": "Nel protocollo di streaming video DASH (Dynamic Adaptive Streaming over HTTP), come si adatta dinamicamente la qualità video alle variazioni di banda della rete del client?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Il server codifica il video in un unico file continuo e invia comandi UDP al router del client per riservare la banda necessaria."
+        },
+        {
+          "origKey": "b",
+          "text": "Il server controlla la qualità del video in tempo reale riducendo la frequenza di fotogrammi della telecamera sorgente."
+        },
+        {
+          "origKey": "c",
+          "text": "Il video viene suddiviso in brevi chunk temporali codificati a diversi bitrate/risoluzioni e descritti in un file manifest (MPD); il client misura continuamente la banda disponibile e richiede via HTTP GET il chunk successivo al bitrate più adatto."
+        },
+        {
+          "origKey": "d",
+          "text": "DASH utilizza esclusivamente multicast IP a livello 3, obbligando tutti gli utenti a ricevere esattamente lo stesso bitrate."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "ISO/IEC 23009-1 (MPEG-DASH) / Slide 5.3 / Kurose-Ross Cap. 2.6",
+      "explanation": [
+        "In DASH l'intelligenza adattiva (ABR - Adaptive Bitrate) risiede sul client. Il server mette a disposizione più versioni codificate a diversi bitrate dei vari segmenti (chunk) e un file manifest MPD (Media Presentation Description) contenente gli URL di ciascuna versione. Il client sceglie chunk per chunk la qualità sostenibile usando normali richieste HTTP GET."
+      ],
+      "wrongReasons": {
+        "a": "DASH utilizza HTTP su TCP (o QUIC) senza alcuna prenotazione di banda nei router intermedi.",
+        "b": "Lo streaming on-demand/DASH usa flussi pre-codificati o transcodificati in più profili, non manipola le telecamere.",
+        "d": "DASH opera in unicast HTTP e permette proprio a ogni client di ricevere un bitrate personalizzato."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 529,
+      "title": "Ruolo del buffer di playout nello streaming HTTP",
+      "topic": "applicazione",
+      "question": "Nello streaming video su HTTP (come DASH), perché il player sul client attende di riempire un buffer di playout prima di avviare la riproduzione del video?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Perché il protocollo TCP non consegna alcun byte all'applicazione finché non è stato scaricato l'intero film."
+        },
+        {
+          "origKey": "b",
+          "text": "Per assorbire le fluttuazioni temporanee del throughput di rete e del ritardo dei pacchetti, evitando interruzioni della riproduzione (rebuffering/freezing) al costo di un modesto ritardo iniziale (startup delay)."
+        },
+        {
+          "origKey": "c",
+          "text": "Per permettere al client di inviare contemporaneamente i pacchetti video a tutti gli altri utenti della LAN in broadcast."
+        },
+        {
+          "origKey": "d",
+          "text": "Perché i file manifest MPD possono essere decodificati solo dopo aver scaricato almeno il 50% del video."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Slide 5.3 / Kurose-Ross Cap. 2.6",
+      "explanation": [
+        "Su Internet il throughput TCP varia continuamente a causa della congestione condivisa. Il buffer di playout accumula alcuni secondi di video in anticipo: se la banda scende brevemente sotto il bitrate di codifica, il player continua a riprodurre attingendo dal buffer senza bloccarsi, dando tempo all'algoritmo ABR di passare eventualmente a un bitrate inferiore."
+      ],
+      "wrongReasons": {
+        "a": "TCP consegna continuamente i byte ricevuti in ordine al processo applicativo, non attende la fine del file.",
+        "c": "Lo streaming DASH è unicast e non effettua broadcast sulla LAN.",
+        "d": "Il file manifest MPD è un piccolo file XML scaricato per primo, prima di qualsiasi chunk video."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 530,
+      "title": "Strategie di deploy CDN: Enter Deep vs Bring Home",
+      "topic": "applicazione",
+      "question": "Le Content Delivery Network (CDN) replicano i contenuti su server geograficamente distribuiti seguendo due filosofie principali: 'Enter Deep' e 'Bring Home'. Quale affermazione le distingue correttamente?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "'Enter Deep' dispiega moltissimi piccoli cluster di server direttamente all'interno degli ISP di accesso (riducendo al minimo latenza e numero di hop), mentre 'Bring Home' costruisce un numero minore di cluster più grandi in punti nevralgici (es. vicino agli IXP), semplificando gestione e manutenzione."
+        },
+        {
+          "origKey": "b",
+          "text": "'Enter Deep' installa un unico mega-datacenter vicino alla sede del content provider, mentre 'Bring Home' installa server all'interno dei router domestici degli utenti."
+        },
+        {
+          "origKey": "c",
+          "text": "'Enter Deep' funziona solo per contenuti audio, mentre 'Bring Home' funziona solo per video 4K."
+        },
+        {
+          "origKey": "d",
+          "text": "'Enter Deep' usa il protocollo FTP, mentre 'Bring Home' usa BitTorrent."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "Slide 5.3 / Kurose-Ross Cap. 2.6.2",
+      "explanation": [
+        "La filosofia Enter Deep (tipica di Akamai) porta migliaia di piccoli cluster direttamente negli ISP di accesso in tutto il mondo, minimizzando la distanza dall'utente ma aumentando la complessità operativa. La filosofia Bring Home (tipica di Limelight) colloca invece decine di grandi cluster presso Internet Exchange Point (IXP) strategici, con costi di gestione inferiori a fronte di una latenza leggermente superiore."
+      ],
+      "wrongReasons": {
+        "b": "Enter Deep usa migliaia di cluster distribuiti negli ISP di accesso, non un unico datacenter; e Bring Home opera presso IXP, non nei router domestici.",
+        "c": "Entrambe le architetture distribuiscono indifferentemente video, immagini, pagine Web e software.",
+        "d": "Entrambe distribuiscono contenuti agli utenti finali principalmente via HTTP/HTTPS."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 531,
+      "title": "Meccanismo di reindirizzamento CDN tramite DNS",
+      "topic": "applicazione",
+      "question": "Quando un utente richiede un contenuto (es. video.netcinema.com/film) distribuito da una CDN esterna (es. kingcdn.com), in che modo il sistema indirizza trasparentemente il client verso il server edge CDN più vicino?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Il client invia un pacchetto ICMP Ping a tutti i datacenter della CDN nel mondo e sceglie quello con l'RTT minore."
+        },
+        {
+          "origKey": "b",
+          "text": "Il server d'origine scarica il file dalla CDN e lo ritrasmette all'utente finale fungendo sempre da intermediario."
+        },
+        {
+          "origKey": "c",
+          "text": "Il browser modifica automaticamente l'indirizzo IP destinazione nei pacchetti IP dopo l'handshake TCP."
+        },
+        {
+          "origKey": "d",
+          "text": "Il server DNS autoritativo del content provider risponde con un record CNAME che punta al dominio della CDN; il Local DNS Server interroga quindi il server DNS autoritativo della CDN, che restituisce l'indirizzo IP del nodo edge ottimale in base alla posizione (o all'IP) del Local DNS."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "Slide 5.3 / Kurose-Ross Cap. 2.6.2",
+      "explanation": [
+        "La selezione del nodo CDN avviene in modo trasparente durante la risoluzione DNS: il DNS del content provider delega la risoluzione tramite un record CNAME verso il dominio della CDN. Il server DNS della CDN esamina l'IP del Local DNS Server richiedente (o l'opzione EDNS Client Subnet) e restituisce il record A del server edge geograficamente o topologicamente più vicino."
+      ],
+      "wrongReasons": {
+        "a": "Il client non conosce nemmeno l'elenco di tutti i datacenter della CDN e non esegue ping globali.",
+        "b": "Passare sempre dal server d'origine vanificherebbe completamente lo scopo della CDN.",
+        "c": "Una connessione TCP non può cambiare indirizzo IP destinazione a metà sessione."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 532,
+      "title": "Protocolli applicativi stateless vs stateful",
+      "topic": "applicazione",
+      "question": "Quale implicazione architetturale fondamentale distingue un protocollo applicativo 'stateless' (come HTTP di base) da uno 'stateful' (come FTP o IMAP)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Un protocollo stateless non può utilizzare TCP, mentre uno stateful richiede obbligatoriamente TCP."
+        },
+        {
+          "origKey": "b",
+          "text": "In un protocollo stateless il server non mantiene informazioni sulle richieste passate del client, semplificando scalabilità e tolleranza ai guasti; in uno stateful il server deve conservare lo stato di ogni sessione attiva (es. directory corrente, stato autenticazione), rendendo più complessi il bilanciamento del carico e il recupero da crash."
+        },
+        {
+          "origKey": "c",
+          "text": "Un protocollo stateless non può trasferire immagini o file binari, ma solo testo semplice."
+        },
+        {
+          "origKey": "d",
+          "text": "In un protocollo stateful i pacchetti non hanno bisogno di numeri di sequenza a livello di trasporto."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "Slide 5.2-5.3 / Kurose-Ross Cap. 2.2-2.3",
+      "explanation": [
+        "Nei protocolli stateless (come HTTP puro) ogni richiesta è autocontenuta: qualunque server di un cluster può rispondere senza dover sincronizzare memoria di sessione, e un riavvio del server non corrompe stati pendenti. Nei protocolli stateful (FTP, IMAP) il server deve tracciare lo stato di ogni client connesso, limitando il numero di sessioni simultanee e complicando il failover."
+      ],
+      "wrongReasons": {
+        "a": "HTTP è stateless e opera regolarmente su TCP.",
+        "c": "HTTP (stateless) trasferisce senza problemi qualsiasi tipo di risorsa binaria (immagini, video, PDF).",
+        "d": "I numeri di sequenza TCP sono gestiti al livello trasporto e sono indipendenti dal fatto che il protocollo applicativo sia stateful o stateless."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 533,
+      "title": "Separazione tra piano di segnalazione e piano media (SIP/RTP)",
+      "topic": "applicazione",
+      "question": "Nelle architetture di telefonia IP (VoIP) e videoconferenza basate sulla suite SIP, perché si separa nettamente il piano di segnalazione dal piano media?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "La segnalazione (SIP) gestisce instaurazione, modifica e chiusura della chiamata (spesso attraversando proxy/registrar), mentre i flussi audio/video (RTP/RTCP) viaggiano separatamente su un percorso diretto (o via SFU) ottimizzato per bassa latenza su UDP."
+        },
+        {
+          "origKey": "b",
+          "text": "Perché SIP trasporta esclusivamente il flusso audio, mentre RTP trasporta esclusivamente il flusso video."
+        },
+        {
+          "origKey": "c",
+          "text": "Perché SIP opera a livello fisico e RTP opera a livello di collegamento dati."
+        },
+        {
+          "origKey": "d",
+          "text": "Perché i messaggi di segnalazione richiedono molta più banda rispetto ai flussi video in alta definizione."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 3261 / RFC 3550 / Slide 5.4 (WebRTC e Suite SIP)",
+      "explanation": [
+        "Separare controllo (segnalazione SIP) e dati utente (media RTP/RTCP) evita che i pesanti flussi audio/video debbano attraversare i server di segnalazione (SIP Proxy/Registrar). Una volta negoziati IP, porte e codec tramite SIP/SDP, i pacchetti RTP fluiscono direttamente tra gli endpoint (o tramite un media server SFU), minimizzando latenza e carico sui server di controllo."
+      ],
+      "wrongReasons": {
+        "b": "SIP non trasporta alcun media (né audio né video): è puro controllo/segnalazione. Sia audio sia video viaggiano su RTP.",
+        "c": "Sia SIP sia RTP/RTCP sono protocolli di livello applicativo.",
+        "d": "I messaggi di segnalazione SIP sono pochi brevi messaggi testuali all'inizio e alla fine della chiamata, con banda trascurabile rispetto ai flussi video."
+      },
+      "custom": false,
+      "difficulty": "facile"
+    },
+    {
+      "id": 534,
+      "title": "Videoconferenze WebRTC multi-utente e architettura SFU",
+      "topic": "applicazione",
+      "question": "Quando i partecipanti a una videoconferenza sono numerosi, le piattaforme che forniscono servizi di videoconferenza (Zoom, Meet, Teams, ...) sfruttando WebRTC in genere:",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Usano un server che decodifica, miscela e ricomprime tutti i flussi video per risparmiare capacità trasmissiva."
+        },
+        {
+          "origKey": "b",
+          "text": "Riducono la qualità dei flussi video manipolando direttamente l'hardware delle telecamere e degli encoder dei singoli peer."
+        },
+        {
+          "origKey": "c",
+          "text": "Usano una soluzione di 'application level multicast' con una SFU (Selective Forwarding Unit), ovvero un server che riceve tutti i flussi RTP/RTCP e li ritrasmette selettivamente ai partecipanti senza decodificarli o transcodificarli, semplicemente re-incapsulando il payload in modo appropriato."
+        },
+        {
+          "origKey": "d",
+          "text": "Usano una rete P2P full-mesh che è l'unico modo per scalare la capacità del sistema al crescere del numero di partecipanti."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IETF RFC 7667 / Slide 5.4 (WebRTC e Suite SIP)",
+      "explanation": [
+        "Per scalare videoconferenze con molti partecipanti senza l'enorme costo computazionale della decodifica/ricodifica (MCU) e senza saturare l'upload dei client (P2P Mesh), le piattaforme moderne impiegano una SFU (Selective Forwarding Unit). La SFU riceve i flussi RTP da ogni client e li inoltra selettivamente agli altri senza decodificare il media, operando un multicast a livello applicativo a bassa latenza e basso carico CPU."
+      ],
+      "wrongReasons": {
+        "a": "Questa è la descrizione di una MCU (Multipoint Control Unit), oggi poco usata su larga scala per l'elevatissimo costo CPU di transcodifica.",
+        "b": "La piattaforma non manipola l'hardware fisico delle telecamere; semmai usa segnalazione RTCP/Simulcast per scegliere il livello di qualità da inoltrare.",
+        "d": "Una rete P2P mesh non scala bene per molti partecipanti perché ogni client dovrebbe inviare N-1 flussi video separati in upload."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 535,
+      "title": "Confronto scalabilità: P2P Mesh, MCU e SFU",
+      "topic": "applicazione",
+      "question": "In una videoconferenza con N partecipanti attivi che trasmettono tutti audio e video, come si confrontano i requisiti di banda in upload del singolo client e il carico computazionale lato server tra P2P Mesh, MCU (Multipoint Control Unit) e SFU (Selective Forwarding Unit)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "In P2P Mesh ogni client invia N-1 flussi in upload (non scala per N grande); in MCU ogni client invia 1 flusso e riceve 1 flusso composito ma il server sostiene un altissimo carico CPU per decodifica/mixing/ricodifica; in SFU ogni client invia 1 flusso (o pochi layer Simulcast) e riceve fino a N-1 flussi, con carico CPU minimo sul server."
+        },
+        {
+          "origKey": "b",
+          "text": "In P2P Mesh il server sostiene il carico CPU massimo, mentre in MCU non esiste alcun server centrale."
+        },
+        {
+          "origKey": "c",
+          "text": "In SFU ogni client riceve sempre un unico flusso video già mixato dal server, riducendo a 1 i flussi in download."
+        },
+        {
+          "origKey": "d",
+          "text": "MCU e SFU hanno esattamente lo stesso carico computazionale lato server, differendo solo per la porta UDP utilizzata."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 7667 / Slide 5.4 (WebRTC e Suite SIP)",
+      "explanation": [
+        "La topologia P2P Mesh richiede N*(N-1) flussi complessivi (N-1 in upload per ogni client), collassando già oltre 4-6 utenti. La MCU risparmia banda in download al client inviando un solo flusso mixato, ma richiede decodifica e ricodifica costose sul server (e introduce latenza). La SFU offre il miglior compromesso: ogni client carica un solo flusso (o 2-3 profili Simulcast) e la SFU inoltra i pacchetti RTP senza transcodificarli."
+      ],
+      "wrongReasons": {
+        "b": "I ruoli sono invertiti: in P2P Mesh non c'è server media centrale, mentre la MCU è proprio un server centrale ad altissimo carico CPU.",
+        "c": "Ricevere un unico flusso video composito/mixato è la caratteristica della MCU, non della SFU.",
+        "d": "La SFU non esegue decodifica né ricodifica dei codec video, quindi richiede ordini di grandezza meno CPU rispetto a una MCU."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 536,
+      "title": "Sequenza dei messaggi di una chiamata SIP (RFC 3261)",
+      "topic": "applicazione",
+      "question": "Nel protocollo SIP (Session Initiation Protocol, RFC 3261), qual è la sequenza tipica dei messaggi scambiati per instaurare una chiamata vocale tra Alice (chiamante) e Bob (chiamato) e poi terminarla correttamente?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Alice invia SYN -> Bob risponde SYN-ACK -> Alice invia HTTP GET -> Bob risponde 200 OK -> chiusura con FIN."
+        },
+        {
+          "origKey": "b",
+          "text": "Alice invia INVITE -> riceve 100 Trying / 180 Ringing -> quando Bob risponde riceve 200 OK -> Alice conferma con ACK -> avviene il flusso media RTP -> uno dei due invia BYE confermato da 200 OK."
+        },
+        {
+          "origKey": "c",
+          "text": "Alice invia REGISTER -> Bob risponde 180 Ringing -> Alice invia DATA -> chiusura con QUIT."
+        },
+        {
+          "origKey": "d",
+          "text": "Alice invia ACK -> Bob risponde INVITE -> Alice risponde 200 OK -> chiusura con RST."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IETF RFC 3261 Sec. 4 / Slide 5.4 (WebRTC e Suite SIP)",
+      "explanation": [
+        "SIP usa uno schema di richiesta/risposta testuale simile a HTTP (porta 5060/5061): l'instaurazione della sessione segue un handshake a 3 vie applicativo (INVITE -> risposte provvisorie 100 Trying / 180 Ringing -> risposta finale 200 OK -> conferma ACK). Terminata la conversazione RTP, la sessione viene chiusa con BYE seguito da 200 OK."
+      ],
+      "wrongReasons": {
+        "a": "SYN/SYN-ACK/FIN appartengono a TCP e GET appartiene a HTTP, non alla segnalazione SIP.",
+        "c": "REGISTER serve a registrare la propria posizione presso il Registrar Server (non a chiamare), mentre DATA e QUIT sono comandi SMTP.",
+        "d": "INVITE è sempre il messaggio iniziale inviato dal chiamante, mentre ACK conferma la risposta finale 200 OK."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 537,
+      "title": "Ruoli dei server SIP: Registrar, Proxy e Redirect",
+      "topic": "applicazione",
+      "question": "Nell'architettura della suite SIP (RFC 3261), quale distinzione descrive correttamente i ruoli del Registrar Server, del Proxy Server e del Redirect Server?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Il Registrar Server transcodifica i flussi audio; il Proxy Server genera gli indirizzi IP via DHCP; il Redirect Server gestisce i record MX."
+        },
+        {
+          "origKey": "b",
+          "text": "Il Registrar Server registra l'associazione tra l'URI SIP di un utente e il suo indirizzo IP corrente (tramite comando REGISTER); il Proxy Server inoltra i messaggi di segnalazione per conto degli utenti; il Redirect Server risponde al chiamante (es. 302 Moved Temporarily) indicandogli il nuovo indirizzo da contattare direttamente."
+        },
+        {
+          "origKey": "c",
+          "text": "Sono tre nomi diversi dello stesso server che si occupa esclusivamente di memorizzare le registrazioni video delle chiamate."
+        },
+        {
+          "origKey": "d",
+          "text": "Il Proxy Server trasporta sempre i pacchetti RTP, mentre il Registrar Server sostituisce il protocollo STUN."
+        }
+      ],
+      "correctKey": "b",
+      "refs": "IETF RFC 3261 / Slide 5.4 (WebRTC e Suite SIP)",
+      "explanation": [
+        "Poiché gli utenti VoIP si spostano cambiando indirizzo IP, ogni User Agent invia periodicamente un messaggio SIP REGISTER al Registrar Server, che aggiorna il Location Service. Quando arriva un INVITE, un Proxy Server lo instrada verso la destinazione (restando sul percorso di segnalazione), mentre un Redirect Server restituisce al chiamante un codice 3xx con l'indirizzo aggiornato lasciando che sia il chiamante a proseguire."
+      ],
+      "wrongReasons": {
+        "a": "Nessuno di questi server SIP esegue transcodifica media, assegnazione DHCP o gestione di record MX.",
+        "c": "Hanno ruoli funzionali distinti nella segnalazione e non archiviano le registrazioni delle chiamate.",
+        "d": "Un SIP Proxy Server gestisce solo la segnalazione SIP, non il piano media RTP, e il Registrar non svolge NAT traversal."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 538,
+      "title": "Ruolo di SDP (Session Description Protocol) in SIP e WebRTC",
+      "topic": "applicazione",
+      "question": "Qual è la funzione del protocollo SDP (Session Description Protocol, RFC 8866) utilizzato sia nel corpo dei messaggi SIP (INVITE / 200 OK) sia nello scambio Offer/Answer di WebRTC?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Descrivere e negoziare i parametri tecnici della sessione multimediale: tipi di media (audio/video), codec supportati, indirizzi IP, numeri di porta, chiavi crittografiche (es. DTLS fingerprint) e candidati ICE."
+        },
+        {
+          "origKey": "b",
+          "text": "Trasportare in tempo reale i campioni audio PCM e i fotogrammi video compressi H.264."
+        },
+        {
+          "origKey": "c",
+          "text": "Sostituire il DNS per tradurre i numeri di telefono tradizionali in indirizzi MAC."
+        },
+        {
+          "origKey": "d",
+          "text": "Implementare il controllo di congestione sui pacchetti UDP al posto di RTCP."
+        }
+      ],
+      "correctKey": "a",
+      "refs": "IETF RFC 8866 / RFC 3264 (Offer/Answer) / Slide 5.4 (WebRTC e Suite SIP)",
+      "explanation": [
+        "SDP non è un protocollo di trasporto, bensì un formato descrittivo testuale incapsulato nella segnalazione (SIP o WebSocket in WebRTC). Seguendo il modello Offer/Answer, i due endpoint si scambiano le descrizioni SDP per concordare quali media scambiare, con quali codec, su quali porte/indirizzi e con quali parametri di sicurezza."
+      ],
+      "wrongReasons": {
+        "b": "Il trasporto dei campioni audio e video è compito di RTP (o SRTP), non di SDP.",
+        "c": "SDP non sostituisce il DNS e non lavora con indirizzi MAC.",
+        "d": "Il feedback di qualità e congestione media è affidato a RTCP, non a SDP."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 539,
+      "title": "Campi dell'header RTP e utilizzo sopra UDP",
+      "topic": "applicazione",
+      "question": "Il protocollo RTP (Real-Time Transport Protocol, RFC 3550) trasporta flussi audio/video in tempo reale tipicamente sopra UDP. Quali informazioni fondamentali sono presenti nell'header RTP (12 byte base) e a cosa servono?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Finestra di congestione e numero di ACK cumulativo per ritrasmettere ogni pacchetto audio perso."
+        },
+        {
+          "origKey": "b",
+          "text": "Nome di dominio DNS del chiamante e password dell'account SIP."
+        },
+        {
+          "origKey": "c",
+          "text": "Indirizzo IP sorgente, indirizzo IP destinazione e TTL di rete."
+        },
+        {
+          "origKey": "d",
+          "text": "Payload Type (identifica il codec), Sequence Number (rileva perdite e riordina pacchetti), Timestamp (consente la corretta temporizzazione del playout e il calcolo del jitter) e SSRC (identifica univocamente la sorgente del flusso)."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "IETF RFC 3550 Sec. 5 / Slide 5.4 (WebRTC e Suite SIP)",
+      "explanation": [
+        "Poiché UDP non offre né ordinamento né temporizzazione, RTP aggiunge nell'header: Payload Type (7 bit, es. Opus/H.264), Sequence Number (16 bit, incrementato di 1 per pacchetto per rilevare buchi e riordinare), Timestamp (32 bit, legato al clock di campionamento del media per compensare il jitter al playout) e SSRC (32 bit, Synchronization Source)."
+      ],
+      "wrongReasons": {
+        "a": "RTP non implementa ritrasmissioni obbligatorie né ACK cumulativi stile TCP, che introdurrebbero latenze inaccettabili nel tempo reale.",
+        "b": "L'autenticazione e gli URI degli utenti appartengono al piano di segnalazione SIP, non ai pacchetti RTP.",
+        "c": "Questi campi appartengono all'header IP (livello 3), non all'header RTP."
+      },
+      "custom": false,
+      "difficulty": "medio"
+    },
+    {
+      "id": 540,
+      "title": "Funzioni di RTCP (RTP Control Protocol) e sincronizzazione",
+      "topic": "applicazione",
+      "question": "In una sessione multimediale basata su RTP, qual è il ruolo del protocollo gemello RTCP (RTP Control Protocol, RFC 3550)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Sostituisce RTP quando la rete è congestionata, commutando automaticamente il flusso video su TCP."
+        },
+        {
+          "origKey": "b",
+          "text": "Esegue l'instaurazione della chiamata al posto di SIP, inviando messaggi INVITE e BYE."
+        },
+        {
+          "origKey": "c",
+          "text": "Invia periodicamente rapporti di controllo (Sender Report e Receiver Report) contenenti statistiche sulla qualità della ricezione (frazione di pacchetti persi, jitter inter-arrivo, RTT) e mappature tra timestamp NTP e RTP per sincronizzare flussi separati (es. lip-sync audio/video), consumando tipicamente non oltre il 5% della banda della sessione."
+        },
+        {
+          "origKey": "d",
+          "text": "Cifra la chiave privata dei certificati TLS dei server WebRTC."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IETF RFC 3550 Sec. 6 / Slide 5.4 (WebRTC e Suite SIP)",
+      "explanation": [
+        "RTCP accompagna RTP fornendo telemetria QoS end-to-end (pacchetti persi, jitter, stima dell'RTT) che permette agli encoder di adattare il bitrate alla congestione. Inoltre, i Sender Report (SR) correlano il clock RTP locale con un timestamp assoluto NTP, consentendo al ricevitore di sincronizzare perfettamente audio e video (lip-sync). Per scalare, il traffico RTCP è limitato a circa il 5% della banda totale."
+      ],
+      "wrongReasons": {
+        "a": "RTCP non trasporta mai il flusso media e non commuta la sessione su TCP.",
+        "b": "La segnalazione di apertura e chiusura chiamata è svolta da SIP (o dal canale di segnalazione WebRTC), non da RTCP.",
+        "d": "La sicurezza dei media WebRTC è affidata a DTLS-SRTP, non a RTCP."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 541,
+      "title": "NAT Traversal in WebRTC: STUN e limite del NAT simmetrico",
+      "topic": "applicazione",
+      "question": "Nel framework WebRTC, qual è la funzione di un server STUN (Session Traversal Utilities for NAT, RFC 5389) e in quale scenario di NAT esso NON è sufficiente per stabilire una connessione diretta P2P?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "STUN risolve i nomi di dominio WebRTC al posto del DNS e fallisce solo su reti IPv6."
+        },
+        {
+          "origKey": "b",
+          "text": "STUN inoltra permanentemente tutto il traffico video della videoconferenza; fallisce solo quando il peer possiede un indirizzo IP pubblico."
+        },
+        {
+          "origKey": "c",
+          "text": "STUN assegna gli indirizzi IP privati all'interno della LAN al posto del server DHCP."
+        },
+        {
+          "origKey": "d",
+          "text": "STUN permette a un peer dietro NAT di scoprire il proprio indirizzo IP pubblico e la porta mappata (candidato server-reflexive); tuttavia fallisce nello stabilire un collegamento P2P diretto quando i peer si trovano dietro NAT simmetrici, poiché il NAT assegna una porta esterna diversa per ogni diversa destinazione."
+        }
+      ],
+      "correctKey": "d",
+      "refs": "IETF RFC 5389 / Slide 5.4 (WebRTC e Suite SIP)",
+      "explanation": [
+        "Un client invia una leggera richiesta al server STUN su Internet; il server STUN gli risponde comunicandogli l'IP pubblico e la porta sorgente osservati dal lato esterno del NAT. Con NAT a cono (Cone NAT) questa coppia è riutilizzabile dall'altro peer; con NAT simmetrico, invece, il NAT crea una mappatura diversa verso l'altro peer rispetto a quella creata verso il server STUN, rendendo vano il candidato STUN e imponendo l'uso di TURN."
+      ],
+      "wrongReasons": {
+        "a": "STUN non sostituisce il DNS e anzi su IPv6 (privo di NAT) non è generalmente necessario.",
+        "b": "L'inoltro permanente del traffico media è svolto da TURN (relay), non da STUN, che scambia solo pochissimi pacchetti di discovery.",
+        "c": "STUN non assegna indirizzi IP privati nella LAN."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 542,
+      "title": "NAT Traversal in WebRTC: ruolo e costi di un server TURN",
+      "topic": "applicazione",
+      "question": "Quando un collegamento diretto P2P in WebRTC viene bloccato da un NAT simmetrico o da un firewall aziendale restrittivo che impedisce UDP diretto, come interviene un server TURN (Traversal Using Relays around NAT)?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "Il server TURN modifica da remoto le regole del firewall aziendale dell'utente tramite protocollo SNMP."
+        },
+        {
+          "origKey": "b",
+          "text": "Il server TURN converte la videoconferenza in una serie di email SMTP con allegati JPEG."
+        },
+        {
+          "origKey": "c",
+          "text": "Il server TURN funge da ripetitore (relay) pubblico intermedio: alloca un indirizzo/porta di relay e inoltra tutti i pacchetti media tra i due peer, garantendo la connettività al prezzo di una latenza aggiuntiva e di un elevato consumo di banda lato server."
+        },
+        {
+          "origKey": "d",
+          "text": "Il server TURN opera solo per la segnalazione iniziale e si disconnette non appena inizia il flusso RTP."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IETF RFC 8656 (TURN) / Slide 5.4 (WebRTC e Suite SIP)",
+      "explanation": [
+        "TURN è un'estensione di STUN usata come ultima risorsa quando il percorso diretto P2P non è raggiungibile. Poiché entrambi i peer possono aprire connessioni in uscita verso il server TURN pubblico (anche su TCP/TLS porta 443 se UDP è bloccato), il server TURN fa da ponte per tutto il traffico media, garantendo il funzionamento ma comportando costi significativi di banda infrastrutturale e maggior ritardo."
+      ],
+      "wrongReasons": {
+        "a": "Un server esterno non può né deve modificare le configurazioni dei firewall aziendali.",
+        "b": "TURN inoltra pacchetti media in tempo reale (SRTP), non ha alcuna relazione con SMTP.",
+        "d": "A differenza di STUN, TURN rimane attivo sul percorso dati per tutta la durata della chiamata."
+      },
+      "custom": false,
+      "difficulty": "difficile"
+    },
+    {
+      "id": 543,
+      "title": "Framework ICE (Interactive Connectivity Establishment) in WebRTC",
+      "topic": "applicazione",
+      "question": "In WebRTC, in che modo il framework ICE (RFC 8445) coordina gli indirizzi locali, STUN e TURN per stabilire il miglior percorso media possibile tra due peer?",
+      "options": [
+        {
+          "origKey": "a",
+          "text": "ICE sceglie sempre per primo il percorso TURN per massimizzare la sicurezza e usa gli indirizzi locali solo se il server TURN è offline."
+        },
+        {
+          "origKey": "b",
+          "text": "ICE sostituisce completamente RTP e RTCP incapsulando il video direttamente in richieste HTTP/1.1."
+        },
+        {
+          "origKey": "c",
+          "text": "Ogni peer raccoglie tutti i possibili candidati di trasporto (host locali, server-reflexive ottenuti via STUN, relayed ottenuti via TURN), li scambia con l'altro peer tramite il canale di segnalazione (SDP) ed esegue test di connettività (connectivity checks) in ordine di priorità, preferendo percorsi diretti (host/STUN) e ripiegando su TURN solo se necessario."
+        },
+        {
+          "origKey": "d",
+          "text": "ICE opera esclusivamente a livello 2 (Ethernet) per selezionare la porta fisica migliore di uno switch locale."
+        }
+      ],
+      "correctKey": "c",
+      "refs": "IETF RFC 8445 (ICE) / Slide 5.4 (WebRTC e Suite SIP)",
+      "explanation": [
+        "ICE automatizza il NAT traversal combinando tre tipi di candidati ordinati per priorità decrescente: 1) host (IP privato locale, ideale se i peer sono sulla stessa LAN), 2) server-reflexive (IP/porta pubblici scoperti via STUN per P2P su Internet), 3) relayed (allocati su server TURN). Scambiati i candidati via SDP, i peer verificano sistematicamente le coppie tramite binding request STUN e nominano la coppia funzionante a priorità più alta."
+      ],
+      "wrongReasons": {
+        "a": "TURN ha la priorità più bassa perché aggiunge latenza e costo di banda; ICE preferisce sempre i percorsi diretti host o STUN quando funzionano.",
+        "b": "ICE si occupa solo di trovare e validare il percorso di rete (coppia IP/porta); il trasporto media resta affidato a SRTP/SRTCP.",
+        "d": "ICE è un meccanismo applicativo/trasporto end-to-end su IP/UDP/TCP, non un protocollo di livello 2."
+      },
+      "custom": false,
+      "difficulty": "difficile"
     }
   ]
 };
