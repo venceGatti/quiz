@@ -375,6 +375,15 @@
     const allPill = document.querySelector("#sourceModePills .pill[data-source='all']");
     if (allPill) allPill.textContent = `Tutte (${QUESTIONS.length})`;
 
+    const offCount = QUESTIONS.filter(q => !q.custom).length;
+    const custCount = QUESTIONS.length - offCount;
+    const origAll = document.querySelector("#originModePills .pill[data-origin='all']");
+    const origOff = document.querySelector("#originModePills .pill[data-origin='official']");
+    const origCust = document.querySelector("#originModePills .pill[data-origin='custom']");
+    if (origAll) origAll.textContent = `Entrambe (${QUESTIONS.length})`;
+    if (origOff) origOff.textContent = `🎓 Solo Ufficiali (${offCount})`;
+    if (origCust) origCust.textContent = `✨ Solo Aggiunte (${custCount})`;
+
     const customInput = document.getElementById("customNInput");
     if (customInput) customInput.max = String(Math.max(1, QUESTIONS.length));
     const topicInput = document.getElementById("topicLimitInput");
@@ -1298,12 +1307,22 @@
       });
     }
     const selSetupOrigin = document.getElementById("setupOriginFilter");
+    function setSetupOrigin(val) {
+      setupCfg.origin = val;
+      if (selSetupOrigin) selSetupOrigin.value = val;
+      document.querySelectorAll("#originModePills .pill").forEach(p => {
+        p.classList.toggle("active", p.dataset.origin === val);
+      });
+      updateMatchingCount();
+    }
     if (selSetupOrigin) {
       selSetupOrigin.addEventListener("change", function () {
-        setupCfg.origin = this.value;
-        updateMatchingCount();
+        setSetupOrigin(this.value);
       });
     }
+    document.querySelectorAll("#originModePills .pill").forEach(pill => {
+      pill.addEventListener("click", () => setSetupOrigin(pill.dataset.origin));
+    });
 
     document.getElementById("btnStartQuiz").addEventListener("click", () => {
       let pool = getCandidateQuestions();

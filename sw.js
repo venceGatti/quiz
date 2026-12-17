@@ -2,7 +2,7 @@
  * sw.js - Service Worker offline per Quiz Interattivo (BUG-14)
  * Cache-first per asset statici locali, network-only per api.github.com.
  */
-const CACHE_NAME = "quiz-uni-v3";
+const CACHE_NAME = "quiz-uni-v4";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -39,16 +39,14 @@ self.addEventListener("fetch", event => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  // Network-first per avere sempre subito gli aggiornamenti da GitHub Pages (fallback cache offline)
   event.respondWith(
-    caches.match(req).then(cached => {
-      const fetchPromise = fetch(req).then(resp => {
-        if (resp && resp.status === 200 && resp.type === "basic") {
-          const copy = resp.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
-        }
-        return resp;
-      }).catch(() => cached);
-      return cached || fetchPromise;
-    })
+    fetch(req).then(resp => {
+      if (resp && resp.status === 200 && resp.type === "basic") {
+        const copy = resp.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
+      }
+      return resp;
+    }).catch(() => caches.match(req))
   );
 });
