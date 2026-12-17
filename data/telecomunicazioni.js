@@ -43,7 +43,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "<strong>Proxy ARP / ARP Caching:</strong> Per evitare traffico broadcast eccessivo (<em>broadcast storm</em>), gli switch osservano silenziosamente le trame in transito, salvano in una <strong>tabella di cache</strong> le coppie IP–MAC che vedono passare e rispondono direttamente alle richieste ARP al posto del destinatario."
       ],
       "wrongReasons": "Lo switch è un apparato passivo di Livello 2 che impara osservando il traffico; non invia <code>ping</code> ({{opt:a}}) né interroga periodicamente DHCP ({{opt:c}}) o gli host ({{opt:d}}).",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -76,7 +75,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "<strong>ACK cumulativo:</strong> Quando il ricevitore riceve un segmento corretto e in sequenza, invia un messaggio di conferma (<strong>ACK</strong>) che riscontra tutti i byte ricevuti in ordine fino a quel momento. Nel campo <code>Acknowledgment Number</code> dell'header scrive <strong>il numero del prossimo byte che si aspetta di ricevere</strong> (quindi l'ultimo byte ricevuto + 1)."
       ],
       "wrongReasons": "Non invia una lista di segmenti ({{opt:a}}), non usa ACK selettivi basati sul numero di segmento ({{opt:b}}) e non indica l'ultimo byte ricevuto ma quello successivo ({{opt:c}}).",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -109,7 +107,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Nel modello <strong>AWGN</strong> (<em>Additive White Gaussian Noise</em>), in cui gli errori dipendono solo dal rumore termico, Claude Shannon ha dimostrato che la velocità massima teorica di trasmissione senza errori (<strong>Capacità C</strong>, in bit/s) è:<br><code>C = B · log<sub>2</sub>(S/N + 1)</code><br>dove <em>B</em> è la banda in Hz, <em>S</em> è l'energia associata a un bit trasmesso e <em>N</em> è l'energia del rumore termico."
       ],
       "wrongReasons": "Le formule ({{opt:a}}), ({{opt:c}}) e ({{opt:d}}) invertono i termini o spostano erroneamente il <code>+1</code> fuori dal logaritmo.",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -142,7 +139,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Nei protocolli affidabili con ritrasmissione automatica (<strong>ARQ</strong>), lo <strong>Stop and Wait</strong> è il meccanismo più semplice: il trasmettitore invia <strong>1 sola PDU</strong>, ne salva una copia, avvia un timer e si ferma (<em>Stop</em>) in attesa (<em>Wait</em>) dell'ACK dal ricevitore. Solo dopo aver ricevuto l'ACK può inviare la PDU successiva. Ciò equivale a un protocollo a finestra in cui sia la finestra di trasmissione (<em>W<sub>T</sub></em>) sia quella di ricezione (<em>W<sub>R</sub></em>) valgono <strong>1 PDU</strong>."
       ],
       "wrongReasons": "La finestra di congestione è specifica di TCP ({{opt:b}}); il tempo di trasmissione di 1 PDU è molto minore di 1 RTT ({{opt:c}}); la finestra di trasmissione non può essere maggiore di 1 ({{opt:d}}).",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -175,7 +171,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Comunicando questo valore al trasmettitore, si realizza il <strong>controllo di flusso</strong>, evitando che un trasmettitore veloce mandi in overflow la memoria di un ricevitore lento."
       ],
       "wrongReasons": "Non riguarda i dati prelevati dal livello applicativo ({{opt:a}}), non è una soglia minima prima di iniziare a trasferire ({{opt:c}}) e la copia per eventuali ritrasmissioni sta sul trasmettitore, non sul ricevitore ({{opt:d}}).",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -208,7 +203,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "La topologia ad <strong>albero</strong> (grafo connesso e aciclico) collega tutti gli <em>N</em> nodi usando esattamente <strong>C = N − 1</strong> canali: è il numero minimo assoluto per garantire che esista almeno un percorso tra ogni coppia di nodi. Il suo svantaggio è che la rottura di un solo canale isola una parte della rete."
       ],
       "wrongReasons": "Il bus passivo ({{opt:b}}) ha <em>C = 1</em> singolo canale broadcast condiviso, non una topologia punto-punto tra <em>N</em> nodi commutati; stella e anello bidirezionale ({{opt:c}}, {{opt:d}}) richiedono <em>C = N</em> canali.",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -242,7 +236,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "<strong>2. RTTVAR (RTT Variation):</strong> pesa per 3/4 la varianza precedente e per 1/4 lo scarto assoluto <code>|SRTT − RTT|</code>:<br><code>RTTVAR = (3/4)·RTTVAR + (1/4)·|SRTT − RTT|</code>"
       ],
       "wrongReasons": "La ({{opt:a}}) usa coefficienti errati (0.9/0.1 e 0.7/0.3); la ({{opt:b}}) omette 7/8 e usa RTTVAR al posto di SRTT nello scarto; la ({{opt:c}}) omette il valore assoluto (rendendo possibile una varianza negativa).",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -274,7 +267,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "<strong>DHCP</strong> configura automaticamente un host appena collegato a una sottorete. Poiché l'host non ha ancora un IP e non conosce l'IP del server DHCP, deve inviare messaggi in broadcast (<code>255.255.255.255</code>). TCP non supporta il broadcast, quindi DHCP si appoggia a <strong>UDP</strong> (connectionless, porte <code>67</code> server / <code>68</code> client).",
         "La procedura avviene in <strong>4 fasi (4-way handshake)</strong>: 1) <strong>Discover</strong> (<code>DHCPDISCOVER</code>), 2) <strong>Offer</strong> (<code>DHCPOFFER</code>), 3) <strong>Request</strong> (<code>DHCPREQUEST</code>), 4) <strong>Confirm</strong> (<code>DHCPACK</code>, indicato come Confirm negli appunti del corso)."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -306,7 +298,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "DHCP fornisce all'host i parametri <strong>logici</strong> di rete: <strong>indirizzo IP</strong>, <strong>Subnet Mask</strong>, <strong>Default Gateway</strong> (router della sottorete) e indirizzo IP del <strong>server DNS locale</strong>.",
         "L'<strong>indirizzo MAC</strong> invece è un indirizzo hardware/fisico inciso in fabbrica sulla scheda di rete dal produttore (IEEE 802): non viene assegnato dal DHCP, ma è il client stesso a inserirlo nel campo <code>chaddr</code> del messaggio DHCP durante la richiesta."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -338,7 +329,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Nel Wi-Fi (IEEE 802.11), quando due stazioni sentono il canale occupato, attendono la fine del dialogo in corso più un tempo <strong>DIFS</strong>. Poi ciascuna estrae un numero intero casuale tra 0 e <em>CW<sub>min</sub> − 1</em> (con <em>CW<sub>min</sub> = 32</em>, cioè 32 possibili valori equiprobabili) ed esegue un conto alla rovescia slot per slot.",
         "Due stazioni collidono se e solo se arrivano a 0 nello stesso slot, cioè se estraggono <strong>lo stesso identico numero</strong>. Qualunque numero estragga la prima stazione, la probabilità che la seconda estragga esattamente quello stesso numero su 32 scelte equiprobabili è: <code>P(collisione) = 1/32</code>."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -371,7 +361,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Nel caso ({{opt:a}}), <code>255.255.255.128</code> equivale a <code>/25</code> (infatti <code>128<sub>10</sub> = 10000000<sub>2</sub></code>), quindi i primi 25 bit sono NetID e gli ultimi 7 bit sono HostID. L'ultimo ottetto è <code>132<sub>10</sub> = 10000100<sub>2</sub></code>: i 7 bit di HostID valgono <code>0000100<sub>2</sub> = 4</code>. Non essendo né tutti 0 (indirizzo di rete <code>.128</code>) né tutti 1 (broadcast <code>.255</code>), ed essendo <code>20.x.x.x</code> un blocco pubblico, è un <strong>indirizzo unicast pubblico valido</strong>."
       ],
       "wrongReasons": "({{opt:b}}): <code>10.x.x.x</code> fa parte del blocco di <strong>indirizzi privati</strong> (<code>10.0.0.0/8</code>, RFC 1918), non instradabili sulla Internet pubblica senza NAT. ({{opt:c}}): Con mask <code>/24</code>, <code>130.192.1.0</code> ha tutti i bit dell'HostID a 0 ed è l'<strong>indirizzo di rete</strong>. ({{opt:d}}): <code>224.x.x.x</code> rientra nel blocco <code>224.0.0.0/4</code>, riservato agli indirizzi <strong>multicast</strong>.",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -404,7 +393,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Nel <strong>CRC</strong>, la sequenza di bit della trama viene vista come un polinomio <em>M(x)</em>, moltiplicata per <em>x<sup>k</sup></em> (dove <em>k</em> è il numero di bit di controllo, es. <em>k = 32</em> in Ethernet) e divisa in aritmetica binaria (campo di Galois <em>GF(2)</em>) per un <strong>polinomio generatore</strong> <em>G(x)</em> noto:<br><code>M(x) · x<sup>k</sup> = Q(x) · G(x) + R(x)</code><br>Il <strong>resto R(x)</strong> viene inserito nel campo FCS/CRC della trama. Il ricevitore ripete la divisione e, se ottiene resto diverso da zero, scarta la trama."
       ],
       "wrongReasons": "La parità a matrice ({{opt:a}}) è un metodo diverso e più debole; il CRC-32 rileva burst fino a 32 bit consecutivi (non solo 4, {{opt:b}}); si ottiene tramite <em>divisione</em> (resto), non moltiplicazione ({{opt:d}}).",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -437,7 +425,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Per mantenere uno \"stato\" applicativo (carrello, login, preferenze), il server Web genera un piccolo file/stringa identificativa (<strong>cookie</strong>) e lo invia al browser nella risposta HTTP (<code>Set-Cookie</code>). Il browser lo salva localmente e lo allega automaticamente a tutte le richieste successive verso quel sito (<code>Cookie</code>), permettendo al server di collegare l'utente ai suoi dati memorizzati nella base dati del gestore del servizio."
       ],
       "wrongReasons": "Possono essere persistenti con data di scadenza oltre la singola sessione ({{opt:a}}), vengono ritrasmessi al server ad ogni visita futura ({{opt:b}}) e la base dati appartiene al <em>gestore del servizio Web</em>, non all'operatore di rete/ISP ({{opt:d}}).",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -469,7 +456,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "I protocolli applicativi classici come <strong>HTTP</strong> (1.0/1.1) e <strong>SMTP</strong> usano messaggi leggibili in formato <strong>testuale (ASCII) a lunghezza variabile</strong>. Ogni riga di intestazione ha la struttura <code>Tag: Valore</code> ed è terminata dalla coppia di caratteri di controllo <strong>CR LF</strong> (<em>Carriage Return + Line Feed</em>), mentre una riga vuota (<code>CRLF</code>) separa l'intestazione dal corpo (<em>payload</em>)."
       ],
       "wrongReasons": "Non sono binari a dimensione fissa come gli header IP ({{opt:a}}, {{opt:d}}) e i campi testuali non hanno dimensione fissa ({{opt:c}}).",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -501,7 +487,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "L'efficienza di <strong>CSMA/CD</strong> è approssimativamente <code>1 − a</code> (o <code>1/(1 + 5a)</code>), dove <code>a = T<sub>p</sub> / T<sub>tx</sub></code> rappresenta il rapporto tra il tempo di propagazione <em>T<sub>p</sub></em> e il tempo di trasmissione della trama <em>T<sub>tx</sub></em>.",
         "Per avere efficienza quasi unitaria (<em>a → 0</em>), occorre che <em>T<sub>p</sub></em> sia molto piccolo (<strong>rete spazialmente piccola</strong>) e che <em>T<sub>tx</sub></em> sia molto grande (<strong>trame lunghe e velocità di trasmissione relativamente bassa</strong>). Con velocità altissime (1 Gbit/s e oltre), <em>T<sub>tx</sub></em> è crollato rendendo CSMA/CD inefficiente e portando all'Ethernet commutato full-duplex."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -533,7 +518,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Sopra il livello IP (che offre un solo servizio <em>best effort</em>) esistono diversi protocolli di trasporto (principalmente <strong>TCP</strong> e <strong>UDP</strong>). Applicazioni diverse hanno esigenze opposte: il trasferimento file o il Web non tollerano perdite di dati (e usano TCP), mentre lo streaming audio/video in tempo reale tollera qualche perdita ma non i ritardi dovuti alle ritrasmissioni (e preferisce UDP)."
       ],
       "wrongReasons": "Il controllo di congestione/finestra lo fa TCP, non le applicazioni ({{opt:a}}); la scelta dipende dai requisiti di affidabilità/ritardo dell'applicazione ({{opt:c}}); molte applicazioni real-time su UDP <em>non</em> recuperano i pacchetti persi ({{opt:d}}).",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -566,7 +550,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Il comando <code>ping</code> invia un messaggio ICMP <strong>Echo Request</strong> (<code>Type = 8</code>) verso un indirizzo IP; se l'interfaccia destinataria è attiva e raggiungibile, risponde con un <strong>Echo Reply</strong> (<code>Type = 0</code>). Misurando il tempo trascorso tra invio e risposta, si ottiene l'RTT <strong>a livello IP</strong>."
       ],
       "wrongReasons": "Il <code>ping</code> verifica la raggiungibilità dell'<em>interfaccia IP</em> (Livello 3), non dei singoli servizi applicativi/porte ({{opt:a}}), né scopre il percorso router per router (compito di <code>traceroute</code>, {{opt:b}}).",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -599,7 +582,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Alla base di questa gerarchia ci sono i <strong>server di competenza (o autoritativi)</strong>, che appartengono alle singole organizzazioni/domini e detengono i record ufficiali e definitivi per tradurre gli FQDN di loro competenza."
       ],
       "wrongReasons": "Il DNS non è una funzione dei router ({{opt:b}}); la gerarchia ad albero parte dai <strong>Server Radice (Root)</strong>, poi TLD, poi Autoritativi, mentre il DNS locale è esterno all'albero ({{opt:c}}, {{opt:d}}).",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -631,7 +613,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Nel paradigma <strong>Client/Server</strong>, il <strong>client</strong> è il programma che prende l'iniziativa avviando la comunicazione, mentre il <strong>server</strong> è un processo sempre attivo che resta in ascolto su una <strong>porta</strong> ben nota del livello trasporto (es. porta <code>80</code> per il Web) per ricevere e soddisfare le richieste."
       ],
       "wrongReasons": "Un server non deve necessariamente trovarsi in un data-center ({{opt:b}}), non è lui a collegarsi ai client su richiesta ({{opt:c}}) e l'identificazione del processo avviene tramite la <em>porta di trasporto</em> associata all'IP ({{opt:d}}).",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -662,7 +643,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Un'architettura protocollare è una suddivisione logica in moduli indipendenti (livelli/strati) che cooperano per offrire servizi di comunicazione. Non esiste un numero universalmente imposto dalla fisica: chi progetta l'architettura decide come suddividere le funzioni (ad esempio il modello teorico ISO/OSI ha <strong>7 livelli</strong>, mentre lo stack TCP/IP ne ha <strong>5</strong> o <strong>4</strong> a seconda di come si raggruppano gli strati bassi)."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -694,7 +674,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Per incapsulare un datagramma IP in una trama Ethernet (Livello 2) serve l'indirizzo MAC del nodo successivo. L'host sorgente invia una trama <strong>ARP Request in broadcast</strong> (<code>FF:FF:FF:FF:FF:FF</code>) a tutti i nodi della sottorete locale (\"Chi ha l'IP X?\"); tutti la ricevono, ma solo chi possiede quell'IP risponde con una <strong>ARP Reply in unicast</strong> contenente il proprio MAC."
       ],
       "wrongReasons": "La risposta è unicast, non broadcast ({{opt:a}}); non si chiede al router di default ({{opt:c}}); ARP risolve il MAC del <em>next-hop</em> locale, non necessariamente del destinatario finale su Internet ({{opt:d}}).",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -726,7 +705,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "<strong>FTP</strong> (<em>File Transfer Protocol</em>) è un protocollo applicativo storico progettato per trasferire file in modo affidabile tra client e server (sia in download dal server al client sia in upload dal client al server). Poiché il trasferimento file non tollera perdite di byte, si appoggia interamente a <strong>TCP</strong>."
       ],
       "wrongReasons": "Non usa UDP per i comandi ({{opt:a}}), non è un protocollo di trasporto moderno ({{opt:c}}) e consente il trasferimento in <em>entrambe</em> le direzioni ({{opt:d}}).",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -758,7 +736,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Una pagina Web è composta da un file HTML base più molti oggetti (immagini, fogli di stile, ecc.). Con le connessioni <strong>non persistenti</strong> si apre e chiude una connessione TCP per ogni singolo oggetto (pagando ogni volta handshake e Slow Start).",
         "Con le connessioni <strong>persistenti</strong> (default in HTTP/1.1), dopo aver inviato il primo oggetto il server lascia aperta la connessione TCP, permettendo al client di richiedere e scaricare in sequenza tutti gli altri oggetti sullo stesso canale (eventualmente inviando più richieste di seguito senza aspettare ogni singola risposta, tecnica detta <strong>pipelining</strong>)."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -790,7 +767,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Nel sistema di posta elettronica di Internet, <strong>SMTP</strong> (<em>Simple Mail Transfer Protocol</em>) è il protocollo standard utilizzato sia dal client di posta (User Agent) per inviare l'email al proprio server di posta, sia dai server di posta per inoltrare i messaggi tra loro fino al server del destinatario. Per leggere/scaricare la posta dal server si usano invece <strong>POP3</strong> (RFC 1939) o <strong>IMAP</strong> (RFC 9051)."
       ],
       "wrongReasons": "Anche i client usano SMTP per inviare ({{opt:b}}); MMTP non esiste, gli allegati usano le estensioni MIME sopra SMTP ({{opt:c}}); SMTP trasporta qualsiasi email, inclusi allegati multimediali tramite MIME ({{opt:d}}).",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -822,7 +798,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Quando TCP opera \"a regime\" (nella fase di <strong>Congestion Avoidance</strong>), aumenta prudenzialmente la propria finestra di congestione (<em>CWND</em>) in modo <strong>lineare</strong> (di circa <code>1 MSS</code> per ogni RTT).",
         "Se avviene una perdita lieve segnalata dalla ricezione di <strong>3 ACK duplicati</strong> (meccanismo di <strong>Fast Retransmit / Fast Recovery</strong>), TCP non crolla a 1 MSS come farebbe allo scadere di un timeout, ma <strong>dimezza la finestra</strong> (<code>SSTHR = CWND/2</code>) e riprende a crescere linearmente. Ripetendo questo ciclo (<strong>AIMD</strong>, <em>Additive Increase Multiplicative Decrease</em>) si ottiene il classico grafico a <strong>\"dente di sega\"</strong>."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -854,7 +829,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Il trasmettitore TCP deve rispettare due limiti contemporaneamente:<br>1) <strong>Non saturare la rete</strong> → calcola localmente la <em>Congestion Window</em> (<code>CWND</code>) in base agli ACK e alle perdite.<br>2) <strong>Non saturare la memoria del destinatario</strong> → legge la <em>Receiver Window</em> (<code>RWND</code>) scritta dal ricevitore dentro gli ACK.",
         "Per garantire entrambe le condizioni, la finestra effettiva di trasmissione viene impostata al <strong>valore minimo</strong> tra le due: <code>TXWND = min(CWND, RWND)</code>."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -886,7 +860,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Il <strong>controllo di flusso</strong> è un meccanismo <em>end-to-end</em> tra trasmettitore e ricevitore volto a evitare che un mittente veloce riempia eccessivamente il buffer di ricezione del destinatario. Il ricevitore collabora scrivendo in ogni ACK lo spazio ancora libero nel proprio buffer (<em>RWND</em>), e il trasmettitore si impegna a non avere in transito più byte di quelli indicati da <em>RWND</em>."
       ],
       "wrongReasons": "Evitare di saturare la rete è il controllo di <em>congestione</em> ({{opt:a}}); il ricevitore non manda ACK per inibire, ma aggiorna il valore di <em>RWND</em> ({{opt:c}}); IP non segnala nulla a TCP ({{opt:d}}).",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -918,7 +891,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Un router interconnette sottoreti diverse (spesso con tecnologie di Livello 2 differenti). Quando una trama entra da una porta di ingresso, viene <strong>decapsulata</strong> (rimuovendo l'header L2) per estrarre il datagramma IP. Il <strong>forwarding engine</strong> consulta la tabella di instradamento (tipicamente in base all'indirizzo IP di destinazione, o anche sorgente nel policy/source routing) per decidere su quale porta di uscita e verso quale <strong>Next-Hop</strong> inoltrare il pacchetto, che viene poi re-incapsulato nella nuova trama L2 della porta di uscita."
       ],
       "wrongReasons": "Il <em>routing engine</em> calcola le tabelle in background tramite i protocolli di routing, non al volo per ogni pacchetto ignoto ({{opt:a}}, {{opt:b}}); la <em>switching fabric</em> ({{opt:d}}) è solo la matrice fisica che sposta il pacchetto dall'ingresso all'uscita, non prende la decisione di instradamento.",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -950,7 +922,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Nei protocolli a finestra scorrevole (<em>Sliding Window</em> con ripetizione selettiva), i numeri di sequenza delle PDU sono ciclici (vanno da <code>0</code> a <code>N − 1</code>, per un totale di <em>N</em> numeri).",
         "Se tutti gli ACK di una finestra vengono persi e il trasmettitore ritrasmette, il ricevitore (che ha già fatto scorrere avanti la propria finestra <em>W<sub>R</sub></em>) non deve confondere le vecchie PDU ritrasmesse con nuove PDU del ciclo successivo. Affinché le finestre <em>W<sub>T</sub></em> e <em>W<sub>R</sub></em> non si sovrappongano mai nello spazio dei numeri di sequenza, deve valere: <code>N ≥ W<sub>T</sub> + W<sub>R</sub></code> (ad esempio, per Stop &amp; Wait <em>W<sub>T</sub> = 1, W<sub>R</sub> = 1 ⇒ N ≥ 2</em>, protocollo a bit alternato)."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -982,7 +953,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Il tempo necessario a trasmettere fisicamente una singola PDU lunga <em>L</em> bit su un canale di capacità <em>C</em> bit/s è <code>T<sub>tx</sub> = L/C</code>. Con una finestra di <em>N</em> PDU, il trasmettitore può inviare dati ininterrottamente per un tempo pari a <code>N · (L/C)</code> prima di doversi fermare in attesa del primo ACK, che impiega un tempo <em>RTT</em> per tornare indietro.",
         "L'efficienza η (frazione di tempo in cui il canale è effettivamente utilizzato) è quindi:<br><code>η = (N · L / C) / RTT</code><br>Se <code>N · (L/C) ≥ RTT</code>, il primo ACK arriva prima che il trasmettitore abbia finito di svuotare la finestra: il trasmettitore non si ferma mai e l'efficienza raggiunge il massimo possibile, pari a <strong>1 (100%)</strong>."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1014,7 +984,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "I record del database DNS hanno la struttura <code>(name, value, type, ttl)</code>. Il <strong>Record di tipo A</strong> (<em>Address</em>) fornisce la traduzione diretta fondamentale: associa al nome canonico di un host (<code>name</code>, es. <code>web.unibs.it</code>) il suo indirizzo IPv4 (<code>value</code>)."
       ],
       "wrongReasons": "La ({{opt:b}}) descrive il record <code>CNAME</code>, la ({{opt:c}}) è inventata e la ({{opt:d}}) descrive il record <code>NS</code>.",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1045,7 +1014,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Il <strong>Dominio di Broadcast</strong> è l'intera porzione di rete locale raggiunta da una trama L2 avente come destinazione l'indirizzo broadcast (<code>FF:FF:FF:FF:FF:FF</code>). Gli <strong>switch</strong> (e gli hub) inoltrano le trame broadcast su tutte le loro porte, quindi tutti i dispositivi collegati a uno switch (o a più switch in cascata) appartengono allo stesso dominio di broadcast. Solo un <strong>router</strong> (Livello 3) blocca il broadcast di Livello 2."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1076,7 +1044,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Per definizione architetturale, in una comunicazione tra due processi su Internet, il <strong>Client</strong> è il programma che avvia attivamente il contatto inviando la prima richiesta, mentre il <strong>Server</strong> è il programma sempre attivo e raggiungibile che attende le richieste e risponde fornendo il servizio."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1107,7 +1074,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Per evitare di inviare una richiesta ARP broadcast per ogni singolo pacchetto IP, gli host (e gli switch con Proxy ARP) salvano le associazioni IP–MAC risolte in una tabella temporanea (<strong>ARP cache</strong>). Poiché gli indirizzi IP possono essere riassegnati dinamicamente (es. via DHCP) o le schede di rete possono cambiare, queste voci scadono dopo un tempo breve, indicato negli appunti del corso in circa <strong>30 secondi</strong>."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1138,7 +1104,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Una connessione TCP è <strong>bidirezionale</strong> (composta da due flussi indipendenti: da A verso B e da B verso A). Quando A ha finito di inviare dati, manda un segmento con il flag <code>FIN = 1</code>, che B conferma con un <code>ACK</code>. Da quel momento la direzione <em>A → B</em> è chiusa, ma B può ancora continuare a trasmettere dati ad A (e A può continuare a mandare ACK per riscontrarli) finché anche B non invierà il proprio <code>FIN</code>."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1169,7 +1134,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Prima di spedire un datagramma IP, l'host sorgente applica la propria Subnet Mask (AND logico bit a bit) sia al proprio IP sia all'IP di destinazione. Se il <strong>NetID</strong> risultante è identico, significa che sorgente e destinazione appartengono alla <strong>stessa sottorete (Subnet)</strong>: avviene quindi la <strong>consegna diretta</strong> (l'host risolve il MAC del destinatario via ARP e gli invia direttamente la trama L2, senza passare per alcun router)."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1200,7 +1164,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Il livello fisico trasmette un flusso continuo e indifferenziato di bit. Il Livello 2 deve delimitare dove inizia e dove finisce ogni trama (<strong>framing</strong>). Con il <strong>Character Stuffing</strong> si usano caratteri speciali di controllo (es. <code>DLE</code>) per marcare inizio e fine trama; per evitare che un byte uguale a <code>DLE</code> presente casualmente nei dati utente venga scambiato per la fine della trama, il trasmettitore lo raddoppia (<code>DLE-DLE</code>) e il ricevitore rimuove il duplicato."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1231,7 +1194,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Un messaggio di richiesta HTTP (inviato dal browser al server) inizia sempre con la <em>request-line</em> (es. <code>GET /index.html HTTP/1.1\\r\\n</code>), seguita da un numero variabile di righe di intestazione (<em>header fields</em>) nella forma <code>Nome-Campo: Valore\\r\\n</code> e chiusa da una riga vuota (<code>CRLF</code>)."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1262,7 +1224,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "All'interno di una rete TLC operano tre funzioni fondamentali:<br>1. <strong>Trasmissione:</strong> trasferimento fisico dei segnali che portano informazione da un punto all'altro.<br>2. <strong>Commutazione:</strong> interconnessione di canali e spostamento delle unità dati da un ingresso a un'uscita dei nodi (router/switch).<br>3. <strong>Segnalazione:</strong> scambio di informazioni di controllo per gestire la rete (apertura/chiusura connessioni, controllo errori, TTL, ecc.)."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1295,7 +1256,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "<strong>1. Primo RTT:</strong> handshake TCP (<code>SYN → SYN-ACK</code>) per aprire la connessione logica.",
         "<strong>2. Secondo RTT + T<sub>x</sub>:</strong> il client invia l'<code>ACK</code> insieme alla richiesta <code>HTTP GET</code> (impiega <code>0.5 · RTT</code> ad arrivare), e il server inizia subito a trasmettere la risposta + l'oggetto (il primo bit impiega <code>0.5 · RTT</code> a tornare, e l'intero file richiede <code>T<sub>x</sub></code> per essere trasmesso). Totale = <code>2 · RTT + T<sub>x</sub></code>."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1326,7 +1286,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "L'albero DNS funziona per delega dall'alto verso il basso (da destra verso sinistra nel nome a dominio, es. <code>.it → unibs.it → ing.unibs.it</code>). Ogni livello conosce solo il livello immediatamente subordinato: i server Radice conoscono i server TLD (<code>.it</code>), i server TLD conoscono gli authoritative server dei domini registrati (<code>unibs.it</code>), e questi ultimi conoscono eventuali sottodomini subordinati tramite record <code>NS</code> e <em>glue records</em>."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1357,7 +1316,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Nel Wi-Fi (IEEE 802.11), la cella elementare di rete si chiama <strong>BSS (Basic Service Set)</strong>: è il gruppo di stazioni (STA) che condividono lo stesso canale radio. Può essere isolato (IBSS o rete ad-hoc, senza Access Point) oppure <strong>infrastrutturato</strong> quando è presente un <strong>Access Point (AP)</strong> che fa da ponte verso una rete cablata (Distribution System) o verso Internet. Più BSS collegati formano un <strong>ESS (Extended Service Set)</strong>."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1388,7 +1346,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Quando usi un servizio Web (come Gmail o la webmail universitaria da browser), non hai un client di posta locale che scarica le email tramite POP3 o IMAP: il tuo browser dialoga direttamente con il server Web del provider usando <strong>HTTP/HTTPS</strong>, mentre lo scambio delle email tra i vari server di posta su Internet continua ad avvenire tramite <strong>SMTP</strong>."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1419,7 +1376,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Con un programma client installato sul PC o sullo smartphone (es. Thunderbird, Outlook), l'invio dell'email dal client al proprio server di posta e il trasferimento tra server avvengono tramite <strong>SMTP</strong> (<em>push</em>). Per scaricare e leggere le email ricevute dalla propria casella sul server, il client usa invece <strong>POP3</strong> oppure <strong>IMAP</strong> (<em>pull</em>)."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1450,7 +1406,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Il <strong>NAT</strong> (<em>Network Address Translation</em>) crea dinamicamente una voce nella propria tabella di traduzione <em>solo</em> quando un host interno (con IP privato) invia un pacchetto verso l'esterno. Se un host esterno su Internet prova a contattare per primo un dispositivo dietro NAT, il NAT non ha alcuna mappatura in tabella e non sa a quale IP privato inoltrare il pacchetto (problema tipico delle applicazioni <strong>P2P</strong>, risolvibile solo con server di appoggio esterni come <strong>STUN</strong> o <strong>TURN</strong>)."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1481,7 +1436,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Mentre i server DNS locali operano solo come <em>cache</em> temporanee, il <strong>server di competenza (authoritative)</strong> è il server ufficiale gestito dall'organizzazione proprietaria del dominio, in cui sono memorizzati i record originali (di tipo <code>A</code>, <code>MX</code>, <code>NS</code>, <code>CNAME</code>) per tutti gli host appartenenti a quel dominio."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1512,7 +1466,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "In IPv4 i router intermedi potevano spezzare (frammentare) un datagramma troppo grande per la MTU del collegamento successivo, creando problemi di prestazioni e riassemblaggio. In <strong>IPv6</strong> la frammentazione lungo il percorso da parte dei router è <strong>categoricamente proibita</strong>: se un pacchetto è troppo grande, il router lo scarta e invia al mittente un messaggio ICMPv6 <em>Packet Too Big</em> (meccanismo di <strong>Path MTU Discovery</strong>, RFC 8201), affinché sia la sorgente a inviare pacchetti più piccoli."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1543,7 +1496,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Alla prima visita di un sito, il server invia nell'intestazione della risposta HTTP una riga <code>Set-Cookie: ID</code>. Il browser salva questo codice sul dispositivo dell'utente e, a ogni visita successiva allo stesso dominio, lo reinvia al server nell'intestazione della richiesta HTTP (<code>Cookie: ID</code>), consentendo al sito di riconoscere l'utente."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1574,7 +1526,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Il teorema di Shannon-Hartley stabilisce una soglia netta: finché il tasso di trasmissione (rate <em>R</em>, in bit/s) è <strong>minore o uguale alla capacità C</strong>, esiste teoricamente un codice correttore d'errore che permette di trasmettere dati con probabilità d'errore arbitrariamente piccola (senza errori). Se <em>R &gt; C</em>, nessun sistema di codifica potrà mai evitare gli errori."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1605,7 +1556,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Senza cache, per inviare un file composto da migliaia di pacchetti IP allo stesso destinatario, l'host dovrebbe inviare migliaia di richieste ARP broadcast. Salvando temporaneamente (per circa 30 secondi) l'associazione IP–MAC nella <strong>ARP cache</strong>, l'host risolve l'indirizzo solo per il primo pacchetto e riutilizza subito il MAC per tutti i successivi."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1637,7 +1587,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "L'indirizzo IP identifica l'interfaccia di rete dell'host, ma su un computer girano contemporaneamente decine di programmi. Le <strong>porte</strong> (numeri interi a 16 bit, da <code>0</code> a <code>65535</code>) identificano i punti di accesso (<em>socket</em>) dei singoli <strong>processi applicativi</strong> sul livello trasporto, permettendo la multiplazione e demultiplazione dei flussi. Un singolo processo (es. un browser con più schede aperte) può aprire più porte effimere contemporaneamente."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1669,7 +1618,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Il client contatta la porta <em>well-known</em> <code>80</code> del web server aprendo una o più connessioni TCP (affidabili e con stato). Sopra di esse viaggiano i messaggi HTTP, che invece è un protocollo <strong>stateless</strong> (non conserva memoria delle richieste precedenti)."
       ],
       "wrongReasons": "La porta <code>80</code> è del <em>server</em>, mentre il client usa una porta effimera <code>&gt; 1024</code> ({{opt:b}}, {{opt:c}}); HTTP non mantiene informazioni di stato ({{opt:b}}, {{opt:d}}).",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1701,7 +1649,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Il livello <strong>Fisico</strong> fornisce al livello superiore un flusso grezzo e continuo di bit (0 e 1). Il livello <strong>Data Link</strong> organizza questo flusso in unità strutturate (<strong>trame/frame</strong>) aggiungendo bit di controllo (<em>overhead</em>): preamboli di sincronizzazione, indirizzi MAC, campi lunghezza e bit di CRC per la rilevazione degli errori."
       ],
       "wrongReasons": "In realtà il Livello 2 <em>non</em> è totalmente indipendente dal mezzo fisico sottostante ({{opt:a}}); il framing e gli spazi tra trame sono compiti del Livello 2, non del livello fisico ({{opt:d}}).",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1732,7 +1679,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "La domanda chiede quale affermazione sia <strong>falsa/sbagliata</strong>. La ({{opt:a}}) è falsa perché nel modello Cloud (evoluzione del Client/Server) l'utente carica ed elabora i propri dati su server remoti gestiti da terze parti, cedendo loro il controllo sui dati. Le altre tre affermazioni ({{opt:b}}, {{opt:c}}, {{opt:d}}) descrivono invece correttamente i requisiti di ritardo e perdita delle applicazioni real-time, FTP e messaggistica/email."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1764,7 +1710,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "La <strong>MTU</strong> è la dimensione massima del <strong>payload (dati)</strong> che può essere trasportato all'interno di una singola trama di Livello 2. Lo <strong>standard di fatto è 1500 byte</strong> (payload massimo di una trama Ethernet IEEE 802.3), mentre <strong>576 byte</strong> è la dimensione minima del datagramma IPv4 che ogni host deve poter ricevere e riassemblare secondo lo standard RFC 791."
       ],
       "wrongReasons": "64 byte è la dimensione <em>minima</em> di una trama Ethernet per far funzionare CSMA/CD, non la MTU; 1538 byte include anche header e trailer Ethernet, mentre la MTU riguarda il payload.",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1796,7 +1741,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "L'intestazione IPv4 ha una parte fissa di 20 byte (5 righe da 32 bit) più eventuali opzioni. Il campo <strong>IHL</strong> (<em>Internet Header Length</em>, 4 bit) misura la lunghezza dell'header in <strong>parole da 32 bit</strong> (4 byte): per questo motivo l'header (tramite l'aggiunta di bit di <em>padding</em>) deve sempre essere un <strong>multiplo intero di 32 bit</strong>."
       ],
       "wrongReasons": "L'IP destinazione non cambia mai lungo il percorso, cambiano solo gli indirizzi MAC ({{opt:a}}); il TTL viene decrementato ad ogni hop (router), non solo a destinazione ({{opt:b}}); il checksum IP controlla <em>solo l'header</em>, non il payload ({{opt:d}}).",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1828,7 +1772,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Nell'<strong>Aloha puro</strong>, una trama trasmessa all'istante <em>t<sub>0</sub></em> collide con qualsiasi altra trama iniziata tra <em>t<sub>0</sub> − T</em> e <em>t<sub>0</sub> + T</em>, quindi il periodo di vulnerabilità è <code>2T</code>.",
         "Nello <strong>Slotted Aloha</strong>, il tempo è diviso in slot discreti di durata <em>T</em> e le stazioni possono trasmettere <em>solo all'inizio di uno slot</em>. Affinché una trama trasmessa allo slot che inizia in <em>t<sub>0</sub></em> subisca una collisione, un'altra stazione deve aver generato un pacchetto durante lo <strong>slot precedente</strong> (tra <em>t<sub>0</sub> − T</em> e <em>t<sub>0</sub></em>) per poi trasmetterlo anch'essa in <em>t<sub>0</sub></em>. Il periodo di vulnerabilità si dimezza quindi a <code>T<sub>v</sub> = T</code>."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1859,7 +1802,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Quando un router inoltra (<em>forwarding</em>) un pacchetto da una sottorete a un'altra, estrae il datagramma IP dalla trama L2 di ingresso, consulta la tabella di routing basandosi sull'<strong>IP di destinazione</strong> (lasciando intatti gli indirizzi IP di sorgente e destinazione) e re-incapsula il datagramma in una <strong>nuova trama di Livello 2</strong> adatta al collegamento di uscita (cambiando gli indirizzi MAC). <em>(Nota: nell'header IP viene comunque decrementato il TTL e ricalcolato il checksum, ma gli indirizzi IP end-to-end restano invariati.)</em>"
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1892,7 +1834,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "• <strong>Aloha puro</strong> (<em>T<sub>v</sub> = 2T</em>): <code>S = G · e<sup>−2G</sup></code>, massimo per <em>G = 0.5</em> pari a <code>1/(2e) ≈ 0.184</code> (18–19%).",
         "• <strong>Slotted Aloha</strong> (<em>T<sub>v</sub> = T</em>): <code>S = G · e<sup>−G</sup></code>, massimo per <em>G = 1</em> pari a <code>1/e ≈ 0.368</code> (37%), esattamente il <strong>doppio</strong> rispetto ad Aloha puro."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1923,7 +1864,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Prima di scambiare dati, client e server aprono la connessione logica TCP con 3 messaggi (<strong>Three-Way Handshake</strong>):<br>1. <strong>S1 (SYN):</strong> Il client invia <code>SYN = 1</code>, <code>ACK = 0</code> e sceglie un numero di sequenza iniziale casuale <code>ISN1</code> (ACK Number non valido/indefinito).<br>2. <strong>S2 (SYN + ACK):</strong> Il server risponde con <code>SYN = 1</code>, <code>ACK = 1</code>, sceglie il proprio numero iniziale casuale <code>ISN2</code> e riscontra il SYN del client ponendo <code>ACK Number = ISN1 + 1</code>.<br>3. <strong>S3 (ACK):</strong> Il client conferma con <code>SYN = 0</code>, <code>ACK = 1</code>, <code>Sequence Number = ISN1 + 1</code> (primo byte di dati) e riscontra il SYN del server ponendo <code>ACK Number = ISN2 + 1</code>."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1954,7 +1894,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Il livello IP consegna i pacchetti all'host, ma non distingue tra i vari programmi in esecuzione su di esso. Grazie alle <strong>porte</strong>, il livello trasporto (TCP/UDP) raccoglie i flussi provenienti da più processi applicativi contemporaneamente e li convoglia sull'unico livello di rete sottostante (<strong>multiplazione</strong>), smistandoli poi al processo corretto in arrivo (<strong>demultiplazione</strong>)."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -1985,7 +1924,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "<strong>UDP</strong> (<em>User Datagram Protocol</em>) è un protocollo di trasporto minimale e <em>connectionless</em>: aggiunge solo le porte (per multiplazione/demultiplazione) e un campo <strong>Checksum a 16 bit</strong> (opzionale in IPv4, obbligatorio in IPv6) per rilevare eventuali errori, senza aprire connessioni, senza riordinare i pacchetti e senza fare controllo di flusso o congestione."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2016,7 +1954,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Gli indirizzi IP privati (RFC 1918: <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>) non possono viaggiare su Internet. Quando un pacchetto esce dalla rete locale verso Internet, il NAT sostituisce l'IP privato del mittente (<strong>IP sorgente</strong>) con l'IP pubblico del NAT stesso. Quando arriva la risposta da Internet, il NAT compie l'operazione inversa, sostituendo l'<strong>IP destinazione</strong> pubblico con l'IP privato dell'host originario."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2047,7 +1984,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Per permettere a centinaia di dispositivi privati di condividere un <strong>unico IP pubblico</strong>, il NAT (nella versione <strong>NAPT</strong>, <em>Network Address and Port Translation</em>) modifica sia l'IP sorgente sia la <strong>porta sorgente</strong> dei pacchetti in uscita, annotando l'associazione <code>(IP_privato, Porta_privata) &lt;-&gt; (IP_pubblico, Porta_NAT)</code> in una tabella di stato dinamica per poter instradare correttamente i pacchetti di ritorno."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2078,7 +2014,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Negli appunti (pagina 5), la topologia di una rete di telecomunicazioni è formalizzata come un grafo <em>G = (V, A)</em>, dove i vertici <strong>V</strong> rappresentano i <strong>nodi di commutazione</strong> (dove i canali vengono interconnessi, es. router/switch) e gli archi <strong>A</strong> rappresentano i <strong>canali di trasmissione</strong> che li collegano."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2109,7 +2044,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Il protocollo SMTP (RFC 5321) fu progettato originariamente per trasportare solo puro testo ASCII a 7 bit. Per inviare file binari (come immagini JPEG, PDF, audio), si usano le estensioni <strong>MIME</strong>: nell'intestazione si dichiarano la versione MIME (<code>MIME-Version: 1.0</code>), il tipo di contenuto (<code>Content-Type: image/jpeg</code>) e la codifica (<code>Content-Transfer-Encoding: base64</code>), che trasforma i byte binari dell'immagine in caratteri testuali ASCII compatibili con SMTP."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2142,7 +2076,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Tutti gli indirizzi che iniziano per <code>162.168.</code> fanno parte della stessa subnet e ricevono quindi una <strong>consegna diretta</strong> (dal primo indirizzo utile <code>162.168.0.1</code> fino all'indirizzo di broadcast diretto <code>162.168.255.255</code>, poiché <code>162.168.0.0</code> è l'indirizzo di rete e non è un destinatario valido)."
       ],
       "wrongReasons": "La ({{opt:d}}) è errata: l'indirizzo <code>.0.1</code> non è riservato al router da alcun protocollo (è solo una consuetudine amministrativa) e anche il broadcast <code>.255.255</code> viene consegnato direttamente nella subnet.",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2173,7 +2106,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Il livello Trasporto viene implementato <strong>solo sugli host terminali</strong> (client e server) e non nei router intermedi. In questo modo vede l'intera rete sottostante come una \"scatola nera\" (<em>black box</em>) e fornisce alle applicazioni un canale logico diretto <strong>end-to-end</strong> tra processi, nascondendo completamente percorsi, router e tecnologie trasmissive."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2205,7 +2137,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Nell'intestazione TCP c'è un bit di controllo chiamato <strong>flag <code>ACK</code></strong>. Quando questo bit è posto a 1, indica al ricevitore che il numero contenuto nel campo <code>Acknowledgment Number</code> dell'header è significativo e valido."
       ],
       "wrongReasons": "L'ACK Number sta nell'<em>header</em>, non nel payload ({{opt:a}}); grazie al <em>piggybacking</em>, un segmento con <code>ACK = 1</code> può trasportare contemporaneamente anche dati utente ({{opt:c}}); anche durante handshake (<code>SYN+ACK</code>) e chiusura (<code>FIN+ACK</code>) il flag <code>ACK</code> è attivo e riscontra i flag ricevuti ({{opt:d}}).",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2236,7 +2167,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Come definito nel dizionario e nel capitolo dedicato degli appunti (pagine 2 e 7), un'<strong>architettura protocollare</strong> è l'insieme dei protocolli (organizzati in uno <em>stack a livelli</em>) e delle loro interrelazioni che definiscono l'<strong>organizzazione logica</strong> della comunicazione, astraendo dai singoli dispositivi fisici o dai cavi materiali."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2267,7 +2197,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "La <strong>Subnet Mask</strong> è una sequenza di 32 bit associata all'indirizzo IPv4 che serve a separare la parte di rete da quella dell'host: ha <strong>tutti bit a 1</strong> in corrispondenza dei bit del NetID e <strong>tutti bit a 0</strong> in corrispondenza dei bit dell'HostID. Eseguendo un <code>AND</code> bit a bit tra l'indirizzo IP e la Subnet Mask si estrae immediatamente l'indirizzo della sottorete."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2299,7 +2228,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Un <strong>hub</strong> (Livello 1) ripete elettricamente ogni bit su tutte le porte, creando un unico grande dominio di collisione e un unico dominio di broadcast.",
         "Uno <strong>switch</strong> (Livello 2), invece, ha buffer sulle porte e inoltra le trame unicast solo sulla porta del destinatario: <strong>ogni singola porta dello switch costituisce un dominio di collisione separato</strong> (quindi spezza il dominio di collisione). Tuttavia, quando riceve una trama broadcast L2, lo switch la replica su tutte le porte, perciò <strong>non spezza il dominio di broadcast</strong> (a meno di configurare VLAN)."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2331,7 +2259,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Lo switch è un commutatore multiporta di Livello 2 che apprende gli indirizzi MAC associati alle proprie porte tramite <em>backward learning</em> (leggendo il MAC sorgente delle trame in ingresso). Quando riceve una trama unicast, legge il MAC destinazione e la inoltra <strong>solo</strong> sulla porta corrispondente; se il MAC è ignoto o è un indirizzo broadcast, la replica su tutte le altre porte."
       ],
       "wrongReasons": "Non è un router (Livello 3) ({{opt:a}}), non inoltra le trame unicast su tutte le porte ({{opt:c}}) e non è un repeater bit-a-bit di Livello 1 ({{opt:d}}).",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2363,7 +2290,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Su un cavo coassiale Ethernet la potenza del segnale resta quasi costante, quindi una scheda che trasmette riesce a \"sentire\" se un'altra scheda trasmette contemporaneamente.",
         "Nelle trasmissioni radio (Wi-Fi), la potenza decade con il quadrato della distanza (<code>P<sub>ric</sub> = k · P<sub>tx</sub> / d<sup>2</sup></code>) e viene attenuata dall'ambiente (differenze anche di 10<sup>4</sup>–10<sup>6</sup> volte): l'antenna che sta trasmettendo è completamente \"assordata\" dal proprio stesso segnale e non può rilevare il debolissimo segnale di un'altra stazione distante. Inoltre esiste il problema del terminale nascosto."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2394,7 +2320,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Non potendo rilevare le collisioni in corso, il Wi-Fi le previene (<strong>CSMA/CA</strong>): se il canale è occupato, le stazioni attendono la fine del dialogo (incluso l'ACK) più un tempo <strong>DIFS</strong>. Poi ciascuna estrae un numero casuale di slot nella finestra di contesa <em>CW</em> e avvia un conto alla rovescia (<em>backoff</em>). Chi arriva prima a 0 trasmette; le altre stazioni <strong>congelano</strong> il proprio contatore non appena sentono il canale tornare occupato e lo riprenderanno alla finestra successiva."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2425,7 +2350,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Gli indirizzi MAC hanno validità strettamente locale al singolo collegamento. Quando un pacchetto attraversa un router dalla scheda A alla scheda B:<br>1. Il router decapsula il datagramma IP scartando la vecchia trama Ethernet (e i vecchi MAC).<br>2. Decrementa di 1 il campo <strong>TTL</strong> (e aggiorna il checksum IP); se <code>TTL = 0</code> scarta il pacchetto e manda un errore ICMP.<br>3. Re-incapsula il datagramma in una <strong>nuova trama Ethernet</strong> sulla scheda B usando come <strong>MAC sorgente</strong> l'indirizzo della propria scheda B e come <strong>MAC destinazione</strong> l'indirizzo del <strong>next-hop</strong> (il router successivo o l'host finale se è nella stessa subnet)."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2456,7 +2380,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "TCP lavora orientato al flusso di <strong>byte</strong>. In ogni segmento di riscontro (<code>ACK</code>), il ricevitore compila il campo a 16 bit <em>Window</em> (<code>RWND</code>) indicando esattamente <strong>quanti byte di spazio libero</strong> sono rimasti nel proprio buffer di ricezione, informando il mittente su quanti altri byte può ancora inviare in sicurezza."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2487,7 +2410,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Quando invii un'email a <code>utente@unibs.it</code>, il tuo server di posta deve sapere qual è il server email responsabile per <code>unibs.it</code>. Interroga quindi il DNS chiedendo il <strong>Record MX</strong> (<em>Mail Exchange</em>): il campo <code>name</code> è il dominio (<code>unibs.it</code>) e il campo <code>value</code> restituisce il nome canonico dell'host che gestisce la posta di quel dominio (es. <code>mail.unibs.it</code>, che verrà poi tradotto in IP tramite un Record <code>A</code>)."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2518,7 +2440,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "La <strong>MTU</strong> (<em>Maximum Transmission Unit</em>) è fissata dalla tecnologia di Livello 2 utilizzata (ad esempio Wi-Fi ammette oltre 2000 byte, Ethernet 1500 byte). In Internet, il valore minimo garantito per la ricezione/riassemblaggio di datagrammi IPv4 è <strong>576 byte</strong> (RFC 791), mentre lo <strong>standard di fatto</strong> su cui si basano tutti i sistemi è <strong>1500 byte</strong> (la MTU di Ethernet)."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2549,7 +2470,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Su un collegamento fisico punto-punto o broadcast, i bit viaggiano in sequenza sul mezzo trasmissivo e <strong>non possono arrivare fuori ordine</strong> (il riordino riguarda semmai i segmenti IP/TCP su percorsi diversi a livello superiore, non i singoli bit a Livello 2). Le altre tre opzioni — controllo di flusso ({{opt:a}}), accesso al mezzo condiviso MAC ({{opt:c}}) e framing ({{opt:d}}) — sono invece le funzioni fondamentali del livello Data Link."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2580,7 +2500,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "<strong>ICMP</strong> è il compagno inseparabile di IP al <strong>Livello 3 (Rete)</strong>: non usa TCP né UDP perché deve effettuare segnalazioni e misure direttamente dentro la rete (anche nei router). I suoi messaggi sono incapsulati direttamente dentro i datagrammi IP (con campo <code>Protocol = 1</code>) e segnalano eventi come <em>Echo Request/Reply</em> (<code>ping</code>), <em>Time Exceeded</em> (<code>TTL = 0</code>, usato da <code>traceroute</code>) e <em>Destination Unreachable</em>."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2611,7 +2530,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Poiché Ethernet nasce su canali condivisi in cui tra una trama e l'altra c'è silenzio, la scheda ricevente deve prima sincronizzare il proprio clock con quello del trasmettitore. Per questo la trama inizia con un <strong>Preambolo</strong> (7 byte formati dalla sequenza alternata <code>10101010</code>) seguito dallo <strong>Start of Frame Delimiter (SFD)</strong>, un byte <code>10101011</code> i cui due bit finali <code>11</code> segnalano: \"ora inizia l'indirizzo MAC di destinazione\"."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2643,7 +2561,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "L'indirizzo <code>255.255.255.255</code> (<em>Limited Broadcast</em>) raggiunge <strong>tutti e soli gli host della sottorete locale</strong> (i router non lo inoltrano mai verso l'esterno).",
         "Calcoliamo l'indirizzo di <em>Direct Broadcast</em> della subnet <code>78.91.2.0/23</code>:<br>• Il prefisso <code>/23</code> fissa i primi 23 bit (<code>8 + 8 + 7</code>). Il terzo ottetto è <code>2<sub>10</sub> = 00000010<sub>2</sub></code>: i primi 7 bit (<code>0000001</code>) appartengono alla rete, mentre l'ultimo bit del terzo ottetto e tutti gli 8 bit del quarto ottetto appartengono all'HostID.<br>• Ponendo tutti i 9 bit dell'HostID a 1, il terzo ottetto diventa <code>00000011<sub>2</sub> = 3<sub>10</sub></code> e il quarto ottetto diventa <code>11111111<sub>2</sub> = 255<sub>10</sub></code>, ottenendo <strong><code>78.91.3.255</code></strong>, che raggiunge esattamente gli stessi nodi della subnet."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2674,7 +2591,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "A differenza del modello teorico ISO/OSI che ha 7 livelli, l'architettura protocollare di Internet (TCP/IP) è strutturata su <strong>5 livelli</strong>: <strong>Fisico</strong>, <strong>Collegamento</strong> (Data Link), <strong>Rete</strong> (IP), <strong>Trasporto</strong> (TCP/UDP) e <strong>Applicazione</strong> (che ingloba le funzioni di Sessione e Presentazione)."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2705,7 +2621,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Nel <strong>CSMA p-persistente</strong> (usato su canali slottizzati), se una stazione vuole trasmettere e sente il canale occupato, resta in ascolto finché il canale non si libera. Appena il canale diventa libero, per evitare che tutte le stazioni in attesa trasmettano insieme collidendo (come accade nell'1-persistente), la stazione trasmette nello slot corrente con probabilità <strong>p</strong> e rimanda allo slot successivo con probabilità <strong>1 − p</strong> (ripetendo il tentativo se il canale è ancora libero)."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2736,7 +2651,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "È la formulazione specifica per il canale AWGN dello stesso principio della Domanda 49: la capacità <code>C = B log<sub>2</sub>(S/N + 1)</code> rappresenta l'estremo superiore alla velocità di trasmissione <em>R</em> (bit/s) al di sotto del quale è teoricamente possibile trasmettere dati con probabilità d'errore nulla."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2767,7 +2681,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Nei protocolli ad accesso casuale come <strong>Aloha</strong>, <strong>Slotted Aloha</strong> e <strong>CSMA 1-persistente</strong>, quando il carico offerto <em>G</em> supera una certa soglia critica (es. <em>G = 0.5</em> per Aloha puro), il numero di collisioni esplode. Le stazioni sono costrette a ritrasmettere continuamente, generando ancora più traffico e facendo crollare il <strong>throughput</strong> (traffico smaltito <em>S</em>) verso zero (collasso della rete). Un protocollo con questo comportamento si definisce <strong>instabile</strong>."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2798,7 +2711,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "La tabella di routing viene consultata cercando la corrispondenza più specifica (<em>longest prefix match</em>) con l'IP di destinazione. La riga <code>0.0.0.0/0</code> (maschera a zero bit) fa <em>match</em> con qualsiasi indirizzo IP: viene usata come \"ultima spiaggia\" (<strong>default gateway</strong>) per inoltrare tutti i pacchetti diretti verso reti non esplicitamente elencate nelle righe più specifiche."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2829,7 +2741,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Quando l'host sorgente verifica (tramite la Subnet Mask) che l'IP di destinazione <strong>non appartiene alla propria sottorete</strong>, non può consegnarlo direttamente: lo invia al proprio router (<em>default gateway</em>), il quale lo inoltrerà di hop in hop attraverso uno o più router fino alla subnet finale (<strong>consegna indiretta</strong>)."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2860,7 +2771,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Un indirizzo IPv6 è lungo <strong>128 bit</strong>, diviso esattamente a metà: 64 bit per la rete e <strong>64 bit per l'Interface ID (HostID)</strong>. Tramite il meccanismo standard <strong>SLAAC</strong> (<em>Stateless Address Autoconfiguration</em>, RFC 4862), l'host può generare autonomamente questi 64 bit partendo dai 48 bit del proprio <strong>indirizzo MAC</strong> (formato <em>Modified EUI-64</em>, inserendo i 16 bit fissi <code>FFFE</code> al centro), riducendo così la necessità di un server DHCP."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2891,7 +2801,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Un <strong>protocollo</strong> regola la comunicazione orizzontale tra <strong>due entità di pari livello</strong> (es. TCP del client e TCP del server, anche se separati da decine di router) definendo:<br>• <strong>Sintassi:</strong> formato e struttura dei campi dei messaggi.<br>• <strong>Semantica:</strong> significato di ciascun campo e azioni da intraprendere.<br>• <strong>Temporizzazione:</strong> ordine dei messaggi e gestione dei timeout.<br><em>(Tra livelli adiacenti dello stesso sistema non si usano protocolli, ma chiamate a funzioni tramite interfacce/SAP).</em>"
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2922,7 +2831,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "A differenza di HTTP o DNS che sono <em>stateless</em>, <strong>FTP</strong> è l'unico protocollo applicativo classico di Internet ad essere <strong>stateful</strong>: il server mantiene memoria dello stato della sessione utente (cartella corrente, autenticazione). Inoltre apre <strong>due connessioni TCP distinte</strong> (<em>out-of-band control</em>): una permanente per i comandi di controllo (porta <code>21</code>) e una dedicata esclusivamente al trasferimento dei dati/file (porta <code>20</code> in modalità attiva)."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2953,7 +2861,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Il <strong>Record NS</strong> (<em>Name Server</em>) serve a delegare la gerarchia DNS: indica qual è il server autorevole per un determinato dominio. Nel record, <code>name</code> è il nome del dominio (es. <code>unibs.it</code>) e <code>value</code> è il nome dell'host del server DNS autoritativo che lo gestisce (es. <code>dns.unibs.it</code>)."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -2984,7 +2891,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Per accorgersi se il canale fisico ha alterato qualche bit, il trasmettitore L2 calcola un codice di controllo (<strong>checksum / CRC</strong>) sull'intera trama e lo inserisce nella trama stessa (nell'header o nel trailer FCS). Il ricevitore ripete identicamente il calcolo sui bit ricevuti: se il risultato coincide con il checksum ricevuto, la trama viene accettata; altrimenti viene scartata."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3016,7 +2922,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Ogni trama Ethernet (Livello 2) trasporta nell'intestazione l'<strong>indirizzo MAC di destinazione</strong> (6 byte) e l'<strong>indirizzo MAC sorgente</strong> (6 byte), e termina in coda con il campo <strong>Checksum (CRC a 32 bit)</strong> per il controllo degli errori."
       ],
       "wrongReasons": "Gli indirizzi IP ({{opt:d}}) stanno dentro il datagramma incapsulato nel payload, non nell'header Ethernet.",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3047,7 +2952,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Nell'architettura TCP/IP mancano i livelli <strong>Sessione</strong> (sincronizzazione dei flussi audio/video) e <strong>Presentazione</strong> (codifica e rappresentazione dei formati dati) presenti nel modello ISO/OSI. Tutte queste responsabilità sono state accorpate direttamente nel livello <strong>Applicazione</strong>, rendendo la rete più semplice ma obbligando le singole app (es. Teams, VLC, browser) a gestire internamente i formati dati."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3078,7 +2982,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Un <strong>Proxy HTTP</strong> funge da intermediario e memoria cache locale per una rete (es. un'università o un'azienda): quando un client richiede una pagina Web, il proxy controlla se ne possiede già una copia aggiornata nella propria cache (usando eventualmente un <code>GET</code> condizionale). Se ce l'ha, la restituisce subito risparmiando banda verso Internet; altrimenti la scarica dal server originale, la salva in cache e la consegna al client."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3109,7 +3012,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Aprire una connessione TCP richiede un <em>Three-Way Handshake</em> (1 RTT di ritardo prima ancora di chiedere il file) e fa ripartire la finestra di congestione da <code>1 MSS</code> (Slow Start). Riutilizzando la stessa connessione TCP per scaricare tutti gli oggetti di una pagina Web (<strong>connessione persistente</strong>), si paga il costo di apertura <strong>una sola volta</strong> anziché per ogni singolo oggetto."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3140,7 +3042,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Nel <strong>CSMA 1-persistente</strong>, se una stazione trova il canale occupato, aspetta che si liberi e poi trasmette immediatamente (con probabilità 1). Questo comportamento è aggressivo (se due stazioni aspettavano insieme, collidono appena il canale si libera), quindi il throughput crolla ad alti carichi; tuttavia funziona comunque meglio di <strong>Aloha puro</strong> perché, ascoltando prima il canale (<em>Carrier Sense</em>), evita almeno di interrompere una trasmissione già in corso."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3171,7 +3072,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Un NAT base tradurrebbe 1 IP privato in 1 IP pubblico (non risolvendo la scarsità di indirizzi). Il <strong>NAPT</strong> sfrutta invece i 16 bit del campo <strong>porta sorgente</strong> (oltre all'IP e alla porta di destinazione): modificando la porta sorgente di ogni flusso in uscita, permette a centinaia o migliaia di host privati di navigare contemporaneamente usando <strong>un unico indirizzo IP pubblico</strong>."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3202,7 +3102,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Per scoprire tutti i router attraversati fino a una destinazione, <code>traceroute</code> invia una sequenza di pacchetti IP incrementando progressivamente il campo <strong>TTL</strong>:<br>• Il primo pacchetto parte con <code>TTL = 1</code>: il primo router lo decrementa a 0, lo scarta e risponde con un messaggio ICMP <strong>Time Exceeded</strong> (<code>Type = 11</code>), rivelando così il proprio indirizzo IP.<br>• Il secondo parte con <code>TTL = 2</code> e scopre il secondo router, e così via finché non si raggiunge l'host finale."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3233,7 +3132,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "L'anello bidirezionale utilizza <code>C = N</code> canali (solo 1 canale in più rispetto all'albero, che non ha alcuna ridondanza). Grazie al doppio senso di percorrenza, esistono <strong>due percorsi alternativi</strong> tra ogni coppia di nodi: se un cavo si trancia, la rete continua a funzionare instradando il traffico lungo l'altro arco dell'anello (a capacità dimezzata)."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3264,7 +3162,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "In HTTP/1.1, anche con il pipelining su connessione persistente, se il primo oggetto richiesto era lento a generarsi bloccava tutti i successivi (<em>Head-of-Line blocking</em> applicativo). <strong>HTTP/2</strong> (derivato da SPDY di Google e standardizzato IETF nel 2015) risolve il problema aprendo <strong>una sola connessione TCP cifrata (TLS)</strong> e suddividendo i flussi in <strong>stream</strong> spezzettati in <strong>frame</strong> binari, che vengono <strong>multiplati in parallelo</strong> sulla stessa connessione."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3295,7 +3192,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Uno dei pilastri architetturali di Internet (modello a clessidra) è che <strong>i servizi e le applicazioni risiedono esclusivamente ai confini della rete (negli host terminali)</strong>, mentre il nucleo della rete (router e IP) fa solo da vettore <em>best effort</em> di pacchetti. Chiunque può inventare e distribuire una nuova applicazione (Web, streaming, gaming, VoIP) scrivendo software sugli host senza dover chiedere permessi o modificare i router della rete."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3326,7 +3222,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Il checksum UDP (16 bit) serve esclusivamente a <strong>rilevare</strong> (non a correggere) eventuali bit alterati. Per verificare che il segmento non sia stato consegnato per errore a un host o a un protocollo sbagliato, il calcolo include, oltre all'header UDP (e opzionalmente al payload), anche uno <strong>pseudo-header IP</strong> contenente IP sorgente, IP destinazione e numero di protocollo (creando una nota violazione della separazione tra livelli)."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3357,7 +3252,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Ethernet (IEEE 802.3) combina due tecniche di framing:<br>1. L'<strong>inizio della trama</strong> è individuato dal Preambolo (<code>10101010...</code>) seguito dal byte <strong>Start of Frame Delimiter</strong> (<code>10101011</code>).<br>2. La <strong>fine della trama</strong> è determinata leggendo il campo <strong>Length</strong> presente nell'header Ethernet (tecnica del <em>character count</em>), che indica esattamente quanti byte di payload seguono prima del CRC finale."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3388,7 +3282,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "A livello di rete (Livello 3), la topologia di Internet è costituita dai <strong>router</strong> (i nodi di commutazione <em>V</em>) interconnessi tra loro dalle <strong>sottoreti (subnet)</strong> (gli archi <em>A</em>). Poiché in un grafo standard un arco collega due vertici, se una stessa LAN/subnet collega 3 o più router (es. tramite uno switch), viene modellata come una maglia di archi punto-punto tra ogni coppia di router collegati a quella subnet."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3419,7 +3312,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "La <strong>MTU</strong> indica quanti byte al massimo può contenere il campo dati (<em>payload</em>) di una trama L2 su un determinato collegamento. Se un datagramma IP supera la MTU del collegamento successivo, in IPv4 viene spezzato in più datagrammi più piccoli (<strong>frammentazione</strong>, a meno che il flag <code>DF</code> <em>Don't Fragment</em> sia attivo), mentre in IPv6 (e nei router moderni che evitano la frammentazione per prestazioni) viene <strong>scartato</strong>."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3450,7 +3342,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "<strong>Aloha</strong> e <strong>Slotted Aloha</strong> trasmettono senza ascoltare preventivamente il canale (<em>no carrier sense</em>) e senza un coordinatore centrale. Sono perciò l'unica soluzione possibile quando:<br>1. Non esiste un controllore centrale (es. fase iniziale di accesso random access alla rete cellulare da parte di uno smartphone); oppure<br>2. Il tempo di propagazione del segnale è maggiore della durata della trama (es. collegamenti satellitari), caso in cui ascoltare il canale prima di trasmettere sarebbe inutile perché l'informazione sullo stato del canale arriverebbe già obsoleta."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3481,7 +3372,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "A differenza del vecchio POP3 (RFC 1939, che scarica le email su un singolo dispositivo e di norma le cancella dal server), <strong>IMAP</strong> (<em>Internet Mail Access Protocol</em>) mantiene la casella e le cartelle organizzate direttamente sul server di posta, consentendo all'utente di scaricare e sincronizzare lo stato dei messaggi (letti, spostati, eliminati) su <strong>più dispositivi contemporaneamente</strong> (PC, smartphone, tablet)."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3512,7 +3402,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Quando un browser o un server Proxy ha già in cache una pagina o un'immagine, prima di visualizzarla può inviare al server una richiesta HTTP con l'intestazione <code>If-Modified-Since: &lt;data&gt;</code>. Se il file sul server non è cambiato dopo quella data, il server risponde con un messaggio leggerissimo <strong><code>304 Not Modified</code></strong> (senza ritrasmettere il file), risparmiando banda e tempo; altrimenti invia la nuova versione con codice <code>200 OK</code>."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3543,7 +3432,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Per contattare un server, il client deve conoscerne l'indirizzo IP e la <strong>porta ben nota (well-known, 0–1023)</strong> del servizio richiesto (es. 80 per HTTP, 25 per SMTP), che inserisce come <strong>porta destinazione</strong>. Come <strong>porta sorgente</strong>, invece, il sistema operativo del client assegna dinamicamente un numero casuale maggiore di 1024 detto <strong>porta effimera</strong>."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3574,7 +3462,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Quando scade il timer <strong>RTO</strong> senza che sia arrivato l'ACK, TCP interpreta l'evento come una congestione grave della rete ed esegue la procedura di recupero da timeout:<br>1. <strong>Raddoppia il valore dell'RTO</strong> (<em>Karn's algorithm / exponential backoff</em>, poiché non ha un nuovo campione RTT valido per ricalcolarlo).<br>2. Imposta la soglia <code>SSTHR = CWND / 2</code> e fa crollare la finestra di congestione a <strong><code>CWND = 1 MSS</code></strong>.<br>3. <strong>Ritrasmette il primo segmento</strong> della finestra (quello non ancora riscontrato) e riparte dalla fase di <em>Slow Start</em>."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3606,7 +3493,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "La finestra di trasmissione TCP è delimitata dal puntatore inferiore <strong>LP</strong> (<em>Lower Pointer</em>, <code>SND.UNA</code>, il primo byte inviato ma non ancora riscontrato) e dal puntatore superiore <strong>UP</strong> (<em>Upper Pointer</em>, l'ultimo byte trasmissibile).",
         "Inizialmente <code>LP = 1340</code>. Quando il trasmettitore riceve un ACK cumulativo che riscontra i byte fino a <code>1389</code> (quindi con <code>ACK Number = 1390</code>), la finestra scorre in avanti e il nuovo primo byte non riscontrato diventa esattamente <strong><code>LP = 1390</code></strong>. La nuova posizione di <strong>UP</strong> (<code>UP = LP + TXWND − 1</code>) dipende invece da come evolve la dimensione della finestra di trasmissione (in base a <em>CWND</em> e <em>RWND</em>)."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3637,7 +3523,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Quando più stazioni condividono lo stesso mezzo trasmissivo (come l'etere nel Wi-Fi), il sottolivello <strong>MAC</strong> coordina chi può trasmettere e quando, bilanciando due obiettivi fondamentali: <strong>sfruttare al massimo la capacità del canale</strong> (evitando collisioni e tempi morti) e <strong>garantire equità (fairness)</strong> affinché nessuna stazione resti bloccata indefinitamente senza poter trasmettere."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3668,7 +3553,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Un indirizzo unicast globale <strong>IPv6</strong> (128 bit totali) ha una struttura gerarchica fissa:<br>• <strong>48 bit</strong> per il prefisso di <strong>instradamento globale</strong> (esaminati dai router di dorsale Tier 1).<br>• <strong>16 bit</strong> per il <strong>Subnet ID</strong> (usati internamente dall'organizzazione/ISP per creare fino a <code>2<sup>16</sup> = 65536</code> sottoreti locali).<br>• <strong>64 bit</strong> per l'<strong>Interface ID</strong> (identifica la singola scheda di rete nella sottorete)."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3699,7 +3583,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Nella formula <code>C = B log<sub>2</sub>(S/N + 1)</code>, la banda <em>B</em> è un fattore moltiplicativo lineare (quindi se raddoppi <em>B</em>, raddoppia <em>C</em>: la ({{opt:a}}) è vera). L'energia del segnale <em>S</em> si trova invece <strong>all'interno del logaritmo</strong> in base 2: raddoppiando <em>S</em>, la capacità <em>C</em> aumenta di molto meno del doppio (e mai di quattro volte!). Pertanto la ({{opt:b}}) è <strong>falsa</strong>. <em>(Anche la ({{opt:c}}) è vera: se N &gt; S, allora S/N &lt; 1 ⇒ S/N + 1 &lt; 2 ⇒ log<sub>2</sub>(S/N + 1) &lt; 1 ⇒ C &lt; B).</em>"
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3731,7 +3614,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "La prima riga di un messaggio di <strong>risposta HTTP</strong> (detta <em>status-line</em>) ha esattamente la struttura: versione del protocollo, codice numerico di stato ed espressione testuale (es. <code>HTTP/1.1 200 OK\\r\\n</code>), seguita dalle righe di intestazione <code>Tag: Valore\\r\\n</code>."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3762,7 +3644,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Supponiamo che le stazioni A e C siano entrambe nel raggio d'azione dell'Access Point B, ma siano troppo lontane (o separate da un ostacolo) per sentirsi tra loro. Se A sta trasmettendo verso B, C ascolta il canale, non sente nulla (perché A è nascosto) e inizia a trasmettere anche lei verso B, provocando una <strong>collisione sistematica</strong> sul ricevitore B. Il problema si risolve con l'handshake <strong>RTS/CTS</strong>."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3794,7 +3675,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Sommiamo le dimensioni standard delle intestazioni (ignorando preambolo di 7 B, SFD di 1 B e IPG di 12 B):<br>• Header Ethernet (MAC dest 6 B + MAC src 6 B + Type/Len 2 B) = <strong>14 byte</strong><br>• Header IPv4 (senza opzioni) = <strong>20 byte</strong><br>• Header TCP (senza opzioni, 0 byte dati perché è un puro ACK) = <strong>20 byte</strong><br>• Trailer Ethernet (FCS / CRC-32) = <strong>4 byte</strong>",
         "La somma parziale è <code>14 + 20 + 20 + 4 = 58 byte</code>. Tuttavia, per garantire il rilevamento collisioni in IEEE 802.3, ogni trama Ethernet deve avere una <strong>lunghezza minima di 64 byte</strong>: il livello Ethernet aggiunge automaticamente <strong>6 byte di padding</strong> per arrivare a 64 byte."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3825,7 +3705,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Il protocollo ARP opera esclusivamente all'interno della sottorete locale. Se il destinatario finale si trova nella stessa subnet, ARP risolve il MAC del destinatario stesso; se invece il destinatario si trova su un'altra rete su Internet, l'host deve consegnare il pacchetto al proprio router, quindi ARP risolve l'<strong>indirizzo MAC del router (next-hop)</strong> a cui affidare il datagramma. In entrambi i casi, ARP risolve sempre il MAC del <em>next-hop</em>."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3856,7 +3735,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Il <strong>forwarding</strong> (Livello 3) inoltra i pacchetti tra sottoreti diverse, mentre il <strong>NAPT</strong> (che tocca Livello 3 e Livello 4 per tradurre IP e porte) serve proprio a collegare una rete privata a una rete pubblica. Poiché il passaggio tra rete privata e pubblica richiede sempre l'instradamento/inoltro dei pacchetti tra due interfacce di rete diverse, le funzioni di router e NAPT vengono quasi sempre integrate nello stesso apparato (come il router di casa)."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3888,7 +3766,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "• <strong>DHCP Discover (Client → Server):</strong> Il client non ha ancora un IP, quindi mette come sorgente l'indirizzo speciale <em>this computer</em> (<code>0.0.0.0</code>), e non conoscendo l'IP del server usa come destinazione il limited broadcast (<code>255.255.255.255</code>).",
         "• <strong>DHCP Offer (Server → Client):</strong> Il server mette il proprio IP (<code>222.1.1.5</code>) come sorgente (così il client impara chi è il server), mentre come destinazione usa il broadcast (<code>255.255.255.255</code>) perché il client non ha ancora configurato ufficialmente il nuovo IP proposto."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3919,7 +3796,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "La ({{opt:d}}) è <strong>falsa</strong>: come visto nella Domanda 56, la lunghezza dell'header IPv4 (compreso il padding) deve essere un multiplo di <strong>32 bit (cioè 4 byte)</strong>, non di 20 byte (20 byte è solo la lunghezza minima dell'header senza opzioni). Le affermazioni ({{opt:a}}), ({{opt:b}}) e ({{opt:c}}) sono invece tutte vere."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3950,7 +3826,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "L'host sorgente è <code>130.192.1.15/24</code> (NetID: <code>130.192.1</code>), mentre il destinatario è <code>130.192.2.27/24</code> (NetID: <code>130.192.2</code>). I due NetID sono diversi, quindi <strong>non sono nella stessa subnet</strong>. L'host deve effettuare una <strong>consegna indiretta</strong>: cerca nella propria cache ARP l'indirizzo MAC del <strong>default gateway</strong> (il router della sua sottorete), se non lo ha lo risolve tramite ARP e gli invia la trama."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -3981,7 +3856,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Partendo dalla media mobile <em>SRTT</em> e dalla varianza <em>RTTVAR</em> (Domanda 7), TCP calcola il timer di ritrasmissione sommando alla media un margine di sicurezza pari a 4 volte la varianza (oppure la granularità <em>G</em> del clock del sistema operativo, se maggiore):<br><code>RTO = SRTT + max(G, 4 × RTTVAR)</code>"
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -4012,7 +3886,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "La finestra di ricezione (<em>RWND</em>) è il cuore del <strong>controllo di flusso</strong> end-to-end di TCP: comunica al <strong>trasmettitore</strong> la capacità residua del buffer del destinatario, impedendogli di inviare più byte di quanti il ricevitore sia in grado di immagazzinare."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -4044,7 +3917,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "È la definizione completa del concetto della Domanda 5: la finestra di ricezione fissa il tetto massimo di dati non ancora riscontrati che possono essere spediti dal trasmettitore senza far traboccare (<em>overflow</em>) la memoria del buffer di ricezione del destinatario."
       ],
       "wrongReasons": "Il ricevitore <em>accetta</em> e memorizza anche dati fuori sequenza purché rientrino nella finestra ({{opt:a}}); non riguarda il buffer dell'applicazione ({{opt:c}}) né il controllo di congestione ({{opt:d}}).",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -4077,7 +3949,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Riprendiamo lo scenario della Domanda 10: due sole stazioni A e B estraggono ciascuna un numero casuale uniforme tra 0 e 31 (32 valori possibili). I possibili esiti sono tre:<br>1. <strong>Collisione</strong> (A e B estraggono lo stesso numero): <code>P(coll) = 1/32</code>.<br>2. <strong>Vittoria di A</strong> (A estrae un numero strettamente minore di B).<br>3. <strong>Vittoria di B</strong> (B estrae un numero strettamente minore di A).",
         "La probabilità totale che <em>non</em> ci sia collisione è <code>1 − 1/32</code>. Per simmetria tra le due stazioni, la probabilità esatta che A vinca è <code>½ · (1 − 1/32) = 31/64 ≈ 0.484</code>, che nei materiali del corso è espressa nella forma approssimata <strong><code>(1/2 − 1/32)</code></strong>."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -4108,7 +3979,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
       "explanation": [
         "Per evitare di inondare la rete di segnalazioni inutili o di innescare tempeste di errori, lo standard IETF ICMP (RFC 792 / RFC 1122 Sez. 3.2.2) vieta esplicitamente di generare un messaggio di errore ICMP in risposta a un altro messaggio di errore ICMP, a pacchetti broadcast/multicast, oppure quando un pacchetto IP arriva con l'<strong>header corrotto (checksum errata)</strong> — anche perché l'indirizzo IP sorgente stesso potrebbe essere stato alterato dall'errore! In tal caso il router si limita a scartare silenziosamente il datagramma."
       ],
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -4142,7 +4012,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Le informazioni della riga di richiesta e della riga di stato vengono rappresentate tramite speciali campi chiamati <strong>pseudo-header</strong>, il cui nome inizia sempre con i due punti (<code>:</code>), nella forma <code>:&lt;message header field&gt; = &lt;value&gt;</code>: ad esempio <code>:method = GET</code>, <code>:path = /...</code>, <code>:scheme = https</code> per le richieste e <code>:status = 200</code> per le risposte."
       ],
       "wrongReasons": "HTTP/2 non mantiene la sintassi testuale di HTTP/1.1 ({{opt:a}}, {{opt:d}}), e non usa più la vecchia <em>request-line</em> o <em>status-line</em> testuale come <code>GET someresource HTTP/2</code> o <code>200 OK</code> ({{opt:c}}).",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -4175,7 +4044,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Possono essere aperte una o più connessioni TCP (persistenti o parallele) su cui viaggiano i messaggi HTTP (protocollo <strong>stateless</strong>). La connessione viene poi chiusa dal client o dal server in funzione della dinamica dell'applicazione, tipicamente con un \"reset\"."
       ],
       "wrongReasons": "Il client non usa mai la porta 80 o 443 come porta <em>sorgente</em>, ma una porta effimera ({{opt:a}}, {{opt:c}}); inoltre il server ascolta sulle porte 80/443, non su una porta effimera ({{opt:c}}), e HTTP è un protocollo <em>stateless</em> che non mantiene informazioni di stato ({{opt:b}}).",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -4208,7 +4076,6 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "Poiché ogni frame è chiaramente delimitato e identificato dal proprio <em>Stream ID</em>, è possibile <strong>multiplare tanti stream contemporaneamente</strong> dentro la stessa connessione TLS alternando i frame dei diversi stream, evitando così il blocco applicativo (<em>Head-of-Line blocking</em>)."
       ],
       "wrongReasons": "Non è un metodo HTTP dedicato ad audio/video ({{opt:a}}); in una stessa sessione/connessione HTTP/2 coesistono <em>molti</em> stream, non uno solo ({{opt:c}}); inoltre ogni stream è <em>bidirezionale</em> (trasporta sia richiesta che risposta), non monodirezionale ({{opt:d}}).",
-      "custom": false,
       "difficulty": "medio"
     },
     {
@@ -6568,7 +6435,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Il comportamento legato alla lunghezza della coda e all'intensità di traffico ρ descrive il ritardo di accodamento (d_queue).",
         "d": "Nei mezzi guidati come rame e fibra ottica la velocità di propagazione è inferiore a c (circa 2/3 di c, ovvero ~2 × 10^8 m/s) a causa dell'indice di rifrazione del mezzo."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -6604,7 +6471,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Il fattore 1/2 è arbitrario: i moderni codici a correzione d'errore (es. Turbo, LDPC, codici polari) permettono di avvicinarsi arbitrariamente a C, non solo a C/2.",
         "d": "Al contrario, superare C rende fisicamente impossibile la trasmissione affidabile: la velocità effettiva di informazione deve essere inferiore (o al limite uguale) a C."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -6640,7 +6507,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Questa affermazione è vera: gli accordi di settlement-free peering permettono a ISP di pari livello con volumi di traffico bilanciati di scambiare traffico direttamente senza pagarsi a vicenda.",
         "c": "Questa affermazione è vera: la tassonomia standard suddivide gli ISP in Tier, con i Tier 1 al vertice della gerarchia che raggiungono tutta Internet esclusivamente tramite peering tra loro."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -6676,7 +6543,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Al contrario, la commutazione di pacchetto store-and-forward richiede necessariamente buffer nei nodi intermedi (IMP) e può subire perdite di pacchetti per congestione.",
         "d": "ARPANET e la successiva evoluzione verso TCP/IP hanno invece promosso un'architettura modulare a livelli, non un protocollo monolitico."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -6712,7 +6579,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "I livelli Fisico e Data Link delle LAN (Ethernet, Wi-Fi) sono standardizzati principalmente dall'IEEE (famiglia 802), mentre l'IETF si concentra sui livelli Rete, Trasporto e Applicazione di Internet.",
         "d": "Una RFC pubblicata non viene mai eliminata né convertita in standard ISO: mantiene permanentemente il proprio numero e può eventualmente essere resa obsoleta da una RFC successiva."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -6748,7 +6615,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Il principio end-to-end riguarda la collocazione logica delle funzioni protocollari negli host terminali, non l'assenza di nodi intermedi o collegamenti fisici diretti.",
         "d": "Al contrario, i router del nucleo operano al livello di rete (IP) e restano completamente agnostici rispetto alla semantica dei protocolli applicativi."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -6784,7 +6651,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "L'assegnazione dei nomi DNS è coordinata da ICANN/IANA, mentre IPv6 è standardizzato dall'IETF, non dall'IEEE.",
         "d": "HTML e CSS sono standardizzati dal W3C (e WHATWG), mentre BGP, OSPF e IPv4 sono standard dell'IETF."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -6820,7 +6687,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "I PoP sono presenti in molteplici città anche per ISP Tier 2 e regionali, mentre l'IXP è una grande infrastruttura di interconnessione tra reti autonome, non un apparato domestico.",
         "c": "I due termini indicano infrastrutture con ruoli e modelli economici distinti: punto di accesso di un singolo ISP (PoP) contro punto di incontro multi-operatore per il peering (IXP)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -6856,7 +6723,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "I Content Provider generalmente non sostituiscono gli ISP di accesso dell'ultimo miglio, e il multi-homing riguarda la connettività multipla verso più ISP, non gli indirizzi MAC.",
         "d": "Il multi-homing è una pratica diffusissima proprio tra ISP Tier 2, Tier 3 e grandi aziende per evitare un singolo punto di guasto."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -6892,7 +6759,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "FTTH significa 'Fiber To The Home': la fibra ottica arriva fisicamente fino all'abitazione dell'utente, senza tratte wireless nell'ultimo miglio.",
         "d": "Nella maggior parte delle tecnologie residenziali (ADSL, VDSL, HFC, GPON) l'accesso è asimmetrico con banda maggiore in downstream, poiché gli utenti scaricano generalmente più dati di quanti ne inviino."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -6928,7 +6795,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Le risorse prenotate in un circuito (FDM o TDM) sono riservate esclusivamente a quella chiamata finché non viene abbattuta; la condivisione dinamica dei silenzi è invece propria della commutazione di pacchetto.",
         "d": "La commutazione di circuito non è store-and-forward e nessuna tecnica di commutazione può eliminare il ritardo fisico di propagazione del segnale."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -6964,7 +6831,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Il ritardo di propagazione è una proprietà fisica costante del mezzo (d/v) e non provoca lo scarto di pacchetti nei router.",
         "c": "Un router non scarta sistematicamente metà dei pacchetti a priori; lo scarto avviene per congestione/riempimento della coda (o tramite algoritmi di gestione attiva della coda solo in prossimità della congestione)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -7000,7 +6867,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "1 - (0.8)⁶ è la probabilità che almeno 1 utente sia attivo (P(X ≥ 1)), evento che non genera alcuna congestione.",
         "d": "(0.2)⁵ non rappresenta né P(X = 5) né P(X = 6) su N = 6 utenti, poiché ignora il sesto utente."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -7036,7 +6903,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "È esattamente il contrario: nei circuiti virtuali tutti i pacchetti seguono lo stesso percorso e arrivano in ordine, mentre nelle reti a datagramma pacchetti diversi possono seguire cammini diversi e arrivare fuori ordine.",
         "d": "Inverte la gestione dello stato: sono i circuiti virtuali a mantenere stato per-connessione nei nodi intermedi, mentre le reti a datagramma mantengono solo tabelle di inoltro aggregate per prefisso di destinazione."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -7072,7 +6939,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Scambia esattamente le dipendenze fisiche delle due grandezze: d influenza d_prop, mentre L influenza d_trans.",
         "d": "Su link geografici ad altissima velocità avviene l'opposto: un pacchetto da 1500 byte a 100 Gbit/s ha d_trans = 0.12 µs, mentre su 6000 km di fibra d_prop = 30 ms (250.000 volte maggiore)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -7108,7 +6975,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "21 ms somma un solo ritardo di trasmissione (6 ms) a 3 ritardi di propagazione (15 ms), dimenticando che i 2 router store-and-forward devono ritrasmettere l'intero pacchetto.",
         "c": "23 ms somma 3 ritardi di trasmissione (18 ms) a un solo ritardo di propagazione (5 ms), ignorando la distanza dei restanti due collegamenti."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -7144,7 +7011,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "12 ms è il tempo richiesto per inviare l'intero messaggio come un unico blocco non segmentato su 4 link (4 × 3 ms), senza beneficiare del pipelining.",
         "d": "4 ms è soltanto il tempo impiegato dal primo pacchetto per arrivare a destinazione, non dall'intero messaggio di 3 pacchetti."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -7180,7 +7047,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "20 Mbit/s viola sia il limite del link di accesso del client (15 Mbit/s) sia la quota disponibile sulla dorsale (10 Mbit/s).",
         "d": "100 Mbit/s è la capacità aggregata della dorsale per tutti i 10 flussi insieme e inoltre supera le capacità fisiche dei link di accesso di server e client."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -7216,7 +7083,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "40 Mbit (5 MByte) corrisponde al BDP calcolato sull'intero Round-Trip Time (2 · d_prop = 40 ms), non al volume di bit in volo in una singola direzione.",
         "d": "50 Mbit corrisponde a un ritardo di propagazione di 50 ms (cioè una fibra lunga 10.000 km anziché 4.000 km)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -7252,7 +7119,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "1.000 pacchetti/s corrisponde alla soglia critica di saturazione ρ = 1 (dove il ritardo di accodamento diverge), non alla soglia richiesta ρ = 0,8.",
         "c": "100 pacchetti/s corrisponde a un'intensità di traffico ρ = 0,1, molto inferiore al limite 0,8 richiesto."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -7288,7 +7155,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "20 metri corrisponderebbe a un collegamento da 10 Mbit/s, non da 100 Mbit/s.",
         "d": "0,2 metri corrisponderebbe a un collegamento da 1 Gbit/s, dieci volte più veloce di quello indicato."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -7324,7 +7191,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "20 Mbit/s moltiplica erroneamente la banda B per il valore in dB ignorando la natura logaritmica della formula di Shannon.",
         "d": "13,32 Mbit/s inserisce erroneamente un fattore 2 davanti a B (confondendo il coefficiente 2B di Nyquist con il coefficiente B di Shannon)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -7360,7 +7227,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "64 kbit/s si ottiene moltiplicando erroneamente B per M (4 kHz × 16) invece di usare log₂(M).",
         "d": "128 kbit/s calcola erroneamente 2B · M (8.000 × 16) dimenticando il logaritmo in base 2 sul numero di livelli M."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -7396,7 +7263,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "I due teoremi rappresentano limiti superiori distinti che vanno presi nel loro minimo, non contributi additivi da sommare.",
         "c": "Non esiste alcuna regola che rimuova arbitrariamente il fattore 2 da Nyquist per modellare il rumore: il rumore è governato dal limite di Shannon (40 kbit/s)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -7432,7 +7299,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Il rumore termico AWGN è un fenomeno fisico presente in qualunque ricevitore reale e l'attenuazione riduce direttamente S/N al ricevitore.",
         "d": "Confonde le proprietà statistiche del rumore di canale fisico con concetti estranei come l'assenza di errori o il processo di arrivo dei pacchetti."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -7468,7 +7335,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "N collegamenti caratterizza la topologia ad anello, non la stella né la maglia completa; inoltre la maglia completa ha percorsi diretti a 1 hop.",
         "d": "Scambia i comportamenti: nella stella ogni comunicazione tra nodi periferici attraversa il nodo centrale, mentre nella maglia completa i nodi comunicano direttamente."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -7504,7 +7371,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Per definizione matematica, un albero è privo di cicli e presenta un unico percorso semplice tra ogni coppia di nodi: non esistono percorsi disgiunti.",
         "d": "Un albero di N nodi ha esattamente N-1 archi (non N(N-1)/2) e il bus utilizza un singolo mezzo condiviso anziché 2N link dedicati."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -7540,7 +7407,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "21 guasti lasciano 7 archi (il minimo per un albero su 8 nodi), ma solo se i guasti evitano di isolare un nodo: per guasti arbitrari (caso peggiore) bastano 7 guasti per disconnettere la rete.",
         "d": "16 collegamenti non corrisponde alla maglia completa su 8 nodi (28), e con 8 guasti è certamente possibile isolare almeno un nodo."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -7576,7 +7443,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Scambia il significato di PCI (informazioni di controllo/header del protocollo) e SDU (dati utili ricevuti dal livello superiore).",
         "d": "L'intera PDU_N (incluso il contenuto SDU_N) deve essere passata come SDU al livello N-1; scartare i dati utili impedirebbe la comunicazione."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -7612,7 +7479,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "La comunicazione orizzontale tra entità di pari livello su nodi diversi è definita da un protocollo, non da un SAP.",
         "d": "La correzione d'errore al livello fisico non ha relazione con il concetto architetturale di Service Access Point."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -7648,7 +7515,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Controllo di congestione appartiene al livello 4 (Trasporto) e DHCP è un protocollo applicativo di supporto alla configurazione di rete.",
         "c": "I router operano fino al livello 3 (Rete) e non implementano né i livelli Sessione/Presentazione né la transcodifica applicativa."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -7684,7 +7551,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Scambia l'ordine del livello Trasporto (Segmento) e del livello Rete (Datagramma IP): è il datagramma IP a incapsulare il segmento, non viceversa.",
         "d": "Inverte sia Applicazione/Trasporto sia Rete/Collegamento rispetto alla gerarchia reale dello stack."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -7720,7 +7587,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Attribuisce erroneamente il livello 3 agli switch L2 e il livello 4 ai router, oltre a ignorare che anche gli host implementano i livelli 1, 2 e 3.",
         "d": "Contraddice il principio stesso della stratificazione e del nucleo semplice di Internet: i nodi intermedi non implementano i livelli superiori."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -7756,7 +7623,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "TCP è l'esempio più celebre di servizio connection-oriented costruito sopra una rete a commutazione di pacchetto connectionless (IP).",
         "d": "Inverte completamente le definizioni: è il servizio connection-oriented (come TCP) a usare l'handshake preliminare, e nessun protocollo a pacchetto trasmette senza intestazione."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -7792,7 +7659,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "I livelli inferiori non interpretano il payload applicativo (che potrebbe essere compresso o cifrato): la demultiplazione si basa sui campi dedicati dell'header del livello N.",
         "c": "Al contrario, un singolo host esegue contemporaneamente decine di processi applicativi e più protocolli di trasporto/rete, rendendo indispensabile la demultiplazione."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -7828,7 +7695,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "192.168.0.0/16 è uno dei tre blocchi privati RFC 1918 destinati alle reti locali (LAN) tra host distinti.",
         "d": "224.0.0.0/4 è lo spazio riservato agli indirizzi Multicast IPv4 (ex Classe D), non al loopback."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -7864,7 +7731,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Il limited broadcast viene consegnato a tutti gli host della sottorete locale a livello 2 (MAC FF:FF:FF:FF:FF:FF), non solo ai server.",
         "d": "L'indirizzo 78.91.5.255 appartiene a una sottorete /23 distinta (78.91.4.0/23), non alla 78.91.2.0/23."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -7900,7 +7767,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Con maschera /24 (255.255.255.0), tutti i bit di host sono a 0 (.0): identifica la rete 130.190.3.0/24 e non può essere assegnato a un singolo host.",
         "d": "L'indirizzo ricade nel blocco 10.0.0.0/8 riservato alle reti private (RFC 1918), pertanto non è instradabile nella Internet pubblica."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -7936,7 +7803,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "La lunghezza totale del datagramma (header + payload) è indicata dal campo Total Length (16 bit), espresso in byte, non da IHL.",
         "d": "IHL misura l'intero header IPv4 (inclusi i 20 byte fissi), non soltanto le opzioni; per questo il suo valore minimo è 5 e non 0."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -7972,7 +7839,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Sebbene la specifica originale menzionasse i secondi, nella pratica operativa (RFC 1812) il TTL funziona come contatore di hop decrementato di 1 a ogni router, non in millisecondi.",
         "c": "Se i router non decrementassero il TTL, un pacchetto intrappolato in un ciclo di instradamento non raggiungerebbe mai la destinazione e saturerebbe la rete all'infinito."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -8008,7 +7875,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "IPv4 impiega la somma in complemento a uno a 16 bit (Internet Checksum), che rileva errori ma non effettua correzione (FEC) e non è un CRC-32.",
         "d": "A differenza del checksum UDP in IPv4, l'Header Checksum IPv4 è obbligatorio e un router scarta immediatamente i datagrammi con checksum errato."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -8044,7 +7911,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "I protocolli di routing popolano la tabella di inoltro nel piano di controllo; i normali datagrammi dati non indicano quale algoritmo di routing li ha instradati.",
         "d": "La versione del protocollo IP è indicata dal campo Version (primi 4 bit dell'header), non dal campo Protocol."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -8080,7 +7947,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "I numeri di porta appartengono al livello trasporto (TCP/UDP) e il controllo di errore dell'header è affidato all'Header Checksum.",
         "d": "I numeri di AS sono gestiti dal protocollo BGP e il Source Routing è un'opzione IPv4, non una funzione di DSCP/ECN."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -8116,7 +7983,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "A differenza di IHL (parole da 4 byte) e Fragment Offset (blocchi da 8 byte), Total Length è espresso direttamente in byte.",
         "c": "Total Length è espresso in byte (non in bit) e misura l'intero datagramma IPv4 (header + intero payload)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -8152,7 +8019,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Dimentica di sommare i 20 byte di header IPv4 replicati nell'ultimo frammento (1020 byte di payload + 20 byte di header = 1040, non 1000).",
         "d": "Indica erroneamente 1480 come lunghezza totale invece del payload e imposta MF=1 anche sull'ultimo frammento, che invece deve avere MF=0."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -8188,7 +8055,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Confonde la lunghezza totale dell'ultimo frammento (24 byte = 20 di header + 4 di payload) con la sola dimensione del payload (4 byte).",
         "d": "Il secondo frammento avrebbe lunghezza totale 492 + 20 = 512 byte, superando la MTU di 510 byte del collegamento."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -8224,7 +8091,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Non esiste alcuna codifica logaritmica: il fattore di scala è lineare e fisso a 8 byte.",
         "d": "I 3 bit del campo Flags sono dedicati ai flag di controllo (bit riservato, DF, MF) e non estendono il campo Fragment Offset."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -8260,7 +8127,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Il protocollo IPv4 non esegue compressione del payload nei router.",
         "c": "Il tunneling aumenterebbe ulteriormente la dimensione del pacchetto aggiungendo un nuovo header, peggiorando il superamento della MTU."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -8296,7 +8163,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "IP non consegna mai datagrammi incompleti al livello trasporto e ICMP non prevede un meccanismo di ritrasmissione selettiva di singoli frammenti.",
         "d": "Nemmeno il router di uscita (default gateway) effettua il riassemblaggio: l'operazione spetta unicamente allo stack IP dell'host destinatario."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -8332,7 +8199,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Se il secondo sotto-frammento avesse MF = 0, il destinatario crederebbe erroneamente che il datagramma originale termini lì, troncando i frammenti successivi.",
         "d": "IPv4 consente esplicitamente la ri-frammentazione in cascata ogniqualvolta il flag DF è pari a 0."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -8368,7 +8235,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "I prefissi 00 e 01 coprono entrambi metà dello spazio (0–127) che in realtà appartiene interamente alla Classe A (prefisso 0).",
         "c": "Nell'header IPv4 non è mai esistito un campo dedicato alla classe di indirizzamento."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -8404,7 +8271,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "62 è il numero di host utilizzabili di una subnet /26 (2^6 − 2), non di una /27.",
         "d": "27 indica il numero di bit del prefisso di rete, non il numero di host disponibili."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -8440,7 +8307,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Calcola un blocco di ampiezza 32 (proprio di una /27) anziché 64 (proprio di una /26).",
         "d": "L'intervallo 64–191 coprirebbe 128 indirizzi (una /25 non allineata), non un blocco /26 da 64 indirizzi."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -8476,7 +8343,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "L'intervallo 172.20.4.0 – 172.20.5.255 corrisponde a un prefisso /23 (blocco di 2 nel terzo ottetto), non /22.",
         "d": "Non sono due reti /24 separate ma un'unica sottorete /22: l'host A non ha bisogno di alcun router né di Proxy ARP."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -8512,7 +8379,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "L'indirizzo 192.168.10.100 non è un confine valido per un blocco /26 e si sovrappone alla Rete A (.0–.127).",
         "c": "Una sottorete /26 supporta al massimo 62 host, insufficienti per i 100 host richiesti dalla Rete A."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -8548,7 +8415,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Il prefisso 130.192.20.0/22 copre il terzo ottetto da 20 a 23 (20 + 4 − 1 = 23), quindi include a pieno titolo 130.192.23.5.",
         "d": "La vicinanza decimale non conta: 23 (00010111) non condivide i primi 6 bit del terzo ottetto con 24 (00011000)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -8584,7 +8451,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Il prefisso 200.23.16.0/20 coprirebbe da 16 a 31, includendo indebitamente anche gli indirizzi 200.23.24.0 – 200.23.31.255.",
         "d": "Il prefisso /16 includerebbe l'intero spazio 200.23.0.0 – 200.23.255.255, ben oltre i quattro blocchi dell'ISP."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -8620,7 +8487,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "169.254.0.0/16 è il blocco Link-Local (APIPA, RFC 3927), non uno dei tre blocchi privati RFC 1918.",
         "d": "127.0.0.0/8 è lo spazio riservato al loopback locale dell'host, non un blocco privato per reti aziendali."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -8656,7 +8523,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Durante la richiesta DHCP iniziale l'host usa 0.0.0.0 come sorgente, non 127.0.0.0/8.",
         "c": "Entrambi gli spazi sono tuttora riservati da IANA a scopi speciali e non sono instradabili su Internet."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -8692,7 +8559,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Sia IPv4 sia IPv6 separano nettamente il piano di controllo (routing) dal piano dati (forwarding).",
         "d": "La traduzione IP->MAC è svolta da ARP/NDP, mentre la traduzione privato->pubblico è svolta dal NAT."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -8728,7 +8595,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Quello descritto è il comportamento di ARP (EtherType 0x0806), mentre ICMP viaggia sempre dentro datagrammi IP (può attraversare router).",
         "d": "Usare TCP per segnalare errori di rete introdurrebbe una dipendenza circolare e un overhead incompatibile con le segnalazioni di livello 3."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -8764,7 +8631,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Timestamp Request (Type 13) è un messaggio di query, non di segnalazione d'errore.",
         "d": "ARP Request appartiene al protocollo ARP, non al protocollo ICMP."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -8800,7 +8667,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Includere l'intero datagramma originale potrebbe causare frammentazione del messaggio ICMP stesso e amplificazione di traffico; la RFC 792 limita il minimo obbligatorio a header IP + 8 byte.",
         "d": "Gli indirizzi MAC hanno rilevanza solo sul singolo link locale e non permetterebbero alla sorgente remota di identificare la sessione di trasporto."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -8836,7 +8703,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "I timeout di TCP e HTTP sono gestiti rispettivamente ai livelli trasporto e applicazione, non tramite ICMP.",
         "c": "Il superamento della MTU con DF=1 (Code 4) e la rete irraggiungibile (Code 0) appartengono a ICMP Type 3 (Destination Unreachable), non a Type 11."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -8872,7 +8739,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "L'ordine ACK/OFFER è invertito e la porta UDP 53 appartiene al DNS, non al DHCP.",
         "d": "I nomi dei messaggi sono inventati e DHCP utilizza UDP (porte 67/68), non incapsulamento diretto in IP."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -8908,7 +8775,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Un'interfaccia in fase DORA accetta una sola offerta alla volta, non tutte contemporaneamente.",
         "d": "Il DHCPOFFER include sempre l'opzione Server Identifier con l'indirizzo IP del server che ha formulato l'offerta."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -8944,7 +8811,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Il rinnovo è sempre iniziato dal client, non dal server, e APIPA subentra solo se il processo di acquisizione iniziale fallisce del tutto.",
         "d": "A T1 la richiesta è unicast (non broadcast) e alla scadenza del lease l'host non può mai prorogare autonomamente l'indirizzo senza autorizzazione del server."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -8980,7 +8847,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "L'indirizzo di loopback è 127.0.0.1 (127.0.0.0/8), non 0.0.0.0.",
         "c": "Lo spazio 0.0.0.0/8 non è assegnabile agli host in rete."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -9016,7 +8883,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Qualunque alterazione dei bit coperti da un checksum invalida il valore calcolato dalla sorgente.",
         "d": "In TCP il checksum è obbligatorio e non può essere disabilitato azzerandolo."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -9052,7 +8919,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Gli indirizzi MAC non attraversano i router e non compaiono nell'header IP restituito da un server remoto.",
         "d": "Il NAPT nasce proprio per condividere un singolo IP pubblico senza richiedere indirizzi aggiuntivi all'ISP."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -9088,7 +8955,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Le connessioni client->server iniziate dall'interno (come HTTP/HTTPS) funzionano normalmente dietro NAPT.",
         "c": "I router dell'ISP continuano a gestire normalmente le tabelle di routing verso gli indirizzi pubblici dei NAT."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -9124,7 +8991,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Due indirizzi da 128 bit occupano da soli 32 byte, rendendo impossibile un header da 20 byte.",
         "d": "IHL, Identification e Fragment Offset sono stati tutti rimossi dall'header base IPv6 (la frammentazione, solo alla sorgente, usa un Extension Header dedicato)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -9160,7 +9027,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Rimuove lo zero finale di '00a0' trasformandolo erroneamente in 'a' (che equivale a 000a, un valore diverso).",
         "d": "Omette un gruppo di zeri nella parte destra (1:0:a0 invece di 1:0:0:a0), alterando il significato dell'indirizzo (espanderebbe a 3 gruppi di zeri prima dell'1 anziché 2)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -9196,7 +9063,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "I router non possono mai rimuovere arbitrariamente gli Extension Header di un pacchetto IPv6.",
         "d": "La frammentazione esiste in IPv6 ma solo alla sorgente (tramite Fragment Extension Header), e la MTU minima garantita di IPv6 è 1280 byte (non 576, che era il minimo di riassemblaggio IPv4)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -9232,7 +9099,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "I numeri di porta restano nei rispettivi header TCP o UDP.",
         "c": "Uno dei principali vantaggi degli Extension Header IPv6 è proprio evitare che i router intermedi debbano esaminarli tutti."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -9268,7 +9135,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Il Multicast è fondamentale in IPv6 (viene usato persino da Neighbor Discovery al posto del broadcast ARP).",
         "d": "Non esiste alcun indirizzo o concetto di Broadcast in IPv6."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -9304,7 +9171,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "fc00::/7 è il blocco Unique Local (ULA), fe80::/10 è Link-Local (non Multicast) e ::/128 è l'indirizzo non specificato (non il Loopback).",
         "d": "224::/8 e 127::1/128 sono trasposizioni errate di prefissi IPv4 (224.0.0.0/4 e 127.0.0.1), e Global Unicast usa 2000::/3."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -9340,7 +9207,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "I record DNS AAAA risolvono nomi di dominio in indirizzi IPv6, non indirizzi IPv6 in indirizzi MAC.",
         "d": "Su reti Ethernet il livello Data Link continua a richiedere regolarmente gli indirizzi MAC a 48 bit."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -9376,7 +9243,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "SLAAC è una procedura completamente automatica, non manuale.",
         "c": "SLAAC riguarda l'autoconfigurazione degli host sulla sottorete locale, non la negoziazione BGP tra router."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -9412,7 +9279,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Il Tunneling collega nodi IPv6 attraverso una rete IPv4 (entrambi gli endpoint devono capire IPv6), non fa comunicare un host solo-IPv6 con un server solo-IPv4.",
         "d": "Confonde Dual-Stack con tunneling e tunneling con traduzione (NAT64)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -9448,7 +9315,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Esprime la probabilità di successo (nessuna trasmissione di S2 nel periodo vulnerabile) invece della probabilità di collisione.",
         "d": "Dipende erroneamente dal carico G1 della stessa stazione S1 anziché dal carico G2 della stazione interferente S2."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -9484,7 +9351,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "SIFS e DIFS sono presenti in tutte le bande e versioni di IEEE 802.11 (2,4 GHz, 5 GHz, 6 GHz) come meccanismo base di priorità temporale.",
         "d": "Le trame Beacon usano comunque regole di accesso coordinate (spesso con PIFS/DCF) e SIFS non serve a interrompere i Beacon."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -9520,7 +9387,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Slotted ALOHA non effettua carrier sensing né collision detection e non dispone di meccanismi di commutazione automatica a CSMA/CD.",
         "d": "Il CRC rileva gli errori ma non corregge collisioni di trame; qualsiasi sovrapposizione anche di pochi bit corrompe la trama e ne impone la ritrasmissione."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -9556,7 +9423,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "L'indirizzo MAC sorgente compare dopo Preambolo, SFD e MAC destinazione.",
         "d": "Il campo CRC (FCS, 4 byte) è posizionato alla fine della trama (trailer), non all'inizio."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -9592,7 +9459,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "In un canale broadcast ogni segnale trasmesso si propaga a tutti i nodi connessi al mezzo condiviso, generando potenziali collisioni.",
         "c": "Anche i protocolli punto-punto (come PPP e HDLC) implementano framing (es. bit/byte stuffing) e rilevamento errori (CRC)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -9628,7 +9495,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Inserisce lo '0' dopo quattro '1' consecutivi anziché dopo cinque '1'.",
         "d": "Lascia intatti sei '1' consecutivi nella prima occorrenza, generando un falso flag 01111110 all'interno del payload."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -9664,7 +9531,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Rimuove solo il primo bit di stuffing e mantiene entrambi gli '0' dopo la seconda sequenza di cinque '1'.",
         "c": "Elimina erroneamente anche un bit '1' del payload riducendo la lunghezza a 15 bit."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -9700,7 +9567,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Non esiste alcun vincolo sui dati binari arbitrari del payload: anche il 100% dei byte può coincidere con FLAG o ESC.",
         "c": "Sia FLAG sia ESC vengono preceduti da un solo byte ESC (raddoppiando e non triplicando la dimensione)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -9736,7 +9603,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "È esattamente l'opposto: il sottolivello LLC è comune, mentre il sottolivello MAC è specifico di ciascuna tecnologia LAN.",
         "d": "Ethernet utilizza normalmente servizio LLC connectionless non riscontrato (Tipo 1) e non sostituisce il livello Trasporto end-to-end."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -9772,7 +9639,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Il singolo bit di parità ha distanza di Hamming d_min = 2: non può correggere alcun errore e fallisce già su una raffica di 2 bit errati.",
         "c": "Inverte il risultato: un numero pari di inversioni mantiene invariata la parità e non viene rilevato."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -9808,7 +9675,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Tre errori qualsiasi non possono lasciare pari sia tutte le righe sia tutte le colonne (d_min = 4 garantisce la rilevazione di ogni triplo errore).",
         "c": "Il bit di parità globale conta la parità complessiva dei bit e con 4 errori (numero pari) rimane inalterato."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -9844,7 +9711,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "0x4444 è il complemento di 0xBBBB ottenuto dimenticando di sommare il riporto circolare (end-around carry).",
         "d": "0xBBBB è la somma troncata a 16 bit senza riporto circolare e senza complemento finale."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -9880,7 +9747,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Accodando R = 011 la sequenza 101100011 divisa in modulo 2 per 1001 lascia resto non nullo (010).",
         "c": "Accodando R = 000 si otterrebbe resto 001 in ricezione, segnalando un errore."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -9916,7 +9783,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Il CRC a livello Data Link è un codice a rilevamento d'errore (error detection), non di correzione automatica di burst fino a r bit.",
         "d": "La soglia garantita al 100% è r bit, non r/2 bit."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -9952,7 +9819,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "La probabilità decresce esponenzialmente con il grado r (potenze di 2), non inversamente in modo lineare.",
         "c": "Scambia le due formule: i bit liberi in una raffica di lunghezza r+1 sono r-1, non r."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -9988,7 +9855,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "La coppia (000000, 001110) e la coppia (110011, 111101) distano 3 bit, quindi d_min non può essere 4.",
         "d": "5 è la distanza massima tra coppie del codice, non la distanza minima."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -10024,7 +9891,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "d_min = 6 permette di correggere solo floor((6-1)/2) = 2 errori e rilevare fino a 5 errori.",
         "c": "d_min = 8 è sufficiente ma non è il valore minimo richiesto (7 è già sufficiente per entrambi i vincoli)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -10060,7 +9927,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "ARQ richiede necessariamente un canale di ritorno per ACK/NACK; è invece il FEC a funzionare anche su canali unidirezionali.",
         "c": "Nessun codice FEC reale annulla a zero la probabilità d'errore residua se il numero di bit corrotti supera la capacità di correzione del codice."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -10096,7 +9963,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "La capacità di sfruttare l'intera banda R quando un solo nodo è attivo è tipica dei protocolli ad accesso casuale o a turno, non del TDMA.",
         "d": "Le bande di guardia in frequenza sono caratteristiche dell'FDMA; il TDMA usa eventualmente brevi tempi di guardia."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -10132,7 +9999,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "FDMA è un protocollo a partizionamento deterministico (channel partitioning), non ad accesso casuale.",
         "c": "È il TDMA a richiedere una stretta sincronizzazione temporale degli slot, non l'FDMA."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -10168,7 +10035,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Le sequenze di chip in un sistema CDMA sincrono condividono la stessa lunghezza M (tipicamente una potenza di 2, es. codici di Walsh).",
         "c": "Un prodotto scalare normalizzato pari a +1 implica che le due sequenze sono identiche, rendendo impossibile distinguere le due stazioni."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -10204,7 +10071,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Corrisponde al caso in cui A trasmetta '0' (-1) e B trasmetta '1' (+1).",
         "c": "Ignora completamente il contributo del segnale trasmesso dalla stazione B."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -10240,7 +10107,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Il prodotto scalare vale +4 e non 0, quindi la stazione C stava attivamente trasmettendo.",
         "d": "+4 è il prodotto scalare non normalizzato prima della divisione per M = 4, non un segnale di collisione."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -10276,7 +10143,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "CDMA è un protocollo a partizionamento di codice e non utilizza CSMA/CD.",
         "d": "Al contrario, l'obiettivo del power control è ricevere potenze uguali alla stazione base, non proporzionali alla distanza."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -10312,7 +10179,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "I codici ortogonali riguardano il CDMA, mentre il terminale esposto riguarda il CSMA/CA wireless.",
         "d": "Il limite R/N è tipico di TDMA/FDMA; nel Polling i nodi inattivi cedono subito il turno."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -10348,7 +10215,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Descrive il CSMA/CD (accesso casuale), non un protocollo a turno.",
         "d": "Descrive il TDMA (partizionamento temporale statico), non il passaggio dinamico del token."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -10384,7 +10251,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Con molti nodi quasi tutti inattivi, il passaggio del token o il polling introduce latenza non nulla rispetto alla trasmissione immediata del CSMA.",
         "d": "Con un solo nodo attivo su N, il partizionamento è bloccato a R/N mentre CSMA/CD si avvicina alla piena velocità R."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -10420,7 +10287,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Il vincolo T_tx >= 2T_p è specifico del CSMA/CD, non del Token Passing.",
         "d": "Il terminale nascosto è un fenomeno delle reti wireless (802.11), non degli anelli cablati Token Passing."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -10456,7 +10323,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Sovrastima entrambi i protocolli: Slotted ALOHA non può mai superare 1/e ≈ 36,8%.",
         "d": "Ignora completamente le collisioni tra le trasmissioni di Poisson."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -10492,7 +10359,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "L'esponente dei nodi silenti è N-1 (tutti gli altri nodi), non N.",
         "d": "1 - (1-p)^N è la probabilità che trasmetta almeno un nodo (includendo quindi tutte le collisioni)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -10528,7 +10395,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "I protocolli ALOHA non aumentano la lunghezza delle trame in caso di collisione.",
         "d": "Il ritardo di propagazione dipende solo dalla distanza fisica e dalla velocità di propagazione del mezzo, non dal numero di stazioni."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -10564,7 +10431,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Il carrier sense ('listen before talk') viene eseguito prima di iniziare la trasmissione.",
         "d": "Nel CSMA 1-persistente e non-persistente, se il canale è rilevato libero la stazione trasmette immediatamente."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -10600,7 +10467,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Trasmettere ignorando lo stato del canale è il comportamento di ALOHA, non di CSMA.",
         "d": "Descrive il CSMA p-persistente (su canale slottizzato), non il CSMA non-persistente."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -10636,7 +10503,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Dopo il Jam Signal la stazione entra in backoff casuale e non prenota affatto il canale.",
         "d": "Il Jam Signal è una sequenza fittizia di rinforzo collisione e non contiene alcun codice di correzione."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -10672,7 +10539,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "125 byte (1000 bit) corrisponde a un solo tempo di propagazione Tp invece di 2·Tp.",
         "c": "500 byte (4000 bit) corrisponde erroneamente a 4·Tp invece di 2·Tp."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -10708,7 +10575,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "256 m divide erroneamente per 4 anziché per 2.",
         "d": "2500 m è l'ordine di grandezza del dominio di collisione a 10 Mbit/s (con L_min = 64 byte), dieci volte più lungo rispetto a 100 Mbit/s."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -10744,7 +10611,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Il tetto dell'esponente è 10 (non 16) e il limite di tentativi è 16 (non 32).",
         "d": "Una finestra fissa a [0, 31] non sarebbe un backoff esponenziale e non si adatterebbe al numero di stazioni in contesa."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -10780,7 +10647,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Il ritardo di propagazione Tp = d/v dipende solo dalle proprietà fisiche del mezzo e non dalla velocità di trasmissione R.",
         "d": "L'efficienza tende a 1 solo quando a -> 0 (cioè per trame molto lunghe o distanze/velocità molto ridotte)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -10816,7 +10683,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Una stazione fuori copertura dell'AP è semplicemente scollegata dal BSS, non è un terminale esposto.",
         "d": "Il terminale esposto riguarda il blocco conservativo di trasmissioni compatibili, non una collisione sugli ACK."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -10852,7 +10719,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Non è una lista di controllo accessi (ACL), ma un meccanismo temporale di prenotazione del mezzo.",
         "d": "Il contatore di backoff è separato dal NAV e viene addirittura congelato mentre il NAV è maggiore di zero."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -10888,7 +10755,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "La finestra CW raddoppia solo in caso di trasmissione fallita (mancato ACK), non quando il canale viene occupato da un'altra stazione durante il backoff.",
         "d": "Ripartire da 12 penalizzerebbe ingiustamente la stazione A (causando potenziale starvation) e non corrisponde allo standard 802.11."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -10924,7 +10791,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "L'ACK 802.11 è locale al singolo collegamento wireless e non usa backoff casuale.",
         "d": "È esattamente l'opposto: le trame unicast richiedono ACK, mentre le trame broadcast/multicast in 802.11 non vengono riscontrate con ACK per evitare tempeste di riscontri."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -10960,7 +10827,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Entrambe le modalità sono indipendenti dallo schema di cifratura; la scansione attiva è utile anche per reti con SSID nascosto.",
         "d": "ARP opera solo dopo che l'associazione a livello L2 con l'AP è già stata completata."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -10996,7 +10863,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Al contrario, in un ESS gli AP adiacenti usano preferibilmente canali non sovrapposti (es. 1, 6, 11 a 2,4 GHz) per evitare interferenze co-canale.",
         "d": "Un BSS infrastrutturato supporta decine o centinaia di stazioni wireless associate allo stesso AP."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -11032,7 +10899,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Scambia trasmettitore e ricevitore radio (Address 1 e Address 2).",
         "d": "Tutti i campi Address nell'header 802.11 contengono indirizzi MAC a 48 bit, mai indirizzi IP."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -11068,7 +10935,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Inverte i ruoli e coinvolge erroneamente il default gateway per una comunicazione intra-LAN.",
         "d": "ARP utilizza il broadcast Ethernet FF:FF:FF:FF:FF:FF; 01:00:5E:... è usato per il multicast IPv4."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -11104,7 +10971,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Un host non può risolvere né raggiungere direttamente via L2 il MAC_B di un host su un'altra sottorete, e il router riscrive sempre l'header L2.",
         "d": "Sul secondo collegamento il router inserisce come MAC sorgente il proprio MAC_R2, non MAC_A."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -11140,7 +11007,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "ARP non ha alcuna relazione con il DNS né con la misura del ritardo.",
         "d": "I pacchetti ARP sono incapsulati direttamente in Ethernet (senza header IP né TTL) e non attraversano mai i router."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -11176,7 +11043,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Confonde le dimensioni complessive della trama (64-1518 byte) con quelle del solo payload (46-1500 byte).",
         "d": "Ethernet utilizza trame di lunghezza variabile, non fissa."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -11212,7 +11079,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Il prefisso binario 1110 identifica il multicast IPv4 (224.0.0.0/4), non il formato generico dei bit MAC.",
         "d": "Uno switch L2 puro non ispeziona l'header IP; la distinzione unicast/multicast è codificata direttamente nel bit I/G dell'indirizzo MAC."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -11248,7 +11115,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "La separazione dei domini di broadcast è svolta dai router (livello 3) o dalla configurazione di VLAN logiche, non automaticamente da ogni porta di uno switch.",
         "d": "Inverte completamente il funzionamento di Hub e Switch."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -11284,7 +11151,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Uno switch Ethernet è trasparente e non genera richieste ARP per costruire la propria tabella di inoltro L2.",
         "d": "Lo switch non ritrasmette mai una trama sulla stessa porta da cui l'ha ricevuta."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -11320,7 +11187,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "È vero l'opposto: il Cut-Through diretto richiede porte alla stessa velocità (o bufferizzazione), mentre lo Store-and-Forward gestisce naturalmente velocità eterogenee.",
         "d": "Entrambi sono switch di livello 2 basati su indirizzi MAC."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -11356,7 +11223,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Al contrario, le VLAN segmentano una rete locale in più domini di broadcast separati, richiedendo un router (o switch L3) per comunicare tra VLAN diverse.",
         "d": "Il tag 802.1Q si aggiunge all'header (portando la trama massima da 1518 a 1522 byte) e non sostituisce il MAC sorgente."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -11392,7 +11259,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Il Root Bridge è deterministico e stabile finché non cambia la topologia o la priorità; STP non fa bilanciamento di carico sui cicli.",
         "d": "Le trame Ethernet non possiedono alcun campo TTL: proprio per questo i cicli L2 vanno prevenuti strutturalmente con STP."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -11428,7 +11295,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Le porte well-known sono convenzioni IANA per facilitare il contatto iniziale dei server, ma il campo porta identifica il socket/processo locale, non il protocollo applicativo in senso stretto.",
         "d": "L'entità di trasporto (TCP o UDP) è identificata dal campo Protocol dell'header IP (6 per TCP, 17 per UDP), non dal numero di porta."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -11464,7 +11331,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Il livello Rete non conosce i processi applicativi e gestisce proprio l'instradamento globale fra sottoreti, non il solo traffico locale LAN.",
         "d": "Ogni segmento TCP viene sempre incapsulato in un datagramma IP: i router utilizzano l'header IP per l'inoltro e non possono farne a meno."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -11500,7 +11367,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Il controllo di flusso end-to-end tramite Receive Window (rwnd) è una funzione pienamente garantita da TCP.",
         "c": "Il multiplexing/demultiplexing mediante numeri di porta è la funzione di base offerta da tutti i protocolli di trasporto (sia TCP sia UDP)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -11536,7 +11403,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "In TCP l'uso della sola porta di destinazione impedirebbe di separare i flussi di client diversi connessi alla stessa porta (es. porta 80).",
         "d": "Il livello trasporto non usa indirizzi MAC (livello 2) né l'ISN come chiave primaria di demultiplexing del socket."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -11572,7 +11439,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "TCP non mescola mai i byte-stream di connessioni diverse nello stesso socket: il socket di ascolto accetta i SYN e crea socket dedicati per ogni connessione.",
         "c": "La porta lato server resta 80 per tutte le connessioni HTTP accettate; il server non rinegozia una nuova porta locale."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -11608,7 +11475,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "L'header UDP contiene esplicitamente il campo Source Port a 16 bit proprio per consentire l'invio delle risposte unicast al mittente.",
         "d": "UDP è stateless e non prevede alcuna apertura o chiusura di sessione; i datagrammi vengono accodati e serviti indipendentemente."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -11644,7 +11511,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Il campo Length di UDP include sempre gli 8 byte dell'header UDP oltre ai dati applicativi, quindi non può mai valere 0.",
         "d": "Non esiste alcun campo TTL nell'header UDP (il TTL appartiene all'header IP) e la dimensione dell'header UDP è 8 byte, non 12."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -11680,7 +11547,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Somma erroneamente 20 byte di header (tipici di TCP) al livello trasporto invece degli 8 byte di UDP.",
         "d": "Include erroneamente i 14 byte dell'header Ethernet all'interno del campo IPv4 Total Length, che invece non conteggia gli header di livello 2."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -11716,7 +11583,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "0xB53E è il complemento a uno di 0x4AC1, ossia il risultato errato che si ottiene dimenticando di sommare il riporto ciclico (end-around carry).",
         "d": "0x4AC1 è la somma troncata a 16 bit senza riporto ciclico e senza inversione finale."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -11752,7 +11619,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Non si altera mai il payload applicativo con padding arbitrario, e IPv6 non possiede alcun CRC a livello rete.",
         "d": "Il valore 0x0000 non ha alcuna relazione con ICMP e nessun segmento valido viene scartato per via del valore del suo checksum."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -11788,7 +11655,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "UDP offre solo un checksum di rilevamento errori (opzionale in IPv4) e nessuna correzione automatica FEC né recupero di perdite.",
         "d": "Il campo Length di UDP è di 16 bit (max 65535 byte) e segmenti più grandi dell'MTU subiscono normalmente frammentazione IP (o vengono scartati se DF=1)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -11824,7 +11691,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "I protocolli affidabili sopra UDP (come QUIC) operano normalmente sull'intera Internet globale attraverso router e NAT.",
         "d": "UDP non ispeziona il contenuto del proprio payload e non può distinguere né scartare header di protocolli superiori."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -11860,7 +11727,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "I client non usano la porta well-known 443 come porta sorgente e il TTL è un contatore di hop IP, non un identificatore di flusso.",
         "d": "I browser aprono abitualmente molte connessioni TCP concorrenti verso lo stesso server senza mutua esclusione."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -11896,7 +11763,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "In TCP il checksum è obbligatorio e non può essere disabilitato azzerandolo; un checksum errato provoca lo scarto silenzioso del segmento.",
         "d": "Il NAT funziona normalmente con TCP proprio perché i dispositivi NAT sono progettati per aggiornare porte e checksum di livello 4."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -11932,7 +11799,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "I numeri di sequenza vengono introdotti solo in rdt2.1 per gestire la corruzione degli ACK/NAK; la bufferizzazione fuori ordine non serve in Stop-and-Wait.",
         "d": "Senza un canale di feedback (ACK/NAK), il mittente non saprebbe mai se un pacchetto è arrivato corrotto e non potrebbe ritrasmetterlo."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -11968,7 +11835,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "rdt2.0 e rdt2.1 sono entrambi protocolli Stop-and-Wait: inviano un solo pacchetto alla volta.",
         "d": "Il modello di canale di rdt2.0/2.1 è FIFO e con un solo pacchetto in volo non può verificarsi alcun riordino."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -12004,7 +11871,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "I numeri di sequenza 0 e 1 sono inseriti proprio nei pacchetti dati in rdt2.1 (e anche negli ACK a partire da rdt2.2).",
         "d": "Con 1 bit si rappresentano solo 2^1 = 2 valori distinti, sufficienti per W = 1 (Stop-and-Wait), mai per 4 pacchetti in pipelining."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -12040,7 +11907,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "La trasmissione cieca di copie duplicate raddoppierebbe l'overhead senza comunque garantire l'assenza di errori su entrambe le copie.",
         "d": "Il checksum permette di rilevare gli errori, non di correggerli."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -12076,7 +11943,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Il ricevitore rdt3.0 riscontra sempre anche i pacchetti duplicati proprio per evitare deadlock nel caso in cui l'ACK originale sia andato perso.",
         "d": "Inviare copie duplicate dello stesso pacchetto consuma banda utile senza aumentare il goodput, riducendo l'efficienza effettiva."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -12112,7 +11979,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Quando il duplicato di pkt0 arriva al ricevitore, quest'ultimo attende pkt1: riconosce pkt0 come duplicato, non lo consegna all'applicazione e si limita a reinviare ACK0.",
         "d": "rdt3.0 gestisce fisiologicamente i timeout prematuri senza mai bloccarsi né richiedere riavvii."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -12148,7 +12015,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Dimensionamento errato: il prodotto L*R non è un tempo e non fornisce una grandezza adimensionale compresa tra 0 e 1.",
         "d": "L'attesa per l'ACK è pari a un singolo RTT (andata + ritorno), non a 2*RTT, e manca il termine L/R al denominatore."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -12184,7 +12051,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Sovrastima il risultato di tre ordini di grandezza, come se d_trans fosse 10 ms anziché 8 µs.",
         "d": "Sovrastima il risultato di un fattore 10 (come se RTT fosse 3 ms invece di 30 ms)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -12220,7 +12087,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Usa il tempo di propagazione one-way (20 ms) anziché l'intero RTT (40 ms) in cui il mittente attende il rientro dell'ACK.",
         "c": "Corrisponde a un errore di conversione da byte a bit (dividendo il BDP in bit per 1250 byte invece di 10.000 bit, oppure sbagliando un fattore 10)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -12256,7 +12123,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "È esattamente il contrario: Stop-and-Wait è intrappolato dal limite L/RTT, mentre il pipelining sfrutta l'aumento di R.",
         "d": "Il pipelining consente proprio di superare il vincolo dell'RTT mantenendo più pacchetti in volo contemporaneamente."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -12292,7 +12159,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Sia GBN sia SR utilizzano ACK e timer di ritrasmissione per recuperare le perdite di pacchetti.",
         "d": "La bufferizzazione per l'affidabilità end-to-end avviene negli end-system, mai nei router intermedi."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -12328,7 +12195,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "84 ms corrisponde all'istante di arrivo del 3° pacchetto al ricevitore (74 + 10 ms), non all'arrivo del suo ACK al mittente.",
         "d": "104 ms aggiunge erroneamente un extra ritardo di mezzo RTT (10 ms) al conteggio corretto."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -12364,7 +12231,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Un timeout pari a RTT/2 scadrebbe sistematicamente prima del rientro di ogni ACK, provocando duplicati su ogni singolo pacchetto.",
         "c": "È vero l'opposto: il timeout incide pesantemente sul throughput e sulla latenza di recupero, non sulla correttezza logica."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -12400,7 +12267,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Consegnare il pacchetto 6 prima del 5 violerebbe la consegna ordinata richiesta dal servizio di trasporto affidabile.",
         "d": "GBN non chiude mai il canale su una perdita: continua a rispondere con ACK(4) fino a quando il mittente non ritrasmette da 5 in poi."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -12436,7 +12303,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Il timer di GBN traccia sempre il pacchetto più vecchio (`base`), non l'ultimo inviato, e allo scadere ritrasmette tutti i pacchetti non riscontrati.",
         "d": "GBN standard non usa NAK e richiede obbligatoriamente un timer per rilevare la perdita di pacchetti o di ACK."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -12472,7 +12339,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "SR puro usa ACK selettivi individuali e soprattutto fa avanzare immediatamente `rcv_base` a 14 dopo la consegna.",
         "c": "Un protocollo di trasporto affidabile deve sempre preservare l'ordine originale (10, 11, 12, 13), mai consegnare in ordine inverso."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -12508,7 +12375,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "L'invio di un ACK conferma semplicemente la ricezione di quel pacchetto, senza resettare lo spazio di numerazione.",
         "d": "Ignorare silenziosamente i pacchetti nella finestra precedente è un errore classico di implementazione che conduce al deadlock in caso di perdita di ACK."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -12544,7 +12411,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "GBN non dispone di alcun meccanismo per rilevare a runtime un errato dimensionamento della finestra rispetto a 2^k.",
         "c": "Lo spazio di numerazione è modulo 4, quindi dopo 3 il ricevitore attende 0, non 4: non c'è deadlock, ma corruzione silenziosa del flusso con duplicati."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -12580,7 +12447,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Allo scadere del timer di pkt0 il mittente SR ritrasmette solo pkt0, e questo singolo pacchetto è già sufficiente a provocare l'errore di ambiguità.",
         "d": "L'errore si verifica immediatamente già alla ritrasmissione del solo pkt0, indipendentemente da pkt1 e pkt2."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -12616,7 +12483,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Per GBN 4 bit bastano già fino a W = 15; usarne 5 non è il valore minimo richiesto.",
         "d": "Sovrastima entrambi i requisiti di 1 bit rispetto ai vincoli matematici esatti."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -12652,7 +12519,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Il vantaggio principale di Selective Repeat è proprio evitare la ritrasmissione dei pacchetti 3..7 già ricevuti correttamente.",
         "d": "In GBN occorre ritrasmettere anche il pacchetto 2 perduto (6 in totale), mentre in SR il pacchetto 3 è già stato ricevuto e riscontrato."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -12688,7 +12555,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "In Selective Repeat puro ACK(2) non è cumulativo e non fornisce alcuna informazione sullo stato del pacchetto 1.",
         "c": "Il comportamento dei due protocolli in caso di perdita di un singolo ACK è esattamente l'opposto di quanto affermato."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -12724,7 +12591,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Implica che `send_base` possa superare `rcv_base`, cosa impossibile perché il mittente non riceve ACK per pacchetti non ancora arrivati al ricevitore.",
         "d": "Lo scostamento massimo è strettamente limitato superiormente da W (proprio da questa disuguaglianza nasce il requisito 2^k >= 2W)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -12760,7 +12627,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "I router non toccano i numeri di sequenza di livello trasporto; decrementano solo il TTL/Hop Limit nell'header IP.",
         "d": "Su Internet si usano finestre di centinaia o migliaia di segmenti, purché protette da uno spazio di numerazione ampio (32 bit in TCP) e da limiti di vita."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -12796,7 +12663,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "7 bit bastano per rappresentare 101 pacchetti in Go-Back-N (2^7 - 1 = 127), ma in Selective Repeat limitano la finestra a W_max = 64.",
         "c": "9 bit (512 numeri) sono sufficienti ma non rappresentano il minimo necessario, poiché 8 bit coprono già fino a W = 128."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -12832,7 +12699,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "TCP usa ACK cumulativi (il campo Acknowledgment Number indica il prossimo byte atteso) e un unico timer RTO per connessione, non un timer per byte.",
         "d": "TCP utilizza finestre scorrevoli con pipelining di decine o migliaia di segmenti in volo."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -12868,7 +12735,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "TCP non supporta il multicast, è full-duplex (non half-duplex) e non garantisce mai una banda minima.",
         "c": "TCP è full-duplex e NON preserva i confini delle singole scritture applicative (è byte-stream, non message-oriented)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -12904,7 +12771,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "TCP garantisce sempre la consegna ordinata: anche se i pacchetti IP arrivano fuori ordine, lo stack TCP li riordina prima di consegnarli all'applicazione.",
         "d": "TCP non altera mai il contenuto del flusso di byte né inserisce delimitatori invisibili tra le chiamate write()."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -12940,7 +12807,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "1480 byte è lo spazio disponibile per l'intero segmento TCP (header + dati), mentre l'MSS per definizione esclude l'header TCP.",
         "d": "L'header Ethernet (14 byte) non è conteggiato dentro l'MTU di 1500 byte, quindi sottrarlo nuovamente è un errore."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -12976,7 +12843,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Sbaglia il primo byte inviato da B (parte da 80 anziché 79, saltando il byte 79 atteso da A).",
         "d": "Scambia tra loro i campi Sequence Number e Acknowledgment Number nei segmenti di B e A."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -13012,7 +12879,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "I router IP non ispezionano né filtrano i Sequence Number TCP (1024 è il confine delle porte well-known, non dei numeri di sequenza).",
         "c": "Il campo Sequence Number ha sempre lunghezza fissa di 32 bit indipendentemente dal suo valore."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -13048,7 +12915,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "I numeri di sequenza TCP numerano i byte del flusso dati (più i flag SYN/FIN), mai i byte dell'header TCP.",
         "d": "I segmenti di puro ACK senza dati né SYN/FIN non consumano numeri di sequenza: Seq del client resta 1001."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -13084,7 +12951,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Inverte i ruoli delle due direzioni: è chi invia il FIN (Client A) a smettere di inviare dati, non chi lo riceve (Server B).",
         "d": "Lo stato TIME_WAIT (2*MSL) viene raggiunto solo dopo che ENTRAMBI i FIN sono stati scambiati e riscontrati."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -13120,7 +12987,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "I router IP non mantengono stato sulle singole connessioni TCP e DHCP non è coinvolto nella chiusura di un socket.",
         "d": "Al contrario, se l'ultimo ACK arriva correttamente, il peer entra immediatamente in CLOSED senza attendere 2*MSL."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -13156,7 +13023,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Usa una semplice media aritmetica (100+140)/2 = 120 ms anziché la media mobile esponenziale EWMA con α = 0,125.",
         "d": "Calcola RTO = SRTT + RTTVAR dimenticando il fattore moltiplicativo 4 davanti a RTTVAR."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -13192,7 +13059,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Mantenere l'RTO costante non attua il backoff esponenziale richiesto dalla RFC 6298 per stabilizzare la rete sotto congestione.",
         "d": "2*MSL è la durata dello stato TIME_WAIT alla chiusura della connessione, non il valore dell'RTO di ritrasmissione."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -13228,7 +13095,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Il termine è positivo e viene SOMMATO (non sottratto) per mantenere l'RTO sempre superiore a EstimatedRTT.",
         "c": "Il fattore 4 moltiplica DevRTT (la deviazione), non SampleRTT né EstimatedRTT."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -13264,7 +13131,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Il ricevitore TCP non duplica mai gli ACK in condizioni normali (anzi, usa Delayed ACK per ridurli).",
         "d": "Fast Retransmit è un meccanismo puramente TCP end-to-end che non coinvolge messaggi ICMP."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -13300,7 +13167,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Seq=100 è stato ricevuto correttamente (byte 100..199), quindi il primo ACK vale 200, non 100.",
         "c": "I segmenti ricevuti dopo il buco sono tre (300, 400, 500), quindi gli ACK con valore 200 sono in totale quattro (1 originale + 3 duplicati), sufficienti per Fast Retransmit."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -13336,7 +13203,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Senza ACK duplicati il mittente non potrebbe mai rilevare la perdita tramite Fast Retransmit.",
         "d": "Attendere 500 ms su ogni segmento fuori ordine o di recupero introdurrebbe latenze artificiali gravissime."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -13372,7 +13239,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Su 4 bit non è possibile codificare i numeri 20 o 40; il campo è espresso in parole da 4 byte, non in singoli byte.",
         "d": "L'header TCP ha lunghezza variabile (da 20 a 60 byte) proprio per ospitare il campo Options prima del payload applicativo."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -13408,7 +13275,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "I ruoli delle due variabili sono invertiti: rwnd appartiene al controllo di flusso, cwnd al controllo di congestione.",
         "d": "Hanno obiettivi, segnali di controllo e meccanismi completamente distinti, sebbene entrambi vincolino la finestra effettiva di trasmissione."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -13444,7 +13311,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "64.000 byte è la capacità totale del buffer (RcvBuffer), valida solo se il buffer fosse completamente vuoto.",
         "c": "32.000 byte non corrisponde alla sottrazione corretta 64.000 - 24.000."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -13480,7 +13347,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Inviare una finestra piena quando rwnd = 0 violerebbe il controllo di flusso provocando scarti massicci al ricevitore.",
         "d": "Una temporanea saturazione del buffer applicativo è un evento normale e non comporta la chiusura della connessione con RST."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -13516,7 +13383,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Dimentica di sottrarre i 9.000 byte già trasmessi e non ancora riscontrati (in volo).",
         "d": "Il vincolo si applica alla DIFFERENZA (LastByteSent - LastByteAcked = 9.000), non al valore assoluto di LastByteSent (50.000)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -13552,7 +13419,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Raddoppiare cwnd per ogni singolo ACK porterebbe a una crescita esplosiva (2^(cwnd) per RTT) anziché al raddoppio per RTT.",
         "c": "Slow Start parte da un valore basso (tipicamente 1 MSS o Initial Window) e cresce verso ssthresh, non parte da ssthresh."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -13588,7 +13455,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "La crescita di Slow Start è esponenziale rispetto agli RTT, quindi molto più RAPIDA della crescita lineare di Congestion Avoidance.",
         "d": "Il secondo segmento (e i successivi) vengono inviati non appena arriva l'ACK del primo, dopo un solo RTT e non dopo un RTO."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -13624,7 +13491,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Il dimezzamento (Multiplicative Decrease) avviene solo in risposta a un evento di congestione (perdita/ECN), non a ogni RTT.",
         "d": "In Congestion Avoidance `cwnd` continua a crescere linearmente oltre `ssthresh` fino a rilevare la congestione."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -13660,7 +13527,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Riportare `cwnd = 1 MSS` dopo 3 ACK duplicati è il comportamento di TCP Tahoe (o di un Timeout), non di TCP Reno.",
         "d": "Sbaglia il conteggio dei round lineari dopo aver raggiunto 8 MSS al round 4 (da 4 a 8 ci sono 4 round di +1, quindi 8 + 4 = 12, non 16)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -13696,7 +13563,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Sbaglia il calcolo di `ssthresh` su Timeout (deve essere dimezzato a 8, non mantenuto a 16) e ignora il Fast Recovery di Reno.",
         "c": "Inverte esattamente i comportamenti di Tahoe e Reno nel Caso 2 (3 ACK duplicati)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -13732,7 +13599,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "63 RTT corrisponderebbe a una crescita lineare (+1 MSS/RTT) anziché esponenziale.",
         "d": "Dopo 7 RTT completi `cwnd` avrebbe raggiunto 128 MSS (con 127 segmenti trasmessi), superando il target di 64 MSS."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -13768,7 +13635,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "8 Mbit/s è il throughput di picco (ottenuto con W_max = 40 MSS), non il throughput medio.",
         "d": "750 kbit/s commette un errore di conversione da byte/s a bit/s (45.000 / 0,06 = 750.000 byte/s = 750 kB/s, non kbit/s)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -13804,7 +13671,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Applica il quadrato anziché la radice quadrata al fattore di variazione di L.",
         "c": "Un aumento delle perdite innesca dimezzamenti più frequenti di `cwnd`, riducendo drasticamente il throughput medio."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -13840,7 +13707,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Con L = 10^-4 il throughput di TCP Reno con RTT = 100 ms è di soli ~14,6 Mbit/s.",
         "d": "Window Scale rimuove il limite di 64 KB del campo rwnd, ma non cambia la lentezza di recupero di `cwnd` (+1 MSS/RTT) di TCP Reno dopo una perdita."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -13876,7 +13743,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "I router operano a livello IP e non manipolano i numeri di sequenza TCP; marcano soltanto i bit ECN nell'header IP.",
         "d": "ECN lavora in sinergia con `cwnd` (fornendo un segnale anticipato per ridurla), non la sostituisce."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -13912,7 +13779,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Con lo stesso RTT, durante l'incremento additivo entrambe le connessioni crescono esattamente dello stesso passo (+1 MSS/RTT).",
         "d": "AIMD usa incremento additivo e decremento moltiplicativo; uno schema MIAD (incremento moltiplicativo, decremento additivo) divergerebbe invece dall'equità."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -13948,7 +13815,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "TCP è agnostico rispetto al contenuto del flusso di byte (testo o binario).",
         "c": "AIMD garantisce equità solo tra singole connessioni TCP omogenee con uguale RTT, non a livello di applicazione né in presenza di UDP."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -13984,7 +13851,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Una crescita di +3 MSS per ACK sarebbe addirittura più aggressiva di Slow Start e provocherebbe collasso congestivo.",
         "d": "TCP CUBIC è un algoritmo puramente end-to-end lato mittente e non richiede alcuna modifica ai router intermedi."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -14020,7 +13887,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "52,4 Mbit/s corrisponde a un errore di un fattore 10 (come se RTT fosse 10 ms invece di 100 ms).",
         "d": "655 kbit/s dimentica di convertire i 65.535 byte in bit (65.535 / 0,1 = 655 kB/s, non kbit/s)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -14056,7 +13923,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Il campo Sequence Number nell'header TCP base è rimasto fisso a 32 bit per retrocompatibilità; PAWS usa invece l'opzione TCP Timestamps.",
         "d": "Sbaglia il calcolo (confonde bit e byte per un fattore 8: 2^32 / 10^9 ≈ 4,3 o simile) e non esiste alcuna chiusura periodica forzata."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -14092,7 +13959,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Con S = 6 la finestra massima è ~4,19 MB, meno della metà del BDP necessario.",
         "c": "Con S = 7 la finestra massima è ~8,39 MB, ancora inferiore ai 10 MB richiesti per saturare il collegamento."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -14128,7 +13995,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Il P2P opera esclusivamente a livello applicativo sugli end-system e non modifica il funzionamento o la compressione nei router intermedi.",
         "d": "Questa descrizione si avvicina semmai a una CDN (Content Delivery Network), non a un'architettura P2P pura priva di server sempre attivi."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -14164,7 +14031,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "I due vincoli agiscono in parallelo (pipelining tra invio e ricezione), quindi si prende il massimo e non la somma.",
         "d": "100 s è il tempo per inviare una sola copia (F/u_s); in unicast Client/Server il server deve trasmettere N copie distinte."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -14200,7 +14067,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "La capacità aggregata di upload è 200 Mbit/s, che impone un limite di 2500 s, superiore al limite di download F/d_min = 2000 s.",
         "c": "Anche se ogni singolo peer ha u_i = 2 Mbit/s, la somma dei 50 peer aggiunge 100 Mbit/s di upload, dimezzando il tempo rispetto ai 5000 s del Client/Server."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -14236,7 +14103,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "In Client/Server, appena N*F/u_s supera F/d, il tempo cresce linearmente con N e non converge a F/d.",
         "c": "In Client/Server la crescita è lineare (N*F/u_s), non logaritmica; inoltre in P2P il limite asintotico coinvolge anche F/d e F/u."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -14272,7 +14139,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "L'indirizzo MAC ha validità solo sul singolo collegamento locale (LAN) e non identifica processi applicativi end-to-end.",
         "d": "Internet è una rete a commutazione di pacchetto e non alloca circuiti virtuali fisici per i singoli processi."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -14308,7 +14175,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Il gaming interattivo è fortemente sensibile alla latenza, mentre le transazioni bancarie richiedono integrità assoluta (zero perdite).",
         "d": "Telnet e SSH non tollerano la perdita di caratteri/comandi e usano TCP; DNS non è un'applicazione di trasferimento massivo elastico."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -14344,7 +14211,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "TLS è un protocollo software end-to-end e non ha nulla a che vedere con il controllo d'errore Ethernet di livello 2.",
         "d": "ARP opera a livello 2 nella LAN locale e non utilizza TLS."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -14380,7 +14247,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "I paradigmi Client/Server e P2P sono indipendenti dalla versione del protocollo di rete (IPv4 o IPv6).",
         "d": "La risoluzione DNS e l'inoltro di frame Ethernet non definiscono la ripartizione funzionale di un'architettura applicativa ibrida."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -14416,7 +14283,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Questa è la definizione del record di tipo MX (Mail Exchanger), non CNAME.",
         "d": "Questa è la definizione del record di tipo PTR (Pointer) usato nel reverse DNS lookup."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -14452,7 +14319,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "I certificati TLS non sono gestiti da AAAA, e la priorità dei server di posta è gestita dal campo preference dei record MX.",
         "d": "I Root Server sono individuati tramite record NS/A/AAAA (root hints) e il TTL è un campo comune a tutti i Resource Record."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -14488,7 +14355,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "I record MX sono trasmessi in chiaro nel DNS e non sono cifrati tramite record TXT.",
         "d": "Il DNS non memorizza indirizzi MAC di livello 2."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -14524,7 +14391,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "I browser non possiedono la tabella globale di Internet (che contiene centinaia di milioni di domini); si appoggiano alla cache del resolver DNS.",
         "d": "Ogni volta che un resolver locale ha un cache miss sul TLD, interroga effettivamente un Root Server per ottenere i record NS del TLD."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -14560,7 +14427,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "I Root Server e i TLD Server non accettano query ricorsive (sarebbero facilmente saturabili); restituiscono invece referral iterativi.",
         "d": "I Root Server rispondono solo in modo iterativo fornendo i riferimenti ai TLD Server."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -14596,7 +14463,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Anche se RTT_0 = 5 ms è piccolo, il testo fornisce esplicitamente il suo valore e va sommato al ritardo DNS.",
         "d": "L'HTTP GET viene inviato in piggybacking sul terzo segmento (ACK) del 3-way handshake, quindi servono 2 RTT_w (non 3) per ricevere l'oggetto."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -14632,7 +14499,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "A differenza di HTTP e SMTP, il DNS utilizza messaggi binari compatti per minimizzare l'overhead e rientrare in un singolo datagramma UDP.",
         "c": "Gli indirizzi IP appartengono all'header IP e il tipo di record (A, MX, NS, ecc.) è codificato nel campo QTYPE/TYPE dentro il messaggio DNS, non nella porta UDP (sempre 53)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -14668,7 +14535,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Un referral non invia mai l'intera zona del dominio, ma solo i record NS delegati e gli eventuali Glue Record necessari.",
         "d": "Il Glue Record fornisce l'IP del nameserver autoritativo (dns1.unipd.it), non dell'host finale www.unipd.it."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -14704,7 +14571,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Il DNS gestisce solo la risoluzione dei nomi, non il trasferimento o la frammentazione dei contenuti applicativi.",
         "d": "I record NS identificano i server DNS del dominio, non i server Web, e i client HTTP non aprono connessioni a tutti gli IP simultaneamente."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -14740,7 +14607,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "I server DNS non usano broadcast su Internet né attendono ACK HTTP.",
         "d": "Il TTL di un record DNS indica il tempo di permanenza in cache (in secondi), distinto dal TTL del pacchetto IP che invece previene i loop di routing."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -14776,7 +14643,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "La sicurezza semantica di un metodo HTTP riguarda l'assenza di effetti collaterali sullo stato delle risorse, non la cifratura TLS.",
         "d": "Essere stateless significa che il protocollo non conserva stato di sessione tra richieste, ma le richieste possono comunque modificare lo stato delle risorse sul server (es. POST)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -14812,7 +14679,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Lo scopo di HEAD è proprio ricevere gli header di risposta; inoltre su HTTP/1.1 persistente non obbliga a chiudere la connessione TCP.",
         "d": "HEAD è un metodo di sola lettura (safe) e non modifica mai la risorsa sul server."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -14848,7 +14715,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "È l'esatto opposto: 304 conferma che la copia in cache è ancora aggiornata e utilizzabile.",
         "c": "Tutti e tre i codici sono indipendenti dalla versione di HTTP e funzionano sia con cache del browser sia con proxy."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -14884,7 +14751,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Hanno significati distinti (autenticazione vs autorizzazione) e coesistono in tutte le versioni di HTTP.",
         "d": "La versione HTTP non supportata è 505 HTTP Version Not Supported e il timeout del gateway è 504 Gateway Timeout."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -14920,7 +14787,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "L'header Host non esegue alcuna negoziazione crittografica TLS.",
         "c": "L'header Host contiene il nome di dominio (e opzionalmente la porta) del server destinatario, non l'IP del client."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -14956,7 +14823,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "HTTP/1.1 opera esclusivamente su TCP, non su UDP.",
         "c": "Cookie e Conditional GET sono del tutto compatibili con il pipelining."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -14992,7 +14859,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "12 RTT corrisponde invece al caso HTTP/1.1 persistente senza pipelining (una sola connessione TCP per tutti gli 11 oggetti).",
         "c": "Il file HTML non viaggia mai nel segmento SYN-ACK; richiede anch'esso 2 RTT (1 per TCP + 1 per GET/risposta)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -15028,7 +14895,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Con M = 5 connessioni parallele non è possibile scaricare 10 immagini in un unico batch: occorrono ceil(10/5) = 2 batch.",
         "d": "L'HTML base in HTTP/1.0 richiede 2 RTT (handshake TCP + GET/risposta), non 1 RTT."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -15064,7 +14931,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "HTTP/1.1 opera sempre su TCP, quindi il primo RTT per il 3-way handshake è sempre presente.",
         "d": "Il pipelining consente di inviare le 10 richieste back-to-back senza attendere le risposte intermedie, riducendo da 10 RTT a 1 RTT l'attesa di rete."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -15100,7 +14967,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Il 40% è la frazione servita localmente (hit); sul link di accesso passa la frazione complementare di miss (1 - 0,4 = 0,6).",
         "d": "Una cache applicativa non modifica la capacità fisica del link, bensì riduce il tasso medio di traffico che lo attraversa."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -15136,7 +15003,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Entrambi sono header HTTP standard indipendenti dal livello di trasporto.",
         "c": "Come If-Modified-Since, anche If-None-Match richiede comunque una richiesta di validazione al server (che risponderà 304 o 200)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -15172,7 +15039,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "I cookie sono isolati per profilo/browser e questi attributi non effettuano sincronizzazione.",
         "d": "Il DNS non gestisce né memorizza mai cookie HTTP."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -15208,7 +15075,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Entrambi i metodi utilizzano header HTTP; anzi, Content-Length è tipicamente richiesto in POST (che ha un body) e non in GET.",
         "d": "POST usa la stessa connessione TCP HTTP (porta 80/443); la porta 20 è tipica della connessione dati di FTP."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -15244,7 +15111,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Il formato binario non offre alcuna sicurezza crittografica; nei browser HTTP/2 viene anzi negoziato praticamente sempre su TLS (h2 via ALPN).",
         "d": "HTTP/2 opera comunque sopra TCP/IP (tipicamente con TLS)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -15280,7 +15147,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "HPACK non usa gzip (che fu scartato per l'attacco crittografico CRIME) e non comprime header TCP/IP.",
         "d": "In HTTP/2 sia i frame HEADERS sia i frame DATA viaggiano sulla stessa connessione TCP."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -15316,7 +15183,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Il Server Push avviene esclusivamente all'interno di una connessione HTTP/2 già aperta dal client in risposta a una sua richiesta.",
         "d": "Non ha alcuna relazione con il protocollo SMTP."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -15352,7 +15219,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "HTTP/2 opera esclusivamente su TCP e non effettua alcun fallback automatico su UDP.",
         "d": "Una normale perdita di pacchetto viene recuperata tramite ritrasmissione TCP, non provoca un RST."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -15388,7 +15255,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "HTTP/3 mantiene piena affidabilità, controllo di congestione e cifratura obbligatoria, implementati all'interno di QUIC.",
         "d": "QUIC è incapsulato in pacchetti UDP/IP standard proprio per funzionare sull'infrastruttura di router esistente senza alcuna modifica."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -15424,7 +15291,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Tutti gli stream di una sessione HTTP/3 condividono la stessa singola connessione QUIC (su un'unica coppia di porte UDP).",
         "d": "QUIC non duplica sistematicamente tutti i pacchetti."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -15460,7 +15327,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Non avviene alcun downgrade a HTTP/1.0.",
         "c": "ARP funziona solo all'interno di una singola LAN locale e non può migrare un IP tra Wi-Fi e rete cellulare."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -15496,7 +15363,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "QPACK comprime gli stessi header HTTP, non li sposta nell'header IPv6.",
         "d": "HPACK è uno standard aperto IETF (RFC 7541)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -15532,7 +15399,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "USER, PASS, LIST, RETR, DELE e QUIT sono i comandi del protocollo di accesso POP3, non SMTP.",
         "d": "INVITE, 200 OK, ACK e BYE sono i messaggi di segnalazione del protocollo SIP."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -15568,7 +15435,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "In SMTP tutti gli allegati viaggiano all'interno dello stesso messaggio email (multipart MIME) e SMTP usa connessioni persistenti.",
         "c": "HTTP è stateless e supporta payload binari nativi nel body, mentre SMTP (di base) è testuale ASCII 7-bit."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -15604,7 +15471,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Un mapping 1-a-1 non è possibile perché un byte ha 256 valori mentre l'alfabeto ASCII sicuro ne usa 64.",
         "c": "Il raddoppio (+100%) avviene con la codifica esadecimale (Base16), non con Base64 (+33%)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -15640,7 +15507,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Cancellare il messaggio prima del completamento del download causerebbe la perdita definitiva dell'email in caso di caduta della rete.",
         "d": "POP3 richiede una propria fase di autenticazione (Authorization) sulla porta 110 (o 995 con TLS)."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -15676,7 +15543,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "I server DNS non memorizzano né inoltrano messaggi di posta elettronica.",
         "d": "SMTP prevede ritrasmissioni persistenti dalla coda e notifica di mancata consegna (Delivery Status Notification) al mittente."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -15712,7 +15579,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Entrambi i meccanismi TLS si applicano a SMTP, IMAP e POP3.",
         "d": "SPF e DKIM sono meccanismi di autenticazione basati su record DNS TXT, non protocolli di trasporto."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -15748,7 +15615,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "IMAP è un protocollo di accesso/lettura (pull); l'invio della posta continua ad affidarsi a SMTP.",
         "c": "POP3 non ha alcuna limitazione sul numero di mittenti."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -15784,7 +15651,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Entrambe le connessioni FTP sono TCP e non coinvolgono DNS (porta 53) né HTTP (porta 80).",
         "d": "È esattamente il contrario: la connessione di controllo è persistente per l'intera sessione, quella dati è non persistente."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -15820,7 +15687,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "I peer scaricano i chunk in ordine non sequenziale (rarest-first) e iniziano a fare upload dei chunk già posseduti ben prima di aver completato il file.",
         "c": "Il Tracker è un normale server applicativo, non un router di rete."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -15856,7 +15723,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Richiedere i chunk più comuni peggiorerebbe la sopravvivenza dei pezzi rari, e bloccare i leecher impedirebbe lo scambio reciproco.",
         "d": "Il Tracker non gestisce la distribuzione dei singoli chunk né esegue aste."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -15892,7 +15759,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Lo streaming on-demand/DASH usa flussi pre-codificati o transcodificati in più profili, non manipola le telecamere.",
         "d": "DASH opera in unicast HTTP e permette proprio a ogni client di ricevere un bitrate personalizzato."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -15928,7 +15795,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Lo streaming DASH è unicast e non effettua broadcast sulla LAN.",
         "d": "Il file manifest MPD è un piccolo file XML scaricato per primo, prima di qualsiasi chunk video."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -15964,7 +15831,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Entrambe le architetture distribuiscono indifferentemente video, immagini, pagine Web e software.",
         "d": "Entrambe distribuiscono contenuti agli utenti finali principalmente via HTTP/HTTPS."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -16000,7 +15867,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "Passare sempre dal server d'origine vanificherebbe completamente lo scopo della CDN.",
         "c": "Una connessione TCP non può cambiare indirizzo IP destinazione a metà sessione."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -16036,7 +15903,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "HTTP (stateless) trasferisce senza problemi qualsiasi tipo di risorsa binaria (immagini, video, PDF).",
         "d": "I numeri di sequenza TCP sono gestiti al livello trasporto e sono indipendenti dal fatto che il protocollo applicativo sia stateful o stateless."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -16072,7 +15939,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Sia SIP sia RTP/RTCP sono protocolli di livello applicativo.",
         "d": "I messaggi di segnalazione SIP sono pochi brevi messaggi testuali all'inizio e alla fine della chiamata, con banda trascurabile rispetto ai flussi video."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "facile"
     },
     {
@@ -16108,7 +15975,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "La piattaforma non manipola l'hardware fisico delle telecamere; semmai usa segnalazione RTCP/Simulcast per scegliere il livello di qualità da inoltrare.",
         "d": "Una rete P2P mesh non scala bene per molti partecipanti perché ogni client dovrebbe inviare N-1 flussi video separati in upload."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -16144,7 +16011,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Ricevere un unico flusso video composito/mixato è la caratteristica della MCU, non della SFU.",
         "d": "La SFU non esegue decodifica né ricodifica dei codec video, quindi richiede ordini di grandezza meno CPU rispetto a una MCU."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -16180,7 +16047,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "REGISTER serve a registrare la propria posizione presso il Registrar Server (non a chiamare), mentre DATA e QUIT sono comandi SMTP.",
         "d": "INVITE è sempre il messaggio iniziale inviato dal chiamante, mentre ACK conferma la risposta finale 200 OK."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -16216,7 +16083,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "Hanno ruoli funzionali distinti nella segnalazione e non archiviano le registrazioni delle chiamate.",
         "d": "Un SIP Proxy Server gestisce solo la segnalazione SIP, non il piano media RTP, e il Registrar non svolge NAT traversal."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -16252,7 +16119,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "c": "SDP non sostituisce il DNS e non lavora con indirizzi MAC.",
         "d": "Il feedback di qualità e congestione media è affidato a RTCP, non a SDP."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -16288,7 +16155,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "L'autenticazione e gli URI degli utenti appartengono al piano di segnalazione SIP, non ai pacchetti RTP.",
         "c": "Questi campi appartengono all'header IP (livello 3), non all'header RTP."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "medio"
     },
     {
@@ -16324,7 +16191,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "La segnalazione di apertura e chiusura chiamata è svolta da SIP (o dal canale di segnalazione WebRTC), non da RTCP.",
         "d": "La sicurezza dei media WebRTC è affidata a DTLS-SRTP, non a RTCP."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -16360,7 +16227,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "L'inoltro permanente del traffico media è svolto da TURN (relay), non da STUN, che scambia solo pochissimi pacchetti di discovery.",
         "c": "STUN non assegna indirizzi IP privati nella LAN."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -16396,7 +16263,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "TURN inoltra pacchetti media in tempo reale (SRTP), non ha alcuna relazione con SMTP.",
         "d": "A differenza di STUN, TURN rimane attivo sul percorso dati per tutta la durata della chiamata."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     },
     {
@@ -16432,7 +16299,7 @@ window.QUIZ_COURSES["telecomunicazioni"] = {
         "b": "ICE si occupa solo di trovare e validare il percorso di rete (coppia IP/porta); il trasporto media resta affidato a SRTP/SRTCP.",
         "d": "ICE è un meccanismo applicativo/trasporto end-to-end su IP/UDP/TCP, non un protocollo di livello 2."
       },
-      "custom": false,
+      "custom": true,
       "difficulty": "difficile"
     }
   ]
