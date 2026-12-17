@@ -168,6 +168,7 @@
   const setupCfg = {
     source: "custom",
     difficulty: "all",
+    origin: "all",
     customN: Math.min(Math.max(1, QUESTIONS.length), 20),
     selectedTopics: Object.keys(TOPICS),
     topicLimit: 0,
@@ -420,6 +421,11 @@
     if (setupCfg.difficulty && setupCfg.difficulty !== "all") {
       base = base.filter(q => (q.difficulty || "medio") === setupCfg.difficulty);
     }
+    if (setupCfg.origin === "official") {
+      base = base.filter(q => !q.custom);
+    } else if (setupCfg.origin === "custom") {
+      base = base.filter(q => Boolean(q.custom));
+    }
     return base;
   }
 
@@ -654,6 +660,11 @@
     document.getElementById("quizModeBadge").textContent = isStudy ? "Studio" : "Esame";
     document.getElementById("quizTopicBadge").textContent = TOPICS[q.topic] || q.topic;
     document.getElementById("quizOrigIdBadge").textContent = `Domanda #${q.id}`;
+    const originBadge = document.getElementById("quizOriginBadge");
+    if (originBadge) {
+      originBadge.textContent = q.custom ? "✨ Aggiunta" : "🎓 Ufficiale";
+      originBadge.className = `badge ${q.custom ? "badge-warning" : "badge-success"}`;
+    }
 
     const bmBtn = document.getElementById("btnBookmarkQ");
     bmBtn.textContent = qStat.bookmarked ? "★ Segnalibro" : "☆ Segnalibro";
@@ -958,9 +969,13 @@
           ? `<span class="badge badge-success">✓ Esatta</span>`
           : `<span class="badge badge-danger">✕ Errata</span>`;
 
+      const originBadgeHtml = q.custom
+        ? `<span class="badge badge-warning">✨ Aggiunta</span>`
+        : `<span class="badge badge-success">🎓 Ufficiale</span>`;
+
       card.innerHTML = `
         <div class="row-between" style="margin-bottom:0.4rem;">
-          <div><strong>#${idx} · Domanda #${q.id} — ${Sanitize.escapeHtml(q.title)}</strong></div>
+          <div><strong>#${idx} · Domanda #${q.id} — ${Sanitize.escapeHtml(q.title)}</strong> ${originBadgeHtml}</div>
           <div style="display:flex; gap:0.35rem; align-items:center;">
             ${it.flagged ? `<span class="badge badge-warning">⚑ Segnalata</span>` : ""}
             ${statusBadge}
@@ -1016,11 +1031,15 @@
     const query = searchEl ? searchEl.value.trim().toLowerCase() : "";
     const statusF = statusEl ? statusEl.value : "all";
     const diffF = diffEl ? diffEl.value : "all";
+    const originEl = document.getElementById("browseOriginFilter");
+    const originF = originEl ? originEl.value : "all";
     const showAns = showAnsEl ? showAnsEl.checked : true;
 
     const filtered = QUESTIONS.filter(q => {
       if (browseTopic !== "all" && q.topic !== browseTopic) return false;
       if (diffF !== "all" && (q.difficulty || "medio") !== diffF) return false;
+      if (originF === "official" && q.custom) return false;
+      if (originF === "custom" && !q.custom) return false;
       const st = getQStat(q.id);
       if (statusF === "wrong" && !st.lastWrong) return false;
       if (statusF === "unseen" && st.attempts > 0) return false;
@@ -1071,6 +1090,7 @@
             <strong>${q.id}. ${Sanitize.escapeHtml(q.title)}</strong>
             <span class="badge" style="margin-left:0.4rem;">${Sanitize.escapeHtml(TOPICS[q.topic] || q.topic)}</span>
             <span class="badge badge-diff diff-${Sanitize.escapeHtml(diffVal)}" style="margin-left:0.4rem;">${diffLabel}</span>
+            <span class="badge ${q.custom ? "badge-warning" : "badge-success"}" style="margin-left:0.4rem;">${q.custom ? "✨ Aggiunta" : "🎓 Ufficiale"}</span>
           </div>
           <div style="display:flex; gap:0.4rem; align-items:center;">
             ${accBadge}
@@ -1277,6 +1297,13 @@
         updateMatchingCount();
       });
     }
+    const selSetupOrigin = document.getElementById("setupOriginFilter");
+    if (selSetupOrigin) {
+      selSetupOrigin.addEventListener("change", function () {
+        setupCfg.origin = this.value;
+        updateMatchingCount();
+      });
+    }
 
     document.getElementById("btnStartQuiz").addEventListener("click", () => {
       let pool = getCandidateQuestions();
@@ -1436,6 +1463,13 @@
     const selBrowseDiff = document.getElementById("browseDiffFilter");
     if (selBrowseDiff) {
       selBrowseDiff.addEventListener("change", () => {
+        browseVisibleLimit = BROWSE_PAGE_SIZE;
+        renderBrowse();
+      });
+    }
+    const selBrowseOrigin = document.getElementById("browseOriginFilter");
+    if (selBrowseOrigin) {
+      selBrowseOrigin.addEventListener("change", () => {
         browseVisibleLimit = BROWSE_PAGE_SIZE;
         renderBrowse();
       });

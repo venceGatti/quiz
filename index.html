@@ -172,10 +172,15 @@
       <div class="card" style="margin-top:1rem;">
         <div class="row-between" style="flex-wrap:wrap; gap:0.75rem;">
           <div>
-            <strong>Livello di Difficoltà</strong>
-            <div class="soft">Filtra per complessità d'esame (Base, Intermedio, Avanzato).</div>
+            <strong>Filtri: Difficoltà e Origine</strong>
+            <div class="soft">Filtra per complessità d'esame e scegli tra domande Ufficiali o Aggiunte.</div>
           </div>
           <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+            <select class="select-diff input-sm" id="setupOriginFilter" aria-label="Filtra per origine domande">
+              <option value="all">Tutte le origini</option>
+              <option value="official">🎓 Solo Ufficiali</option>
+              <option value="custom">✨ Solo Aggiunte</option>
+            </select>
             <select class="select-diff input-sm" id="setupDifficultyFilter" aria-label="Filtra per livello di difficoltà">
               <option value="all">Tutte le difficoltà</option>
               <option value="facile">🟢 Base</option>
@@ -197,6 +202,7 @@
             <span class="badge badge-primary" id="quizModeBadge">Studio</span>
             <span class="badge" id="quizTopicBadge"></span>
             <span class="badge" id="quizOrigIdBadge"></span>
+            <span class="badge" id="quizOriginBadge"></span>
           </div>
           <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
             <span class="badge hidden" id="quizTimerBadge" aria-live="off">⏱ 45:00</span>
@@ -321,6 +327,11 @@
             <option value="wrong">Sbagliate in passato</option>
             <option value="unseen">Mai viste</option>
             <option value="bookmarked">Solo segnalibri ★</option>
+          </select>
+          <select id="browseOriginFilter" class="input-sm" aria-label="Filtra per origine nell'archivio">
+            <option value="all">Tutte le origini</option>
+            <option value="official">🎓 Solo Ufficiali</option>
+            <option value="custom">✨ Solo Aggiunte</option>
           </select>
           <select id="browseDiffFilter" class="input-sm" aria-label="Filtra per difficoltà nell'archivio">
             <option value="all">Tutte le difficoltà</option>
