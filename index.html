@@ -25,7 +25,7 @@
       <!-- Selettore Corso & Import/Export -->
       <div class="course-selector-wrap">
         <select id="courseSelect" class="course-select" title="Seleziona Corso" aria-label="Seleziona corso"></select>
-        <button class="btn-course-action" id="btnOpenSyncModal" title="Sincronizza con Cloud e Smartphone" aria-label="Apri impostazioni sincronizzazione cloud">☁️ Sincronizza &amp; Telefono <span id="syncStatusDot" class="sync-dot no-key" aria-hidden="true"></span></button>
+        <button class="btn-course-action" id="btnOpenSyncModal" title="Sincronizza con Cloud e Smartphone" aria-label="Apri impostazioni sincronizzazione cloud">☁️ Sync <span id="syncStatusDot" class="sync-dot no-key" aria-hidden="true"></span> <span id="syncTopStatus" style="font-size:0.78rem; opacity:0.88;">Solo locale</span></button>
         <button class="btn-course-action" id="btnImportCourse" title="Importa pool da file JSON" aria-label="Importa corso da file JSON">📂 Importa JSON</button>
         <button class="btn-course-action" id="btnExportCourse" title="Esporta pool corrente in formato JSON" aria-label="Esporta corso corrente in formato JSON">💾 Esporta JSON</button>
         <input type="file" id="fileImportCourse" accept=".json" style="display:none;" aria-hidden="true">
@@ -75,9 +75,10 @@
 
       <div class="grid-2" style="margin-top:1rem;">
         <div class="card">
-          <h2>1. Selezione Domande</h2>
-          <div style="margin-bottom:0.85rem;">
-            <div class="soft" style="margin-bottom:0.35rem;">Origine delle domande:</div>
+          <h2>1. Filtri Domande (Combinabili)</h2>
+
+          <div style="margin-bottom:0.8rem;">
+            <div class="soft" style="margin-bottom:0.3rem;">Origine:</div>
             <div class="pill-group" id="originModePills">
               <button class="pill active" data-origin="all">Entrambe</button>
               <button class="pill" data-origin="official">🎓 Solo Ufficiali</button>
@@ -85,52 +86,31 @@
             </div>
           </div>
 
-          <div class="pill-group" id="sourceModePills" style="margin-bottom:0.9rem;">
-            <button class="pill active" data-source="custom">Esame / Personalizzata</button>
-            <button class="pill" data-source="all">Tutte</button>
-            <button class="pill" data-source="topics">Per Argomento</button>
-            <button class="pill" data-source="smart">Ripasso Mirato</button>
-          </div>
-
-          <div id="panel-custom" style="margin-bottom:0.75rem;">
-            <div class="soft" style="margin-bottom:0.45rem;">Numero di domande casuali:</div>
-            <div class="pill-group">
-              <button class="pill" data-n="15">15</button>
-              <button class="pill active" data-n="20">20 (Esame)</button>
-              <button class="pill" data-n="30">30</button>
-              <button class="pill" data-n="50">50</button>
-              <input type="number" id="customNInput" class="input-sm" min="1" max="500" value="20" style="width:90px;" aria-label="Numero personalizzato di domande" />
+          <div style="margin-bottom:0.8rem;">
+            <div class="soft" style="margin-bottom:0.3rem;">Stato / Ripasso mirato:</div>
+            <div class="pill-group" id="statusModePills">
+              <button class="pill active" data-status="all">Tutte</button>
+              <button class="pill" data-status="unseen">Mai viste <span class="soft" id="smartUnseenCount"></span></button>
+              <button class="pill" data-status="wrong">Sbagliate <span class="soft" id="smartWrongCount"></span></button>
+              <button class="pill" data-status="bookmarked">Segnalibri ★ <span class="soft" id="smartBookmarkCount"></span></button>
             </div>
           </div>
 
-          <div id="panel-topics" class="hidden">
-            <div class="row-between" style="margin-bottom:0.5rem;">
-              <span class="soft">Seleziona uno o più argomenti:</span>
+          <div style="margin-bottom:0.85rem;">
+            <div class="soft" style="margin-bottom:0.3rem;">Difficoltà (puoi selezionarne più d'una):</div>
+            <div class="pill-group" id="difficultyModePills">
+              <button class="pill active" data-diff="facile">🟢 Base</button>
+              <button class="pill active" data-diff="medio">🟡 Intermedio</button>
+              <button class="pill active" data-diff="difficile">🔴 Avanzato</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="row-between" style="margin-bottom:0.4rem;">
+              <span class="soft">Argomenti (combinabili con tutti i filtri sopra):</span>
               <button class="btn btn-sm" id="btnToggleAllTopics">Tutti / Nessuno</button>
             </div>
             <div class="check-stack" id="topicCheckboxes"></div>
-            <div style="margin-top:0.75rem;" class="row-between">
-              <span class="soft">Limite domande (0 = tutte):</span>
-              <input type="number" id="topicLimitInput" class="input-sm" min="0" max="500" value="0" style="width:90px;" aria-label="Limite domande per argomento" />
-            </div>
-          </div>
-
-          <div id="panel-smart" class="hidden">
-            <div class="soft" style="margin-bottom:0.45rem;">Scegli il filtro intelligente basato sui tuoi progressi:</div>
-            <div class="check-stack" id="smartFilterRadios">
-              <label class="check-row">
-                <input type="radio" name="smartType" value="wrong" checked />
-                <span><strong>Sbagliate in passato</strong> <span class="soft" id="smartWrongCount"></span></span>
-              </label>
-              <label class="check-row">
-                <input type="radio" name="smartType" value="unseen" />
-                <span><strong>Mai viste</strong> <span class="soft" id="smartUnseenCount"></span></span>
-              </label>
-              <label class="check-row">
-                <input type="radio" name="smartType" value="bookmarked" />
-                <span><strong>Segnalibri (Preferite ★)</strong> <span class="soft" id="smartBookmarkCount"></span></span>
-              </label>
-            </div>
           </div>
         </div>
 
@@ -181,21 +161,18 @@
       <div class="card" style="margin-top:1rem;">
         <div class="row-between" style="flex-wrap:wrap; gap:0.75rem;">
           <div>
-            <strong>Filtri: Difficoltà e Origine</strong>
-            <div class="soft">Filtra per complessità d'esame e scegli tra domande Ufficiali o Aggiunte.</div>
+            <strong>Quante domande nella sessione?</strong>
+            <div class="soft" id="limitSummaryHint">Scegli se usarle tutte o estrarne un numero casuale dal pool filtrato.</div>
           </div>
-          <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
-            <select class="select-diff input-sm" id="setupOriginFilter" aria-label="Filtra per origine domande">
-              <option value="all">Tutte le origini</option>
-              <option value="official">🎓 Solo Ufficiali</option>
-              <option value="custom">✨ Solo Aggiunte</option>
-            </select>
-            <select class="select-diff input-sm" id="setupDifficultyFilter" aria-label="Filtra per livello di difficoltà">
-              <option value="all">Tutte le difficoltà</option>
-              <option value="facile">🟢 Base</option>
-              <option value="medio">🟡 Intermedio</option>
-              <option value="difficile">🔴 Avanzato</option>
-            </select>
+          <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+            <div class="pill-group" id="limitModePills">
+              <button class="pill" data-limit="0">Tutte le corrispondenti</button>
+              <button class="pill" data-limit="10">10</button>
+              <button class="pill active" data-limit="20">20</button>
+              <button class="pill" data-limit="30">30</button>
+              <button class="pill" data-limit="50">50</button>
+              <input type="number" id="customNInput" class="input-sm" min="0" max="500" value="20" style="width:82px;" title="0 = tutte le corrispondenti" aria-label="Numero di domande (0 per tutte)" />
+            </div>
             <button class="btn btn-primary" id="btnStartQuiz" style="padding:0.75rem 1.75rem; font-size:1rem;">Avvia Quiz →</button>
           </div>
         </div>
@@ -452,6 +429,10 @@
             <button class="btn btn-sm" id="btnManualPull" title="Scarica ultimi dati dal cloud">⬇️ Scarica Ora</button>
             <button class="btn btn-sm btn-primary" id="btnManualPush" title="Carica dati correnti nel cloud">⬆️ Salva nel Cloud</button>
           </div>
+        </div>
+        <div id="syncDevicesBox" style="margin-top:0.75rem; padding-top:0.65rem; border-top:1px solid var(--border-color,#334155); font-size:0.82rem;">
+          <div style="font-weight:600; margin-bottom:0.35rem;">💻 Dispositivi collegati (ultime sync sul Gist)</div>
+          <div id="syncDevicesList" class="soft">Nessun dispositivo sincronizzato ancora.</div>
         </div>
       </div>
 

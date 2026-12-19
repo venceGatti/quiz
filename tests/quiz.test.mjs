@@ -282,16 +282,42 @@ test("Suite completa JSDOM (SEC-02..04, BUG-01..07, INF-01..04)", async (t) => {
     }
   });
 
-  await t.test("BUG-05: filtro difficoltà Base seleziona solo domande facile", async () => {
+  await t.test("BUG-05: filtri componibili (Origine x Stato x Difficoltà x Argomenti x Quantità) + devices merge", async () => {
     const { dom, window, document } = await createAppDom(url);
     try {
-      const facileCount = window.QUIZ_COURSES.telecomunicazioni.questions.filter(q => q.difficulty === "facile").length;
-      document.querySelector('#sourceModePills .pill[data-source="all"]').click();
-      const diffSel = document.getElementById("setupDifficultyFilter");
-      diffSel.value = "facile";
-      diffSel.dispatchEvent(new window.Event("change"));
+      const qs = window.QUIZ_COURSES.telecomunicazioni.questions;
+      const expected = qs.filter(q => !q.custom && (q.difficulty || "medio") === "facile" && q.topic === "fondamenti").length;
+
+      // Imposta "Tutte le corrispondenti" (limit=0)
+      document.querySelector('#limitModePills .pill[data-limit="0"]').click();
+      // Seleziona Solo Ufficiali
+      document.querySelector('#originModePills .pill[data-origin="official"]').click();
+      // Disattiva Intermedio e Avanzato lasciando solo Base
+      document.querySelector('#difficultyModePills .pill[data-diff="medio"]').click();
+      document.querySelector('#difficultyModePills .pill[data-diff="difficile"]').click();
+      // Deseleziona tutti gli argomenti tranne "fondamenti"
+      document.querySelectorAll('#topicCheckboxes input').forEach(inp => {
+        if (inp.value !== "fondamenti" && inp.checked) {
+          inp.checked = false;
+          inp.dispatchEvent(new window.Event("change"));
+        }
+      });
+
       const badgeText = document.getElementById("matchingCountBadge").textContent;
-      assert.ok(badgeText.startsWith(`${facileCount} `), `Atteso ${facileCount}, ottenuto: ${badgeText}`);
+      assert.ok(badgeText.startsWith(`${expected} `), `Atteso ${expected}, ottenuto: ${badgeText}`);
+
+      // Verifica merge sicuro del campo devices (zero overhead API)
+      const ok = window.QuizCloudSync.mergeStateData({
+        version: 3,
+        lastUpdated: Date.now(),
+        courses: { telecomunicazioni: { questionStats: {}, history: [], activeSession: null, resetAt: 0, closedSessions: [] } },
+        devices: {
+          dev_phone01: { label: "iPhone · Safari", lastSeen: Date.now() - 60000 }
+        }
+      });
+      assert.equal(ok, true);
+      const devs = window.QuizCloudSync.getConnectedDevices();
+      assert.ok(devs.some(d => d.id === "dev_phone01" && d.label === "iPhone · Safari"));
     } finally {
       dom.window.close();
     }

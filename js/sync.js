@@ -17,6 +17,65 @@
   const STORAGE_LAST_SYNC_TS = "quiz_sync_last_ts";
   const STORAGE_AUTOPUSH = "quiz_sync_autopush_enabled";
   const STORAGE_SEC01_MIGRATED = "quiz_sync_sec01_migrated_v1";
+  const STORAGE_DEVICE_ID = "quiz_sync_device_id";
+  const STORAGE_DEVICES = "quiz_sync_devices";
+  const DEVICE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
+  function getOrCreateDeviceId() {
+    try {
+      let id = localStorage.getItem(STORAGE_DEVICE_ID);
+      if (id && /^[A-Za-z0-9_-]{4,40}$/.test(id)) return id;
+      const rand = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+      id = "dev_" + rand;
+      localStorage.setItem(STORAGE_DEVICE_ID, id);
+      return id;
+    } catch (e) {
+      return "dev_local";
+    }
+  }
+
+  function detectDeviceLabel() {
+    const ua = (typeof navigator !== "undefined" && navigator.userAgent) ? navigator.userAgent : "";
+    let os = "PC";
+    if (/iPhone/i.test(ua)) os = "iPhone";
+    else if (/iPad/i.test(ua)) os = "iPad";
+    else if (/Android/i.test(ua)) os = "Android";
+    else if (/Macintosh|Mac OS/i.test(ua)) os = "Mac";
+    else if (/Windows/i.test(ua)) os = "Windows";
+    else if (/Linux/i.test(ua)) os = "Linux";
+
+    let br = "Browser";
+    if (/Edg\//i.test(ua)) br = "Edge";
+    else if (/Chrome\//i.test(ua) && !/Edg\//i.test(ua)) br = "Chrome";
+    else if (/Firefox\//i.test(ua)) br = "Firefox";
+    else if (/Safari\//i.test(ua) && !/Chrome\//i.test(ua)) br = "Safari";
+    return `${os} · ${br}`;
+  }
+
+  function loadStoredDevices() {
+    try {
+      const raw = localStorage.getItem(STORAGE_DEVICES);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return (parsed && typeof parsed === "object") ? parsed : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function pruneAndSaveDevices(map) {
+    const now = Date.now();
+    const entries = Object.entries(map || {})
+      .filter(([k, v]) => /^[A-Za-z0-9_-]{4,40}$/.test(k) && v && Number(v.lastSeen) > 0 && (now - Number(v.lastSeen)) < DEVICE_TTL_MS)
+      .sort((a, b) => Number(b[1].lastSeen) - Number(a[1].lastSeen))
+      .slice(0, 10);
+    const out = {};
+    entries.forEach(([k, v]) => {
+      out[k] = { label: String(v.label || "Dispositivo").slice(0, 48), lastSeen: Number(v.lastSeen) };
+    });
+    try { localStorage.setItem(STORAGE_DEVICES, JSON.stringify(out)); } catch (e) {}
+    return out;
+  }
 
   const DEFAULT_GIST_ID = "93947b6ecd4c485e2c2e0802682e9a1c";
 
@@ -214,11 +273,17 @@
         } catch (e) {}
       });
 
+      const devMap = loadStoredDevices();
+      const curDevId = getOrCreateDeviceId();
+      devMap[curDevId] = { label: detectDeviceLabel(), lastSeen: Date.now() };
+      const cleanDevices = pruneAndSaveDevices(devMap);
+
       return {
         version: 3,
         lastUpdated: Number(localStorage.getItem("quiz_local_last_edit_ts") || Date.now()),
         courses: coursesData,
-        customCourses: customCourses
+        customCourses: customCourses,
+        devices: cleanDevices
       };
     },
 
@@ -258,6 +323,20 @@
 
       const remoteData = validated.normalized;
       let changed = false;
+
+      // Unione dispositivi collegati (zero overhead API)
+      if (remoteData.devices && typeof remoteData.devices === "object") {
+        const mergedDevs = loadStoredDevices();
+        Object.keys(remoteData.devices).forEach(dk => {
+          const rd = remoteData.devices[dk];
+          const ld = mergedDevs[dk];
+          if (!ld || rd.lastSeen > (ld.lastSeen || 0)) {
+            mergedDevs[dk] = { label: rd.label, lastSeen: rd.lastSeen };
+          }
+        });
+        pruneAndSaveDevices(mergedDevs);
+      }
+
       const remoteCourses = remoteData.courses || {};
       const localLastEdit = Number(localStorage.getItem("quiz_local_last_edit_ts") || 0);
       const remoteLastEdit = Number(remoteData.lastUpdated || 0);
@@ -658,9 +737,26 @@
       return `${base}#gist=${encodeURIComponent(gistId)}`;
     },
 
+    getConnectedDevices: function () {
+      const curId = getOrCreateDeviceId();
+      const map = loadStoredDevices();
+      if (this.hasToken() && !map[curId]) {
+        map[curId] = { label: detectDeviceLabel(), lastSeen: Date.now() };
+      }
+      return Object.entries(map)
+        .map(([id, v]) => ({
+          id: id,
+          label: (v && v.label) ? String(v.label) : "Dispositivo",
+          lastSeen: Number(v && v.lastSeen) || 0,
+          isCurrent: id === curId
+        }))
+        .sort((a, b) => b.lastSeen - a.lastSeen);
+    },
+
     updateStatusDot: function (overrideStatus) {
       const dot = document.getElementById("syncStatusDot");
       const label = document.getElementById("syncStatusText");
+      const topLabel = document.getElementById("syncTopStatus");
       if (!dot) return;
 
       let status = overrideStatus;
@@ -671,27 +767,36 @@
         else status = "synced";
       }
 
+      const now = Date.now();
+      const recentDevs = this.getConnectedDevices().filter(d => d.lastSeen > 0 && (now - d.lastSeen) < 24 * 60 * 60 * 1000).length;
+      const devSuffix = (status === "synced" && recentDevs > 1) ? ` · ${recentDevs} disp.` : "";
+
       dot.className = "sync-dot";
       if (status === "synced") {
         dot.classList.add("synced");
         dot.title = "Cloud Database: Sincronizzato";
         if (label) label.textContent = "Sincronizzato";
+        if (topLabel) topLabel.textContent = `Sync OK${devSuffix}`;
       } else if (status === "syncing" || status === "pending") {
         dot.classList.add("syncing");
         dot.title = "Cloud Database: Sincronizzazione in corso...";
         if (label) label.textContent = "Sincronizzazione...";
+        if (topLabel) topLabel.textContent = "Sync...";
       } else if (status === "rate_limited") {
         dot.classList.add("offline");
         dot.title = "Cloud Database: Limite API GitHub raggiunto";
         if (label) label.textContent = "Limite API";
+        if (topLabel) topLabel.textContent = "Limite API";
       } else if (status === "offline") {
         dot.classList.add("offline");
         dot.title = "Cloud Database: Offline (salvato localmente)";
         if (label) label.textContent = "Offline (Locale)";
+        if (topLabel) topLabel.textContent = "Offline";
       } else {
         dot.classList.add("no-key");
-        dot.title = "Cloud Database: Token mancante";
-        if (label) label.textContent = "Token mancante";
+        dot.title = "Cloud Database: Token mancante (solo locale)";
+        if (label) label.textContent = "Solo locale (senza token)";
+        if (topLabel) topLabel.textContent = "Solo locale";
       }
     },
 

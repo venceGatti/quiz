@@ -166,13 +166,11 @@
 
   // === SETUP CONFIGURATION (definita prima di switchCourse — BUG-10) ===
   const setupCfg = {
-    source: "custom",
-    difficulty: "all",
     origin: "all",
-    customN: Math.min(Math.max(1, QUESTIONS.length), 20),
+    status: "all",
+    difficulties: ["facile", "medio", "difficile"],
     selectedTopics: Object.keys(TOPICS),
-    topicLimit: 0,
-    smartType: "wrong",
+    limit: Math.min(Math.max(1, QUESTIONS.length), 20),
     feedbackMode: "study",
     shuffleQ: true,
     shuffleOpts: true,
@@ -347,12 +345,17 @@
     rebuildSearchIndex();
 
     appState = loadState();
+    setupCfg.origin = "all";
+    setupCfg.status = "all";
+    setupCfg.difficulties = ["facile", "medio", "difficile"];
     setupCfg.selectedTopics = Object.keys(TOPICS);
-    setupCfg.customN = Math.min(Math.max(1, QUESTIONS.length), 20);
-    setupCfg.topicLimit = 0;
-    setupCfg.difficulty = "all";
-    const diffSel = document.getElementById("setupDifficultyFilter");
-    if (diffSel) diffSel.value = "all";
+    setupCfg.limit = Math.min(Math.max(1, QUESTIONS.length), 20);
+    document.querySelectorAll("#originModePills .pill").forEach(p => p.classList.toggle("active", p.dataset.origin === "all"));
+    document.querySelectorAll("#statusModePills .pill").forEach(p => p.classList.toggle("active", p.dataset.status === "all"));
+    document.querySelectorAll("#difficultyModePills .pill").forEach(p => p.classList.add("active"));
+    document.querySelectorAll("#limitModePills .pill").forEach(p => p.classList.toggle("active", parseInt(p.dataset.limit, 10) === setupCfg.limit));
+    const limInp = document.getElementById("customNInput");
+    if (limInp) limInp.value = String(setupCfg.limit);
 
     updateCourseHeaderAndBrand();
     initTopicCheckboxes();
@@ -372,9 +375,6 @@
     const sub = document.getElementById("setupSubtitle");
     if (sub) sub.textContent = `Allenati sulle ${QUESTIONS.length} domande di ${CURRENT_COURSE.course_title || "questo corso"} con spiegazioni verificate.`;
 
-    const allPill = document.querySelector("#sourceModePills .pill[data-source='all']");
-    if (allPill) allPill.textContent = `Tutte (${QUESTIONS.length})`;
-
     const offCount = QUESTIONS.filter(q => !q.custom).length;
     const custCount = QUESTIONS.length - offCount;
     const origAll = document.querySelector("#originModePills .pill[data-origin='all']");
@@ -386,8 +386,6 @@
 
     const customInput = document.getElementById("customNInput");
     if (customInput) customInput.max = String(Math.max(1, QUESTIONS.length));
-    const topicInput = document.getElementById("topicLimitInput");
-    if (topicInput) topicInput.max = String(Math.max(1, QUESTIONS.length));
 
     const browseH1 = document.querySelector("#view-browse h1");
     if (browseH1) browseH1.textContent = `Archivio Domande (${QUESTIONS.length})`;
@@ -411,45 +409,80 @@
     btn.addEventListener("click", () => switchTab(btn.dataset.tab));
   });
 
-  // === SETUP & FILTRI (BUG-05) ===
+  // === SETUP & FILTRI COMPONIBILI (ORTOGONALI) ===
+  function getActiveAnsweredSet() {
+    const set = new Set();
+    const s = appState && appState.activeSession;
+    if (s && Array.isArray(s.items)) {
+      s.items.forEach(it => {
+        if (it && it.selectedOrigKey !== null) set.add(it.qid);
+      });
+    }
+    return set;
+  }
+
+  function matchesOriginAndDifficulty(q) {
+    if (setupCfg.origin === "official" && q.custom) return false;
+    if (setupCfg.origin === "custom" && !q.custom) return false;
+    const diff = q.difficulty || "medio";
+    if (!Array.isArray(setupCfg.difficulties) || !setupCfg.difficulties.includes(diff)) return false;
+    return true;
+  }
+
+  function matchesStatus(q, statusVal, activeAnswered) {
+    if (statusVal === "all") return true;
+    const st = getQStat(q.id);
+    if (statusVal === "wrong") return Boolean(st.lastWrong);
+    if (statusVal === "unseen") return st.attempts === 0 && !(activeAnswered && activeAnswered.has(q.id));
+    if (statusVal === "bookmarked") return Boolean(st.bookmarked);
+    return true;
+  }
+
   function getCandidateQuestions() {
-    let base = [];
-    if (setupCfg.source === "all" || setupCfg.source === "custom") {
-      base = QUESTIONS.slice();
-    } else if (setupCfg.source === "topics") {
-      base = QUESTIONS.filter(q => setupCfg.selectedTopics.includes(q.topic));
-    } else if (setupCfg.source === "smart") {
-      if (setupCfg.smartType === "wrong") {
-        base = QUESTIONS.filter(q => getQStat(q.id).lastWrong);
-      } else if (setupCfg.smartType === "unseen") {
-        base = QUESTIONS.filter(q => getQStat(q.id).attempts === 0);
-      } else if (setupCfg.smartType === "bookmarked") {
-        base = QUESTIONS.filter(q => getQStat(q.id).bookmarked);
-      }
-    }
-    if (setupCfg.difficulty && setupCfg.difficulty !== "all") {
-      base = base.filter(q => (q.difficulty || "medio") === setupCfg.difficulty);
-    }
-    if (setupCfg.origin === "official") {
-      base = base.filter(q => !q.custom);
-    } else if (setupCfg.origin === "custom") {
-      base = base.filter(q => Boolean(q.custom));
-    }
-    return base;
+    const activeAnswered = getActiveAnsweredSet();
+    return QUESTIONS.filter(q => {
+      if (!matchesOriginAndDifficulty(q)) return false;
+      if (!setupCfg.selectedTopics.includes(q.topic)) return false;
+      if (!matchesStatus(q, setupCfg.status, activeAnswered)) return false;
+      return true;
+    });
   }
 
   function updateMatchingCount() {
+    const activeAnswered = getActiveAnsweredSet();
     const candidates = getCandidateQuestions();
-    let count = candidates.length;
-    if (setupCfg.source === "custom") {
-      count = Math.min(Math.max(1, setupCfg.customN || 1), candidates.length);
-    } else if (setupCfg.source === "topics" && setupCfg.topicLimit > 0) {
-      count = Math.min(setupCfg.topicLimit, candidates.length);
-    }
+    const totalMatch = candidates.length;
+    const count = (setupCfg.limit > 0) ? Math.min(setupCfg.limit, totalMatch) : totalMatch;
+
     const badge = document.getElementById("matchingCountBadge");
-    if (badge) badge.textContent = `${count} domand${count === 1 ? "a" : "e"} selezionat${count === 1 ? "a" : "e"}`;
+    if (badge) {
+      if (setupCfg.limit > 0 && count < totalMatch) {
+        badge.textContent = `${count} di ${totalMatch} corrispondenti`;
+      } else {
+        badge.textContent = `${count} domand${count === 1 ? "a" : "e"} selezionat${count === 1 ? "a" : "e"}`;
+      }
+    }
+    const allLimPill = document.querySelector("#limitModePills .pill[data-limit='0']");
+    if (allLimPill) allLimPill.textContent = `Tutte (${totalMatch})`;
+
     const startBtn = document.getElementById("btnStartQuiz");
     if (startBtn) startBtn.disabled = count === 0;
+
+    // Aggiorna conteggi live Stato (filtrati per Origine + Difficoltà + Argomenti)
+    const baseForStatus = QUESTIONS.filter(q => matchesOriginAndDifficulty(q) && setupCfg.selectedTopics.includes(q.topic));
+    const elW = document.getElementById("smartWrongCount");
+    const elU = document.getElementById("smartUnseenCount");
+    const elB = document.getElementById("smartBookmarkCount");
+    if (elW) elW.textContent = `(${baseForStatus.filter(q => matchesStatus(q, "wrong", activeAnswered)).length})`;
+    if (elU) elU.textContent = `(${baseForStatus.filter(q => matchesStatus(q, "unseen", activeAnswered)).length})`;
+    if (elB) elB.textContent = `(${baseForStatus.filter(q => matchesStatus(q, "bookmarked", activeAnswered)).length})`;
+
+    // Aggiorna conteggi live per Argomento (filtrati per Origine + Stato + Difficoltà)
+    document.querySelectorAll("#topicCheckboxes .topic-count-span").forEach(sp => {
+      const tKey = sp.dataset.topic;
+      const n = QUESTIONS.filter(q => q.topic === tKey && matchesOriginAndDifficulty(q) && matchesStatus(q, setupCfg.status, activeAnswered)).length;
+      sp.textContent = ` (${n})`;
+    });
   }
 
   function initTopicCheckboxes() {
@@ -468,7 +501,8 @@
       const strong = document.createElement("strong");
       strong.textContent = label;
       const countSpan = document.createElement("span");
-      countSpan.className = "soft";
+      countSpan.className = "soft topic-count-span";
+      countSpan.dataset.topic = key;
       countSpan.textContent = ` (${total})`;
       span.appendChild(strong);
       span.appendChild(countSpan);
@@ -483,16 +517,6 @@
   }
 
   function refreshSetupView() {
-    const wrongCount = QUESTIONS.filter(q => getQStat(q.id).lastWrong).length;
-    const unseenCount = QUESTIONS.filter(q => getQStat(q.id).attempts === 0).length;
-    const bmCount = QUESTIONS.filter(q => getQStat(q.id).bookmarked).length;
-    const elW = document.getElementById("smartWrongCount");
-    const elU = document.getElementById("smartUnseenCount");
-    const elB = document.getElementById("smartBookmarkCount");
-    if (elW) elW.textContent = `(${wrongCount})`;
-    if (elU) elU.textContent = `(${unseenCount})`;
-    if (elB) elB.textContent = `(${bmCount})`;
-
     const banner = document.getElementById("resumeBanner");
     const quizTabBtn = document.getElementById("tabQuizBtn");
     const s = appState.activeSession;
@@ -1247,44 +1271,60 @@
       updateMatchingCount();
     });
 
-    document.querySelectorAll("#sourceModePills .pill").forEach(pill => {
+    document.querySelectorAll("#originModePills .pill").forEach(pill => {
       pill.addEventListener("click", () => {
-        document.querySelectorAll("#sourceModePills .pill").forEach(p => p.classList.remove("active"));
-        pill.classList.add("active");
-        setupCfg.source = pill.dataset.source;
-        ["custom", "topics", "smart"].forEach(p => {
-          document.getElementById(`panel-${p}`).classList.toggle("hidden", setupCfg.source !== p);
+        setupCfg.origin = pill.dataset.origin;
+        document.querySelectorAll("#originModePills .pill").forEach(p => p.classList.toggle("active", p === pill));
+        updateMatchingCount();
+      });
+    });
+
+    document.querySelectorAll("#statusModePills .pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        setupCfg.status = pill.dataset.status;
+        document.querySelectorAll("#statusModePills .pill").forEach(p => p.classList.toggle("active", p === pill));
+        updateMatchingCount();
+      });
+    });
+
+    document.querySelectorAll("#difficultyModePills .pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        const d = pill.dataset.diff;
+        const idx = setupCfg.difficulties.indexOf(d);
+        if (idx >= 0) {
+          setupCfg.difficulties.splice(idx, 1);
+          pill.classList.remove("active");
+        } else {
+          setupCfg.difficulties.push(d);
+          pill.classList.add("active");
+        }
+        updateMatchingCount();
+      });
+    });
+
+    document.querySelectorAll("#limitModePills .pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        const lim = parseInt(pill.dataset.limit, 10) || 0;
+        setupCfg.limit = lim;
+        document.querySelectorAll("#limitModePills .pill").forEach(p => p.classList.toggle("active", p === pill));
+        const inp = document.getElementById("customNInput");
+        if (inp) inp.value = String(lim);
+        updateMatchingCount();
+      });
+    });
+
+    const customNEl = document.getElementById("customNInput");
+    if (customNEl) {
+      customNEl.addEventListener("input", e => {
+        const raw = parseInt(e.target.value, 10);
+        const val = Number.isNaN(raw) ? 0 : Math.min(Math.max(0, raw), QUESTIONS.length);
+        setupCfg.limit = val;
+        document.querySelectorAll("#limitModePills .pill").forEach(p => {
+          p.classList.toggle("active", parseInt(p.dataset.limit, 10) === val);
         });
         updateMatchingCount();
       });
-    });
-
-    document.querySelectorAll("#panel-custom .pill").forEach(pill => {
-      pill.addEventListener("click", () => {
-        document.querySelectorAll("#panel-custom .pill").forEach(p => p.classList.remove("active"));
-        pill.classList.add("active");
-        setupCfg.customN = parseInt(pill.dataset.n, 10);
-        document.getElementById("customNInput").value = String(setupCfg.customN);
-        updateMatchingCount();
-      });
-    });
-    document.getElementById("customNInput").addEventListener("input", e => {
-      const val = parseInt(e.target.value, 10) || 1;
-      setupCfg.customN = Math.min(Math.max(1, QUESTIONS.length), Math.max(1, val));
-      document.querySelectorAll("#panel-custom .pill").forEach(p => p.classList.toggle("active", parseInt(p.dataset.n, 10) === setupCfg.customN));
-      updateMatchingCount();
-    });
-    document.getElementById("topicLimitInput").addEventListener("input", e => {
-      setupCfg.topicLimit = Math.max(0, parseInt(e.target.value, 10) || 0);
-      updateMatchingCount();
-    });
-
-    document.querySelectorAll("#smartFilterRadios input").forEach(r => {
-      r.addEventListener("change", () => {
-        setupCfg.smartType = r.value;
-        updateMatchingCount();
-      });
-    });
+    }
 
     document.querySelectorAll("#feedbackModePills .pill").forEach(pill => {
       pill.addEventListener("click", () => {
@@ -1299,39 +1339,12 @@
     document.getElementById("optTimer").addEventListener("change", e => (setupCfg.timerMinutes = parseInt(e.target.value, 10)));
     document.getElementById("optScoring").addEventListener("change", e => (setupCfg.scoring = e.target.value));
 
-    const selSetupDiff = document.getElementById("setupDifficultyFilter");
-    if (selSetupDiff) {
-      selSetupDiff.addEventListener("change", function () {
-        setupCfg.difficulty = this.value;
-        updateMatchingCount();
-      });
-    }
-    const selSetupOrigin = document.getElementById("setupOriginFilter");
-    function setSetupOrigin(val) {
-      setupCfg.origin = val;
-      if (selSetupOrigin) selSetupOrigin.value = val;
-      document.querySelectorAll("#originModePills .pill").forEach(p => {
-        p.classList.toggle("active", p.dataset.origin === val);
-      });
-      updateMatchingCount();
-    }
-    if (selSetupOrigin) {
-      selSetupOrigin.addEventListener("change", function () {
-        setSetupOrigin(this.value);
-      });
-    }
-    document.querySelectorAll("#originModePills .pill").forEach(pill => {
-      pill.addEventListener("click", () => setSetupOrigin(pill.dataset.origin));
-    });
-
     document.getElementById("btnStartQuiz").addEventListener("click", () => {
       let pool = getCandidateQuestions();
       if (pool.length === 0) return;
       if (setupCfg.shuffleQ) pool = shuffleArray(pool);
-      if (setupCfg.source === "custom") {
-        pool = pool.slice(0, Math.min(setupCfg.customN, pool.length));
-      } else if (setupCfg.source === "topics" && setupCfg.topicLimit > 0) {
-        pool = pool.slice(0, Math.min(setupCfg.topicLimit, pool.length));
+      if (setupCfg.limit > 0) {
+        pool = pool.slice(0, Math.min(setupCfg.limit, pool.length));
       }
       launchSessionWithQuestions(pool, { shuffleQ: false });
     });
@@ -1748,6 +1761,31 @@
         lastTime.textContent = `Ultima sync: ${d.toLocaleTimeString()} (${d.toLocaleDateString()})`;
       } else {
         lastTime.textContent = "Stato: Pronto per la sincronizzazione";
+      }
+    }
+
+    const devWrap = document.getElementById("syncDevicesList");
+    if (devWrap && typeof window.QuizCloudSync.getConnectedDevices === "function") {
+      const devs = window.QuizCloudSync.getConnectedDevices();
+      if (devs.length === 0) {
+        devWrap.textContent = window.QuizCloudSync.hasToken()
+          ? "Nessuna sincronizzazione registrata ancora. Premi «Salva nel Cloud»."
+          : "Configura il token su questo dispositivo e sul telefono per vedere i dispositivi sincronizzati.";
+      } else {
+        const now = Date.now();
+        const fmtAgo = ts => {
+          const mins = Math.max(0, Math.floor((now - ts) / 60000));
+          if (mins < 1) return "adesso";
+          if (mins < 60) return `${mins} min fa`;
+          const hrs = Math.floor(mins / 60);
+          if (hrs < 24) return `${hrs} or${hrs === 1 ? "a" : "e"} fa`;
+          const days = Math.floor(hrs / 24);
+          return `${days} giorn${days === 1 ? "o" : "i"} fa`;
+        };
+        devWrap.innerHTML = devs.map(d => {
+          const curTag = d.isCurrent ? ` <span class="badge badge-primary" style="font-size:0.72rem;">questo</span>` : "";
+          return `<div style="display:flex; justify-content:space-between; padding:0.2rem 0;"><span>${Sanitize.escapeHtml(d.label)}${curTag}</span><span class="soft">${fmtAgo(d.lastSeen)}</span></div>`;
+        }).join("");
       }
     }
   }

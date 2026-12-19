@@ -473,13 +473,30 @@
       cleanCourses[cid] = normalizeCourseState(cState, null);
     }
 
+    const cleanDevices = {};
+    if (raw.devices !== undefined && isPlainObject(raw.devices)) {
+      const devKeys = Object.keys(raw.devices).slice(0, 12);
+      for (let i = 0; i < devKeys.length; i++) {
+        const dk = devKeys[i];
+        if (!safeKey(dk) || !/^[A-Za-z0-9_-]{4,40}$/.test(dk)) continue;
+        const dv = raw.devices[dk];
+        if (!isPlainObject(dv)) continue;
+        const label = typeof dv.label === "string" && dv.label.trim() ? dv.label.trim().slice(0, 48) : "Dispositivo";
+        const lastSeen = safeNonNegInt(dv.lastSeen, 0);
+        if (lastSeen > 0) {
+          cleanDevices[dk] = { label: label, lastSeen: lastSeen };
+        }
+      }
+    }
+
     return {
       ok: true,
       normalized: {
         version: 3,
         lastUpdated: safeNonNegInt(raw.lastUpdated, 0),
         courses: cleanCourses,
-        customCourses: cleanCustomCourses
+        customCourses: cleanCustomCourses,
+        devices: cleanDevices
       }
     };
   }
