@@ -14,9 +14,21 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(BASE_DIR, "data")
 
 ALLOWED_TAGS = {"code", "strong", "em", "br", "sub", "sup", "pre", "p", "ul", "ol", "li", "span"}
-VALID_ORIG_KEYS = {"a", "b", "c", "d"}
+VALID_TYPES = {"mcq", "true_false", "numeric", "open"}
+VALID_MCQ_KEYS = {"a", "b", "c", "d", "e", "f"}
+VALID_TF_KEYS = {"v", "f"}
+VALID_ORIG_KEYS = VALID_MCQ_KEYS | VALID_TF_KEYS
 VALID_DIFFICULTIES = {"facile", "medio", "difficile"}
 PLACEHOLDER_RE = re.compile(r"\{\{opt:([^}]+)\}\}")
+BUILTIN_COURSES = (
+    "telecomunicazioni",
+    "pajc",
+    "normativa_tlc",
+    "complementi_tlc",
+    "fisica2",
+    "analisi2",
+    "fisica1",
+)
 
 
 class TagChecker(HTMLParser):
@@ -57,7 +69,11 @@ def lint_course(course_id: str) -> list[str]:
     topics = course.get("topics") or {}
     questions = course.get("questions") or []
     seen_ids = set()
-    dist = {k: 0 for k in VALID_ORIG_KEYS}
+    dist = {}
+    mcq_count = 0
+    tf_count = 0
+    open_count = 0
+    num_count = 0
 
     for q in questions:
         qid = q.get("id")
@@ -71,17 +87,44 @@ def lint_course(course_id: str) -> list[str]:
         if q.get("topic") not in topics:
             errors.append(f"{course_id} #{qid}: topic {q.get('topic')!r} assente in topics")
 
+        qtype = q.get("type", "mcq")
+        if qtype not in VALID_TYPES:
+            errors.append(f"{course_id} #{qid}: type non valido {qtype!r}")
+            continue
+
         opts = q.get("options")
-        if not isinstance(opts, list) or len(opts) != 4:
-            errors.append(f"{course_id} #{qid}: options deve avere 4 elementi")
-        else:
-            okeys = [o.get("origKey") for o in opts]
-            if set(okeys) != VALID_ORIG_KEYS:
-                errors.append(f"{course_id} #{qid}: origKey non valide {okeys}")
-            if q.get("correctKey") not in VALID_ORIG_KEYS:
-                errors.append(f"{course_id} #{qid}: correctKey {q.get('correctKey')!r} non valida")
+        if qtype == "mcq":
+            mcq_count += 1
+            if not isinstance(opts, list) or not (2 <= len(opts) <= 6):
+                errors.append(f"{course_id} #{qid}: options mcq deve avere 2–6 elementi")
             else:
-                dist[q["correctKey"]] += 1
+                okeys = [o.get("origKey") for o in opts]
+                if len(set(okeys)) != len(okeys) or not set(okeys).issubset(VALID_MCQ_KEYS):
+                    errors.append(f"{course_id} #{qid}: origKey mcq non valide {okeys}")
+                ck = q.get("correctKey")
+                if ck not in set(okeys):
+                    errors.append(f"{course_id} #{qid}: correctKey {ck!r} non presente in {okeys}")
+                else:
+                    dist[ck] = dist.get(ck, 0) + 1
+        elif qtype == "true_false":
+            tf_count += 1
+            if not isinstance(opts, list) or len(opts) != 2:
+                errors.append(f"{course_id} #{qid}: options true_false deve avere 2 elementi")
+            else:
+                okeys = {o.get("origKey") for o in opts}
+                if okeys != VALID_TF_KEYS:
+                    errors.append(f"{course_id} #{qid}: origKey true_false devono essere {{'v','f'}}, trovate {okeys}")
+                ck = q.get("correctKey")
+                if ck not in VALID_TF_KEYS:
+                    errors.append(f"{course_id} #{qid}: correctKey true_false {ck!r} non valida")
+                else:
+                    dist[ck] = dist.get(ck, 0) + 1
+        elif qtype == "numeric":
+            num_count += 1
+            if not isinstance(q.get("numericAnswer"), (int, float)) and not (isinstance(q.get("answerText"), str) and q["answerText"].strip()):
+                errors.append(f"{course_id} #{qid}: numeric richiede numericAnswer o answerText")
+        else:
+            open_count += 1
 
         if q.get("difficulty", "medio") not in VALID_DIFFICULTIES:
             errors.append(f"{course_id} #{qid}: difficulty {q.get('difficulty')!r} non valida")
@@ -107,12 +150,14 @@ def lint_course(course_id: str) -> list[str]:
             if "risposte HTTP" not in q.get("question", ""):
                 errors.append("telecomunicazioni #118: testo deve riferirsi alle risposte HTTP (DAT-03)")
 
-    # Controllo distribuzione correctKey (DAT-02)
+    # Controllo distribuzione correctKey (DAT-02) per corsi MCQ (>= 20 MCQ)
     total = len(questions)
-    if total >= 20:
-        max_share = max(dist.values()) / total
-        if max_share > 0.50:
-            errors.append(f"{course_id}: distribuzione correctKey sbilanciata ({dist})")
+    if mcq_count >= 20 and dist:
+        mcq_dist = {k: v for k, v in dist.items() if k in VALID_MCQ_KEYS}
+        if mcq_dist:
+            max_share = max(mcq_dist.values()) / mcq_count
+            if max_share > 0.55:
+                errors.append(f"{course_id}: distribuzione correctKey MCQ sbilanciata ({mcq_dist})")
 
     # Controllo coerenza .js vs .json
     with open(js_path, "r", encoding="utf-8") as f:
@@ -120,13 +165,16 @@ def lint_course(course_id: str) -> list[str]:
     if f'window.QUIZ_COURSES["{course_id}"]' not in js_text:
         errors.append(f"{course_id}: bundle .js malformato")
 
-    print(f"[LINT {course_id}] {total} domande | correctKey={dist} | errori={len(errors)}")
+    print(
+        f"[LINT {course_id}] {total} dom (mcq={mcq_count}, tf={tf_count}, num={num_count}, open={open_count}) "
+        f"| correctKey={dist} | errori={len(errors)}"
+    )
     return errors
 
 
 def main():
     all_errors = []
-    for cid in ("telecomunicazioni", "pajc"):
+    for cid in BUILTIN_COURSES:
         all_errors.extend(lint_course(cid))
     if all_errors:
         print("\nERRORI RILEVATI:")

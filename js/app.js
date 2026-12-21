@@ -169,7 +169,56 @@
     standard: { label: "Standard", correct: 1, wrong: 0, blank: 0, scale: 30, pass: 18 },
     penalty: { label: "Penalità", correct: 1, wrong: -0.25, blank: 0, scale: 30, pass: 18 },
     pajc10: { label: "PAJC /10", correct: 1, wrong: -0.25, blank: 0, scale: 10, pass: 5 },
+    normativa: { label: "Normativa TLC", correct: 1, wrong: -0.5, blank: 0, scale: 30, pass: 18 },
     severe: { label: "Severo", correct: 1, wrong: -0.5, blank: 0, scale: 30, pass: 18 }
+  };
+
+  function getQuestionType(q) {
+    return (q && typeof q.type === "string" && q.type) ? q.type : "mcq";
+  }
+
+  function isNumericAnswerCorrect(q, rawInput) {
+    if (!q || typeof rawInput !== "string") return false;
+    const trimmed = rawInput.trim();
+    if (!trimmed) return false;
+    if (typeof q.numericAnswer === "number" && Number.isFinite(q.numericAnswer)) {
+      const normalizedNum = trimmed.replace(",", ".").replace(/\s+/g, "");
+      const parsed = Number(normalizedNum);
+      if (Number.isFinite(parsed)) {
+        const tol = (typeof q.tolerance === "number" && Number.isFinite(q.tolerance) && q.tolerance >= 0) ? q.tolerance : 0.02;
+        const target = q.numericAnswer;
+        if (target === 0) return Math.abs(parsed) <= tol;
+        return Math.abs(parsed - target) <= Math.abs(target) * tol + 1e-9;
+      }
+    }
+    if (typeof q.answerText === "string" && q.answerText.trim()) {
+      const norm = s => s.toLowerCase().replace(/\s+/g, "").replace(",", ".");
+      return norm(trimmed) === norm(q.answerText);
+    }
+    return false;
+  }
+
+  function isItemAnswered(it, q) {
+    if (!it) return false;
+    const qt = getQuestionType(q);
+    if (qt === "open") return it.selfGrade === "correct" || it.selfGrade === "wrong";
+    if (qt === "numeric") return typeof it.userAnswerText === "string" && it.userAnswerText.trim().length > 0;
+    return it.selectedOrigKey !== null;
+  }
+
+  function isItemCorrect(it, q) {
+    if (!it || !q) return false;
+    const qt = getQuestionType(q);
+    if (qt === "open") return it.selfGrade === "correct";
+    if (qt === "numeric") return isNumericAnswerCorrect(q, it.userAnswerText || "");
+    return it.selectedOrigKey !== null && it.selectedOrigKey === q.correctKey;
+  }
+
+  window.QuizFormatHelpers = {
+    getQuestionType: getQuestionType,
+    isNumericAnswerCorrect: isNumericAnswerCorrect,
+    isItemAnswered: isItemAnswered,
+    isItemCorrect: isItemCorrect
   };
 
   function getEffectiveScoringConfig(scoringKey, customCfg) {
@@ -457,7 +506,9 @@
     const s = appState && appState.activeSession;
     if (s && Array.isArray(s.items)) {
       s.items.forEach(it => {
-        if (it && it.selectedOrigKey !== null) set.add(it.qid);
+        if (!it) return;
+        const q = getQuestionById(it.qid);
+        if (isItemAnswered(it, q)) set.add(it.qid);
       });
     }
     return set;
@@ -563,7 +614,7 @@
     const quizTabBtn = document.getElementById("tabQuizBtn");
     const s = appState.activeSession;
     if (s && Array.isArray(s.items) && s.items.length > 0) {
-      const answered = s.items.filter(it => it.selectedOrigKey !== null).length;
+      const answered = s.items.filter(it => isItemAnswered(it, getQuestionById(it.qid))).length;
       if (banner) banner.classList.remove("hidden");
       if (quizTabBtn) quizTabBtn.classList.remove("hidden");
       const info = document.getElementById("resumeBannerInfo");
@@ -672,6 +723,28 @@
           : shuffleArray(qList))
       : qList.slice();
     const items = ordered.map(q => {
+      const qt = getQuestionType(q);
+      if (qt === "true_false") {
+        return {
+          qid: q.id,
+          optionOrder: ["v", "f"],
+          selectedOrigKey: null,
+          flagged: false,
+          locked: false
+        };
+      }
+      if (qt === "open" || qt === "numeric") {
+        return {
+          qid: q.id,
+          optionOrder: [],
+          selectedOrigKey: null,
+          userAnswerText: "",
+          selfGrade: null,
+          revealed: false,
+          flagged: false,
+          locked: false
+        };
+      }
       const keys = (q.options || []).map(o => o.origKey);
       return {
         qid: q.id,
@@ -705,13 +778,27 @@
   }
 
   function buildExplanationHTML(q, optionOrder, statusClass, headerLabel) {
-    const correctIdx = optionOrder.indexOf(q.correctKey);
-    const correctLetter = DISPLAY_LETTERS[correctIdx] || q.correctKey;
-    const corrOpt = (q.options || []).find(o => o.origKey === q.correctKey);
-    const correctText = corrOpt ? Sanitize.sanitizeHtml(corrOpt.text) : "";
-    const paragraphs = getExplanationList(q).map(p => `<p>${renderExplanationText(p, optionOrder)}</p>`).join("");
+    const qt = getQuestionType(q);
+    let answerLineHtml = "";
+    if (qt === "true_false") {
+      const tfLabel = q.correctKey === "v" ? "VERO" : "FALSO";
+      answerLineHtml = `<p><strong>Risposta corretta:</strong> ${tfLabel}</p>`;
+    } else if (qt === "numeric") {
+      const valStr = q.answerText || (q.numericAnswer !== undefined ? `${q.numericAnswer}${q.unit ? " " + q.unit : ""}` : "");
+      answerLineHtml = valStr ? `<p><strong>Risultato atteso:</strong> <code>${Sanitize.escapeHtml(valStr)}</code></p>` : "";
+    } else if (qt === "open") {
+      answerLineHtml = "";
+    } else {
+      const correctIdx = optionOrder.indexOf(q.correctKey);
+      const correctLetter = DISPLAY_LETTERS[correctIdx] || q.correctKey;
+      const corrOpt = (q.options || []).find(o => o.origKey === q.correctKey);
+      const correctText = corrOpt ? Sanitize.sanitizeHtml(corrOpt.text) : "";
+      answerLineHtml = `<p><strong>Risposta corretta (${Sanitize.escapeHtml(String(correctLetter).toUpperCase())}):</strong> ${correctText}</p>`;
+    }
+
+    const paragraphs = getExplanationList(q).map(p => `<p>${renderExplanationText(p, optionOrder || [])}</p>`).join("");
     const wrongHtml = q.wrongReasons
-      ? `<p><strong>Perché le altre sono errate:</strong> ${renderExplanationText(q.wrongReasons, optionOrder)}</p>`
+      ? `<p><strong>Perché le altre sono errate:</strong> ${renderExplanationText(q.wrongReasons, optionOrder || [])}</p>`
       : "";
     const noteHtml = q.sourceNote
       ? `<div class="note-callout"><strong>Nota:</strong> ${Sanitize.sanitizeHtml(q.sourceNote)}</div>`
@@ -723,8 +810,8 @@
           <span>${Sanitize.escapeHtml(headerLabel)}</span>
           <span class="soft" style="font-weight:600;">Rif. ${Sanitize.escapeHtml(q.refs || "")}</span>
         </div>
-        <p><strong>Risposta corretta (${Sanitize.escapeHtml(String(correctLetter).toUpperCase())}):</strong> ${correctText}</p>
-        <div style="margin-top:0.55rem;"><strong>Spiegazione da zero:</strong>${paragraphs}</div>
+        ${answerLineHtml}
+        <div style="margin-top:0.55rem;"><strong>${qt === "open" ? "Scaletta / Soluzione:" : "Spiegazione da zero:"}</strong>${paragraphs}</div>
         ${wrongHtml}
         ${noteHtml}
       </div>
@@ -740,13 +827,29 @@
     const q = getQuestionById(item.qid);
     if (!q) return;
 
+    const qt = getQuestionType(q);
     const qStat = getQStat(q.id);
     const isStudy = s.feedbackMode === "study";
 
     document.getElementById("quizProgressText").textContent = `Domanda ${s.currentIndex + 1} di ${s.items.length}`;
-    const answeredCount = s.items.filter(it => it.selectedOrigKey !== null).length;
+    const answeredCount = s.items.filter(it => isItemAnswered(it, getQuestionById(it.qid))).length;
     document.getElementById("quizProgressBar").style.width = `${Math.round(((s.currentIndex + 1) / s.items.length) * 100)}%`;
     document.getElementById("quizModeBadge").textContent = isStudy ? "Studio" : "Esame";
+    const typeBadge = document.getElementById("quizTypeBadge");
+    if (typeBadge) {
+      if (qt === "true_false") {
+        typeBadge.textContent = "Vero / Falso";
+        typeBadge.className = "badge badge-primary";
+      } else if (qt === "numeric") {
+        typeBadge.textContent = "Numerica";
+        typeBadge.className = "badge badge-warning";
+      } else if (qt === "open") {
+        typeBadge.textContent = "Aperta / Esercizio";
+        typeBadge.className = "badge badge-warning";
+      } else {
+        typeBadge.className = "badge hidden";
+      }
+    }
     document.getElementById("quizTopicBadge").textContent = TOPICS[q.topic] || q.topic;
     document.getElementById("quizOrigIdBadge").textContent = `Domanda #${q.id}`;
     const originBadge = document.getElementById("quizOriginBadge");
@@ -768,35 +871,190 @@
 
     const optsWrap = document.getElementById("quizOptions");
     optsWrap.innerHTML = "";
-    item.optionOrder.forEach((origKey, idx) => {
-      const optObj = (q.options || []).find(o => o.origKey === origKey);
-      if (!optObj) return;
-      const btn = document.createElement("button");
-      btn.className = "option-btn";
-      const dispLetter = DISPLAY_LETTERS[idx] || origKey;
-      const isSelected = item.selectedOrigKey === origKey;
-      const isCorrect = origKey === q.correctKey;
-
-      if (isStudy && item.locked) {
-        btn.disabled = true;
-        if (isCorrect) btn.classList.add("correct");
-        else if (isSelected && !isCorrect) btn.classList.add("wrong");
-      } else if (isSelected) {
-        btn.classList.add("selected");
-      }
-
-      btn.innerHTML = `
-        <span class="option-key">${Sanitize.escapeHtml(dispLetter)}</span>
-        <span style="flex:1;">${Sanitize.sanitizeHtml(optObj.text)}</span>
-        <span class="option-shortcut">${idx + 1}</span>
-      `;
-      btn.addEventListener("click", () => selectOption(origKey));
-      optsWrap.appendChild(btn);
-    });
-
     const expArea = document.getElementById("quizExplanationArea");
-    if (isStudy && item.locked) {
-      const ok = item.selectedOrigKey === q.correctKey;
+
+    if (qt === "true_false") {
+      const tfChoices = [
+        { origKey: "v", label: "✓ VERO", shortcut: "V / 1" },
+        { origKey: "f", label: "✕ FALSO", shortcut: "F / 2" }
+      ];
+      tfChoices.forEach(ch => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.dataset.origKey = ch.origKey;
+        const isSelected = item.selectedOrigKey === ch.origKey;
+        const isCorrect = ch.origKey === q.correctKey;
+        if (isStudy && item.locked) {
+          btn.disabled = true;
+          if (isCorrect) btn.classList.add("correct");
+          else if (isSelected && !isCorrect) btn.classList.add("wrong");
+        } else if (isSelected) {
+          btn.classList.add("selected");
+        }
+        btn.innerHTML = `
+          <span class="option-key">${ch.origKey.toUpperCase()}</span>
+          <span style="flex:1; font-weight:600;">${ch.label}</span>
+          <span class="option-shortcut">${ch.shortcut}</span>
+        `;
+        btn.addEventListener("click", () => selectOption(ch.origKey));
+        optsWrap.appendChild(btn);
+      });
+    } else if (qt === "numeric") {
+      const wrap = document.createElement("div");
+      wrap.style.cssText = "display:flex; flex-direction:column; gap:0.65rem;";
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;";
+      const inp = document.createElement("input");
+      inp.type = "text";
+      inp.id = "quizNumericInput";
+      inp.className = "input-sm";
+      inp.style.cssText = "flex:1; min-width:180px; padding:0.65rem 0.85rem; font-size:1rem;";
+      inp.placeholder = "Inserisci il risultato numerico (es. 12.5 o 12,5)...";
+      inp.value = item.userAnswerText || "";
+      inp.disabled = isStudy && item.locked;
+      row.appendChild(inp);
+      if (q.unit) {
+        const unitSpan = document.createElement("span");
+        unitSpan.className = "badge";
+        unitSpan.textContent = q.unit;
+        row.appendChild(unitSpan);
+      }
+      const btnSubmit = document.createElement("button");
+      btnSubmit.className = "btn btn-primary";
+      btnSubmit.id = "btnSubmitNumeric";
+      btnSubmit.textContent = isStudy ? "Verifica risposta" : "Salva risposta";
+      btnSubmit.disabled = isStudy && item.locked;
+      const submitNumeric = () => {
+        const val = inp.value.trim();
+        if (!val) return;
+        item.userAnswerText = val;
+        if (isStudy) {
+          item.locked = true;
+          recordQuestionStat(q.id, isNumericAnswerCorrect(q, val));
+        }
+        flushElapsedToSession();
+        saveState({ sync: true });
+        renderQuizQuestion();
+      };
+      btnSubmit.addEventListener("click", submitNumeric);
+      inp.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          submitNumeric();
+        }
+      });
+      if (!isStudy) {
+        inp.addEventListener("input", () => {
+          item.userAnswerText = inp.value;
+          persistLocal();
+        });
+      }
+      row.appendChild(btnSubmit);
+      wrap.appendChild(row);
+      optsWrap.appendChild(wrap);
+    } else if (qt === "open") {
+      const wrap = document.createElement("div");
+      wrap.style.cssText = "display:flex; flex-direction:column; gap:0.65rem;";
+      const ta = document.createElement("textarea");
+      ta.id = "quizOpenTextarea";
+      ta.className = "input-sm";
+      ta.rows = 5;
+      ta.style.cssText = "width:100%; padding:0.75rem; font-family:inherit; resize:vertical; line-height:1.45;";
+      ta.placeholder = "Scrivi qui svolgimento, passaggi o appunti prima di confrontare con la scaletta...";
+      ta.value = item.userAnswerText || "";
+      ta.addEventListener("input", () => {
+        item.userAnswerText = ta.value;
+        persistLocal();
+      });
+      wrap.appendChild(ta);
+
+      const actionRow = document.createElement("div");
+      actionRow.style.cssText = "display:flex; gap:0.55rem; flex-wrap:wrap; align-items:center;";
+      if (!item.revealed && !item.locked) {
+        const btnRev = document.createElement("button");
+        btnRev.className = "btn btn-primary";
+        btnRev.id = "btnRevealOpenSolution";
+        btnRev.textContent = "Mostra Soluzione / Scaletta";
+        btnRev.addEventListener("click", () => {
+          item.revealed = true;
+          persistLocal();
+          renderQuizQuestion();
+        });
+        actionRow.appendChild(btnRev);
+      } else {
+        const btnOk = document.createElement("button");
+        btnOk.className = `btn ${item.selfGrade === "correct" ? "btn-primary" : ""}`;
+        btnOk.id = "btnSelfGradeCorrect";
+        btnOk.textContent = "✓ Svolto correttamente";
+        btnOk.disabled = isStudy && item.locked;
+        btnOk.addEventListener("click", () => {
+          item.selfGrade = "correct";
+          if (isStudy) {
+            item.locked = true;
+            recordQuestionStat(q.id, true);
+          }
+          flushElapsedToSession();
+          saveState({ sync: true });
+          renderQuizQuestion();
+        });
+
+        const btnKo = document.createElement("button");
+        btnKo.className = `btn ${item.selfGrade === "wrong" ? "btn-danger" : ""}`;
+        btnKo.id = "btnSelfGradeWrong";
+        btnKo.textContent = "✕ Da rivedere";
+        btnKo.disabled = isStudy && item.locked;
+        btnKo.addEventListener("click", () => {
+          item.selfGrade = "wrong";
+          if (isStudy) {
+            item.locked = true;
+            recordQuestionStat(q.id, false);
+          }
+          flushElapsedToSession();
+          saveState({ sync: true });
+          renderQuizQuestion();
+        });
+        actionRow.appendChild(btnOk);
+        actionRow.appendChild(btnKo);
+      }
+      wrap.appendChild(actionRow);
+      optsWrap.appendChild(wrap);
+    } else {
+      item.optionOrder.forEach((origKey, idx) => {
+        const optObj = (q.options || []).find(o => o.origKey === origKey);
+        if (!optObj) return;
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        const dispLetter = DISPLAY_LETTERS[idx] || origKey;
+        const isSelected = item.selectedOrigKey === origKey;
+        const isCorrect = origKey === q.correctKey;
+
+        if (isStudy && item.locked) {
+          btn.disabled = true;
+          if (isCorrect) btn.classList.add("correct");
+          else if (isSelected && !isCorrect) btn.classList.add("wrong");
+        } else if (isSelected) {
+          btn.classList.add("selected");
+        }
+
+        btn.innerHTML = `
+          <span class="option-key">${Sanitize.escapeHtml(dispLetter)}</span>
+          <span style="flex:1;">${Sanitize.sanitizeHtml(optObj.text)}</span>
+          <span class="option-shortcut">${idx + 1}</span>
+        `;
+        btn.addEventListener("click", () => selectOption(origKey));
+        optsWrap.appendChild(btn);
+      });
+    }
+
+    if (qt === "open" && (item.revealed || item.locked)) {
+      expArea.classList.remove("hidden");
+      const statusCls = item.selfGrade === "correct" ? "ok" : (item.selfGrade === "wrong" ? "ko" : "neutral");
+      const hdr = item.selfGrade === "correct"
+        ? "✓ Segnato come svolto correttamente"
+        : (item.selfGrade === "wrong" ? "✕ Segnato da rivedere" : "Soluzione / Scaletta (autovaluta qui sopra)");
+      expArea.innerHTML = buildExplanationHTML(q, item.optionOrder, statusCls, hdr);
+    } else if (isStudy && item.locked) {
+      const ok = isItemCorrect(item, q);
       expArea.classList.remove("hidden");
       expArea.innerHTML = buildExplanationHTML(
         q, item.optionOrder, ok ? "ok" : "ko",
@@ -810,7 +1068,7 @@
     document.getElementById("btnPrevQ").disabled = s.currentIndex === 0;
     const isLast = s.currentIndex === s.items.length - 1;
     document.getElementById("btnNextQ").textContent = isLast ? "Consegna / Termina ✓" : "Successiva →";
-    document.getElementById("btnClearChoice").classList.toggle("hidden", isStudy || item.selectedOrigKey === null);
+    document.getElementById("btnClearChoice").classList.toggle("hidden", isStudy || !isItemAnswered(item, q));
     document.getElementById("navAnsweredSummary").textContent = `${answeredCount} / ${s.items.length} risposte`;
     renderNavGrid();
   }
@@ -830,9 +1088,9 @@
       cell.setAttribute("aria-label", `Vai alla domanda ${idx + 1}`);
       if (idx === s.currentIndex) cell.classList.add("current");
       if (it.flagged) cell.classList.add("flagged");
-      if (it.selectedOrigKey !== null) {
+      if (isItemAnswered(it, q)) {
         if (isStudy && it.locked && q) {
-          cell.classList.add(it.selectedOrigKey === q.correctKey ? "correct" : "wrong");
+          cell.classList.add(isItemCorrect(it, q) ? "correct" : "wrong");
         } else {
           cell.classList.add("answered");
         }
@@ -882,7 +1140,7 @@
   function confirmAndFinish() {
     const s = appState.activeSession;
     if (!s) return;
-    const unanswered = s.items.filter(it => it.selectedOrigKey === null).length;
+    const unanswered = s.items.filter(it => !isItemAnswered(it, getQuestionById(it.qid))).length;
     if (unanswered > 0) {
       const ok = confirm(`Ci sono ancora ${unanswered} domand${unanswered === 1 ? "a" : "e"} senza risposta. Vuoi consegnare comunque?`);
       if (!ok) return;
@@ -897,9 +1155,9 @@
 
     if (s.feedbackMode === "exam") {
       s.items.forEach(it => {
-        if (it.selectedOrigKey !== null) {
-          const q = getQuestionById(it.qid);
-          if (q) recordQuestionStat(q.id, it.selectedOrigKey === q.correctKey);
+        const q = getQuestionById(it.qid);
+        if (q && isItemAnswered(it, q)) {
+          recordQuestionStat(q.id, isItemCorrect(it, q));
         }
       });
     }
@@ -915,9 +1173,9 @@
       if (!q) return;
       if (!topicBreakdown[q.topic]) topicBreakdown[q.topic] = { total: 0, correct: 0 };
       topicBreakdown[q.topic].total += 1;
-      if (it.selectedOrigKey === null) {
+      if (!isItemAnswered(it, q)) {
         blankCount += 1;
-      } else if (it.selectedOrigKey === q.correctKey) {
+      } else if (isItemCorrect(it, q)) {
         correctCount += 1;
         topicBreakdown[q.topic].correct += 1;
       } else {
@@ -1016,7 +1274,7 @@
 
     const wrongIds = sum.items.filter(it => {
       const q = getQuestionById(it.qid);
-      return q && it.selectedOrigKey !== null && it.selectedOrigKey !== q.correctKey;
+      return q && isItemAnswered(it, q) && !isItemCorrect(it, q);
     }).map(it => it.qid);
     const retryBtn = document.getElementById("btnRetryWrong");
     if (wrongIds.length > 0) {
@@ -1035,8 +1293,8 @@
     const filtered = sum.items.filter(it => {
       const q = getQuestionById(it.qid);
       if (!q) return false;
-      if (filter === "wrong") return it.selectedOrigKey !== null && it.selectedOrigKey !== q.correctKey;
-      if (filter === "unanswered") return it.selectedOrigKey === null;
+      if (filter === "wrong") return isItemAnswered(it, q) && !isItemCorrect(it, q);
+      if (filter === "unanswered") return !isItemAnswered(it, q);
       if (filter === "flagged") return it.flagged;
       return true;
     });
@@ -1049,15 +1307,26 @@
     filtered.forEach(it => {
       const q = getQuestionById(it.qid);
       if (!q) return;
-      const isCorrect = it.selectedOrigKey === q.correctKey;
-      const isBlank = it.selectedOrigKey === null;
+      const qt = getQuestionType(q);
+      const isBlank = !isItemAnswered(it, q);
+      const isCorrect = !isBlank && isItemCorrect(it, q);
       const idx = sum.items.indexOf(it) + 1;
       let yourLabelHtml = "Nessuna risposta";
       if (!isBlank) {
-        const dispIdx = it.optionOrder.indexOf(it.selectedOrigKey);
-        const opt = (q.options || []).find(o => o.origKey === it.selectedOrigKey);
-        const letter = (DISPLAY_LETTERS[dispIdx] || it.selectedOrigKey).toUpperCase();
-        yourLabelHtml = `${Sanitize.escapeHtml(letter)}. ${Sanitize.sanitizeHtml(opt ? opt.text : "")}`;
+        if (qt === "open") {
+          const notePreview = (it.userAnswerText || "").trim();
+          yourLabelHtml = (it.selfGrade === "correct" ? "Autovalutato: ✓ Corretto" : "Autovalutato: ✕ Da rivedere")
+            + (notePreview ? ` — <em>${Sanitize.escapeHtml(notePreview.slice(0, 180))}</em>` : "");
+        } else if (qt === "numeric") {
+          yourLabelHtml = `<code>${Sanitize.escapeHtml(it.userAnswerText || "")}</code>`;
+        } else if (qt === "true_false") {
+          yourLabelHtml = it.selectedOrigKey === "v" ? "VERO" : "FALSO";
+        } else {
+          const dispIdx = it.optionOrder.indexOf(it.selectedOrigKey);
+          const opt = (q.options || []).find(o => o.origKey === it.selectedOrigKey);
+          const letter = (DISPLAY_LETTERS[dispIdx] || it.selectedOrigKey).toUpperCase();
+          yourLabelHtml = `${Sanitize.escapeHtml(letter)}. ${Sanitize.sanitizeHtml(opt ? opt.text : "")}`;
+        }
       }
 
       const card = document.createElement("div");
@@ -1172,6 +1441,10 @@
         ? `<span class="badge ${st.lastWrong ? "badge-danger" : "badge-success"}">${st.correct}/${st.attempts}</span>`
         : `<span class="badge">Mai vista</span>`;
 
+      const qt = getQuestionType(q);
+      const typeTag = qt === "true_false" ? "V/F" : (qt === "open" ? "Aperta" : (qt === "numeric" ? "Numerica" : ""));
+      const typeBadgeHtml = typeTag ? `<span class="badge badge-primary" style="margin-left:0.4rem;">${typeTag}</span>` : "";
+
       const optsHtml = (q.options || []).map(o => {
         const isCorr = showAns && o.origKey === q.correctKey;
         return `<div style="padding:0.35rem 0.6rem; border-radius:6px; margin-top:0.3rem; ${isCorr ? "background:var(--success-soft); border:1px solid rgba(22,163,74,0.35);" : "background:var(--surface-2);"}">
@@ -1187,6 +1460,7 @@
         <div class="row-between" style="margin-bottom:0.35rem;">
           <div>
             <strong>${q.id}. ${Sanitize.escapeHtml(q.title)}</strong>
+            ${typeBadgeHtml}
             <span class="badge" style="margin-left:0.4rem;">${Sanitize.escapeHtml(TOPICS[q.topic] || q.topic)}</span>
             <span class="badge badge-diff diff-${Sanitize.escapeHtml(diffVal)}" style="margin-left:0.4rem;">${diffLabel}</span>
             <span class="badge ${q.custom ? "badge-warning" : "badge-success"}" style="margin-left:0.4rem;">${q.custom ? "✨ Aggiunta" : "🎓 Ufficiale"}</span>
@@ -1468,7 +1742,10 @@
     document.getElementById("btnClearChoice").addEventListener("click", () => {
       const s = appState.activeSession;
       if (!s || s.feedbackMode === "study") return;
-      s.items[s.currentIndex].selectedOrigKey = null;
+      const it = s.items[s.currentIndex];
+      it.selectedOrigKey = null;
+      it.userAnswerText = "";
+      it.selfGrade = null;
       saveState({ sync: true });
       renderQuizQuestion();
     });
@@ -1525,7 +1802,7 @@
       const wrongQs = lastCompletedSummary.items
         .filter(it => {
           const q = getQuestionById(it.qid);
-          return q && it.selectedOrigKey !== null && it.selectedOrigKey !== q.correctKey;
+          return q && isItemAnswered(it, q) && !isItemCorrect(it, q);
         })
         .map(it => getQuestionById(it.qid))
         .filter(Boolean);
@@ -1558,10 +1835,17 @@
 
       const s = appState.activeSession;
       if (!s) return;
+      const curItem = s.items[s.currentIndex];
+      const curQ = curItem ? getQuestionById(curItem.qid) : null;
+      const curType = getQuestionType(curQ);
       const k = e.key.toLowerCase();
-      if (["1", "2", "3", "4"].includes(k)) {
+      if (curType === "true_false" && (k === "1" || k === "v")) {
+        selectOption("v");
+      } else if (curType === "true_false" && (k === "2" || k === "f")) {
+        selectOption("f");
+      } else if (curType === "mcq" && ["1", "2", "3", "4", "5", "6"].includes(k)) {
         const optIdx = parseInt(k, 10) - 1;
-        const origKey = s.items[s.currentIndex].optionOrder[optIdx];
+        const origKey = curItem.optionOrder[optIdx];
         if (origKey) selectOption(origKey);
       } else if (e.key === "ArrowRight" || e.key === "Enter") {
         e.preventDefault();

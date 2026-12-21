@@ -136,8 +136,18 @@
     return JSON.stringify(stripped);
   }
 
+  const BUILTIN_COURSES = [
+    "telecomunicazioni",
+    "pajc",
+    "normativa_tlc",
+    "complementi_tlc",
+    "fisica2",
+    "analisi2",
+    "fisica1"
+  ];
+
   function getAllowedCourseIds() {
-    const allowed = new Set(["telecomunicazioni", "pajc"]);
+    const allowed = new Set(BUILTIN_COURSES);
     if (window.QUIZ_COURSES) {
       Object.keys(window.QUIZ_COURSES).forEach(k => allowed.add(k));
     }
@@ -244,7 +254,12 @@
     },
 
     collectLocalData: function () {
-      const knownCourses = ["telecomunicazioni", "pajc"];
+      const knownCourses = BUILTIN_COURSES.slice();
+      if (window.QUIZ_COURSES) {
+        Object.keys(window.QUIZ_COURSES).forEach(k => {
+          if (!knownCourses.includes(k)) knownCourses.push(k);
+        });
+      }
       let customCourses = {};
       try {
         const rawCustom = localStorage.getItem("quiz_persisted_custom_courses");

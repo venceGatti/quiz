@@ -167,7 +167,7 @@ test("Suite completa JSDOM (SEC-02..04, BUG-01..07, INF-01..04)", async (t) => {
     }
   });
 
-  await t.test("SEC-04: validateCourse rifiuta duplicati, 3 opzioni, correctKey assente e id riservati", async () => {
+  await t.test("SEC-04: validateCourse rifiuta duplicati, <2 opzioni, correctKey assente e id riservati", async () => {
     const { dom, window } = await createAppDom(url);
     try {
       const baseQ = (id) => ({
@@ -180,11 +180,15 @@ test("Suite completa JSDOM (SEC-02..04, BUG-01..07, INF-01..04)", async (t) => {
       });
       // Id riservato
       assert.equal(window.QuizSchema.validateCourse({ course_id: "pajc", topics: { t1: "T1" }, questions: [baseQ(1)] }, { requireUserPrefix: true }).ok, false);
+      assert.equal(window.QuizSchema.validateCourse({ course_id: "normativa_tlc", topics: { t1: "T1" }, questions: [baseQ(1)] }, { requireUserPrefix: true }).ok, false);
       // Id duplicati
       assert.equal(window.QuizSchema.validateCourse({ course_id: "user_dup", topics: { t1: "T1" }, questions: [baseQ(1), baseQ(1)] }, { requireUserPrefix: true }).ok, false);
-      // 3 opzioni
+      // < 2 opzioni (1 sola opzione)
+      const q1 = baseQ(1); q1.options = [q1.options[0]];
+      assert.equal(window.QuizSchema.validateCourse({ course_id: "user_1opt", topics: { t1: "T1" }, questions: [q1] }, { requireUserPrefix: true }).ok, false);
+      // 3 opzioni è ora valido (es. Normativa TLC)
       const q3 = baseQ(1); q3.options.pop();
-      assert.equal(window.QuizSchema.validateCourse({ course_id: "user_3opt", topics: { t1: "T1" }, questions: [q3] }, { requireUserPrefix: true }).ok, false);
+      assert.equal(window.QuizSchema.validateCourse({ course_id: "user_3opt", topics: { t1: "T1" }, questions: [q3] }, { requireUserPrefix: true }).ok, true);
       // correctKey inesistente
       const qBadCk = baseQ(1); qBadCk.correctKey = "z";
       assert.equal(window.QuizSchema.validateCourse({ course_id: "user_ck", topics: { t1: "T1" }, questions: [qBadCk] }, { requireUserPrefix: true }).ok, false);
@@ -455,6 +459,83 @@ test("Suite completa JSDOM (SEC-02..04, BUG-01..07, INF-01..04)", async (t) => {
       // 3 * 2 + 1 * (-0.5) = 5.5 / 8 -> ratio 0.6875 -> 13.8 / 20
       assert.equal(document.getElementById("sumScore").textContent, "5.50 / 8");
       assert.equal(document.getElementById("sumGrade").textContent, "13.8 / 20");
+    } finally {
+      dom.window.close();
+    }
+  });
+
+  await t.test("MULTI-EXAM: tutti i 7 corsi caricati + 3-opt MCQ, Vero/Falso, Aperta e Numerica", async () => {
+    const { dom, window, document, errors } = await createAppDom(url, { confirmVal: true });
+    try {
+      const expectedCourses = [
+        "telecomunicazioni",
+        "pajc",
+        "normativa_tlc",
+        "complementi_tlc",
+        "fisica2",
+        "analisi2",
+        "fisica1"
+      ];
+      for (const cid of expectedCourses) {
+        assert.ok(window.QUIZ_COURSES[cid], `Corso ${cid} non caricato`);
+        assert.ok(window.QUIZ_COURSES[cid].questions.length > 0, `Corso ${cid} vuoto`);
+      }
+
+      // 1) Normativa TLC: 3 opzioni MCQ
+      const sel = document.getElementById("courseSelect");
+      sel.value = "normativa_tlc";
+      sel.dispatchEvent(new window.Event("change"));
+      const limInp = document.getElementById("customNInput");
+      limInp.value = "2";
+      limInp.dispatchEvent(new window.Event("input"));
+      document.getElementById("btnStartQuiz").click();
+      const normBtns = document.querySelectorAll("#quizOptions .option-btn");
+      assert.equal(normBtns.length, 3, "Normativa TLC deve renderizzare esattamente 3 opzioni");
+      normBtns[0].click();
+      document.getElementById("btnFinishQuiz").click();
+
+      // 2) Complementi TLC: Vero / Falso in ordine fisso [v, f]
+      sel.value = "complementi_tlc";
+      sel.dispatchEvent(new window.Event("change"));
+      // Filtra solo argomento che ha domande V/F
+      document.getElementById("optShuffleQ").checked = false;
+      document.getElementById("optShuffleQ").dispatchEvent(new window.Event("change"));
+      limInp.value = "1";
+      limInp.dispatchEvent(new window.Event("input"));
+      document.getElementById("btnStartQuiz").click();
+      const tfBtns = document.querySelectorAll("#quizOptions .option-btn");
+      assert.equal(tfBtns.length, 2, "Vero/Falso deve avere 2 pulsanti");
+      assert.equal(tfBtns[0].dataset.origKey, "v");
+      assert.equal(tfBtns[1].dataset.origKey, "f");
+      tfBtns[0].click();
+      assert.equal(document.getElementById("quizExplanationArea").classList.contains("hidden"), false);
+      document.getElementById("btnFinishQuiz").click();
+
+      // 3) Fisica II: domanda aperta con textarea, mostra soluzione e autovalutazione
+      sel.value = "fisica2";
+      sel.dispatchEvent(new window.Event("change"));
+      limInp.value = "1";
+      limInp.dispatchEvent(new window.Event("input"));
+      document.getElementById("btnStartQuiz").click();
+      const ta = document.getElementById("quizOpenTextarea");
+      assert.ok(ta, "Domanda aperta deve mostrare textarea");
+      ta.value = "Applico il teorema di Gauss sul cilindro coassiale.";
+      ta.dispatchEvent(new window.Event("input"));
+      document.getElementById("btnRevealOpenSolution").click();
+      assert.equal(document.getElementById("quizExplanationArea").classList.contains("hidden"), false);
+      document.getElementById("btnSelfGradeCorrect").click();
+      const f2State = JSON.parse(window.localStorage.getItem("quiz_state_fisica2"));
+      const statVals = Object.values(f2State.questionStats);
+      assert.equal(statVals.length, 1);
+      assert.equal(statVals[0].correct, 1);
+
+      // 4) Numeric helper con tolleranza ±2% e virgola italiana
+      const numQ = { type: "numeric", numericAnswer: 12.5, tolerance: 0.02 };
+      assert.equal(window.QuizFormatHelpers.isNumericAnswerCorrect(numQ, "12,5"), true);
+      assert.equal(window.QuizFormatHelpers.isNumericAnswerCorrect(numQ, "12.7"), true);
+      assert.equal(window.QuizFormatHelpers.isNumericAnswerCorrect(numQ, "14.0"), false);
+
+      assert.equal(errors.length, 0, `Errori JS imprevisti: ${errors.join("; ")}`);
     } finally {
       dom.window.close();
     }

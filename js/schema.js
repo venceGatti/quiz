@@ -5,10 +5,21 @@
 (function () {
   "use strict";
 
-  const RESERVED_COURSE_IDS = new Set(["telecomunicazioni", "pajc"]);
+  const RESERVED_COURSE_IDS = new Set([
+    "telecomunicazioni",
+    "pajc",
+    "normativa_tlc",
+    "complementi_tlc",
+    "fisica2",
+    "analisi2",
+    "fisica1"
+  ]);
   const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
   const COURSE_ID_RE = /^[a-z0-9_]{2,40}$/;
-  const VALID_ORIG_KEYS = new Set(["a", "b", "c", "d"]);
+  const VALID_TYPES = new Set(["mcq", "true_false", "numeric", "open"]);
+  const VALID_MCQ_KEYS = new Set(["a", "b", "c", "d", "e", "f"]);
+  const VALID_TF_KEYS = new Set(["v", "f"]);
+  const VALID_ORIG_KEYS = new Set(["a", "b", "c", "d", "e", "f", "v", "f"]);
   const VALID_DIFFICULTIES = new Set(["facile", "medio", "difficile"]);
 
   const MAX_COURSE_BYTES = 2 * 1024 * 1024;
@@ -59,39 +70,79 @@
       return { ok: false, error: `Domanda #${id}: 'topic' ("${topic}") non presente in course.topics.` };
     }
 
+    const qType = typeof raw.type === "string" && raw.type.trim() ? raw.type.trim().toLowerCase() : "mcq";
+    if (!VALID_TYPES.has(qType)) {
+      return { ok: false, error: `Domanda #${id}: 'type' non valido ("${qType}").` };
+    }
+
     const qRaw = typeof raw.question === "string" ? raw.question.trim() : "";
     if (!qRaw || qRaw.length > 8000) {
       return { ok: false, error: `Domanda #${id}: 'question' mancante o > 8000 caratteri.` };
     }
     const question = sanitizeHtml(qRaw);
 
-    if (!Array.isArray(raw.options) || raw.options.length !== 4) {
-      return { ok: false, error: `Domanda #${id}: 'options' deve contenere esattamente 4 elementi.` };
-    }
-
-    const seenKeys = new Set();
     const normOptions = [];
-    for (let i = 0; i < raw.options.length; i++) {
-      const opt = raw.options[i];
-      if (!isPlainObject(opt)) {
-        return { ok: false, error: `Domanda #${id}: opzione #${i + 1} non valida.` };
-      }
-      const okKey = typeof opt.origKey === "string" ? opt.origKey.trim().toLowerCase() : "";
-      if (!VALID_ORIG_KEYS.has(okKey) || seenKeys.has(okKey)) {
-        return { ok: false, error: `Domanda #${id}: 'origKey' duplicata o non valida ("${okKey}").` };
-      }
-      seenKeys.add(okKey);
+    let correctKey = "";
 
-      const optText = typeof opt.text === "string" ? opt.text.trim() : "";
-      if (!optText || optText.length > 2000) {
-        return { ok: false, error: `Domanda #${id}: testo opzione "${okKey}" mancante o > 2000 caratteri.` };
+    if (qType === "mcq") {
+      if (!Array.isArray(raw.options) || raw.options.length < 2 || raw.options.length > 6) {
+        return { ok: false, error: `Domanda #${id}: 'options' deve contenere tra 2 e 6 elementi.` };
       }
-      normOptions.push({ origKey: okKey, text: sanitizeHtml(optText) });
-    }
+      const seenKeys = new Set();
+      for (let i = 0; i < raw.options.length; i++) {
+        const opt = raw.options[i];
+        if (!isPlainObject(opt)) {
+          return { ok: false, error: `Domanda #${id}: opzione #${i + 1} non valida.` };
+        }
+        const okKey = typeof opt.origKey === "string" ? opt.origKey.trim().toLowerCase() : "";
+        if (!VALID_MCQ_KEYS.has(okKey) || seenKeys.has(okKey)) {
+          return { ok: false, error: `Domanda #${id}: 'origKey' duplicata o non valida ("${okKey}").` };
+        }
+        seenKeys.add(okKey);
 
-    const correctKey = typeof raw.correctKey === "string" ? raw.correctKey.trim().toLowerCase() : "";
-    if (!seenKeys.has(correctKey)) {
-      return { ok: false, error: `Domanda #${id}: 'correctKey' ("${correctKey}") non presente in options.` };
+        const optText = typeof opt.text === "string" ? opt.text.trim() : "";
+        if (!optText || optText.length > 2000) {
+          return { ok: false, error: `Domanda #${id}: testo opzione "${okKey}" mancante o > 2000 caratteri.` };
+        }
+        normOptions.push({ origKey: okKey, text: sanitizeHtml(optText) });
+      }
+      correctKey = typeof raw.correctKey === "string" ? raw.correctKey.trim().toLowerCase() : "";
+      if (!seenKeys.has(correctKey)) {
+        return { ok: false, error: `Domanda #${id}: 'correctKey' ("${correctKey}") non presente in options.` };
+      }
+    } else if (qType === "true_false") {
+      if (!Array.isArray(raw.options) || raw.options.length !== 2) {
+        return { ok: false, error: `Domanda #${id}: 'true_false' richiede esattamente 2 opzioni (v/f).` };
+      }
+      const seenKeys = new Set();
+      for (let i = 0; i < raw.options.length; i++) {
+        const opt = raw.options[i];
+        if (!isPlainObject(opt)) {
+          return { ok: false, error: `Domanda #${id}: opzione #${i + 1} non valida.` };
+        }
+        const okKey = typeof opt.origKey === "string" ? opt.origKey.trim().toLowerCase() : "";
+        if (!VALID_TF_KEYS.has(okKey) || seenKeys.has(okKey)) {
+          return { ok: false, error: `Domanda #${id}: 'origKey' true_false non valida ("${okKey}").` };
+        }
+        seenKeys.add(okKey);
+        const optText = typeof opt.text === "string" ? opt.text.trim() : "";
+        if (!optText || optText.length > 200) {
+          return { ok: false, error: `Domanda #${id}: testo opzione "${okKey}" mancante.` };
+        }
+        normOptions.push({ origKey: okKey, text: sanitizeHtml(optText) });
+      }
+      correctKey = typeof raw.correctKey === "string" ? raw.correctKey.trim().toLowerCase() : "";
+      if (!VALID_TF_KEYS.has(correctKey)) {
+        return { ok: false, error: `Domanda #${id}: 'correctKey' true_false deve essere 'v' o 'f'.` };
+      }
+    } else if (qType === "numeric") {
+      const hasNum = typeof raw.numericAnswer === "number" && Number.isFinite(raw.numericAnswer);
+      const hasTxt = typeof raw.answerText === "string" && raw.answerText.trim().length > 0;
+      if (!hasNum && !hasTxt) {
+        return { ok: false, error: `Domanda #${id}: 'numeric' richiede 'numericAnswer' o 'answerText'.` };
+      }
+    } else {
+      // open: options può essere [] o omesso
     }
 
     const refs = typeof raw.refs === "string" ? raw.refs.trim() : "";
@@ -121,6 +172,7 @@
 
     const normalized = {
       id: id,
+      type: qType,
       title: title,
       topic: topic,
       question: question,
@@ -131,6 +183,20 @@
       difficulty: difficulty,
       custom: Boolean(raw.custom)
     };
+    if (qType === "numeric") {
+      if (typeof raw.numericAnswer === "number" && Number.isFinite(raw.numericAnswer)) {
+        normalized.numericAnswer = raw.numericAnswer;
+      }
+      if (typeof raw.answerText === "string" && raw.answerText.trim()) {
+        normalized.answerText = raw.answerText.trim().slice(0, 200);
+      }
+      if (typeof raw.tolerance === "number" && Number.isFinite(raw.tolerance) && raw.tolerance >= 0) {
+        normalized.tolerance = raw.tolerance;
+      }
+      if (typeof raw.unit === "string" && raw.unit.trim()) {
+        normalized.unit = raw.unit.trim().slice(0, 40);
+      }
+    }
     if (wrongReasons) normalized.wrongReasons = wrongReasons;
     if (sourceNote) normalized.sourceNote = sourceNote;
 
@@ -301,9 +367,9 @@
       if (!Number.isInteger(qid) || qid <= 0) return null;
       if (validIdsSet && !validIdsSet.has(qid)) return null;
 
-      if (!Array.isArray(it.optionOrder) || it.optionOrder.length !== 4) return null;
+      if (!Array.isArray(it.optionOrder) || it.optionOrder.length > 6) return null;
       const orderSet = new Set(it.optionOrder);
-      if (orderSet.size !== 4) return null;
+      if (orderSet.size !== it.optionOrder.length) return null;
       for (const k of orderSet) {
         if (!VALID_ORIG_KEYS.has(k)) return null;
       }
@@ -312,13 +378,23 @@
         ? null
         : (VALID_ORIG_KEYS.has(it.selectedOrigKey) ? it.selectedOrigKey : null);
 
-      normItems.push({
+      const normItem = {
         qid: qid,
         optionOrder: it.optionOrder.slice(),
         selectedOrigKey: sel,
         flagged: Boolean(it.flagged),
         locked: Boolean(it.locked)
-      });
+      };
+      if (typeof it.userAnswerText === "string") {
+        normItem.userAnswerText = it.userAnswerText.slice(0, 4000);
+      }
+      if (it.selfGrade === "correct" || it.selfGrade === "wrong") {
+        normItem.selfGrade = it.selfGrade;
+      }
+      if (it.revealed === true) {
+        normItem.revealed = true;
+      }
+      normItems.push(normItem);
     }
 
     const startedAt = safeNonNegInt(rawSess.startedAt, Date.now());
@@ -329,7 +405,7 @@
     const elapsedSec = safeNonNegInt(rawSess.elapsedSec, 0);
     const accumulatedMs = safeNonNegInt(rawSess.accumulatedMs, elapsedSec * 1000);
 
-    const validScoring = new Set(["standard", "penalty", "pajc10", "severe", "custom"]);
+    const validScoring = new Set(["standard", "penalty", "pajc10", "severe", "normativa", "custom"]);
     const scoring = validScoring.has(rawSess.scoring) ? rawSess.scoring : "standard";
     let scoringConfig = null;
     if (isPlainObject(rawSess.scoringConfig)) {

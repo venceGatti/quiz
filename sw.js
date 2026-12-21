@@ -2,7 +2,7 @@
  * sw.js - Service Worker offline per Quiz Interattivo (BUG-14)
  * Cache-first per asset statici locali, network-only per api.github.com.
  */
-const CACHE_NAME = "quiz-uni-v6";
+const CACHE_NAME = "quiz-uni-v7";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -16,6 +16,11 @@ const STATIC_ASSETS = [
   "./js/app.js",
   "./data/telecomunicazioni.js",
   "./data/pajc.js",
+  "./data/normativa_tlc.js",
+  "./data/complementi_tlc.js",
+  "./data/fisica2.js",
+  "./data/analisi2.js",
+  "./data/fisica1.js",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
 ];
