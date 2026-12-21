@@ -376,4 +376,87 @@ test("Suite completa JSDOM (SEC-02..04, BUG-01..07, INF-01..04)", async (t) => {
       dom.window.close();
     }
   });
+
+  await t.test("SHUFFLE: mescolatura stratificata copre tutti i topic/difficoltà/origini ed evita cluster", async () => {
+    const { dom, window } = await createAppDom(url);
+    try {
+      const qs = window.QUIZ_COURSES.telecomunicazioni.questions;
+      const out = window.QuizShuffle.smartSelectAndShuffle(qs, {
+        limit: 15,
+        getStatusBucket: q => (q.id % 3 === 0 ? "wrong" : (q.id % 2 === 0 ? "unseen" : "seen"))
+      });
+      assert.equal(out.length, 15);
+
+      const topicsSeen = new Set(out.map(q => q.topic));
+      const diffsSeen = new Set(out.map(q => q.difficulty || "medio"));
+      const originsSeen = new Set(out.map(q => q.custom ? "custom" : "official"));
+      assert.equal(topicsSeen.size, 5, "Tutte e 5 le aree devono comparire in 15 domande");
+      assert.equal(diffsSeen.size, 3, "Tutte e 3 le difficoltà devono comparire in 15 domande");
+      assert.equal(originsSeen.size, 2, "Sia Ufficiali sia Aggiunte devono comparire");
+
+      let adjacentSameTopic = 0;
+      for (let i = 1; i < out.length; i++) {
+        if (out[i].topic === out[i - 1].topic) adjacentSameTopic += 1;
+      }
+      assert.equal(adjacentSameTopic, 0, "Nessuna coppia consecutiva dello stesso argomento");
+
+      // Adattamento mono-topic: se l'utente filtra su 1 solo capitolo, diversifica su difficoltà e origine
+      const singleTopic = qs.filter(q => q.topic === "fondamenti");
+      const outMono = window.QuizShuffle.smartSelectAndShuffle(singleTopic, { limit: 12 });
+      assert.equal(outMono.length, 12);
+      assert.ok(new Set(outMono.map(q => q.difficulty || "medio")).size >= 2);
+      assert.equal(new Set(outMono.map(q => q.custom ? "custom" : "official")).size, 2);
+    } finally {
+      dom.window.close();
+    }
+  });
+
+  await t.test("SCORING: punteggio personalizzato (+2 / -0.5 / 0 su scala /20)", async () => {
+    const { dom, window, document } = await createAppDom(url, { confirmVal: true });
+    try {
+      const sel = document.getElementById("optScoring");
+      sel.value = "custom";
+      sel.dispatchEvent(new window.Event("change"));
+      assert.equal(document.getElementById("customScoringPanel").classList.contains("hidden"), false);
+
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        el.value = String(val);
+        el.dispatchEvent(new window.Event("input"));
+      };
+      setVal("scoreCustomCorrect", 2);
+      setVal("scoreCustomWrong", -0.5);
+      setVal("scoreCustomBlank", 0);
+      setVal("scoreCustomScale", 20);
+      setVal("scoreCustomPass", 12);
+
+      // Imposta 4 domande
+      const limInp = document.getElementById("customNInput");
+      limInp.value = "4";
+      limInp.dispatchEvent(new window.Event("input"));
+      document.getElementById("btnStartQuiz").click();
+
+      // Rispondi correttamente alle prime 3 e sbaglia la 4ª
+      const qsById = new Map(window.QUIZ_COURSES.telecomunicazioni.questions.map(q => [q.id, q]));
+      for (let i = 0; i < 4; i++) {
+        const sess = JSON.parse(window.localStorage.getItem("quiz_state_telecomunicazioni")).activeSession;
+        const item = sess.items[sess.currentIndex];
+        const q = qsById.get(item.qid);
+        const wantCorrect = i < 3;
+        const targetKey = wantCorrect
+          ? q.correctKey
+          : item.optionOrder.find(k => k !== q.correctKey);
+        const btnIdx = item.optionOrder.indexOf(targetKey);
+        document.querySelectorAll("#quizOptions .option-btn")[btnIdx].click();
+        if (i < 3) document.getElementById("btnNextQ").click();
+      }
+      document.getElementById("btnFinishQuiz").click();
+
+      // 3 * 2 + 1 * (-0.5) = 5.5 / 8 -> ratio 0.6875 -> 13.8 / 20
+      assert.equal(document.getElementById("sumScore").textContent, "5.50 / 8");
+      assert.equal(document.getElementById("sumGrade").textContent, "13.8 / 20");
+    } finally {
+      dom.window.close();
+    }
+  });
 });

@@ -329,18 +329,35 @@
     const elapsedSec = safeNonNegInt(rawSess.elapsedSec, 0);
     const accumulatedMs = safeNonNegInt(rawSess.accumulatedMs, elapsedSec * 1000);
 
-    return {
+    const validScoring = new Set(["standard", "penalty", "pajc10", "severe", "custom"]);
+    const scoring = validScoring.has(rawSess.scoring) ? rawSess.scoring : "standard";
+    let scoringConfig = null;
+    if (isPlainObject(rawSess.scoringConfig)) {
+      const sc = rawSess.scoringConfig;
+      const numOr = (v, fb) => (typeof v === "number" && Number.isFinite(v) ? v : fb);
+      scoringConfig = {
+        correct: numOr(sc.correct, 1),
+        wrong: numOr(sc.wrong, 0),
+        blank: numOr(sc.blank, 0),
+        scale: Math.max(1, Math.min(110, numOr(sc.scale, 30))),
+        pass: Math.max(0, Math.min(110, numOr(sc.pass, 18)))
+      };
+    }
+
+    const sessOut = {
       id: id,
       startedAt: startedAt,
       elapsedSec: elapsedSec,
       accumulatedMs: accumulatedMs,
       lastTickAt: safeNonNegInt(rawSess.lastTickAt, startedAt),
       feedbackMode: rawSess.feedbackMode === "exam" ? "exam" : "study",
-      scoring: rawSess.scoring === "penalty" ? "penalty" : "standard",
+      scoring: scoring,
       timerTotalSec: safeNonNegInt(rawSess.timerTotalSec, 0),
       currentIndex: currentIndex,
       items: normItems
     };
+    if (scoringConfig) sessOut.scoringConfig = scoringConfig;
+    return sessOut;
   }
 
   function normalizeClosedSessions(rawClosed) {

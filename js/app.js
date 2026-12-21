@@ -165,6 +165,47 @@
   rebuildSearchIndex();
 
   // === SETUP CONFIGURATION (definita prima di switchCourse — BUG-10) ===
+  const SCORING_PRESETS = {
+    standard: { label: "Standard", correct: 1, wrong: 0, blank: 0, scale: 30, pass: 18 },
+    penalty: { label: "Penalità", correct: 1, wrong: -0.25, blank: 0, scale: 30, pass: 18 },
+    pajc10: { label: "PAJC /10", correct: 1, wrong: -0.25, blank: 0, scale: 10, pass: 5 },
+    severe: { label: "Severo", correct: 1, wrong: -0.5, blank: 0, scale: 30, pass: 18 }
+  };
+
+  function getEffectiveScoringConfig(scoringKey, customCfg) {
+    if (scoringKey === "custom" && customCfg) {
+      return {
+        label: "Personalizzato",
+        correct: Number.isFinite(Number(customCfg.correct)) ? Number(customCfg.correct) : 1,
+        wrong: Number.isFinite(Number(customCfg.wrong)) ? Number(customCfg.wrong) : 0,
+        blank: Number.isFinite(Number(customCfg.blank)) ? Number(customCfg.blank) : 0,
+        scale: Math.max(1, Number(customCfg.scale) || 30),
+        pass: Math.max(0, Number(customCfg.pass) || 18)
+      };
+    }
+    return SCORING_PRESETS[scoringKey] || SCORING_PRESETS.standard;
+  }
+
+  function computeSessionScore(correctCount, wrongCount, blankCount, total, scoringKey, customCfg) {
+    const cfg = getEffectiveScoringConfig(scoringKey, customCfg);
+    const maxRaw = total * Math.max(0.0001, cfg.correct);
+    const rawUnclamped = correctCount * cfg.correct + wrongCount * cfg.wrong + blankCount * cfg.blank;
+    const rawScore = Math.max(0, Math.round(rawUnclamped * 100) / 100);
+    const ratio = maxRaw > 0 ? Math.min(1, rawScore / maxRaw) : 0;
+    const pct = ratio * 100;
+    const scaledGrade = Math.round(ratio * cfg.scale * 10) / 10;
+    const grade30 = Math.round(ratio * 30 * 10) / 10;
+    return {
+      cfg: cfg,
+      maxRaw: Math.round(maxRaw * 100) / 100,
+      rawScore: rawScore,
+      pct: pct,
+      scaledGrade: scaledGrade,
+      grade30: grade30,
+      passed: scaledGrade >= cfg.pass
+    };
+  }
+
   const setupCfg = {
     origin: "all",
     status: "all",
@@ -175,7 +216,8 @@
     shuffleQ: true,
     shuffleOpts: true,
     timerMinutes: 0,
-    scoring: "standard"
+    scoring: "standard",
+    scoringConfig: { correct: 1, wrong: -0.25, blank: 0, scale: 30, pass: 18 }
   };
 
   // === STATE LOAD / SAVE (BUG-01, BUG-02, INF-01, INF-02, INF-03, INF-04) ===
@@ -606,6 +648,14 @@
     else if (remaining <= 300) badge.classList.add("badge-warning");
   }
 
+  function getQuestionStatusBucket(q) {
+    const st = getQStat(q.id);
+    if (st.lastWrong) return "wrong";
+    if (st.bookmarked) return "bookmarked";
+    if (st.attempts === 0) return "unseen";
+    return "seen";
+  }
+
   // === SESSION LAUNCH & RENDER ===
   function launchSessionWithQuestions(qList, overrides) {
     const ov = overrides || {};
@@ -614,8 +664,13 @@
     const shuffleOpts = ov.shuffleOpts !== undefined ? ov.shuffleOpts : setupCfg.shuffleOpts;
     const timerMin = ov.timerMinutes !== undefined ? ov.timerMinutes : setupCfg.timerMinutes;
     const scoring = ov.scoring || setupCfg.scoring;
+    const scoringConfig = scoring === "custom" ? Object.assign({}, ov.scoringConfig || setupCfg.scoringConfig) : null;
 
-    const ordered = shuffleQ ? shuffleArray(qList) : qList.slice();
+    const ordered = shuffleQ
+      ? ((window.QuizShuffle && typeof window.QuizShuffle.smartSelectAndShuffle === "function")
+          ? window.QuizShuffle.smartSelectAndShuffle(qList, { limit: 0, getStatusBucket: getQuestionStatusBucket })
+          : shuffleArray(qList))
+      : qList.slice();
     const items = ordered.map(q => {
       const keys = (q.options || []).map(o => o.origKey);
       return {
@@ -636,6 +691,7 @@
       lastTickAt: now,
       feedbackMode: mode,
       scoring: scoring,
+      scoringConfig: scoringConfig,
       timerTotalSec: timerMin * 60,
       currentIndex: 0,
       items: items
@@ -870,14 +926,19 @@
     });
 
     const total = s.items.length;
-    const rawScore = s.scoring === "penalty" ? Math.max(0, correctCount - wrongCount * 0.25) : correctCount;
-    const pct = total > 0 ? (rawScore / total) * 100 : 0;
-    const grade30 = total > 0 ? Math.round((rawScore / total) * 30 * 10) / 10 : 0;
+    const scored = computeSessionScore(correctCount, wrongCount, blankCount, total, s.scoring, s.scoringConfig);
+    const rawScore = scored.rawScore;
+    const pct = scored.pct;
+    const grade30 = scored.grade30;
 
     const summary = {
       finishedAt: Date.now(),
       feedbackMode: s.feedbackMode,
       scoring: s.scoring,
+      scoringConfig: scored.cfg,
+      maxRaw: scored.maxRaw,
+      scaledGrade: scored.scaledGrade,
+      passed: scored.passed,
       timedOut: Boolean(timedOut),
       durationSec: s.elapsedSec || 0,
       total: total,
@@ -926,11 +987,16 @@
     document.getElementById("summarySubtitle").textContent =
       `${sum.timedOut ? "Tempo scaduto · " : ""}Modalità ${sum.feedbackMode === "study" ? "Studio" : "Esame"} · ${sum.correctCount} esatte, ${sum.wrongCount} errate, ${sum.blankCount} non risposte`;
 
-    document.getElementById("sumScore").textContent = `${Number.isInteger(sum.rawScore) ? sum.rawScore : sum.rawScore.toFixed(2)} / ${sum.total}`;
+    const maxRaw = sum.maxRaw !== undefined ? sum.maxRaw : sum.total;
+    const fmtNum = n => (Number.isInteger(n) ? String(n) : Number(n).toFixed(2));
+    document.getElementById("sumScore").textContent = `${fmtNum(sum.rawScore)} / ${fmtNum(maxRaw)}`;
     document.getElementById("sumPercent").textContent = `${sum.pct.toFixed(1)}%`;
     const gradeEl = document.getElementById("sumGrade");
-    gradeEl.textContent = `${sum.grade30} / 30`;
-    gradeEl.style.color = sum.grade30 >= 18 ? "var(--success)" : "var(--danger)";
+    const scCfg = sum.scoringConfig || getEffectiveScoringConfig(sum.scoring);
+    const dispGrade = sum.scaledGrade !== undefined ? sum.scaledGrade : sum.grade30;
+    const isPass = sum.passed !== undefined ? sum.passed : (dispGrade >= scCfg.pass);
+    gradeEl.textContent = `${dispGrade} / ${scCfg.scale}`;
+    gradeEl.style.color = isPass ? "var(--success)" : "var(--danger)";
     document.getElementById("sumDuration").textContent = formatTime(sum.durationSec);
 
     const tbWrap = document.getElementById("sumTopicBreakdown");
@@ -1337,13 +1403,43 @@
     document.getElementById("optShuffleQ").addEventListener("change", e => (setupCfg.shuffleQ = e.target.checked));
     document.getElementById("optShuffleOpts").addEventListener("change", e => (setupCfg.shuffleOpts = e.target.checked));
     document.getElementById("optTimer").addEventListener("change", e => (setupCfg.timerMinutes = parseInt(e.target.value, 10)));
-    document.getElementById("optScoring").addEventListener("change", e => (setupCfg.scoring = e.target.value));
+    const optScoringEl = document.getElementById("optScoring");
+    const customPanel = document.getElementById("customScoringPanel");
+    function syncCustomScoringFromInputs() {
+      const readNum = (id, fb) => {
+        const el = document.getElementById(id);
+        if (!el) return fb;
+        const v = parseFloat(el.value);
+        return Number.isFinite(v) ? v : fb;
+      };
+      setupCfg.scoringConfig = {
+        correct: readNum("scoreCustomCorrect", 1),
+        wrong: readNum("scoreCustomWrong", -0.25),
+        blank: readNum("scoreCustomBlank", 0),
+        scale: Math.max(1, readNum("scoreCustomScale", 30)),
+        pass: Math.max(0, readNum("scoreCustomPass", 18))
+      };
+    }
+    if (optScoringEl) {
+      optScoringEl.addEventListener("change", e => {
+        setupCfg.scoring = e.target.value;
+        if (customPanel) customPanel.classList.toggle("hidden", setupCfg.scoring !== "custom");
+        if (setupCfg.scoring === "custom") syncCustomScoringFromInputs();
+      });
+    }
+    ["scoreCustomCorrect", "scoreCustomWrong", "scoreCustomBlank", "scoreCustomScale", "scoreCustomPass"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("input", syncCustomScoringFromInputs);
+    });
 
     document.getElementById("btnStartQuiz").addEventListener("click", () => {
       let pool = getCandidateQuestions();
       if (pool.length === 0) return;
-      if (setupCfg.shuffleQ) pool = shuffleArray(pool);
-      if (setupCfg.limit > 0) {
+      if (setupCfg.shuffleQ) {
+        pool = (window.QuizShuffle && typeof window.QuizShuffle.smartSelectAndShuffle === "function")
+          ? window.QuizShuffle.smartSelectAndShuffle(pool, { limit: setupCfg.limit, getStatusBucket: getQuestionStatusBucket })
+          : shuffleArray(pool).slice(0, setupCfg.limit > 0 ? Math.min(setupCfg.limit, pool.length) : pool.length);
+      } else if (setupCfg.limit > 0) {
         pool = pool.slice(0, Math.min(setupCfg.limit, pool.length));
       }
       launchSessionWithQuestions(pool, { shuffleQ: false });
