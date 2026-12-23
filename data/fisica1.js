@@ -3,7 +3,7 @@ window.QUIZ_COURSES["fisica1"] = {
   "course_id": "fisica1",
   "course_title": "Fisica Sperimentale I (Moodle Q1 + Q2)",
   "course_badge": "FIS1",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "topics": {
     "cinematica": "1. Vettori e Cinematica",
     "dinamica": "2. Dinamica, Forze e Attrito",
@@ -36,9 +36,9 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Prima Parte (Q1 25 Luglio 2025 Revisione tentat)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> F·d.",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>F·d</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
       "custom": false
     },
@@ -66,9 +66,9 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Prima Parte (Q1 25 Luglio 2025 Revisione tentat)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Quando sono in equilibrio\ntermico e non c'è scambio netto\ndi calore tra di essi.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>Quando sono in equilibrio\ntermico e non c'è scambio netto\ndi calore tra di essi</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
       "custom": false
     },
@@ -96,9 +96,9 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Prima Parte (Q1 25 Luglio 2025 Revisione tentat)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Newton.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>Newton</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
       "custom": false
     },
@@ -126,9 +126,9 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Prima Parte (Q1 25 Luglio 2025 Revisione tentat)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> la sua accelerazione è diversa da\nzero..",
-        "<strong>Richiamo teorico (Dinamica):</strong> per la 2ª legge di Newton ΣF = m·a. L'inerzia è la tendenza di un corpo a mantenere il proprio stato di quiete o moto rettilineo uniforme (1ª legge). In presenza di resistenza dell'aria o attrito viscoso, all'aumentare della velocità la forza resistente cresce e l'accelerazione netta diminuisce fino a 0 (velocità limite)."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>la sua accelerazione è diversa da\nzero.</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Trappola frequente: scambiare forza netta con velocità (una velocità costante implica forza netta nulla, non forza costante!) oppure dimenticare il segno della forza di attrito o della reazione vincolare.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
       "custom": false
     },
@@ -156,18 +156,18 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Prima Parte (Q1 25 Luglio 2025 Revisione tentat)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Forza per unità di superficie.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
+        "Per la legge di Stevino la pressione assoluta a profondità h è <strong>p = p₀ + ρ·g·h</strong>. Convertendo in atmosfere (1 atm ≈ 1.01×10⁵ Pa), ogni ~10 m di acqua di mare aggiungono ~1 atm, più 1 atm in superficie (a 1000 m: 1 + 101 ≈ 102 atm)."
       ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
+      "wrongReasons": "Errore classico: dimenticare di sommare la pressione atmosferica p₀ = 1 atm in superficie, oppure sbagliare la conversione tra Pa e atm.",
       "difficulty": "facile",
       "custom": false
     },
     {
       "id": 6,
       "type": "mcq",
-      "title": "Domanda 1 Risposta corretta Punteggio ottenuto 1,00 su 1,00 Contrass…",
+      "title": "In assenza di forze non conservative, in un sistema isolato l’energi…",
       "topic": "lavoro_energia",
-      "question": "<p>Domanda 1 Risposta corretta Punteggio ottenuto 1,00 su 1,00 Contrassegna domanda Domanda 2 Risposta non data Punteggio max.: 1,00 Contrassegna domanda Domanda 3 Risposta corretta Punteggio ottenuto 1,00 su 1,00 Contrassegna domanda Domanda 4 Risposta corretta Punteggio ottenuto 1,00 su 1,00 Contrassegna domanda Domanda 5 Risposta corretta Punteggio ottenuto 1,00 su 1,00 Contrassegna domanda In assenza di forze non conservative, in un sistema isolato l’energia meccanica totale di un sistema</p>",
+      "question": "<p>In assenza di forze non conservative, in un sistema isolato l’energia meccanica totale di un sistema</p>",
       "options": [
         {
           "origKey": "a",
@@ -186,9 +186,9 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Prima Parte (Q1 30 Gennaio 2026 Revisione_)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> si conserva..",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
+        "In un sistema isolato soggetto a sole forze conservative vale la <strong>conservazione dell'energia meccanica totale</strong>: E = K + U = costante (l'energia cinetica e quella potenziale possono trasformarsi l'una nell'altra mantenendo costante la somma)."
       ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
+      "wrongReasons": "L'energia cinetica K da sola NON resta costante se varia l'energia potenziale U.",
       "difficulty": "facile",
       "custom": false
     },
@@ -220,9 +220,9 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Prima Parte (Q1 30 Gennaio 2026 Revisione_)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Isoterma.",
-        "<strong>Richiamo teorico (Cinematica):</strong> nel moto rettilineo uniformemente accelerato l'accelerazione è costante (a = cost.), la velocità varia linearmente v(t) = v₀ + a·t e la posizione varia quadraticamente x(t) = x₀ + v₀·t + ½a·t². Nel moto nel piano si applica il principio di indipendenza dei moti lungo x e y."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>Isoterma</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Attenzione a non confondere velocità costante (moto rettilineo uniforme, a = 0) con accelerazione costante, e a controllare sempre le unità SI (m, s, m/s, m/s²).",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
       "custom": false
     },
@@ -250,9 +250,9 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Prima Parte (Q1 30 Gennaio 2026 Revisione_)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Al quadrato della velocità.",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
+        "L'energia cinetica traslazionale è <strong>K = ½ m v²</strong>: a parità di massa cresce quindi proporzionalmente al <strong>quadrato della velocità</strong>."
       ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
+      "wrongReasons": "Non dipende dall'accelerazione istantanea e non dipende solo dalla massa (un corpo fermo ha K = 0 qualunque sia la sua massa).",
       "difficulty": "facile",
       "custom": false
     },
@@ -280,9 +280,9 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Prima Parte (Q1 30 Gennaio 2026 Revisione_)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Zero.",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>Zero</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
       "custom": false
     },
@@ -310,44 +310,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Prima Parte (Q1 30 Gennaio 2026 Revisione_)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> prodotto tra massa e velocità..",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
+        "La quantità di moto di un punto materiale è il vettore <strong>p = m·v</strong> (prodotto tra massa e velocità), espressa in kg·m/s (o N·s)."
       ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
+      "wrongReasons": "Forza × tempo è l'impulso (J = F·Δt = Δp), mentre massa × accelerazione è la forza netta (F = m·a).",
       "difficulty": "facile",
       "custom": false
     },
     {
       "id": 11,
-      "type": "mcq",
-      "title": "Stato Completato Iniziato venerdì, 30 gennaio 2026, 09:01 Terminato…",
-      "topic": "cinematica",
-      "question": "<p>Stato Completato Iniziato venerdì, 30 gennaio 2026, 09:01 Terminato venerdì, 30 gennaio 2026, 09:05 Tempo impiegato 4 min. 27 secondi Valutazione 3,67 su un massimo di 5,00 (73,33%) Domanda 1 Risposta corretta Punteggio ottenuto 1,00 su 1,00 Contrassegna domanda Domanda 2 Risposta corretta Punteggio ottenuto 1,00 su 1,00 Contrassegna domanda Domanda 3 Risposta errata Punteggio ottenuto -0,33 su 1,00 Rimuovi contrassegno Domanda 4 Risposta corretta Punteggio ottenuto 1,00 su 1,00 Contrassegna domanda Domanda 5 Risposta corretta Punteggio ottenuto 1,00 su 1,00 Contrassegna domanda Quale delle seguenti grandezze è uno scalare?</p>",
-      "options": [
-        {
-          "origKey": "a",
-          "text": "Tempo"
-        },
-        {
-          "origKey": "b",
-          "text": "Velocità"
-        },
-        {
-          "origKey": "c",
-          "text": "Accelerazione"
-        }
-      ],
-      "correctKey": "a",
-      "refs": "Moodle Prima Parte (Q1 30 Gennaio 2026_ Revisione tent)",
-      "explanation": [
-        "<strong>Risposta esatta (Moodle ufficiale):</strong> Tempo.",
-        "<strong>Richiamo teorico (Cinematica):</strong> nel moto rettilineo uniformemente accelerato l'accelerazione è costante (a = cost.), la velocità varia linearmente v(t) = v₀ + a·t e la posizione varia quadraticamente x(t) = x₀ + v₀·t + ½a·t². Nel moto nel piano si applica il principio di indipendenza dei moti lungo x e y."
-      ],
-      "wrongReasons": "Attenzione a non confondere velocità costante (moto rettilineo uniforme, a = 0) con accelerazione costante, e a controllare sempre le unità SI (m, s, m/s, m/s²).",
-      "difficulty": "facile",
-      "custom": false
-    },
-    {
-      "id": 12,
       "type": "mcq",
       "title": "Quale delle seguenti grandezze è uno scalare?",
       "topic": "cinematica",
@@ -370,14 +340,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Prima Parte (Q1 30 Gennaio 2026_ Revisione tent)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Temperatura.",
-        "<strong>Richiamo teorico (Cinematica):</strong> nel moto rettilineo uniformemente accelerato l'accelerazione è costante (a = cost.), la velocità varia linearmente v(t) = v₀ + a·t e la posizione varia quadraticamente x(t) = x₀ + v₀·t + ½a·t². Nel moto nel piano si applica il principio di indipendenza dei moti lungo x e y."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>Temperatura</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Attenzione a non confondere velocità costante (moto rettilineo uniforme, a = 0) con accelerazione costante, e a controllare sempre le unità SI (m, s, m/s, m/s²).",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
       "custom": false
     },
     {
-      "id": 13,
+      "id": 12,
       "type": "mcq",
       "title": "Quale delle seguenti trasformazioni non comporta variazione di energ…",
       "topic": "fluidi_termodinamica",
@@ -400,14 +370,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Prima Parte (Q1 30 Gennaio 2026_ Revisione tent)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Isoterma.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>Isoterma</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
       "custom": false
     },
     {
-      "id": 14,
+      "id": 13,
       "type": "mcq",
       "title": "Quale delle seguenti grandezze è una quantità vettoriale?",
       "topic": "cinematica",
@@ -434,44 +404,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Prima Parte (Q1 30 Gennaio 2026_ Revisione tent)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Forza.",
-        "<strong>Richiamo teorico (Cinematica):</strong> nel moto rettilineo uniformemente accelerato l'accelerazione è costante (a = cost.), la velocità varia linearmente v(t) = v₀ + a·t e la posizione varia quadraticamente x(t) = x₀ + v₀·t + ½a·t². Nel moto nel piano si applica il principio di indipendenza dei moti lungo x e y."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>Forza</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Attenzione a non confondere velocità costante (moto rettilineo uniforme, a = 0) con accelerazione costante, e a controllare sempre le unità SI (m, s, m/s, m/s²).",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
       "custom": false
     },
     {
-      "id": 15,
-      "type": "mcq",
-      "title": "Domanda 1 Risposta corretta Punteggio ottenuto 1,00 su 1,00 Contrass…",
-      "topic": "lavoro_energia",
-      "question": "<p>Domanda 1 Risposta corretta Punteggio ottenuto 1,00 su 1,00 Contrassegna domanda Domanda 2 Risposta corretta Punteggio ottenuto 1,00 su 1,00 Contrassegna domanda Domanda 3 Risposta corretta Punteggio ottenuto 1,00 su 1,00 Contrassegna domanda Domanda 4 Risposta corretta Punteggio ottenuto 1,00 su 1,00 Contrassegna domanda Domanda 5 Risposta corretta Punteggio ottenuto 1,00 su 1,00 Contrassegna domanda In una collisione perfettamente elastica tra due oggetti isolati, quale delle seguenti grandezze si conserva?</p>",
-      "options": [
-        {
-          "origKey": "a",
-          "text": "Energia cinetica e quantità di\nmoto"
-        },
-        {
-          "origKey": "b",
-          "text": "Solo quantità di moto lineare"
-        },
-        {
-          "origKey": "c",
-          "text": "Solo energia cinetica"
-        }
-      ],
-      "correctKey": "a",
-      "refs": "Moodle Prima Parte (Q1 Intermedio 5 maggio (1))",
-      "explanation": [
-        "<strong>Risposta esatta (Moodle ufficiale):</strong> Energia cinetica e quantità di\nmoto.",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
-      ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
-      "difficulty": "facile",
-      "custom": false
-    },
-    {
-      "id": 16,
+      "id": 14,
       "type": "mcq",
       "title": "quantità di moto Il lavoro compiuto da una forza costante che agisce…",
       "topic": "lavoro_energia",
@@ -494,14 +434,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Prima Parte (Q1 Intermedio 5 maggio (1))",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> F/d.",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
+        "La quantità di moto di un punto materiale è il vettore <strong>p = m·v</strong> (prodotto tra massa e velocità), espressa in kg·m/s (o N·s)."
       ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
+      "wrongReasons": "Forza × tempo è l'impulso (J = F·Δt = Δp), mentre massa × accelerazione è la forza netta (F = m·a).",
       "difficulty": "facile",
       "custom": false
     },
     {
-      "id": 17,
+      "id": 15,
       "type": "mcq",
       "title": "Un oggetto si muove con accelerazione costante. La sua velocità camb…",
       "topic": "cinematica",
@@ -524,44 +464,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Prima Parte (Q1 Intermedio 5 maggio (1))",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> a intervalli regolari..",
-        "<strong>Richiamo teorico (Cinematica):</strong> nel moto rettilineo uniformemente accelerato l'accelerazione è costante (a = cost.), la velocità varia linearmente v(t) = v₀ + a·t e la posizione varia quadraticamente x(t) = x₀ + v₀·t + ½a·t². Nel moto nel piano si applica il principio di indipendenza dei moti lungo x e y."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>a intervalli regolari.</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Attenzione a non confondere velocità costante (moto rettilineo uniforme, a = 0) con accelerazione costante, e a controllare sempre le unità SI (m, s, m/s, m/s²).",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
       "custom": false
     },
     {
-      "id": 18,
-      "type": "mcq",
-      "title": "In assenza di forze non conservative, in un sistema isolato l’energi…",
-      "topic": "lavoro_energia",
-      "question": "<p>In assenza di forze non conservative, in un sistema isolato l’energia meccanica totale di un sistema</p>",
-      "options": [
-        {
-          "origKey": "a",
-          "text": "diminuisce progressivamente."
-        },
-        {
-          "origKey": "b",
-          "text": "si conserva."
-        },
-        {
-          "origKey": "c",
-          "text": "aumenta costantemente."
-        }
-      ],
-      "correctKey": "b",
-      "refs": "Moodle Prima Parte (Q1 Intermedio 5 maggio (1))",
-      "explanation": [
-        "<strong>Risposta esatta (Moodle ufficiale):</strong> si conserva..",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
-      ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
-      "difficulty": "facile",
-      "custom": false
-    },
-    {
-      "id": 19,
+      "id": 16,
       "type": "mcq",
       "title": "Quale delle seguenti affermazioni descrive correttamente un moto uni…",
       "topic": "cinematica",
@@ -588,14 +498,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Prima Parte (elearning.unibs.it)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> L’accelerazione è costante.",
-        "<strong>Richiamo teorico (Cinematica):</strong> nel moto rettilineo uniformemente accelerato l'accelerazione è costante (a = cost.), la velocità varia linearmente v(t) = v₀ + a·t e la posizione varia quadraticamente x(t) = x₀ + v₀·t + ½a·t². Nel moto nel piano si applica il principio di indipendenza dei moti lungo x e y."
+        "Per definizione, un moto uniformemente accelerato è caratterizzato da un'<strong>accelerazione costante</strong> (a = cost. ≠ 0): di conseguenza la velocità varia linearmente nel tempo v(t) = v₀ + a·t e la posizione varia quadraticamente."
       ],
-      "wrongReasons": "Attenzione a non confondere velocità costante (moto rettilineo uniforme, a = 0) con accelerazione costante, e a controllare sempre le unità SI (m, s, m/s, m/s²).",
+      "wrongReasons": "La velocità costante descrive il moto rettilineo uniforme (a = 0), mentre posizione lineare nel tempo corrisponde anch'essa a velocità costante.",
       "difficulty": "facile",
       "custom": false
     },
     {
-      "id": 20,
+      "id": 17,
       "type": "mcq",
       "title": "La quantità di moto è definita come",
       "topic": "lavoro_energia",
@@ -618,14 +528,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Prima Parte (elearning.unibs.it)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Prodotto tra massa e velocità.",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
+        "La quantità di moto di un punto materiale è il vettore <strong>p = m·v</strong> (prodotto tra massa e velocità), espressa in kg·m/s (o N·s)."
       ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
+      "wrongReasons": "Forza × tempo è l'impulso (J = F·Δt = Δp), mentre massa × accelerazione è la forza netta (F = m·a).",
       "difficulty": "facile",
       "custom": false
     },
     {
-      "id": 21,
+      "id": 18,
       "type": "mcq",
       "title": "Qual è l’unità di misura della pressione nel Sistema Internazionale?",
       "topic": "fluidi_termodinamica",
@@ -648,14 +558,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Prima Parte (elearning.unibs.it)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Pascal.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
+        "Nel Sistema Internazionale la pressione è definita come forza per unità di superficie (p = F/A), la cui unità derivata è il <strong>Pascal</strong> (1 Pa = 1 N/m²)."
       ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
+      "wrongReasons": "Il Newton (N) misura la forza, mentre il Joule (J = N·m) misura lavoro ed energia: attenzione a non confondere le grandezze fondamentali del SI.",
       "difficulty": "facile",
       "custom": false
     },
     {
-      "id": 22,
+      "id": 19,
       "type": "mcq",
       "title": "Un oggetto è in equilibrio statico quando",
       "topic": "rotazioni_statica",
@@ -678,14 +588,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Prima Parte (elearning.unibs.it)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> La somma delle forze e dei momenti è nulla.",
-        "<strong>Richiamo teorico (Corpo Rigido &amp; Statica):</strong> un corpo rigido è in equilibrio statico quando sono contemporaneamente nulle la somma delle forze (ΣF = 0) e la somma dei momenti rispetto a un polo (ΣM = 0). Sul piano inclinato a parità di massa e raggio, rotola più velocemente il corpo con momento d'inerzia I = c·mR² più piccolo (sfera solida c=2/5 < cilindro solido c=1/2 < guscio sferico c=2/3 < guscio cilindrico c=1)."
+        "Un corpo rigido è in <strong>equilibrio statico</strong> quando sono contemporaneamente soddisfatte le due condizioni cardinali: somma delle forze esterne nulla (ΣF = 0, equilibrio traslazionale) e somma dei momenti nulla (ΣM = 0, equilibrio rotazionale)."
       ],
-      "wrongReasons": "Trappola d'esame: dimenticare la condizione sui momenti ΣM = 0 nell'equilibrio statico, oppure trascurare l'energia cinetica rotazionale ½Iω² nel rotolamento senza strisciamento.",
+      "wrongReasons": "Dire che 'non è soggetto a nessuna forza' è troppo restrittivo (possono agire più forze bilanciate), mentre 'si muove a velocità costante' descrive equilibrio dinamico traslazionale, non statico.",
       "difficulty": "facile",
       "custom": false
     },
     {
-      "id": 23,
+      "id": 20,
       "type": "mcq",
       "title": "In una trasformazione isoterma di un gas ideale",
       "topic": "fluidi_termodinamica",
@@ -708,14 +618,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Prima Parte (prima parte gennaio)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> La temperatura rimane costante.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>La temperatura rimane costante</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
       "custom": false
     },
     {
-      "id": 24,
+      "id": 21,
       "type": "mcq",
       "title": "Quale delle seguenti trasformazioni termodinamiche avviene a volume…",
       "topic": "fluidi_termodinamica",
@@ -742,14 +652,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Prima Parte (prima parte gennaio)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Isocora.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>Isocora</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
       "custom": false
     },
     {
-      "id": 25,
+      "id": 22,
       "type": "mcq",
       "title": "Il lavoro fatto da una forza costante è dato da",
       "topic": "lavoro_energia",
@@ -772,14 +682,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Prima Parte (prima parte gennaio)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> F·s·cos(θ).",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>F·s·cos(θ)</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
       "custom": false
     },
     {
-      "id": 26,
+      "id": 23,
       "type": "mcq",
       "title": "La pressione è definita come",
       "topic": "fluidi_termodinamica",
@@ -802,14 +712,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Prima Parte (revisione_filtro)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Forza per unità di superficie.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
+        "Per la legge di Stevino la pressione assoluta a profondità h è <strong>p = p₀ + ρ·g·h</strong>. Convertendo in atmosfere (1 atm ≈ 1.01×10⁵ Pa), ogni ~10 m di acqua di mare aggiungono ~1 atm, più 1 atm in superficie (a 1000 m: 1 + 101 ≈ 102 atm)."
       ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
+      "wrongReasons": "Errore classico: dimenticare di sommare la pressione atmosferica p₀ = 1 atm in superficie, oppure sbagliare la conversione tra Pa e atm.",
       "difficulty": "facile",
       "custom": false
     },
     {
-      "id": 27,
+      "id": 24,
       "type": "mcq",
       "title": "Quale unità di misura è l’unità del lavoro nel Sistema Internazional…",
       "topic": "lavoro_energia",
@@ -836,14 +746,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Prima Parte (revisione_filtro)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Joule.",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>Joule</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
       "custom": false
     },
     {
-      "id": 28,
+      "id": 25,
       "type": "mcq",
       "title": "In un sistema chiuso e isolato, quale grandezza fisica si conserva?",
       "topic": "cinematica",
@@ -870,14 +780,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Prima Parte (revisione_filtro)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Energia totale.",
-        "<strong>Richiamo teorico (Cinematica):</strong> nel moto rettilineo uniformemente accelerato l'accelerazione è costante (a = cost.), la velocità varia linearmente v(t) = v₀ + a·t e la posizione varia quadraticamente x(t) = x₀ + v₀·t + ½a·t². Nel moto nel piano si applica il principio di indipendenza dei moti lungo x e y."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>Energia totale</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Attenzione a non confondere velocità costante (moto rettilineo uniforme, a = 0) con accelerazione costante, e a controllare sempre le unità SI (m, s, m/s, m/s²).",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
       "custom": false
     },
     {
-      "id": 29,
+      "id": 26,
       "type": "mcq",
       "title": "La legge dei gas perfetti è",
       "topic": "fluidi_termodinamica",
@@ -900,14 +810,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Prima Parte (revisione_filtro)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> PV=nRT.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>PV=nRT</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
       "custom": false
     },
     {
-      "id": 30,
+      "id": 27,
       "type": "mcq",
       "title": "Il calore specifico del liquido A, cA, è doppio rispetto al calore s…",
       "topic": "fluidi_termodinamica",
@@ -934,14 +844,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 12 febbraio 2026 rev)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> ΔTB= 2 ΔTA.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
+        "Dalla legge fondamentale della calorimetria <strong>Q = m·c·ΔT</strong>, a parità di calore Q e massa m, la variazione di temperatura ΔT = Q/(m·c) è <strong>inversamente proporzionale</strong> al calore specifico c: se c_A = 2 c_B, allora ΔT_B = 2 ΔT_A."
       ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
+      "wrongReasons": "Attenzione a non invertire il rapporto: un corpo con calore specifico maggiore richiede più energia per scaldarsi, quindi subisce una variazione di temperatura minore.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 31,
+      "id": 28,
       "type": "mcq",
       "title": "Una paracadutista si lancia fuori da un aeroplano. Prima di raggiung…",
       "topic": "dinamica",
@@ -972,14 +882,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 12 febbraio 2026 rev)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> la sua accelerazione diminuisce.",
-        "<strong>Richiamo teorico (Dinamica):</strong> per la 2ª legge di Newton ΣF = m·a. L'inerzia è la tendenza di un corpo a mantenere il proprio stato di quiete o moto rettilineo uniforme (1ª legge). In presenza di resistenza dell'aria o attrito viscoso, all'aumentare della velocità la forza resistente cresce e l'accelerazione netta diminuisce fino a 0 (velocità limite)."
+        "Durante la caduta nell'aria la forza resistente cresce con la velocità (F_r ∝ v o v²). Poiché a = g − F_r/m, finché la velocità aumenta verso la velocità limite, l'<strong>accelerazione diminuisce</strong> progressivamente fino ad annullarsi."
       ],
-      "wrongReasons": "Trappola frequente: scambiare forza netta con velocità (una velocità costante implica forza netta nulla, non forza costante!) oppure dimenticare il segno della forza di attrito o della reazione vincolare.",
+      "wrongReasons": "La velocità continua ad aumentare (anche se sempre più lentamente) fino alla velocità limite: l'errore tipico è confondere la diminuzione dell'accelerazione con una diminuzione della velocità!",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 32,
+      "id": 29,
       "type": "mcq",
       "title": "Quale delle seguenti affermazioni è corretta riguardo all’inerzia?",
       "topic": "dinamica",
@@ -1002,14 +912,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 12 febbraio 2026 rev)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> È la tendenza di un corpo a mantenere il proprio stato di quiete o moto rettilineo uniforme..",
-        "<strong>Richiamo teorico (Dinamica):</strong> per la 2ª legge di Newton ΣF = m·a. L'inerzia è la tendenza di un corpo a mantenere il proprio stato di quiete o moto rettilineo uniforme (1ª legge). In presenza di resistenza dell'aria o attrito viscoso, all'aumentare della velocità la forza resistente cresce e l'accelerazione netta diminuisce fino a 0 (velocità limite)."
+        "Per il <strong>1° principio della dinamica (principio d'inerzia)</strong>, l'inerzia è la tendenza intrinseca di un corpo a mantenere il proprio stato di quiete o di moto rettilineo uniforme finché non interviene una forza risultante esterna non nulla."
       ],
-      "wrongReasons": "Trappola frequente: scambiare forza netta con velocità (una velocità costante implica forza netta nulla, non forza costante!) oppure dimenticare il segno della forza di attrito o della reazione vincolare.",
+      "wrongReasons": "L'inerzia non è una forza: è una proprietà del corpo quantificata dalla sua massa inerziale m.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 33,
+      "id": 30,
       "type": "mcq",
       "title": "Un pendolo ha un peso di massa m che viene messo in movimento, perco…",
       "topic": "rotazioni_statica",
@@ -1040,14 +950,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 12 febbraio 2026 rev)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> m2gl3sin4θ / cosθ.",
-        "<strong>Richiamo teorico (Corpo Rigido &amp; Statica):</strong> un corpo rigido è in equilibrio statico quando sono contemporaneamente nulle la somma delle forze (ΣF = 0) e la somma dei momenti rispetto a un polo (ΣM = 0). Sul piano inclinato a parità di massa e raggio, rotola più velocemente il corpo con momento d'inerzia I = c·mR² più piccolo (sfera solida c=2/5 < cilindro solido c=1/2 < guscio sferico c=2/3 < guscio cilindrico c=1)."
+        "Nel pendolo conico l'equilibrio verticale dà T cos θ = mg e la forza centripeta è T sin θ = m v² / r con r = l sin θ ⇒ v² = g l sin²θ / cos θ. Il momento angolare attorno all'asse verticale è L_z = m r v, quindi L_z² = m² (l sin θ)² (g l sin²θ / cos θ) = <strong>m² g l³ sin⁴θ / cos θ</strong>."
       ],
-      "wrongReasons": "Trappola d'esame: dimenticare la condizione sui momenti ΣM = 0 nell'equilibrio statico, oppure trascurare l'energia cinetica rotazionale ½Iω² nel rotolamento senza strisciamento.",
+      "wrongReasons": "Errore tipico: dimenticare di elevare al quadrato il raggio r = l sin θ oppure usare l invece del raggio effettivo della circonferenza orizzontale r = l sin θ.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 34,
+      "id": 31,
       "type": "mcq",
       "title": "Una sfera solida, un guscio sferico, un cilindro solido ed un guscio…",
       "topic": "rotazioni_statica",
@@ -1078,14 +988,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 12 febbraio 2026 rev)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Sfera solida.",
-        "<strong>Richiamo teorico (Corpo Rigido &amp; Statica):</strong> un corpo rigido è in equilibrio statico quando sono contemporaneamente nulle la somma delle forze (ΣF = 0) e la somma dei momenti rispetto a un polo (ΣM = 0). Sul piano inclinato a parità di massa e raggio, rotola più velocemente il corpo con momento d'inerzia I = c·mR² più piccolo (sfera solida c=2/5 < cilindro solido c=1/2 < guscio sferico c=2/3 < guscio cilindrico c=1)."
+        "Nel rotolamento puro da quota h, mgh = ½mv²(1 + I/(mR²)) ⇒ v² = 2gh / (1 + c). Arriva per primo il corpo con coefficiente di inerzia <strong>c = I/(mR²) minore</strong>: sfera solida (2/5 = 0.4) &lt; cilindro solido (1/2 = 0.5) &lt; guscio sferico (2/3 ≈ 0.67) &lt; guscio cilindrico (1)."
       ],
-      "wrongReasons": "Trappola d'esame: dimenticare la condizione sui momenti ΣM = 0 nell'equilibrio statico, oppure trascurare l'energia cinetica rotazionale ½Iω² nel rotolamento senza strisciamento.",
+      "wrongReasons": "L'accelerazione lungo il piano inclinato nel rotolamento puro NON è uguale per tutti i corpi: dipende da come la massa è distribuita rispetto all'asse di rotazione.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 35,
+      "id": 32,
       "type": "mcq",
       "title": "In un sistema isolato in cui agiscono solo forze conservative, quale…",
       "topic": "lavoro_energia",
@@ -1108,14 +1018,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 12 febbraio 2026 rev)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> La somma di energia cinetica e potenziale del sistema resta costante nel tempo..",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
+        "In un sistema isolato soggetto a sole forze conservative vale la <strong>conservazione dell'energia meccanica totale</strong>: E = K + U = costante (l'energia cinetica e quella potenziale possono trasformarsi l'una nell'altra mantenendo costante la somma)."
       ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
+      "wrongReasons": "L'energia cinetica K da sola NON resta costante se varia l'energia potenziale U.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 36,
+      "id": 33,
       "type": "mcq",
       "title": "Un corpo è in equilibrio statico quando",
       "topic": "rotazioni_statica",
@@ -1138,14 +1048,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 12 febbraio 2026 rev)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> La somma delle forze e dei momenti agenti su di esso è nulla.",
-        "<strong>Richiamo teorico (Corpo Rigido &amp; Statica):</strong> un corpo rigido è in equilibrio statico quando sono contemporaneamente nulle la somma delle forze (ΣF = 0) e la somma dei momenti rispetto a un polo (ΣM = 0). Sul piano inclinato a parità di massa e raggio, rotola più velocemente il corpo con momento d'inerzia I = c·mR² più piccolo (sfera solida c=2/5 < cilindro solido c=1/2 < guscio sferico c=2/3 < guscio cilindrico c=1)."
+        "Un corpo rigido è in <strong>equilibrio statico</strong> quando sono contemporaneamente soddisfatte le due condizioni cardinali: somma delle forze esterne nulla (ΣF = 0, equilibrio traslazionale) e somma dei momenti nulla (ΣM = 0, equilibrio rotazionale)."
       ],
-      "wrongReasons": "Trappola d'esame: dimenticare la condizione sui momenti ΣM = 0 nell'equilibrio statico, oppure trascurare l'energia cinetica rotazionale ½Iω² nel rotolamento senza strisciamento.",
+      "wrongReasons": "Dire che 'non è soggetto a nessuna forza' è troppo restrittivo (possono agire più forze bilanciate), mentre 'si muove a velocità costante' descrive equilibrio dinamico traslazionale, non statico.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 37,
+      "id": 34,
       "type": "mcq",
       "title": "A che pressione sarebbe sottoposto, in atmosfere, un subacqueo se po…",
       "topic": "fluidi_termodinamica",
@@ -1176,17 +1086,17 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 12 febbraio 2026 rev)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> 102.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
+        "Per la legge di Stevino la pressione assoluta a profondità h è <strong>p = p₀ + ρ·g·h</strong>. Convertendo in atmosfere (1 atm ≈ 1.01×10⁵ Pa), ogni ~10 m di acqua di mare aggiungono ~1 atm, più 1 atm in superficie (a 1000 m: 1 + 101 ≈ 102 atm)."
       ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
+      "wrongReasons": "Errore classico: dimenticare di sommare la pressione atmosferica p₀ = 1 atm in superficie, oppure sbagliare la conversione tra Pa e atm.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 38,
+      "id": 35,
       "type": "mcq",
       "title": "Un uomo alza un oggetto di massa m a un’altezza y, dal pavimento a u…",
-      "topic": "lavoro_energia",
+      "topic": "fluidi_termodinamica",
       "question": "<p>Un uomo alza un oggetto di massa m a un’altezza y, dal pavimento a un tavolo. Il sistema sul quale svolge il lavoro è formato dall’oggetto e dalla Terra. Quanto lavoro è stato svolto sul sistema dalle forze esterne?</p>",
       "options": [
         {
@@ -1214,14 +1124,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 12 febbraio 2026 rev)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> mgy.",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>mgy</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 39,
+      "id": 36,
       "type": "mcq",
       "title": "Secondo la terza legge di Keplero, il quadrato del periodo orbitale…",
       "topic": "cinematica",
@@ -1244,14 +1154,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 25 Luglio 2025 Revisione tentat)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Al cubo del semiasse maggiore\ndella sua orbita.",
-        "<strong>Richiamo teorico (Cinematica):</strong> nel moto rettilineo uniformemente accelerato l'accelerazione è costante (a = cost.), la velocità varia linearmente v(t) = v₀ + a·t e la posizione varia quadraticamente x(t) = x₀ + v₀·t + ½a·t². Nel moto nel piano si applica il principio di indipendenza dei moti lungo x e y."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>Al cubo del semiasse maggiore\ndella sua orbita</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Attenzione a non confondere velocità costante (moto rettilineo uniforme, a = 0) con accelerazione costante, e a controllare sempre le unità SI (m, s, m/s, m/s²).",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 40,
+      "id": 37,
       "type": "mcq",
       "title": "maggiore della sua orbita Quale affermazione descrive correttamente…",
       "topic": "dinamica",
@@ -1274,14 +1184,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 25 Luglio 2025 Revisione tentat)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Può assumere valori fino a un\nmassimo, dipendente dalla forza\nnormale e dal coefficiente\nd'attrito statico..",
-        "<strong>Richiamo teorico (Dinamica):</strong> per la 2ª legge di Newton ΣF = m·a. L'inerzia è la tendenza di un corpo a mantenere il proprio stato di quiete o moto rettilineo uniforme (1ª legge). In presenza di resistenza dell'aria o attrito viscoso, all'aumentare della velocità la forza resistente cresce e l'accelerazione netta diminuisce fino a 0 (velocità limite)."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>Può assumere valori fino a un\nmassimo, dipendente dalla forza\nnormale e dal coefficiente\nd'attrito statico.</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Trappola frequente: scambiare forza netta con velocità (una velocità costante implica forza netta nulla, non forza costante!) oppure dimenticare il segno della forza di attrito o della reazione vincolare.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 41,
+      "id": 38,
       "type": "mcq",
       "title": "fino a un massimo, dipendente dalla forza normale e dal coefficiente…",
       "topic": "fluidi_termodinamica",
@@ -1304,14 +1214,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 25 Luglio 2025 Revisione tentat)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Il peso del volume di fluido\nspostato.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>Il peso del volume di fluido\nspostato</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 42,
+      "id": 39,
       "type": "mcq",
       "title": "fluido spostato Scegli un'alternativa: Due masse da 500 g, poste su…",
       "topic": "fluidi_termodinamica",
@@ -1342,18 +1252,18 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 25 Luglio 2025 Revisione tentat)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> 49.7.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>49.7</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 43,
+      "id": 40,
       "type": "mcq",
-      "title": "Un gas perfetto inizialmente a 300 K compie una espansione isobara a…",
-      "topic": "fluidi_termodinamica",
-      "question": "<p>Un gas perfetto inizialmente a 300 K compie una espansione isobara a 2.50 kPa. Se il volume aumenta da 1.00 m a 3.00 m e se il gas assorbe 12.5 kJ di energia sotto forma di calore, determinare a) la variazione della sua energia interna, espressa in kJ 7,5 kJ b) la sua temperatura finale, espressa in K 601,4 K 3 3 Il momento d’inerzia di un sistema dipende da</p>",
+      "title": "Il momento d’inerzia di un sistema dipende da",
+      "topic": "dinamica",
+      "question": "<p>Il momento d’inerzia di un sistema dipende da</p>",
       "options": [
         {
           "origKey": "a",
@@ -1372,14 +1282,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 25 Luglio 2025 Revisione tentat)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Come è distribuita la massa\nrispetto all’asse di rotazione.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
+        "Per il <strong>1° principio della dinamica (principio d'inerzia)</strong>, l'inerzia è la tendenza intrinseca di un corpo a mantenere il proprio stato di quiete o di moto rettilineo uniforme finché non interviene una forza risultante esterna non nulla."
       ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
+      "wrongReasons": "L'inerzia non è una forza: è una proprietà del corpo quantificata dalla sua massa inerziale m.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 44,
+      "id": 41,
       "type": "mcq",
       "title": "massa rispetto all’asse di rotazione Scegli un'alternativa: Qual è l…",
       "topic": "fluidi_termodinamica",
@@ -1400,28 +1310,24 @@ window.QUIZ_COURSES["fisica1"] = {
         {
           "origKey": "d",
           "text": "279"
-        },
-        {
-          "origKey": "e",
-          "text": "307\nRisposta corretta."
         }
       ],
       "correctKey": "b",
       "refs": "Moodle Seconda Parte (Q2 25 Luglio 2025 Revisione tentat)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> 315.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
+        "Dalla legge fondamentale della calorimetria <strong>Q = m·c·ΔT</strong>, a parità di calore Q e massa m, la variazione di temperatura ΔT = Q/(m·c) è <strong>inversamente proporzionale</strong> al calore specifico c: se c_A = 2 c_B, allora ΔT_B = 2 ΔT_A."
       ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
+      "wrongReasons": "Attenzione a non invertire il rapporto: un corpo con calore specifico maggiore richiede più energia per scaldarsi, quindi subisce una variazione di temperatura minore.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 45,
+      "id": 42,
       "type": "mcq",
-      "title": "Due punti materiali di eguale massa m = 0.5 kg sono posti agli estre…",
-      "topic": "rotazioni_statica",
-      "question": "<p>Due punti materiali di eguale massa m = 0.5 kg sono posti agli estremi di una sottile asta rigida, di massa trascurabile e lunghezza 2R = 4 m, e ruotano in un piano orizzontale con velocità angolare costante ω = 10 rad/s rispetto al centro dell’asta. Il sistema è montato sopra una zattera a cuscino d’aria che si muove con velocità v = 0.8 m/s lungo un piano orizzontale. Calcolare: a) l’energia cinetica del sistema dei due punti, Ek = 2133,65 J; b) il momento angolare rispetto al centro di massa. L = 213,33 Nms. CM Scegli un'alternativa: Una massa di 1.5 kg ha un’accelerazione di (4.0i – 3.0j) m/s . Solo due forze agiscono sulla massa. Se una delle forze è (2.0i – 1.4j) N, qual è il modulo dell’altra forza?</p>",
+      "title": "Scegli un'alternativa: Una massa di 1.5 kg ha un’accelerazione di (4…",
+      "topic": "dinamica",
+      "question": "<p>Scegli un'alternativa: Una massa di 1.5 kg ha un’accelerazione di (4.0i – 3.0j) m/s . Solo due forze agiscono sulla massa. Se una delle forze è (2.0i – 1.4j) N, qual è il modulo dell’altra forza?</p>",
       "options": [
         {
           "origKey": "a",
@@ -1448,14 +1354,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 25 Luglio 2025 Revisione tentat)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> 5.1 N.",
-        "<strong>Richiamo teorico (Corpo Rigido &amp; Statica):</strong> un corpo rigido è in equilibrio statico quando sono contemporaneamente nulle la somma delle forze (ΣF = 0) e la somma dei momenti rispetto a un polo (ΣM = 0). Sul piano inclinato a parità di massa e raggio, rotola più velocemente il corpo con momento d'inerzia I = c·mR² più piccolo (sfera solida c=2/5 < cilindro solido c=1/2 < guscio sferico c=2/3 < guscio cilindrico c=1)."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>5.1 N</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Trappola d'esame: dimenticare la condizione sui momenti ΣM = 0 nell'equilibrio statico, oppure trascurare l'energia cinetica rotazionale ½Iω² nel rotolamento senza strisciamento.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 46,
+      "id": 43,
       "type": "mcq",
       "title": "Scegli un'alternativa: Durante un’espansione libera adiabatica",
       "topic": "fluidi_termodinamica",
@@ -1486,18 +1392,18 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 25 Luglio 2025 Revisione tentat)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> nessun calore viene trasferito tra\nil sistema e quello che lo circonda.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>nessun calore viene trasferito tra\nil sistema e quello che lo circonda</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 47,
+      "id": 44,
       "type": "mcq",
-      "title": "trasferito tra il sistema e quello che lo circonda Un blocco di mass…",
+      "title": "Qual è la relazione corretta tra momento angolare e momento della fo…",
       "topic": "rotazioni_statica",
-      "question": "<p>trasferito tra il sistema e quello che lo circonda Un blocco di massa m = 0.3 kg si trova alla sommità di una guida circolare di raggio R = 2.2 m. Nell’istante t = 0 il blocco ha la velocità v = 5.8 m/s e comincia a scendere lungo la guida, cui è vincolato. Nella prima metà la guida oppone al moto una forza tangenziale di attrito con modulo costante F = 3.1 N, nella seconda metà la guida è liscia. Calcolare la reazione della guida nell’istante in cui il blocco passa nella posizione individuata dall’angolo θ = 30°. - 5,14 N 0 R *JO Qual è la relazione corretta tra momento angolare e momento della forza?</p>",
+      "question": "<p>Qual è la relazione corretta tra momento angolare e momento della forza?</p>",
       "options": [
         {
           "origKey": "a",
@@ -1516,18 +1422,18 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 25 Luglio 2025 Revisione tentat)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Il momento della forza è la\nderivata temporale del momento\nangolare.",
-        "<strong>Richiamo teorico (Corpo Rigido &amp; Statica):</strong> un corpo rigido è in equilibrio statico quando sono contemporaneamente nulle la somma delle forze (ΣF = 0) e la somma dei momenti rispetto a un polo (ΣM = 0). Sul piano inclinato a parità di massa e raggio, rotola più velocemente il corpo con momento d'inerzia I = c·mR² più piccolo (sfera solida c=2/5 < cilindro solido c=1/2 < guscio sferico c=2/3 < guscio cilindrico c=1)."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>Il momento della forza è la\nderivata temporale del momento\nangolare</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Trappola d'esame: dimenticare la condizione sui momenti ΣM = 0 nell'equilibrio statico, oppure trascurare l'energia cinetica rotazionale ½Iω² nel rotolamento senza strisciamento.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 48,
+      "id": 45,
       "type": "mcq",
-      "title": "la derivata temporale del momento angolare Un punto A si muove con v…",
-      "topic": "rotazioni_statica",
-      "question": "<p>la derivata temporale del momento angolare Un punto A si muove con velocità v = 10 m/s lungo il verso negativo dell’asse x, un secondo punto B si muove con velocità v = 15 m/s lungo il verso positivo dell’asse y. Al tempo t = 0 il punto A ha ascissa x = 20 m, mentre B ha ordinata y = -15 m. Determinare: a) in quale istante t i due punti hanno la minima distanza in s 0,7 s; b) il valore h di tale distanza espresso in m: 8,49 m; A B A0 B0 0 m La prima legge di Keplero afferma che</p>",
+      "title": "La prima legge di Keplero afferma che",
+      "topic": "cinematica",
+      "question": "<p>La prima legge di Keplero afferma che</p>",
       "options": [
         {
           "origKey": "a",
@@ -1546,18 +1452,18 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 25 Luglio 2025 Revisione tentat)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> I pianeti descrivono orbite\nellittiche con il Sole in uno dei\nfuochi.",
-        "<strong>Richiamo teorico (Corpo Rigido &amp; Statica):</strong> un corpo rigido è in equilibrio statico quando sono contemporaneamente nulle la somma delle forze (ΣF = 0) e la somma dei momenti rispetto a un polo (ΣM = 0). Sul piano inclinato a parità di massa e raggio, rotola più velocemente il corpo con momento d'inerzia I = c·mR² più piccolo (sfera solida c=2/5 < cilindro solido c=1/2 < guscio sferico c=2/3 < guscio cilindrico c=1)."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>I pianeti descrivono orbite\nellittiche con il Sole in uno dei\nfuochi</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Trappola d'esame: dimenticare la condizione sui momenti ΣM = 0 nell'equilibrio statico, oppure trascurare l'energia cinetica rotazionale ½Iω² nel rotolamento senza strisciamento.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 49,
+      "id": 46,
       "type": "mcq",
-      "title": "Risposta errata Punteggio ottenuto -0,33 su 1,00 Contrassegna domand…",
+      "title": "Un giroscopio mantiene la direzione del suo asse nello spazio perché",
       "topic": "cinematica",
-      "question": "<p>Risposta errata Punteggio ottenuto -0,33 su 1,00 Contrassegna domanda Domanda 2 Risposta errata Punteggio ottenuto -0,25 su 1,00 Contrassegna domanda Domanda 3 Risposta corretta Punteggio ottenuto 1,00 su 1,00 Contrassegna domanda Domanda 4 Risposta errata Punteggio ottenuto 0,00 su 3,00 Contrassegna domanda Domanda 5 Risposta corretta Punteggio ottenuto 1,00 su 1,00 Contrassegna domanda Domanda 6 Risposta errata Punteggio ottenuto 0,00 su 3,00 Contrassegna domanda Domanda 7 Risposta errata Punteggio ottenuto -0,25 su 1,00 Contrassegna domanda Domanda 8 Risposta non data Punteggio max.: 3,00 Contrassegna domanda Domanda 9 Risposta corretta Punteggio ottenuto 1,00 su 1,00 Contrassegna domanda Domanda 10 Risposta corretta Punteggio ottenuto 1,00 su 1,00 Contrassegna domanda Domanda 11 Risposta corretta Punteggio ottenuto 1,00 su 1,00 Contrassegna domanda Domanda 12 Risposta corretta Punteggio ottenuto 1,00 su 1,00 Contrassegna domanda Domanda 13 Risposta errata Punteggio ottenuto 0,00 su 3,00 Contrassegna domanda Un giroscopio mantiene la direzione del suo asse nello spazio perché</p>",
+      "question": "<p>Un giroscopio mantiene la direzione del suo asse nello spazio perché</p>",
       "options": [
         {
           "origKey": "a",
@@ -1576,14 +1482,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 30 Gennaio 2026 Revisione_)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Il momento angolare si conserva in\nassenza di momenti esterni.",
-        "<strong>Richiamo teorico (Cinematica):</strong> nel moto rettilineo uniformemente accelerato l'accelerazione è costante (a = cost.), la velocità varia linearmente v(t) = v₀ + a·t e la posizione varia quadraticamente x(t) = x₀ + v₀·t + ½a·t². Nel moto nel piano si applica il principio di indipendenza dei moti lungo x e y."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>Il momento angolare si conserva in\nassenza di momenti esterni</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Attenzione a non confondere velocità costante (moto rettilineo uniforme, a = 0) con accelerazione costante, e a controllare sempre le unità SI (m, s, m/s, m/s²).",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 50,
+      "id": 47,
       "type": "mcq",
       "title": "conserva in assenza di momenti esterni Un corpo può muoversi su un c…",
       "topic": "rotazioni_statica",
@@ -1614,14 +1520,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 30 Gennaio 2026 Revisione_)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> viene esercitata una forza interna\nradiale non bilanciata.",
-        "<strong>Richiamo teorico (Corpo Rigido &amp; Statica):</strong> un corpo rigido è in equilibrio statico quando sono contemporaneamente nulle la somma delle forze (ΣF = 0) e la somma dei momenti rispetto a un polo (ΣM = 0). Sul piano inclinato a parità di massa e raggio, rotola più velocemente il corpo con momento d'inerzia I = c·mR² più piccolo (sfera solida c=2/5 < cilindro solido c=1/2 < guscio sferico c=2/3 < guscio cilindrico c=1)."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>viene esercitata una forza interna\nradiale non bilanciata</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Trappola d'esame: dimenticare la condizione sui momenti ΣM = 0 nell'equilibrio statico, oppure trascurare l'energia cinetica rotazionale ½Iω² nel rotolamento senza strisciamento.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 51,
+      "id": 48,
       "type": "mcq",
       "title": "forza interna radiale non bilanciata 1) L’energia trasferita come ri…",
       "topic": "fluidi_termodinamica",
@@ -1652,14 +1558,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 30 Gennaio 2026 Revisione_)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> calore.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>calore</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 52,
+      "id": 49,
       "type": "mcq",
       "title": "Secondo la terza legge di Newton, le forze di azione e reazione",
       "topic": "dinamica",
@@ -1682,14 +1588,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 30 Gennaio 2026 Revisione_)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> sono uguali in modulo, opposte\nin direzione e applicate a corpi\ndiversi..",
-        "<strong>Richiamo teorico (Dinamica):</strong> per la 2ª legge di Newton ΣF = m·a. L'inerzia è la tendenza di un corpo a mantenere il proprio stato di quiete o moto rettilineo uniforme (1ª legge). In presenza di resistenza dell'aria o attrito viscoso, all'aumentare della velocità la forza resistente cresce e l'accelerazione netta diminuisce fino a 0 (velocità limite)."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>sono uguali in modulo, opposte\nin direzione e applicate a corpi\ndiversi.</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Trappola frequente: scambiare forza netta con velocità (una velocità costante implica forza netta nulla, non forza costante!) oppure dimenticare il segno della forza di attrito o della reazione vincolare.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 53,
+      "id": 50,
       "type": "mcq",
       "title": "Due oggetti si muovono in circonferenze parallele intorno ad un asse…",
       "topic": "cinematica",
@@ -1720,18 +1626,18 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 30 Gennaio 2026 Revisione_)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> m2 si fermerà prima, perché il\nmomento su di esso è maggiore.",
-        "<strong>Richiamo teorico (Cinematica):</strong> nel moto rettilineo uniformemente accelerato l'accelerazione è costante (a = cost.), la velocità varia linearmente v(t) = v₀ + a·t e la posizione varia quadraticamente x(t) = x₀ + v₀·t + ½a·t². Nel moto nel piano si applica il principio di indipendenza dei moti lungo x e y."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>m2 si fermerà prima, perché il\nmomento su di esso è maggiore</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Attenzione a non confondere velocità costante (moto rettilineo uniforme, a = 0) con accelerazione costante, e a controllare sempre le unità SI (m, s, m/s, m/s²).",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 54,
+      "id": 51,
       "type": "mcq",
-      "title": "-1 2 Il momento di un sistema può cambiare",
+      "title": "Il momento di un sistema può cambiare",
       "topic": "cinematica",
-      "question": "<p>-1 2 Il momento di un sistema può cambiare:</p>",
+      "question": "<p>Il momento di un sistema può cambiare:</p>",
       "options": [
         {
           "origKey": "a",
@@ -1758,14 +1664,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 30 Gennaio 2026 Revisione_)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> se sul sistema agisce una forza\nsbilanciata.",
-        "<strong>Richiamo teorico (Cinematica):</strong> nel moto rettilineo uniformemente accelerato l'accelerazione è costante (a = cost.), la velocità varia linearmente v(t) = v₀ + a·t e la posizione varia quadraticamente x(t) = x₀ + v₀·t + ½a·t². Nel moto nel piano si applica il principio di indipendenza dei moti lungo x e y."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>se sul sistema agisce una forza\nsbilanciata</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Attenzione a non confondere velocità costante (moto rettilineo uniforme, a = 0) con accelerazione costante, e a controllare sempre le unità SI (m, s, m/s, m/s²).",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 55,
+      "id": 52,
       "type": "mcq",
       "title": "una forza sbilanciata Quando un oggetto scivola lungo una superficie…",
       "topic": "dinamica",
@@ -1788,18 +1694,18 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 30 Gennaio 2026 Revisione_)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> L’energia meccanica totale..",
-        "<strong>Richiamo teorico (Dinamica):</strong> per la 2ª legge di Newton ΣF = m·a. L'inerzia è la tendenza di un corpo a mantenere il proprio stato di quiete o moto rettilineo uniforme (1ª legge). In presenza di resistenza dell'aria o attrito viscoso, all'aumentare della velocità la forza resistente cresce e l'accelerazione netta diminuisce fino a 0 (velocità limite)."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>L’energia meccanica totale.</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Trappola frequente: scambiare forza netta con velocità (una velocità costante implica forza netta nulla, non forza costante!) oppure dimenticare il segno della forza di attrito o della reazione vincolare.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 56,
+      "id": 53,
       "type": "mcq",
-      "title": "totale. Il principio zero della termodinamica permette di",
+      "title": "Il principio zero della termodinamica permette di",
       "topic": "fluidi_termodinamica",
-      "question": "<p>totale. Il principio zero della termodinamica permette di</p>",
+      "question": "<p>Il principio zero della termodinamica permette di</p>",
       "options": [
         {
           "origKey": "a",
@@ -1818,14 +1724,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 30 Gennaio 2026 Revisione_)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Definire in modo coerente la\ntemperatura.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>Definire in modo coerente la\ntemperatura</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 57,
+      "id": 54,
       "type": "mcq",
       "title": "coerente la temperatura Isaac Newton fu in grado di stimare un valor…",
       "topic": "fluidi_termodinamica",
@@ -1856,14 +1762,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 30 Gennaio 2026 Revisione_)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> 6.7 × 10-11 Nm2/kg2.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
+        "Dalla legge di gravitazione universale g = G·M_T / R_T² e sostituendo M_T = ρ · (4/3)πR_T³ si ricava <strong>G = 3g / (4πρR_T)</strong>. Con g ≈ 9.8 m/s², ρ ≈ 5500 kg/m³ e R_T ≈ 6.4×10⁶ m si ottiene G ≈ 6.7 × 10⁻¹¹ N·m²/kg²."
       ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
+      "wrongReasons": "Attenzione alle conversioni di unità (km → m, g/cm³ → 10³ kg/m³) che causano errori sugli ordini di grandezza (10⁻¹² o 10⁻⁹ al posto di 10⁻¹¹).",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 58,
+      "id": 55,
       "type": "mcq",
       "title": "Scegli un'alternativa: Si assuma che l’unica forza tra l’elettrone e…",
       "topic": "dinamica",
@@ -1894,14 +1800,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 9 aprile 2026 rev)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> 4.06 × 10.",
-        "<strong>Richiamo teorico (Dinamica):</strong> per la 2ª legge di Newton ΣF = m·a. L'inerzia è la tendenza di un corpo a mantenere il proprio stato di quiete o moto rettilineo uniforme (1ª legge). In presenza di resistenza dell'aria o attrito viscoso, all'aumentare della velocità la forza resistente cresce e l'accelerazione netta diminuisce fino a 0 (velocità limite)."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>4.06 × 10</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Trappola frequente: scambiare forza netta con velocità (una velocità costante implica forza netta nulla, non forza costante!) oppure dimenticare il segno della forza di attrito o della reazione vincolare.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 59,
+      "id": 56,
       "type": "mcq",
       "title": "= 4186 J/kg⋅°C c = 448 J/kg⋅°C H2O Fe Il primo principio della termo…",
       "topic": "fluidi_termodinamica",
@@ -1924,17 +1830,17 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 9 aprile 2026 rev)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Conservazione dell’energia.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
+        "Per la legge di Stevino la pressione assoluta a profondità h è <strong>p = p₀ + ρ·g·h</strong>. Convertendo in atmosfere (1 atm ≈ 1.01×10⁵ Pa), ogni ~10 m di acqua di mare aggiungono ~1 atm, più 1 atm in superficie (a 1000 m: 1 + 101 ≈ 102 atm)."
       ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
+      "wrongReasons": "Errore classico: dimenticare di sommare la pressione atmosferica p₀ = 1 atm in superficie, oppure sbagliare la conversione tra Pa e atm.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 60,
+      "id": 57,
       "type": "mcq",
       "title": "Scegli un'alternativa: Il valore di g sulla Terra è pari a 6 volte i…",
-      "topic": "fluidi_termodinamica",
+      "topic": "cinematica",
       "question": "<p>Scegli un'alternativa: Il valore di g sulla Terra è pari a 6 volte il valore di g sulla Luna. Il raggio della Terra è 4 volte il raggio della Luna. Qual è il rapporto tra la densità di massa della Terra e quella della Luna?</p>",
       "options": [
         {
@@ -1962,14 +1868,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 9 aprile 2026 rev)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> 3:2.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>3:2</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 61,
+      "id": 58,
       "type": "mcq",
       "title": "La pressione esercitata da un fluido in equilibrio cresce con",
       "topic": "fluidi_termodinamica",
@@ -1992,14 +1898,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 9 aprile 2026 rev)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> La profondità.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
+        "Per la legge di Stevino la pressione assoluta a profondità h è <strong>p = p₀ + ρ·g·h</strong>. Convertendo in atmosfere (1 atm ≈ 1.01×10⁵ Pa), ogni ~10 m di acqua di mare aggiungono ~1 atm, più 1 atm in superficie (a 1000 m: 1 + 101 ≈ 102 atm)."
       ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
+      "wrongReasons": "Errore classico: dimenticare di sommare la pressione atmosferica p₀ = 1 atm in superficie, oppure sbagliare la conversione tra Pa e atm.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 62,
+      "id": 59,
       "type": "mcq",
       "title": "G= 6.674 · 10 Nm /kg 5 p -11 2 2 Quale dei seguenti è in equilibrio…",
       "topic": "cinematica",
@@ -2030,14 +1936,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 9 aprile 2026 rev)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Una trottola.",
-        "<strong>Richiamo teorico (Cinematica):</strong> nel moto rettilineo uniformemente accelerato l'accelerazione è costante (a = cost.), la velocità varia linearmente v(t) = v₀ + a·t e la posizione varia quadraticamente x(t) = x₀ + v₀·t + ½a·t². Nel moto nel piano si applica il principio di indipendenza dei moti lungo x e y."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>Una trottola</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Attenzione a non confondere velocità costante (moto rettilineo uniforme, a = 0) con accelerazione costante, e a controllare sempre le unità SI (m, s, m/s, m/s²).",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 63,
+      "id": 60,
       "type": "mcq",
       "title": "Secondo la legge di gravitazione universale di Newton, la forza grav…",
       "topic": "dinamica",
@@ -2060,52 +1966,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 9 aprile 2026 rev)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Direttamente proporzionale al prodotto delle masse e inversamente proporzionale al quadrato della distanza tra esse.",
-        "<strong>Richiamo teorico (Dinamica):</strong> per la 2ª legge di Newton ΣF = m·a. L'inerzia è la tendenza di un corpo a mantenere il proprio stato di quiete o moto rettilineo uniforme (1ª legge). In presenza di resistenza dell'aria o attrito viscoso, all'aumentare della velocità la forza resistente cresce e l'accelerazione netta diminuisce fino a 0 (velocità limite)."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>Direttamente proporzionale al prodotto delle masse e inversamente proporzionale al quadrato della distanza tra esse</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Trappola frequente: scambiare forza netta con velocità (una velocità costante implica forza netta nulla, non forza costante!) oppure dimenticare il segno della forza di attrito o della reazione vincolare.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 64,
-      "type": "mcq",
-      "title": "esse Un uomo alza un oggetto di massa m a un’altezza y, dal paviment…",
-      "topic": "lavoro_energia",
-      "question": "<p>esse Un uomo alza un oggetto di massa m a un’altezza y, dal pavimento a un tavolo. Il sistema sul quale svolge il lavoro è formato dall’oggetto e dalla Terra. Quanto lavoro è stato svolto sul sistema dalle forze esterne?</p>",
-      "options": [
-        {
-          "origKey": "a",
-          "text": "zero"
-        },
-        {
-          "origKey": "b",
-          "text": "–mgy"
-        },
-        {
-          "origKey": "c",
-          "text": "1/2 mv2"
-        },
-        {
-          "origKey": "d",
-          "text": "- 1/2 mv2"
-        },
-        {
-          "origKey": "e",
-          "text": "mgy"
-        }
-      ],
-      "correctKey": "b",
-      "refs": "Moodle Seconda Parte (Q2 9 aprile 2026 rev)",
-      "explanation": [
-        "<strong>Risposta esatta (Moodle ufficiale):</strong> –mgy.",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
-      ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
-      "difficulty": "medio",
-      "custom": false
-    },
-    {
-      "id": 65,
+      "id": 61,
       "type": "mcq",
       "title": "L’energia trasferita come risultato della differenza di temperatura…",
       "topic": "fluidi_termodinamica",
@@ -2136,18 +2004,18 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 9 aprile 2026 rev)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> calore.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>calore</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 66,
+      "id": 62,
       "type": "mcq",
-      "title": "Domanda 1 Risposta non data Punteggio max.: 4,00 Contrassegna domand…",
+      "title": "Il teorema dell’energia cinetica afferma che il lavoro totale compiu…",
       "topic": "lavoro_energia",
-      "question": "<p>Domanda 1 Risposta non data Punteggio max.: 4,00 Contrassegna domanda Domanda 2 Risposta non data Punteggio max.: 4,00 Contrassegna domanda Domanda 3 Risposta corretta Punteggio ottenuto 0,75 su 0,75 Contrassegna domanda Domanda 4 Risposta non data Punteggio max.: 4,00 Contrassegna domanda Domanda 5 Risposta corretta Punteggio ottenuto 0,75 su 0,75 Contrassegna domanda Domanda 6 Risposta corretta Punteggio ottenuto 0,75 su 0,75 Contrassegna domanda Domanda 7 Risposta corretta Punteggio ottenuto 1,25 su 1,25 Contrassegna domanda Domanda 8 Risposta errata Punteggio ottenuto -0,33 su 1,00 Contrassegna domanda Domanda 9 Risposta corretta Punteggio ottenuto 0,75 su 0,75 Contrassegna domanda Domanda 10 Risposta corretta Punteggio ottenuto 0,75 su 0,75 Contrassegna domanda Domanda 11 Risposta corretta Punteggio ottenuto 0,75 su 0,75 Contrassegna domanda Domanda 12 Risposta corretta Punteggio ottenuto 0,75 su 0,75 Contrassegna domanda Domanda 13 Risposta corretta Punteggio ottenuto 0,75 su 0,75 Contrassegna domanda Domanda 14 Risposta corretta Punteggio ottenuto 0,75 su 0,75 Contrassegna domanda Determinare in quali condizioni l’altezza massima raggiunta dalla traiettoria parabolica di un punto con accelerazione g è eguale alla gittata. Esprimere l’angolo rispetto all’orizzontale in gradi (usare almeno due cifre dopo il separatore decimale) ° Un punto materiale di massa m viene lanciato dalla posizione A con velocità iniziale v = 4.2 m/s lungo un piano inclinato con angolo θ = 30°; h vale 0.4 m, il coefficiente di attrito dinamico è μ = 0.2. Calcolare a) quanto tempo impiega il punto per arrivare nella posizione B, esprimere il valore in secondi (inserire almeno due cifre dopo il separatore decimale) s b) quanto dovrebbe valere μ per far sì che il punto arrivasse in B con velocità nulla (inserire almeno due cifre dopo il separatore decimale) 0 Il teorema dell’energia cinetica afferma che il lavoro totale compiuto su un corpo è uguale</p>",
+      "question": "<p>Il teorema dell’energia cinetica afferma che il lavoro totale compiuto su un corpo è uguale</p>",
       "options": [
         {
           "origKey": "a",
@@ -2166,18 +2034,18 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 Intermedio 5 maggio (2))",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> alla variazione della sua energia\ncinetica..",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>alla variazione della sua energia\ncinetica.</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 67,
+      "id": 63,
       "type": "mcq",
-      "title": "sua energia cinetica. Due corpi di massa m = 7 kg e m = 9 kg sono in…",
+      "title": "In un urto completamente elastico tra due particelle isolate, cosa s…",
       "topic": "lavoro_energia",
-      "question": "<p>sua energia cinetica. Due corpi di massa m = 7 kg e m = 9 kg sono in quiete nell’origine di un asse x orizzontale liscio. All’istante t = 0 viene applicata la forza costante F, come in figura, e la forza applicata ad m risulta F = 15.8 N. Calcolare a) il valore di F, espresso in Newton N Nell’istante t = 3 s cessa l’azione della forza F. Calcolare b) quanto lavoro ha compiuto la forza F, esprimere il valore in Joule J 1 2 2 2 In un urto completamente elastico tra due particelle isolate, cosa si conserva in ogni sistema di riferimento inerziale?</p>",
+      "question": "<p>In un urto completamente elastico tra due particelle isolate, cosa si conserva in ogni sistema di riferimento inerziale?</p>",
       "options": [
         {
           "origKey": "a",
@@ -2196,14 +2064,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 Intermedio 5 maggio (2))",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Sia l’energia cinetica totale che\nla quantità di moto vettoriale..",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
+        "Per il <strong>1° principio della dinamica (principio d'inerzia)</strong>, l'inerzia è la tendenza intrinseca di un corpo a mantenere il proprio stato di quiete o di moto rettilineo uniforme finché non interviene una forza risultante esterna non nulla."
       ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
+      "wrongReasons": "L'inerzia non è una forza: è una proprietà del corpo quantificata dalla sua massa inerziale m.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 68,
+      "id": 64,
       "type": "mcq",
       "title": "totale che la quantità di moto vettoriale. In un urto perfettamente…",
       "topic": "lavoro_energia",
@@ -2226,18 +2094,18 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 Intermedio 5 maggio (2))",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Quantità di moto totale.",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
+        "La quantità di moto di un punto materiale è il vettore <strong>p = m·v</strong> (prodotto tra massa e velocità), espressa in kg·m/s (o N·s)."
       ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
+      "wrongReasons": "Forza × tempo è l'impulso (J = F·Δt = Δp), mentre massa × accelerazione è la forza netta (F = m·a).",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 69,
+      "id": 65,
       "type": "mcq",
-      "title": "totale Scegli un'alternativa: Un pendolo semplice è al massimo del s…",
-      "topic": "cinematica",
-      "question": "<p>totale Scegli un'alternativa: Un pendolo semplice è al massimo del suo arco come mostrato nella figura sottostante. La grandezza della sua accelerazione e della sua velocità sono:</p>",
+      "title": "Scegli un'alternativa: Un pendolo semplice è al massimo del suo arco…",
+      "topic": "rotazioni_statica",
+      "question": "<p>Scegli un'alternativa: Un pendolo semplice è al massimo del suo arco come mostrato nella figura sottostante. La grandezza della sua accelerazione e della sua velocità sono:</p>",
       "options": [
         {
           "origKey": "a",
@@ -2264,14 +2132,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 Intermedio 5 maggio (2))",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> |a| = 9.8 m/s , ν = 0 \n2\n2\n2.",
-        "<strong>Richiamo teorico (Cinematica):</strong> nel moto rettilineo uniformemente accelerato l'accelerazione è costante (a = cost.), la velocità varia linearmente v(t) = v₀ + a·t e la posizione varia quadraticamente x(t) = x₀ + v₀·t + ½a·t². Nel moto nel piano si applica il principio di indipendenza dei moti lungo x e y."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>|a| = 9.8 m/s , ν = 0 \n2\n2\n2</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Attenzione a non confondere velocità costante (moto rettilineo uniforme, a = 0) con accelerazione costante, e a controllare sempre le unità SI (m, s, m/s, m/s²).",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 70,
+      "id": 66,
       "type": "mcq",
       "title": "Scegli un'alternativa: Una donna inizia a camminare diringendosi 50…",
       "topic": "cinematica",
@@ -2302,14 +2170,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 Intermedio 5 maggio (2))",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> 35 m O.",
-        "<strong>Richiamo teorico (Cinematica):</strong> nel moto rettilineo uniformemente accelerato l'accelerazione è costante (a = cost.), la velocità varia linearmente v(t) = v₀ + a·t e la posizione varia quadraticamente x(t) = x₀ + v₀·t + ½a·t². Nel moto nel piano si applica il principio di indipendenza dei moti lungo x e y."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>35 m O</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Attenzione a non confondere velocità costante (moto rettilineo uniforme, a = 0) con accelerazione costante, e a controllare sempre le unità SI (m, s, m/s, m/s²).",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 71,
+      "id": 67,
       "type": "mcq",
       "title": "Quando in un sistema isolato è presente una forza non conservativa…",
       "topic": "lavoro_energia",
@@ -2332,14 +2200,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 Intermedio 5 maggio (2))",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Può diminuire, trasformandosi\nin energia interna..",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
+        "In un sistema isolato soggetto a sole forze conservative vale la <strong>conservazione dell'energia meccanica totale</strong>: E = K + U = costante (l'energia cinetica e quella potenziale possono trasformarsi l'una nell'altra mantenendo costante la somma)."
       ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
+      "wrongReasons": "L'energia cinetica K da sola NON resta costante se varia l'energia potenziale U.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 72,
+      "id": 68,
       "type": "mcq",
       "title": "trasformandosi in energia interna. Un corpo in movimento su un piano…",
       "topic": "lavoro_energia",
@@ -2362,14 +2230,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 Intermedio 5 maggio (2))",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> La componente della forza peso\nlungo il piano..",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>La componente della forza peso\nlungo il piano.</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 73,
+      "id": 69,
       "type": "mcq",
       "title": "forza peso lungo il piano. In un moto rettilineo uniformemente accel…",
       "topic": "dinamica",
@@ -2392,17 +2260,17 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 Intermedio 5 maggio (2))",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> La velocità media è uguale alla\nsemisomma tra velocità iniziale\ne finale..",
-        "<strong>Richiamo teorico (Dinamica):</strong> per la 2ª legge di Newton ΣF = m·a. L'inerzia è la tendenza di un corpo a mantenere il proprio stato di quiete o moto rettilineo uniforme (1ª legge). In presenza di resistenza dell'aria o attrito viscoso, all'aumentare della velocità la forza resistente cresce e l'accelerazione netta diminuisce fino a 0 (velocità limite)."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>La velocità media è uguale alla\nsemisomma tra velocità iniziale\ne finale.</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Trappola frequente: scambiare forza netta con velocità (una velocità costante implica forza netta nulla, non forza costante!) oppure dimenticare il segno della forza di attrito o della reazione vincolare.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 74,
+      "id": 70,
       "type": "mcq",
       "title": "uguale alla semisomma tra velocità iniziale e finale. Se due pattina…",
-      "topic": "cinematica",
+      "topic": "fluidi_termodinamica",
       "question": "<p>uguale alla semisomma tra velocità iniziale e finale. Se due pattinatori sul ghiaccio si spingono l’un l’altro, cosa succede?</p>",
       "options": [
         {
@@ -2422,14 +2290,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 Intermedio 5 maggio (2))",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Le loro quantità di moto\ncambiano, ma la quantità di\nmoto totale si conserva..",
-        "<strong>Richiamo teorico (Cinematica):</strong> nel moto rettilineo uniformemente accelerato l'accelerazione è costante (a = cost.), la velocità varia linearmente v(t) = v₀ + a·t e la posizione varia quadraticamente x(t) = x₀ + v₀·t + ½a·t². Nel moto nel piano si applica il principio di indipendenza dei moti lungo x e y."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>Le loro quantità di moto\ncambiano, ma la quantità di\nmoto totale si conserva.</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Attenzione a non confondere velocità costante (moto rettilineo uniforme, a = 0) con accelerazione costante, e a controllare sempre le unità SI (m, s, m/s, m/s²).",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 75,
+      "id": 71,
       "type": "mcq",
       "title": "moto cambiano, ma la quantità di moto totale si conserva. Un blocco…",
       "topic": "lavoro_energia",
@@ -2452,14 +2320,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 Intermedio 5 maggio (2))",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Una parte del lavoro compiuto\nsi trasforma in energia interna\ndel sistema..",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
+        "La quantità di moto di un punto materiale è il vettore <strong>p = m·v</strong> (prodotto tra massa e velocità), espressa in kg·m/s (o N·s)."
       ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
+      "wrongReasons": "Forza × tempo è l'impulso (J = F·Δt = Δp), mentre massa × accelerazione è la forza netta (F = m·a).",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 76,
+      "id": 72,
       "type": "mcq",
       "title": "compiuto si trasforma in energia interna del sistema. Quale delle se…",
       "topic": "lavoro_energia",
@@ -2482,14 +2350,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2 Intermedio 5 maggio (2))",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> È la tendenza di un corpo a\nmantenere il proprio stato di\nquiete o moto rettilineo\nuniforme..",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
+        "Per il <strong>1° principio della dinamica (principio d'inerzia)</strong>, l'inerzia è la tendenza intrinseca di un corpo a mantenere il proprio stato di quiete o di moto rettilineo uniforme finché non interviene una forza risultante esterna non nulla."
       ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
+      "wrongReasons": "L'inerzia non è una forza: è una proprietà del corpo quantificata dalla sua massa inerziale m.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 77,
+      "id": 73,
       "type": "mcq",
       "title": "Per un astronauta che lavora al di fuori della navicella spaziale la…",
       "topic": "fluidi_termodinamica",
@@ -2520,47 +2388,17 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2_30_Gennaio_2026)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> radiazione.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>radiazione</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 78,
-      "type": "mcq",
-      "title": "Un piano inclinato con un angolo θ = 20.0° ha una molla con costante…",
-      "topic": "fluidi_termodinamica",
-      "question": "<p>Un piano inclinato con un angolo θ = 20.0° ha una molla con costante elastica k = 500 N/m fissata all’estremità inferiore in modo che la molla sia parallela alla superficie come mostrato in figura. Un blocco di massa m = 2.50 kg è posto sul piano ad una distanza d = 0.300 m dalla molla. Da questa posizione, il blocco si muove verso la molla con velocità v = 0.750 m/s. Quando il blocco si ferma, di quanto si è compressa la molla, esprimere il valore in m? 0,085 m Un punto si muove lungo una circonferenza di raggio R = 0.15 m; a partire dall’istante t = 0, in cui la velocità è nulla, si osserva che l’accelerazione centripeta ha l’espressione α = 0.38 t m/s . Calcolare a) il valore dell’accelerazione tangenziale a , espressa in metri al secondo quadrato 0,06 m/s N 2 2 T 2 Secondo la terza legge di Keplero, il quadrato del periodo orbitale di un pianeta è proporzionale</p>",
-      "options": [
-        {
-          "origKey": "a",
-          "text": "Alla distanza media del pianeta dal Sole"
-        },
-        {
-          "origKey": "b",
-          "text": "Alla massa del pianeta"
-        },
-        {
-          "origKey": "c",
-          "text": "Al cubo del semiasse maggiore della sua orbita"
-        }
-      ],
-      "correctKey": "c",
-      "refs": "Moodle Seconda Parte (Q2_30_Gennaio_2026)",
-      "explanation": [
-        "<strong>Risposta esatta (Moodle ufficiale):</strong> Al cubo del semiasse maggiore della sua orbita.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
-      ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
-      "difficulty": "medio",
-      "custom": false
-    },
-    {
-      "id": 79,
+      "id": 74,
       "type": "mcq",
       "title": "Un razzo si muove nello spazio esterno mantenendo un’accelerazione c…",
-      "topic": "dinamica",
+      "topic": "cinematica",
       "question": "<p>Un razzo si muove nello spazio esterno mantenendo un’accelerazione costante (di modulo 20 m/s2), mentre espelle carburante alla velocità di 15 km/s rispetto al razzo. Se la massa iniziale del razzo è 3000 kg, quale sarà il valore della spinta dopo che sono stati consumati 800 kg di carburante?</p>",
       "options": [
         {
@@ -2588,18 +2426,18 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2_30_Gennaio_2026)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> 44 kN.",
-        "<strong>Richiamo teorico (Dinamica):</strong> per la 2ª legge di Newton ΣF = m·a. L'inerzia è la tendenza di un corpo a mantenere il proprio stato di quiete o moto rettilineo uniforme (1ª legge). In presenza di resistenza dell'aria o attrito viscoso, all'aumentare della velocità la forza resistente cresce e l'accelerazione netta diminuisce fino a 0 (velocità limite)."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>44 kN</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Trappola frequente: scambiare forza netta con velocità (una velocità costante implica forza netta nulla, non forza costante!) oppure dimenticare il segno della forza di attrito o della reazione vincolare.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 80,
+      "id": 75,
       "type": "mcq",
-      "title": "Un corpo di massa m = 0.7 kg è appeso tramite un filo a una piattafo…",
+      "title": "Due masse da 500 g, poste su una superficie priva di attrito, sono a…",
       "topic": "lavoro_energia",
-      "question": "<p>Un corpo di massa m = 0.7 kg è appeso tramite un filo a una piattaforma che sale con accelerazione a = 2 m/s2. Calcolare: a) la tensione del filo espressa in N: 8,267 N b) se il filo si rompe quando la tensione supera il valore di 10 N, la massima accelerazione tollerata espressa in m/s 4,475 m/s 2 2 Due masse da 500 g, poste su una superficie priva di attrito, sono attaccate alle estremità di una molla con costante elastica di 4000 N/m. La molla viene compressa di 6.00 cm e poi rilasciata di colpo. Il periodo di vibrazione del sistema in ms è?</p>",
+      "question": "<p>Due masse da 500 g, poste su una superficie priva di attrito, sono attaccate alle estremità di una molla con costante elastica di 4000 N/m. La molla viene compressa di 6.00 cm e poi rilasciata di colpo. Il periodo di vibrazione del sistema in ms è?</p>",
       "options": [
         {
           "origKey": "a",
@@ -2626,14 +2464,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2_30_Gennaio_2026)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> 49.7.",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>49.7</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 81,
+      "id": 76,
       "type": "mcq",
       "title": "Il lavoro compiuto da una forza su una molla ideale è",
       "topic": "lavoro_energia",
@@ -2656,14 +2494,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2_30_Gennaio_2026)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> ½·k·x².",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>½·k·x²</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 82,
+      "id": 77,
       "type": "mcq",
       "title": "Affinché una forza applicata ad un singolo corpo di prova sia conser…",
       "topic": "lavoro_energia",
@@ -2694,14 +2532,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2_30_Gennaio_2026)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> non deve compiere alcun lavoro lungo un cammino chiuso.",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>non deve compiere alcun lavoro lungo un cammino chiuso</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 83,
+      "id": 78,
       "type": "mcq",
       "title": "Quando due corpi di masse differenti si urtano, gli impulsi che eser…",
       "topic": "cinematica",
@@ -2732,14 +2570,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2_30_Gennaio_2026)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> uguali e contrari in tutti gli urti.",
-        "<strong>Richiamo teorico (Cinematica):</strong> nel moto rettilineo uniformemente accelerato l'accelerazione è costante (a = cost.), la velocità varia linearmente v(t) = v₀ + a·t e la posizione varia quadraticamente x(t) = x₀ + v₀·t + ½a·t². Nel moto nel piano si applica il principio di indipendenza dei moti lungo x e y."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>uguali e contrari in tutti gli urti</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Attenzione a non confondere velocità costante (moto rettilineo uniforme, a = 0) con accelerazione costante, e a controllare sempre le unità SI (m, s, m/s, m/s²).",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 84,
+      "id": 79,
       "type": "mcq",
       "title": "Nel moto oscillatorio armonico, l’energia meccanica totale del siste…",
       "topic": "lavoro_energia",
@@ -2762,44 +2600,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (Q2_30_Gennaio_2026)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Rimane costante se non ci sono forze dissipative.",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>Rimane costante se non ci sono forze dissipative</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 85,
-      "type": "mcq",
-      "title": "La prima legge di Keplero afferma che",
-      "topic": "cinematica",
-      "question": "<p>La prima legge di Keplero afferma che</p>",
-      "options": [
-        {
-          "origKey": "a",
-          "text": "I pianeti descrivono orbite circolari con il Sole al centro"
-        },
-        {
-          "origKey": "b",
-          "text": "I pianeti descrivono orbite ellittiche con il Sole in uno dei fuochi"
-        },
-        {
-          "origKey": "c",
-          "text": "La forza centripeta è costante lungo l'orbita"
-        }
-      ],
-      "correctKey": "b",
-      "refs": "Moodle Seconda Parte (parte 2)",
-      "explanation": [
-        "<strong>Risposta esatta (Moodle ufficiale):</strong> I pianeti descrivono orbite ellittiche con il Sole in uno dei fuochi.",
-        "<strong>Richiamo teorico (Cinematica):</strong> nel moto rettilineo uniformemente accelerato l'accelerazione è costante (a = cost.), la velocità varia linearmente v(t) = v₀ + a·t e la posizione varia quadraticamente x(t) = x₀ + v₀·t + ½a·t². Nel moto nel piano si applica il principio di indipendenza dei moti lungo x e y."
-      ],
-      "wrongReasons": "Attenzione a non confondere velocità costante (moto rettilineo uniforme, a = 0) con accelerazione costante, e a controllare sempre le unità SI (m, s, m/s, m/s²).",
-      "difficulty": "medio",
-      "custom": false
-    },
-    {
-      "id": 86,
+      "id": 80,
       "type": "mcq",
       "title": "La figura mostra una trave uniforme orizzontale (Lunghezza = 10 m, m…",
       "topic": "dinamica",
@@ -2830,14 +2638,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (parte 2)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> 0.39 kN.",
-        "<strong>Richiamo teorico (Dinamica):</strong> per la 2ª legge di Newton ΣF = m·a. L'inerzia è la tendenza di un corpo a mantenere il proprio stato di quiete o moto rettilineo uniforme (1ª legge). In presenza di resistenza dell'aria o attrito viscoso, all'aumentare della velocità la forza resistente cresce e l'accelerazione netta diminuisce fino a 0 (velocità limite)."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>0.39 kN</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Trappola frequente: scambiare forza netta con velocità (una velocità costante implica forza netta nulla, non forza costante!) oppure dimenticare il segno della forza di attrito o della reazione vincolare.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 87,
+      "id": 81,
       "type": "mcq",
       "title": "Quale tra le seguenti grandezze influenza il valore della forza grav…",
       "topic": "dinamica",
@@ -2860,14 +2668,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (parte 2)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> La distanza tra i corpi.",
-        "<strong>Richiamo teorico (Dinamica):</strong> per la 2ª legge di Newton ΣF = m·a. L'inerzia è la tendenza di un corpo a mantenere il proprio stato di quiete o moto rettilineo uniforme (1ª legge). In presenza di resistenza dell'aria o attrito viscoso, all'aumentare della velocità la forza resistente cresce e l'accelerazione netta diminuisce fino a 0 (velocità limite)."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>La distanza tra i corpi</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Trappola frequente: scambiare forza netta con velocità (una velocità costante implica forza netta nulla, non forza costante!) oppure dimenticare il segno della forza di attrito o della reazione vincolare.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 88,
+      "id": 82,
       "type": "mcq",
       "title": "Un blocco di 4.0 kg si trova su una superficie con μs= 0.55 e μk= 0…",
       "topic": "dinamica",
@@ -2898,14 +2706,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (parte 2)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> 0.",
-        "<strong>Richiamo teorico (Dinamica):</strong> per la 2ª legge di Newton ΣF = m·a. L'inerzia è la tendenza di un corpo a mantenere il proprio stato di quiete o moto rettilineo uniforme (1ª legge). In presenza di resistenza dell'aria o attrito viscoso, all'aumentare della velocità la forza resistente cresce e l'accelerazione netta diminuisce fino a 0 (velocità limite)."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>0</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Trappola frequente: scambiare forza netta con velocità (una velocità costante implica forza netta nulla, non forza costante!) oppure dimenticare il segno della forza di attrito o della reazione vincolare.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 89,
+      "id": 83,
       "type": "mcq",
       "title": "Che cosa accade alla quantità di moto di un corpo se la sua velocità…",
       "topic": "lavoro_energia",
@@ -2936,52 +2744,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (parte 2)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> È raddoppiata.",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
+        "La quantità di moto di un punto materiale è il vettore <strong>p = m·v</strong> (prodotto tra massa e velocità), espressa in kg·m/s (o N·s)."
       ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
+      "wrongReasons": "Forza × tempo è l'impulso (J = F·Δt = Δp), mentre massa × accelerazione è la forza netta (F = m·a).",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 90,
-      "type": "mcq",
-      "title": "L’azoto liquido bolle a pressione atmosferica alla temperatura T = -…",
-      "topic": "fluidi_termodinamica",
-      "question": "<p>L’azoto liquido bolle a pressione atmosferica alla temperatura T = -196 °C; il calore latente è 2 · 10 J/kg. Un corpo di massa m = 5 · 10 kg, calore specifico 4 · 10 J/kgK (costante), temperatura T = 24 °C, viene immerso in un grande recipiente contenente azoto liquido bollente. Calcolare quanto azoto evapora (esprimere il valore in kg). kg 0 5 -1 2 Come mostrato nella figura, una sacca di cemento del peso di 325 N è appesa in equilibrio a tre cavi. Due cavi formano un angolo θ = 60.0° e θ = 40.0° rispetto all’orizzontale. Assumendo che il sistema sia in equilibrio, si determino le tensioni (espresse in Newton) dei cavi. a) tensione T 252,805 N b) tensione T 165,1 N c) tensione T 325 N 1 2 1 2 3 Per un astronauta che lavora al di fuori della navicella spaziale la maggiore perdita di calore sopravviene per:</p>",
-      "options": [
-        {
-          "origKey": "a",
-          "text": "radiazione"
-        },
-        {
-          "origKey": "b",
-          "text": "conduzione e radiazione"
-        },
-        {
-          "origKey": "c",
-          "text": "conduzione e convezione"
-        },
-        {
-          "origKey": "d",
-          "text": "convezione"
-        },
-        {
-          "origKey": "e",
-          "text": "conduzione"
-        }
-      ],
-      "correctKey": "a",
-      "refs": "Moodle Seconda Parte (parte 2)",
-      "explanation": [
-        "<strong>Risposta esatta (Moodle ufficiale):</strong> radiazione.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
-      ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
-      "difficulty": "medio",
-      "custom": false
-    },
-    {
-      "id": 91,
+      "id": 84,
       "type": "mcq",
       "title": "Quando un oggetto scivola lungo una superficie curva senza attrito…",
       "topic": "dinamica",
@@ -3004,14 +2774,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (parte 2)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> L’energia meccanica totale..",
-        "<strong>Richiamo teorico (Dinamica):</strong> per la 2ª legge di Newton ΣF = m·a. L'inerzia è la tendenza di un corpo a mantenere il proprio stato di quiete o moto rettilineo uniforme (1ª legge). In presenza di resistenza dell'aria o attrito viscoso, all'aumentare della velocità la forza resistente cresce e l'accelerazione netta diminuisce fino a 0 (velocità limite)."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>L’energia meccanica totale.</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Trappola frequente: scambiare forza netta con velocità (una velocità costante implica forza netta nulla, non forza costante!) oppure dimenticare il segno della forza di attrito o della reazione vincolare.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 92,
+      "id": 85,
       "type": "mcq",
       "title": "Due masse eguali, collegate da un filo, sono disposte come in figura…",
       "topic": "dinamica",
@@ -3042,14 +2812,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (parte 2)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> in equilibrio stabile.",
-        "<strong>Richiamo teorico (Dinamica):</strong> per la 2ª legge di Newton ΣF = m·a. L'inerzia è la tendenza di un corpo a mantenere il proprio stato di quiete o moto rettilineo uniforme (1ª legge). In presenza di resistenza dell'aria o attrito viscoso, all'aumentare della velocità la forza resistente cresce e l'accelerazione netta diminuisce fino a 0 (velocità limite)."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>in equilibrio stabile</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Trappola frequente: scambiare forza netta con velocità (una velocità costante implica forza netta nulla, non forza costante!) oppure dimenticare il segno della forza di attrito o della reazione vincolare.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 93,
+      "id": 86,
       "type": "mcq",
       "title": "Un cane di 5 kg è inizialmente fermo su una zattera galleggiante, di…",
       "topic": "dinamica",
@@ -3072,14 +2842,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (parte 2)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> La forza di resistenza dell’aria bilancia esattamente il peso del corpo..",
-        "<strong>Richiamo teorico (Dinamica):</strong> per la 2ª legge di Newton ΣF = m·a. L'inerzia è la tendenza di un corpo a mantenere il proprio stato di quiete o moto rettilineo uniforme (1ª legge). In presenza di resistenza dell'aria o attrito viscoso, all'aumentare della velocità la forza resistente cresce e l'accelerazione netta diminuisce fino a 0 (velocità limite)."
+        "Durante la caduta nell'aria la forza resistente cresce con la velocità (F_r ∝ v o v²). Poiché a = g − F_r/m, finché la velocità aumenta verso la velocità limite, l'<strong>accelerazione diminuisce</strong> progressivamente fino ad annullarsi."
       ],
-      "wrongReasons": "Trappola frequente: scambiare forza netta con velocità (una velocità costante implica forza netta nulla, non forza costante!) oppure dimenticare il segno della forza di attrito o della reazione vincolare.",
+      "wrongReasons": "La velocità continua ad aumentare (anche se sempre più lentamente) fino alla velocità limite: l'errore tipico è confondere la diminuzione dell'accelerazione con una diminuzione della velocità!",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 94,
+      "id": 87,
       "type": "mcq",
       "title": "Due kg di acqua a 100 °C vengono convertiti in vapore a 1 atm. Trova…",
       "topic": "lavoro_energia",
@@ -3110,18 +2880,18 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (revisione_esercizi)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> 4.2 × 10^6.",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>4.2 × 10^6</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 95,
+      "id": 88,
       "type": "mcq",
-      "title": "In un recipiente isolato si aggiungono 250 g di ghiaccio a 0 °C a 60…",
-      "topic": "fluidi_termodinamica",
-      "question": "<p>In un recipiente isolato si aggiungono 250 g di ghiaccio a 0 °C a 600 g d’acqua a 18.0 °C. (Calore latente di fusione 3.33 · 10^5 J/kg, calore specifico 4186 J/kg⋅°C) a) Qual è la temperatura finale del sistema in °C? 10,691 °C b) Quanto ghiaccio rimane dopo che il sistema ha raggiunto l’equilibrio? (esprimere la massa in grammi) 0 g Un’auto accelera lungo una discesa ed impiega, partendo da ferma, 6.00 s per raggiungere la velocità di 30.0 m/s. Durante la fase di accelerazione, un giocattolo di m = 0.100 kg pende, appeso con una cordicella, dal soffitto dell’auto. L’accelerazione è tale che la cordicella mantiene una direzione perpendicolare al soffitto. Si determinino a) l’angolo θ espresso in gradi 30,642 ° b) la tensione della cordicella, espressa in Newton 0,499 N Un corpo di massa m = 0.7 kg è appeso tramite un filo ad una piattaforma che sale con accelerazione a = 2 m/s . Calcolare a) la tensione del filo, espressa in Newton 8,267 N b) se il filo si rompe quando la tensione supera il valore di 10 N, la massima accelerazione tollerata, espressa in metri al secondo quadrato 4,475 m/s 2 2 Isaac Newton fu in grado di stimare un valore di G, la costante di gravitazione universale, a partire dai seguenti dati: il raggio della Terra è circa 6400 km, la densità media delle rocce è di circa 5.5 g/cm3 e g = 9.8 m/s2 vicino alla superficie della Terra. Quale valore di G ottenne Newton?</p>",
+      "title": "Isaac Newton fu in grado di stimare un valore di G, la costante di g…",
+      "topic": "dinamica",
+      "question": "<p>Isaac Newton fu in grado di stimare un valore di G, la costante di gravitazione universale, a partire dai seguenti dati: il raggio della Terra è circa 6400 km, la densità media delle rocce è di circa 5.5 g/cm3 e g = 9.8 m/s2 vicino alla superficie della Terra. Quale valore di G ottenne Newton?</p>",
       "options": [
         {
           "origKey": "a",
@@ -3148,14 +2918,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (revisione_esercizi)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> 6.7 × 10-11 Nm2/kg2.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
+        "Dalla legge di gravitazione universale g = G·M_T / R_T² e sostituendo M_T = ρ · (4/3)πR_T³ si ricava <strong>G = 3g / (4πρR_T)</strong>. Con g ≈ 9.8 m/s², ρ ≈ 5500 kg/m³ e R_T ≈ 6.4×10⁶ m si ottiene G ≈ 6.7 × 10⁻¹¹ N·m²/kg²."
       ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
+      "wrongReasons": "Attenzione alle conversioni di unità (km → m, g/cm³ → 10³ kg/m³) che causano errori sugli ordini di grandezza (10⁻¹² o 10⁻⁹ al posto di 10⁻¹¹).",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 96,
+      "id": 89,
       "type": "mcq",
       "title": "Un cane di 5 kg è inizialmente fermo su una zattera galleggiante, di…",
       "topic": "dinamica",
@@ -3178,14 +2948,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (revisione_esercizi)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> Al cubo del semiasse maggiore della sua orbita.",
-        "<strong>Richiamo teorico (Dinamica):</strong> per la 2ª legge di Newton ΣF = m·a. L'inerzia è la tendenza di un corpo a mantenere il proprio stato di quiete o moto rettilineo uniforme (1ª legge). In presenza di resistenza dell'aria o attrito viscoso, all'aumentare della velocità la forza resistente cresce e l'accelerazione netta diminuisce fino a 0 (velocità limite)."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>Al cubo del semiasse maggiore della sua orbita</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Trappola frequente: scambiare forza netta con velocità (una velocità costante implica forza netta nulla, non forza costante!) oppure dimenticare il segno della forza di attrito o della reazione vincolare.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 97,
+      "id": 90,
       "type": "mcq",
       "title": "Il vettore somma di tre forze co-planari",
       "topic": "cinematica",
@@ -3216,14 +2986,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (revisione_esercizi)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> può assumere qualsiasi direzione nel piano.",
-        "<strong>Richiamo teorico (Cinematica):</strong> nel moto rettilineo uniformemente accelerato l'accelerazione è costante (a = cost.), la velocità varia linearmente v(t) = v₀ + a·t e la posizione varia quadraticamente x(t) = x₀ + v₀·t + ½a·t². Nel moto nel piano si applica il principio di indipendenza dei moti lungo x e y."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>può assumere qualsiasi direzione nel piano</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Attenzione a non confondere velocità costante (moto rettilineo uniforme, a = 0) con accelerazione costante, e a controllare sempre le unità SI (m, s, m/s, m/s²).",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 98,
+      "id": 91,
       "type": "mcq",
       "title": "Due ragazzi in una canoa si lanciano a vicenda una pallina da baseba…",
       "topic": "cinematica",
@@ -3254,14 +3024,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (revisione_esercizi)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> La canoa oscillerà avanti e indietro muovendosi in direzione opposta alla pallina.",
-        "<strong>Richiamo teorico (Cinematica):</strong> nel moto rettilineo uniformemente accelerato l'accelerazione è costante (a = cost.), la velocità varia linearmente v(t) = v₀ + a·t e la posizione varia quadraticamente x(t) = x₀ + v₀·t + ½a·t². Nel moto nel piano si applica il principio di indipendenza dei moti lungo x e y."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>La canoa oscillerà avanti e indietro muovendosi in direzione opposta alla pallina</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Attenzione a non confondere velocità costante (moto rettilineo uniforme, a = 0) con accelerazione costante, e a controllare sempre le unità SI (m, s, m/s, m/s²).",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 99,
+      "id": 92,
       "type": "mcq",
       "title": "Un corpo può muoversi su un cerchio a velocità costante se",
       "topic": "cinematica",
@@ -3292,18 +3062,18 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (revisione_esercizi)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> viene esercitata una forza interna radiale non bilanciata.",
-        "<strong>Richiamo teorico (Cinematica):</strong> nel moto rettilineo uniformemente accelerato l'accelerazione è costante (a = cost.), la velocità varia linearmente v(t) = v₀ + a·t e la posizione varia quadraticamente x(t) = x₀ + v₀·t + ½a·t². Nel moto nel piano si applica il principio di indipendenza dei moti lungo x e y."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>viene esercitata una forza interna radiale non bilanciata</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Attenzione a non confondere velocità costante (moto rettilineo uniforme, a = 0) con accelerazione costante, e a controllare sempre le unità SI (m, s, m/s, m/s²).",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 100,
+      "id": 93,
       "type": "mcq",
-      "title": "Un ferro di cavallo di 1.50 kg, inizialmente a 600 °C, è lasciato ca…",
-      "topic": "fluidi_termodinamica",
-      "question": "<p>Un ferro di cavallo di 1.50 kg, inizialmente a 600 °C, è lasciato cadere in un secchio contenente 20.0 kg di acqua a 25.0 °C. Qual è la temperatura finale del sistema acqua-ferro di cavallo? (espressa in °C). Si trascurino la capacità termica del contenitore e la quantità di acqua evaporata. 29,6 °C c = 4186 J/kg⋅°C c = 448 J/kg⋅°C H2O Fe Il lavoro totale svolto da una forza può essere trovato da un grafico forza/distanza. Questo può essere fatto:</p>",
+      "title": "= 4186 J/kg⋅°C c = 448 J/kg⋅°C H2O Fe Il lavoro totale svolto da una…",
+      "topic": "lavoro_energia",
+      "question": "<p>= 4186 J/kg⋅°C c = 448 J/kg⋅°C H2O Fe Il lavoro totale svolto da una forza può essere trovato da un grafico forza/distanza. Questo può essere fatto:</p>",
       "options": [
         {
           "origKey": "a",
@@ -3330,14 +3100,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (seconda parte gennaio)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> trovando l’area sotto la curva.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>trovando l’area sotto la curva</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 101,
+      "id": 94,
       "type": "mcq",
       "title": "Durante un’espansione libera adiabatica",
       "topic": "fluidi_termodinamica",
@@ -3368,52 +3138,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (seconda parte gennaio)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> nessun calore viene trasferito tra il sistema e quello che lo circonda.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>nessun calore viene trasferito tra il sistema e quello che lo circonda</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 102,
-      "type": "mcq",
-      "title": "Due masse da 500 g, poste su una superficie priva di attrito, sono a…",
-      "topic": "lavoro_energia",
-      "question": "<p>Due masse da 500 g, poste su una superficie priva di attrito, sono attaccate alle estremità di una molla con costante elastica di 4000 N/m. La molla viene compressa di 6.00 cm e poi rilasciata di colpo. Il periodo di vibrazione del sistema in ms è?</p>",
-      "options": [
-        {
-          "origKey": "a",
-          "text": "20.1 × 103"
-        },
-        {
-          "origKey": "b",
-          "text": "35.1"
-        },
-        {
-          "origKey": "c",
-          "text": "49.7"
-        },
-        {
-          "origKey": "d",
-          "text": "70.2"
-        },
-        {
-          "origKey": "e",
-          "text": "99.3"
-        }
-      ],
-      "correctKey": "c",
-      "refs": "Moodle Seconda Parte (seconda parte gennaio)",
-      "explanation": [
-        "<strong>Risposta esatta (Moodle ufficiale):</strong> 49.7.",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
-      ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
-      "difficulty": "medio",
-      "custom": false
-    },
-    {
-      "id": 103,
+      "id": 95,
       "type": "mcq",
       "title": "Quale delle seguenti affermazioni è corretta?",
       "topic": "cinematica",
@@ -3444,18 +3176,18 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (seconda parte gennaio)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> La quantità di energia termica scambiata tra due corpi a contatto è direttamente proporzionale alla differenza tra le loro temperature.",
-        "<strong>Richiamo teorico (Cinematica):</strong> nel moto rettilineo uniformemente accelerato l'accelerazione è costante (a = cost.), la velocità varia linearmente v(t) = v₀ + a·t e la posizione varia quadraticamente x(t) = x₀ + v₀·t + ½a·t². Nel moto nel piano si applica il principio di indipendenza dei moti lungo x e y."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>La quantità di energia termica scambiata tra due corpi a contatto è direttamente proporzionale alla differenza tra le loro temperature</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Attenzione a non confondere velocità costante (moto rettilineo uniforme, a = 0) con accelerazione costante, e a controllare sempre le unità SI (m, s, m/s, m/s²).",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 104,
+      "id": 96,
       "type": "mcq",
-      "title": "temperature Un sistema costituito da due palline di massa m = 60 g e…",
+      "title": "Commento: valori giusti sul foglio riportati in modo non corretto Un…",
       "topic": "lavoro_energia",
-      "question": "<p>temperature Un sistema costituito da due palline di massa m = 60 g e m = 240 g unite da un filo di lunghezza L = 0,8 m e di massa trascurabile. Il sistema viene lanciato in aria e compie un moto rototraslatorio nel piano verticale (x,y) mantenendo il filo costantemente teso. Sapendo che a un certo istante si osservano le velocità espresse in m/s, v = 13i + 6j e v = -4i, determinare in tale istante a) la velocità del centro di massa: componente lungo i (espressa in m/s) 0,6 m/s b) la velocità del centro di massa: componente lungo j (espressa in m/s) 0,3 m/s c) l’accelerazione del centro di massa: componente lungo i (espressa in m/s ) 0 m/s d) l’accelerazione del centro di massa: componente lungo j (espressa in m/s ) -9,81 m/s e) il modulo della velocità angolare di rotazione attorno al centro di massa (espresso in rad/s) 22,5 rad/s 1 2 1 2 2 2 2 2 Commento: valori giusti sul foglio riportati in modo non corretto Un astronauta che lavora fuori nello spazio perde energia termica dal suo corpo principalmente per:</p>",
+      "question": "<p>Commento: valori giusti sul foglio riportati in modo non corretto Un astronauta che lavora fuori nello spazio perde energia termica dal suo corpo principalmente per:</p>",
       "options": [
         {
           "origKey": "a",
@@ -3478,17 +3210,17 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (seconda parte gennaio)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> radiazione.",
-        "<strong>Richiamo teorico (Energia &amp; Quantità di Moto):</strong> l'energia cinetica è K = ½mv² (proporzionale al quadrato della velocità), la quantità di moto è p = m·v. In un sistema isolato soggetto a sole forze conservative si conserva l'energia meccanica totale E = K + U = cost. Negli urti isolati si conserva sempre la quantità di moto totale."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>radiazione</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Errore classico: confondere la conservazione dell'energia meccanica (K+U) con la costanza della sola energia cinetica K, oppure confondere la quantità di moto p = mv con l'impulso J = F·Δt.",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 105,
+      "id": 97,
       "type": "mcq",
       "title": "Un sistema è formato da un pendolo e dalla Terra (di questo sistema…",
-      "topic": "cinematica",
+      "topic": "rotazioni_statica",
       "question": "<p>Un sistema è formato da un pendolo e dalla Terra (di questo sistema fa anche parte il palazzo al quale è legato il pendolo). Il pendolo oscilla avanti e indietro. Ignorare la resistenza dell’aria e qualsiasi influenza da parte del Sole, Luna, etc. Quale delle seguenti affermazioni descrive correttamente il sistema?</p>",
       "options": [
         {
@@ -3516,48 +3248,18 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (seconda parte gennaio)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> L’energia meccanica, il momento lineare e quello angolare del sistema sono tutti conservati.",
-        "<strong>Richiamo teorico (Cinematica):</strong> nel moto rettilineo uniformemente accelerato l'accelerazione è costante (a = cost.), la velocità varia linearmente v(t) = v₀ + a·t e la posizione varia quadraticamente x(t) = x₀ + v₀·t + ½a·t². Nel moto nel piano si applica il principio di indipendenza dei moti lungo x e y."
+        "La risposta corretta secondo la chiave ufficiale Moodle è <strong>L’energia meccanica, il momento lineare e quello angolare del sistema sono tutti conservati</strong>. Rivedi le definizioni e le relazioni fondamentali del capitolo per distinguere la grandezza fisica richiesta dai distrattori."
       ],
-      "wrongReasons": "Attenzione a non confondere velocità costante (moto rettilineo uniforme, a = 0) con accelerazione costante, e a controllare sempre le unità SI (m, s, m/s, m/s²).",
+      "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 106,
+      "id": 98,
       "type": "mcq",
-      "title": "Due corpi di masse m = 0.48 kg e m = 0.76 kg, collegati da un filo…",
-      "topic": "dinamica",
-      "question": "<p>Due corpi di masse m = 0.48 kg e m = 0.76 kg, collegati da un filo, scendono lungo un piano inclinato (α= 16°). Tra m e il piano non c’è attrito mentre tra m e il piano c’è attrito. Calcolare che valore deve avere il coefficiente di attrito μ affinché il moto sia uniforme. 0,47 1 2 1 2 La prima legge di Keplero afferma che</p>",
-      "options": [
-        {
-          "origKey": "a",
-          "text": "I pianeti descrivono orbite circolari con il Sole al centro"
-        },
-        {
-          "origKey": "b",
-          "text": "I pianeti descrivono orbite ellittiche con il Sole in uno dei fuochi"
-        },
-        {
-          "origKey": "c",
-          "text": "La forza centripeta è costante lungo l'orbita"
-        }
-      ],
-      "correctKey": "b",
-      "refs": "Moodle Seconda Parte (seconda parte gennaio)",
-      "explanation": [
-        "<strong>Risposta esatta (Moodle ufficiale):</strong> I pianeti descrivono orbite ellittiche con il Sole in uno dei fuochi.",
-        "<strong>Richiamo teorico (Dinamica):</strong> per la 2ª legge di Newton ΣF = m·a. L'inerzia è la tendenza di un corpo a mantenere il proprio stato di quiete o moto rettilineo uniforme (1ª legge). In presenza di resistenza dell'aria o attrito viscoso, all'aumentare della velocità la forza resistente cresce e l'accelerazione netta diminuisce fino a 0 (velocità limite)."
-      ],
-      "wrongReasons": "Trappola frequente: scambiare forza netta con velocità (una velocità costante implica forza netta nulla, non forza costante!) oppure dimenticare il segno della forza di attrito o della reazione vincolare.",
-      "difficulty": "medio",
-      "custom": false
-    },
-    {
-      "id": 107,
-      "type": "mcq",
-      "title": "Un punto si muove su un piano orizzontale (x,y). Al tempo t = 0 si t…",
+      "title": "Determinare inoltre f) il valore della costante a nell’espressione d…",
       "topic": "fluidi_termodinamica",
-      "question": "<p>Un punto si muove su un piano orizzontale (x,y). Al tempo t = 0 si trova nell’origine del sistema di riferimento con una velocità iniziale v = 3 u m/s. L’accelerazione è costante, a = 3 u m/s . Calcolare al tempo t = 2 s a) la coordinata in x della particella, espressa in metri 6 m b) la coordinata in y della particella, espressa in metri 6 m c) la componente della velocità lungo la x, espressa in metri al secondo 6 m/s d) la componente della velocità lungo la y, espressa in metri al secondo 3 m/s e) il suo modulo, espresso in metri al secondo 6,71 m/s Determinare inoltre f) il valore della costante a nell’espressione della sua traiettoria y^2=ax nel piano 0 0 y x 2 In un sistema soggetto a forze conservative, il momento angolare totale si conserva se</p>",
+      "question": "<p>Determinare inoltre f) il valore della costante a nell’espressione della sua traiettoria y^2=ax nel piano 0 0 y x 2 In un sistema soggetto a forze conservative, il momento angolare totale si conserva se</p>",
       "options": [
         {
           "origKey": "a",
@@ -3576,14 +3278,14 @@ window.QUIZ_COURSES["fisica1"] = {
       "refs": "Moodle Seconda Parte (seconda parte gennaio)",
       "explanation": [
         "<strong>Risposta esatta (Moodle ufficiale):</strong> La somma dei momenti esterni è nulla.",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
+        "Per la legge di Stevino la pressione assoluta a profondità h è <strong>p = p₀ + ρ·g·h</strong>. Convertendo in atmosfere (1 atm ≈ 1.01×10⁵ Pa), ogni ~10 m di acqua di mare aggiungono ~1 atm, più 1 atm in superficie (a 1000 m: 1 + 101 ≈ 102 atm)."
       ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
+      "wrongReasons": "Errore classico: dimenticare di sommare la pressione atmosferica p₀ = 1 atm in superficie, oppure sbagliare la conversione tra Pa e atm.",
       "difficulty": "medio",
       "custom": false
     },
     {
-      "id": 108,
+      "id": 99,
       "type": "numeric",
       "title": "[Numerico] Un punto si muove su un piano orizzontale (x,y). Al tempo t = 0 si t",
       "topic": "cinematica",
@@ -3594,17 +3296,16 @@ window.QUIZ_COURSES["fisica1"] = {
       "tolerance": 0.02,
       "refs": "Moodle Seconda Parte (Q2 12 febbraio 2026 rev)",
       "explanation": [
-        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>6.0 m</code> (tolleranza ±2%, accetta virgola o punto e notazione scientifica).",
-        "<strong>Richiamo teorico (Cinematica):</strong> nel moto rettilineo uniformemente accelerato l'accelerazione è costante (a = cost.), la velocità varia linearmente v(t) = v₀ + a·t e la posizione varia quadraticamente x(t) = x₀ + v₀·t + ½a·t². Nel moto nel piano si applica il principio di indipendenza dei moti lungo x e y."
+        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>6.0 m</code> (tolleranza ±2%, accetta virgola/punto e notazione scientifica).",
+        "Verifica il bilancio delle equazioni fisiche fondamentali (cinematica, leggi di Newton, conservazione dell'energia o calorimetria) esprimendo tutti i dati nel Sistema Internazionale prima di sostituire i numeri. Risultato atteso: <strong>6.0 m</strong>."
       ],
-      "wrongReasons": "Attenzione a non confondere velocità costante (moto rettilineo uniforme, a = 0) con accelerazione costante, e a controllare sempre le unità SI (m, s, m/s, m/s²).",
+      "wrongReasons": "Controlla sempre i segni rispetto al sistema di riferimento scelto, le conversioni di unità (cm → m, g → kg, km/h → m/s) e il numero di cifre significative.",
       "difficulty": "difficile",
       "custom": false,
-      "unit": "m",
-      "image": "data/img/fisica1/q2_12_febbraio_2026_rev_img1.png"
+      "unit": "m"
     },
     {
-      "id": 109,
+      "id": 100,
       "type": "numeric",
       "title": "[Numerico] Un punto si muove su un piano orizzontale (x,y). Al tempo t = 0 si t",
       "topic": "cinematica",
@@ -3615,17 +3316,16 @@ window.QUIZ_COURSES["fisica1"] = {
       "tolerance": 0.02,
       "refs": "Moodle Seconda Parte (Q2 12 febbraio 2026 rev)",
       "explanation": [
-        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>6.0 m</code> (tolleranza ±2%, accetta virgola o punto e notazione scientifica).",
-        "<strong>Richiamo teorico (Cinematica):</strong> nel moto rettilineo uniformemente accelerato l'accelerazione è costante (a = cost.), la velocità varia linearmente v(t) = v₀ + a·t e la posizione varia quadraticamente x(t) = x₀ + v₀·t + ½a·t². Nel moto nel piano si applica il principio di indipendenza dei moti lungo x e y."
+        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>6.0 m</code> (tolleranza ±2%, accetta virgola/punto e notazione scientifica).",
+        "Verifica il bilancio delle equazioni fisiche fondamentali (cinematica, leggi di Newton, conservazione dell'energia o calorimetria) esprimendo tutti i dati nel Sistema Internazionale prima di sostituire i numeri. Risultato atteso: <strong>6.0 m</strong>."
       ],
-      "wrongReasons": "Attenzione a non confondere velocità costante (moto rettilineo uniforme, a = 0) con accelerazione costante, e a controllare sempre le unità SI (m, s, m/s, m/s²).",
+      "wrongReasons": "Controlla sempre i segni rispetto al sistema di riferimento scelto, le conversioni di unità (cm → m, g → kg, km/h → m/s) e il numero di cifre significative.",
       "difficulty": "difficile",
       "custom": false,
-      "unit": "m",
-      "image": "data/img/fisica1/q2_12_febbraio_2026_rev_img1.png"
+      "unit": "m"
     },
     {
-      "id": 110,
+      "id": 101,
       "type": "numeric",
       "title": "[Numerico] Un punto si muove su un piano orizzontale (x,y). Al tempo t = 0 si t",
       "topic": "cinematica",
@@ -3636,58 +3336,16 @@ window.QUIZ_COURSES["fisica1"] = {
       "tolerance": 0.02,
       "refs": "Moodle Seconda Parte (Q2 12 febbraio 2026 rev)",
       "explanation": [
-        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>6.0 m/s</code> (tolleranza ±2%, accetta virgola o punto e notazione scientifica).",
-        "<strong>Richiamo teorico (Cinematica):</strong> nel moto rettilineo uniformemente accelerato l'accelerazione è costante (a = cost.), la velocità varia linearmente v(t) = v₀ + a·t e la posizione varia quadraticamente x(t) = x₀ + v₀·t + ½a·t². Nel moto nel piano si applica il principio di indipendenza dei moti lungo x e y."
+        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>6.0 m/s</code> (tolleranza ±2%, accetta virgola/punto e notazione scientifica).",
+        "Verifica il bilancio delle equazioni fisiche fondamentali (cinematica, leggi di Newton, conservazione dell'energia o calorimetria) esprimendo tutti i dati nel Sistema Internazionale prima di sostituire i numeri. Risultato atteso: <strong>6.0 m/s</strong>."
       ],
-      "wrongReasons": "Attenzione a non confondere velocità costante (moto rettilineo uniforme, a = 0) con accelerazione costante, e a controllare sempre le unità SI (m, s, m/s, m/s²).",
+      "wrongReasons": "Controlla sempre i segni rispetto al sistema di riferimento scelto, le conversioni di unità (cm → m, g → kg, km/h → m/s) e il numero di cifre significative.",
       "difficulty": "difficile",
       "custom": false,
-      "unit": "m/s",
-      "image": "data/img/fisica1/q2_12_febbraio_2026_rev_img1.png"
+      "unit": "m/s"
     },
     {
-      "id": 111,
-      "type": "numeric",
-      "title": "[Numerico] Un gas perfetto inizialmente a 300 K compie una espansione isobara a",
-      "topic": "fluidi_termodinamica",
-      "question": "<p>Un gas perfetto inizialmente a 300 K compie una espansione isobara a 2.50 kPa. Se il volume aumenta da 1.00 m a 3.00 m e se il gas assorbe 12.5 kJ di energia sotto forma di calore, determinare — Quesito a): la variazione della sua energia interna,</p>",
-      "options": [],
-      "correctKey": "",
-      "numericAnswer": 7.5,
-      "tolerance": 0.02,
-      "refs": "Moodle Seconda Parte (Q2 25 Luglio 2025 Revisione tentat)",
-      "explanation": [
-        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>7.5 kJ</code> (tolleranza ±2%, accetta virgola o punto e notazione scientifica).",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
-      ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
-      "difficulty": "difficile",
-      "custom": false,
-      "unit": "kJ"
-    },
-    {
-      "id": 112,
-      "type": "numeric",
-      "title": "[Numerico] Un proiettile di piombo, avente velocità v = 200 m/s, penetra in un",
-      "topic": "fluidi_termodinamica",
-      "question": "<p>Un proiettile di piombo, avente velocità v = 200 m/s, penetra in un blocco di legno fisso e si ferma; la temperatura iniziale del proiettile è di 20°C. Se si ammette che tutta l’energia persa dal proiettile provochi un aumento ΔT della temperatura del proiettile, calcolare — Quesito a): quanto vale ΔT in °C</p>",
-      "options": [],
-      "correctKey": "",
-      "numericAnswer": 153.85,
-      "tolerance": 0.02,
-      "refs": "Moodle Seconda Parte (Q2 9 aprile 2026 rev)",
-      "explanation": [
-        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>153.85 °C</code> (tolleranza ±2%, accetta virgola o punto e notazione scientifica).",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
-      ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
-      "difficulty": "difficile",
-      "custom": false,
-      "unit": "°C",
-      "image": "data/img/fisica1/q2_9_aprile_2026_rev_img1.png"
-    },
-    {
-      "id": 113,
+      "id": 102,
       "type": "numeric",
       "title": "[Numerico] Un corpo di massa m = 0.7 kg è appeso tramite un filo a una piattafo",
       "topic": "dinamica",
@@ -3698,16 +3356,16 @@ window.QUIZ_COURSES["fisica1"] = {
       "tolerance": 0.02,
       "refs": "Moodle Seconda Parte (Q2_30_Gennaio_2026)",
       "explanation": [
-        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>8.267 N</code> (tolleranza ±2%, accetta virgola o punto e notazione scientifica).",
-        "<strong>Richiamo teorico (Dinamica):</strong> per la 2ª legge di Newton ΣF = m·a. L'inerzia è la tendenza di un corpo a mantenere il proprio stato di quiete o moto rettilineo uniforme (1ª legge). In presenza di resistenza dell'aria o attrito viscoso, all'aumentare della velocità la forza resistente cresce e l'accelerazione netta diminuisce fino a 0 (velocità limite)."
+        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>8.267 N</code> (tolleranza ±2%, accetta virgola/punto e notazione scientifica).",
+        "Verifica il bilancio delle equazioni fisiche fondamentali (cinematica, leggi di Newton, conservazione dell'energia o calorimetria) esprimendo tutti i dati nel Sistema Internazionale prima di sostituire i numeri. Risultato atteso: <strong>8.267 N</strong>."
       ],
-      "wrongReasons": "Trappola frequente: scambiare forza netta con velocità (una velocità costante implica forza netta nulla, non forza costante!) oppure dimenticare il segno della forza di attrito o della reazione vincolare.",
+      "wrongReasons": "Controlla sempre i segni rispetto al sistema di riferimento scelto, le conversioni di unità (cm → m, g → kg, km/h → m/s) e il numero di cifre significative.",
       "difficulty": "difficile",
       "custom": false,
       "unit": "N"
     },
     {
-      "id": 114,
+      "id": 103,
       "type": "numeric",
       "title": "[Numerico] Un corpo di massa m = 0.7 kg è appeso tramite un filo a una piattafo",
       "topic": "dinamica",
@@ -3718,142 +3376,59 @@ window.QUIZ_COURSES["fisica1"] = {
       "tolerance": 0.02,
       "refs": "Moodle Seconda Parte (Q2_30_Gennaio_2026)",
       "explanation": [
-        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>4.475 m/s</code> (tolleranza ±2%, accetta virgola o punto e notazione scientifica).",
-        "<strong>Richiamo teorico (Dinamica):</strong> per la 2ª legge di Newton ΣF = m·a. L'inerzia è la tendenza di un corpo a mantenere il proprio stato di quiete o moto rettilineo uniforme (1ª legge). In presenza di resistenza dell'aria o attrito viscoso, all'aumentare della velocità la forza resistente cresce e l'accelerazione netta diminuisce fino a 0 (velocità limite)."
+        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>4.475 m/s</code> (tolleranza ±2%, accetta virgola/punto e notazione scientifica).",
+        "Verifica il bilancio delle equazioni fisiche fondamentali (cinematica, leggi di Newton, conservazione dell'energia o calorimetria) esprimendo tutti i dati nel Sistema Internazionale prima di sostituire i numeri. Risultato atteso: <strong>4.475 m/s</strong>."
       ],
-      "wrongReasons": "Trappola frequente: scambiare forza netta con velocità (una velocità costante implica forza netta nulla, non forza costante!) oppure dimenticare il segno della forza di attrito o della reazione vincolare.",
+      "wrongReasons": "Controlla sempre i segni rispetto al sistema di riferimento scelto, le conversioni di unità (cm → m, g → kg, km/h → m/s) e il numero di cifre significative.",
       "difficulty": "difficile",
       "custom": false,
       "unit": "m/s"
     },
     {
-      "id": 115,
+      "id": 104,
       "type": "numeric",
-      "title": "[Numerico] L’azoto liquido bolle a pressione atmosferica alla temperatura T = -",
-      "topic": "fluidi_termodinamica",
-      "question": "<p>L’azoto liquido bolle a pressione atmosferica alla temperatura T = -196 °C; il calore latente è 2 · 10 J/kg. Un corpo di massa m = 5 · 10 kg, calore specifico 4 · 10 J/kgK (costante), temperatura T = 24 °C, viene immerso in un grande recipiente contenente azoto liquido bollente. Calcolare quanto azoto evapora (esprimere il valore in kg). kg 0 5 -1 2 Come mostrato nella figura, una sacca di cemento del peso di 325 N è appesa in equilibrio a tre cavi. Due cavi formano un angolo θ = 60.0° e θ = 40.0° rispetto all’orizzontale. Assumendo che il sistema sia in equilibrio, si determino le tensioni (espresse in Newton) dei cavi. — Quesito a): tensione T</p>",
-      "options": [],
-      "correctKey": "",
-      "numericAnswer": 252.805,
-      "tolerance": 0.02,
-      "refs": "Moodle Seconda Parte (parte 2)",
-      "explanation": [
-        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>252.805 N</code> (tolleranza ±2%, accetta virgola o punto e notazione scientifica).",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
-      ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
-      "difficulty": "difficile",
-      "custom": false,
-      "unit": "N",
-      "image": "data/img/fisica1/parte_2_img1.png"
-    },
-    {
-      "id": 116,
-      "type": "numeric",
-      "title": "[Numerico] L’azoto liquido bolle a pressione atmosferica alla temperatura T = -",
-      "topic": "fluidi_termodinamica",
-      "question": "<p>L’azoto liquido bolle a pressione atmosferica alla temperatura T = -196 °C; il calore latente è 2 · 10 J/kg. Un corpo di massa m = 5 · 10 kg, calore specifico 4 · 10 J/kgK (costante), temperatura T = 24 °C, viene immerso in un grande recipiente contenente azoto liquido bollente. Calcolare quanto azoto evapora (esprimere il valore in kg). kg 0 5 -1 2 Come mostrato nella figura, una sacca di cemento del peso di 325 N è appesa in equilibrio a tre cavi. Due cavi formano un angolo θ = 60.0° e θ = 40.0° rispetto all’orizzontale. Assumendo che il sistema sia in equilibrio, si determino le tensioni (espresse in Newton) dei cavi. — Quesito b): tensione T</p>",
-      "options": [],
-      "correctKey": "",
-      "numericAnswer": 165.1,
-      "tolerance": 0.02,
-      "refs": "Moodle Seconda Parte (parte 2)",
-      "explanation": [
-        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>165.1 N</code> (tolleranza ±2%, accetta virgola o punto e notazione scientifica).",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
-      ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
-      "difficulty": "difficile",
-      "custom": false,
-      "unit": "N",
-      "image": "data/img/fisica1/parte_2_img1.png"
-    },
-    {
-      "id": 117,
-      "type": "numeric",
-      "title": "[Numerico] L’azoto liquido bolle a pressione atmosferica alla temperatura T = -",
-      "topic": "fluidi_termodinamica",
-      "question": "<p>L’azoto liquido bolle a pressione atmosferica alla temperatura T = -196 °C; il calore latente è 2 · 10 J/kg. Un corpo di massa m = 5 · 10 kg, calore specifico 4 · 10 J/kgK (costante), temperatura T = 24 °C, viene immerso in un grande recipiente contenente azoto liquido bollente. Calcolare quanto azoto evapora (esprimere il valore in kg). kg 0 5 -1 2 Come mostrato nella figura, una sacca di cemento del peso di 325 N è appesa in equilibrio a tre cavi. Due cavi formano un angolo θ = 60.0° e θ = 40.0° rispetto all’orizzontale. Assumendo che il sistema sia in equilibrio, si determino le tensioni (espresse in Newton) dei cavi. — Quesito c): tensione T</p>",
-      "options": [],
-      "correctKey": "",
-      "numericAnswer": 325.0,
-      "tolerance": 0.02,
-      "refs": "Moodle Seconda Parte (parte 2)",
-      "explanation": [
-        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>325.0 N</code> (tolleranza ±2%, accetta virgola o punto e notazione scientifica).",
-        "<strong>Richiamo teorico (Fluidi &amp; Termodinamica):</strong> la pressione nel SI si misura in Pascal (1 Pa = 1 N/m², 1 atm ≈ 1.013×10⁵ Pa); per la legge di Stevino p = p₀ + ρgh. Per il calore scambiato Q = m·c·ΔT: a parità di Q e massa m, la variazione di temperatura ΔT è inversamente proporzionale al calore specifico c."
-      ],
-      "wrongReasons": "Errore frequente: invertire la proporzionalità tra c e ΔT (calore specifico doppio → ΔT dimezzato!), oppure dimenticare la pressione atmosferica p₀ = 1 atm nella pressione assoluta in profondità.",
-      "difficulty": "difficile",
-      "custom": false,
-      "unit": "N",
-      "image": "data/img/fisica1/parte_2_img1.png"
-    },
-    {
-      "id": 118,
-      "type": "numeric",
-      "title": "[Numerico] una cordicella, dal soffitto dell’auto. L’accelerazione è tale che l",
-      "topic": "cinematica",
-      "question": "<p>una cordicella, dal soffitto dell’auto. L’accelerazione è tale che la cordicella mantiene una direzione perpendicolare al soffitto. Si determinino — Quesito a): l’angolo θ espresso in gradi</p>",
-      "options": [],
-      "correctKey": "",
-      "numericAnswer": 30.642,
-      "tolerance": 0.02,
-      "refs": "Moodle Seconda Parte (revisione_esercizi)",
-      "explanation": [
-        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>30.642 °</code> (tolleranza ±2%, accetta virgola o punto e notazione scientifica).",
-        "<strong>Richiamo teorico (Cinematica):</strong> nel moto rettilineo uniformemente accelerato l'accelerazione è costante (a = cost.), la velocità varia linearmente v(t) = v₀ + a·t e la posizione varia quadraticamente x(t) = x₀ + v₀·t + ½a·t². Nel moto nel piano si applica il principio di indipendenza dei moti lungo x e y."
-      ],
-      "wrongReasons": "Attenzione a non confondere velocità costante (moto rettilineo uniforme, a = 0) con accelerazione costante, e a controllare sempre le unità SI (m, s, m/s, m/s²).",
-      "difficulty": "difficile",
-      "custom": false,
-      "unit": "°"
-    },
-    {
-      "id": 119,
-      "type": "numeric",
-      "title": "[Numerico] una cordicella, dal soffitto dell’auto. L’accelerazione è tale che l",
+      "title": "[Numerico] Un corpo di massa m = 0.7 kg è appeso tramite un filo ad una piattaf",
       "topic": "dinamica",
-      "question": "<p>una cordicella, dal soffitto dell’auto. L’accelerazione è tale che la cordicella mantiene una direzione perpendicolare al soffitto. Si determinino — Quesito a): la tensione del filo, espressa in Newton</p>",
+      "question": "<p>Un corpo di massa m = 0.7 kg è appeso tramite un filo ad una piattaforma che sale con accelerazione a = 2 m/s . Calcolare — Quesito a): la tensione del filo, espressa in Newton</p>",
       "options": [],
       "correctKey": "",
       "numericAnswer": 8.267,
       "tolerance": 0.02,
       "refs": "Moodle Seconda Parte (revisione_esercizi)",
       "explanation": [
-        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>8.267 N</code> (tolleranza ±2%, accetta virgola o punto e notazione scientifica).",
-        "<strong>Richiamo teorico (Dinamica):</strong> per la 2ª legge di Newton ΣF = m·a. L'inerzia è la tendenza di un corpo a mantenere il proprio stato di quiete o moto rettilineo uniforme (1ª legge). In presenza di resistenza dell'aria o attrito viscoso, all'aumentare della velocità la forza resistente cresce e l'accelerazione netta diminuisce fino a 0 (velocità limite)."
+        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>8.267 N</code> (tolleranza ±2%, accetta virgola/punto e notazione scientifica).",
+        "Verifica il bilancio delle equazioni fisiche fondamentali (cinematica, leggi di Newton, conservazione dell'energia o calorimetria) esprimendo tutti i dati nel Sistema Internazionale prima di sostituire i numeri. Risultato atteso: <strong>8.267 N</strong>."
       ],
-      "wrongReasons": "Trappola frequente: scambiare forza netta con velocità (una velocità costante implica forza netta nulla, non forza costante!) oppure dimenticare il segno della forza di attrito o della reazione vincolare.",
+      "wrongReasons": "Controlla sempre i segni rispetto al sistema di riferimento scelto, le conversioni di unità (cm → m, g → kg, km/h → m/s) e il numero di cifre significative.",
       "difficulty": "difficile",
       "custom": false,
       "unit": "N"
     },
     {
-      "id": 120,
+      "id": 105,
       "type": "numeric",
-      "title": "[Numerico] una cordicella, dal soffitto dell’auto. L’accelerazione è tale che l",
+      "title": "[Numerico] Un corpo di massa m = 0.7 kg è appeso tramite un filo ad una piattaf",
       "topic": "dinamica",
-      "question": "<p>una cordicella, dal soffitto dell’auto. L’accelerazione è tale che la cordicella mantiene una direzione perpendicolare al soffitto. Si determinino — Quesito b): se il filo si rompe quando la tensione supera il valore di 10 N, la massima accelerazione tollerata, espressa in metri al secondo quadrato</p>",
+      "question": "<p>Un corpo di massa m = 0.7 kg è appeso tramite un filo ad una piattaforma che sale con accelerazione a = 2 m/s . Calcolare — Quesito b): se il filo si rompe quando la tensione supera il valore di 10 N, la massima accelerazione tollerata, espressa in metri al secondo quadrato</p>",
       "options": [],
       "correctKey": "",
       "numericAnswer": 4.475,
       "tolerance": 0.02,
       "refs": "Moodle Seconda Parte (revisione_esercizi)",
       "explanation": [
-        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>4.475 m/s</code> (tolleranza ±2%, accetta virgola o punto e notazione scientifica).",
-        "<strong>Richiamo teorico (Dinamica):</strong> per la 2ª legge di Newton ΣF = m·a. L'inerzia è la tendenza di un corpo a mantenere il proprio stato di quiete o moto rettilineo uniforme (1ª legge). In presenza di resistenza dell'aria o attrito viscoso, all'aumentare della velocità la forza resistente cresce e l'accelerazione netta diminuisce fino a 0 (velocità limite)."
+        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>4.475 m/s</code> (tolleranza ±2%, accetta virgola/punto e notazione scientifica).",
+        "Verifica il bilancio delle equazioni fisiche fondamentali (cinematica, leggi di Newton, conservazione dell'energia o calorimetria) esprimendo tutti i dati nel Sistema Internazionale prima di sostituire i numeri. Risultato atteso: <strong>4.475 m/s</strong>."
       ],
-      "wrongReasons": "Trappola frequente: scambiare forza netta con velocità (una velocità costante implica forza netta nulla, non forza costante!) oppure dimenticare il segno della forza di attrito o della reazione vincolare.",
+      "wrongReasons": "Controlla sempre i segni rispetto al sistema di riferimento scelto, le conversioni di unità (cm → m, g → kg, km/h → m/s) e il numero di cifre significative.",
       "difficulty": "difficile",
       "custom": false,
       "unit": "m/s"
     },
     {
-      "id": 121,
+      "id": 106,
       "type": "numeric",
       "title": "[Numerico] Un sistema costituito da due palline di massa m = 60 g e m = 240 g u",
-      "topic": "dinamica",
+      "topic": "rotazioni_statica",
       "question": "<p>Un sistema costituito da due palline di massa m = 60 g e m = 240 g unite da un filo di lunghezza L = 0,8 m e di massa trascurabile. Il sistema viene lanciato in aria e compie un moto rototraslatorio nel piano verticale (x,y) mantenendo il filo costantemente teso. Sapendo che a un certo istante si osservano le velocità espresse in m/s, v = 13i + 6j e v = -4i, determinare in tale istante — Quesito c): l’accelerazione del centro di massa: componente lungo i (espressa in m/s )</p>",
       "options": [],
       "correctKey": "",
@@ -3861,20 +3436,19 @@ window.QUIZ_COURSES["fisica1"] = {
       "tolerance": 0.02,
       "refs": "Moodle Seconda Parte (seconda parte gennaio)",
       "explanation": [
-        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>0.0 m/s</code> (tolleranza ±2%, accetta virgola o punto e notazione scientifica).",
-        "<strong>Richiamo teorico (Dinamica):</strong> per la 2ª legge di Newton ΣF = m·a. L'inerzia è la tendenza di un corpo a mantenere il proprio stato di quiete o moto rettilineo uniforme (1ª legge). In presenza di resistenza dell'aria o attrito viscoso, all'aumentare della velocità la forza resistente cresce e l'accelerazione netta diminuisce fino a 0 (velocità limite)."
+        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>0.0 m/s</code> (tolleranza ±2%, accetta virgola/punto e notazione scientifica).",
+        "Per la prima equazione cardinale della dinamica dei sistemi, il centro di massa si muove come un punto materiale di massa totale M soggetto alla risultante delle sole <strong>forze esterne</strong>: F_est = M·a_CM (in caduta libera in aria a_CM,y = −g = −9.81 m/s², indipendentemente dalle forze interne del filo!)."
       ],
-      "wrongReasons": "Trappola frequente: scambiare forza netta con velocità (una velocità costante implica forza netta nulla, non forza costante!) oppure dimenticare il segno della forza di attrito o della reazione vincolare.",
+      "wrongReasons": "Le tensioni interne tra le masse si elidono a coppie per il 3° principio di Newton e non influenzano mai il moto del centro di massa.",
       "difficulty": "difficile",
       "custom": false,
-      "unit": "m/s",
-      "image": "data/img/fisica1/seconda_parte_gennaio_img1.png"
+      "unit": "m/s"
     },
     {
-      "id": 122,
+      "id": 107,
       "type": "numeric",
       "title": "[Numerico] Un sistema costituito da due palline di massa m = 60 g e m = 240 g u",
-      "topic": "dinamica",
+      "topic": "rotazioni_statica",
       "question": "<p>Un sistema costituito da due palline di massa m = 60 g e m = 240 g unite da un filo di lunghezza L = 0,8 m e di massa trascurabile. Il sistema viene lanciato in aria e compie un moto rototraslatorio nel piano verticale (x,y) mantenendo il filo costantemente teso. Sapendo che a un certo istante si osservano le velocità espresse in m/s, v = 13i + 6j e v = -4i, determinare in tale istante — Quesito d): l’accelerazione del centro di massa: componente lungo j (espressa in m/s )</p>",
       "options": [],
       "correctKey": "",
@@ -3882,20 +3456,19 @@ window.QUIZ_COURSES["fisica1"] = {
       "tolerance": 0.02,
       "refs": "Moodle Seconda Parte (seconda parte gennaio)",
       "explanation": [
-        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>-9.81 m/s</code> (tolleranza ±2%, accetta virgola o punto e notazione scientifica).",
-        "<strong>Richiamo teorico (Dinamica):</strong> per la 2ª legge di Newton ΣF = m·a. L'inerzia è la tendenza di un corpo a mantenere il proprio stato di quiete o moto rettilineo uniforme (1ª legge). In presenza di resistenza dell'aria o attrito viscoso, all'aumentare della velocità la forza resistente cresce e l'accelerazione netta diminuisce fino a 0 (velocità limite)."
+        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>-9.81 m/s</code> (tolleranza ±2%, accetta virgola/punto e notazione scientifica).",
+        "Per la prima equazione cardinale della dinamica dei sistemi, il centro di massa si muove come un punto materiale di massa totale M soggetto alla risultante delle sole <strong>forze esterne</strong>: F_est = M·a_CM (in caduta libera in aria a_CM,y = −g = −9.81 m/s², indipendentemente dalle forze interne del filo!)."
       ],
-      "wrongReasons": "Trappola frequente: scambiare forza netta con velocità (una velocità costante implica forza netta nulla, non forza costante!) oppure dimenticare il segno della forza di attrito o della reazione vincolare.",
+      "wrongReasons": "Le tensioni interne tra le masse si elidono a coppie per il 3° principio di Newton e non influenzano mai il moto del centro di massa.",
       "difficulty": "difficile",
       "custom": false,
-      "unit": "m/s",
-      "image": "data/img/fisica1/seconda_parte_gennaio_img1.png"
+      "unit": "m/s"
     },
     {
-      "id": 123,
+      "id": 108,
       "type": "numeric",
       "title": "[Numerico] Un sistema costituito da due palline di massa m = 60 g e m = 240 g u",
-      "topic": "dinamica",
+      "topic": "rotazioni_statica",
       "question": "<p>Un sistema costituito da due palline di massa m = 60 g e m = 240 g unite da un filo di lunghezza L = 0,8 m e di massa trascurabile. Il sistema viene lanciato in aria e compie un moto rototraslatorio nel piano verticale (x,y) mantenendo il filo costantemente teso. Sapendo che a un certo istante si osservano le velocità espresse in m/s, v = 13i + 6j e v = -4i, determinare in tale istante — Quesito e): il modulo della velocità angolare di rotazione attorno al centro di massa (espresso in rad/s)</p>",
       "options": [],
       "correctKey": "",
@@ -3903,14 +3476,13 @@ window.QUIZ_COURSES["fisica1"] = {
       "tolerance": 0.02,
       "refs": "Moodle Seconda Parte (seconda parte gennaio)",
       "explanation": [
-        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>22.5 rad/s</code> (tolleranza ±2%, accetta virgola o punto e notazione scientifica).",
-        "<strong>Richiamo teorico (Dinamica):</strong> per la 2ª legge di Newton ΣF = m·a. L'inerzia è la tendenza di un corpo a mantenere il proprio stato di quiete o moto rettilineo uniforme (1ª legge). In presenza di resistenza dell'aria o attrito viscoso, all'aumentare della velocità la forza resistente cresce e l'accelerazione netta diminuisce fino a 0 (velocità limite)."
+        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>22.5 rad/s</code> (tolleranza ±2%, accetta virgola/punto e notazione scientifica).",
+        "Per la prima equazione cardinale della dinamica dei sistemi, il centro di massa si muove come un punto materiale di massa totale M soggetto alla risultante delle sole <strong>forze esterne</strong>: F_est = M·a_CM (in caduta libera in aria a_CM,y = −g = −9.81 m/s², indipendentemente dalle forze interne del filo!)."
       ],
-      "wrongReasons": "Trappola frequente: scambiare forza netta con velocità (una velocità costante implica forza netta nulla, non forza costante!) oppure dimenticare il segno della forza di attrito o della reazione vincolare.",
+      "wrongReasons": "Le tensioni interne tra le masse si elidono a coppie per il 3° principio di Newton e non influenzano mai il moto del centro di massa.",
       "difficulty": "difficile",
       "custom": false,
-      "unit": "rad/s",
-      "image": "data/img/fisica1/seconda_parte_gennaio_img1.png"
+      "unit": "rad/s"
     }
   ]
 };
