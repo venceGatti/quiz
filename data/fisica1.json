@@ -2,7 +2,7 @@
   "course_id": "fisica1",
   "course_title": "Fisica Sperimentale I (Moodle Q1 + Q2)",
   "course_badge": "FIS1",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "topics": {
     "cinematica": "1. Vettori e Cinematica",
     "dinamica": "2. Dinamica, Forze e Attrito",
@@ -3284,204 +3284,164 @@
       "custom": false
     },
     {
+      "title": "[Numerico] Moto nel piano (x,y) — Coordinata x(2s)",
+      "topic": "cinematica",
+      "question": "<p>Un punto si muove su un piano orizzontale (x, y). Al tempo t = 0 si trova nell’origine con velocità iniziale <strong>v<sub>0</sub> = 3 u<sub>y</sub> m/s</strong> e accelerazione costante <strong>a = 3 u<sub>x</sub> m/s<sup>2</sup></strong>. Calcolare al tempo t = 2 s la <strong>coordinata x</strong> della particella (in metri).</p>",
+      "numericAnswer": 6.0,
+      "unit": "m",
+      "refs": "Moodle Seconda Parte (Q2 12 febbraio 2026)",
+      "explanation": [
+        "<strong>Risultato ufficiale Moodle:</strong> <code>6 m</code> (tolleranza ±2%).",
+        "<strong>Svolgimento passo-passo:</strong> lungo l'asse x il moto è uniformemente accelerato con x<sub>0</sub> = 0, v<sub>0x</sub> = 0 e a<sub>x</sub> = 3 m/s<sup>2</sup>. Quindi: <code>x(t) = ½ · a<sub>x</sub> · t² = ½ · 3 · 2² = 6 m</code>."
+      ],
+      "wrongReasons": "Attenzione ai versori: v<sub>0</sub> = 3 u<sub>y</sub> è lungo y (quindi v<sub>0x</sub> = 0), mentre l'accelerazione a = 3 u<sub>x</sub> è lungo x!",
       "id": 99,
       "type": "numeric",
-      "title": "[Numerico] Un punto si muove su un piano orizzontale (x,y). Al tempo t = 0 si t",
-      "topic": "cinematica",
-      "question": "<p>Un punto si muove su un piano orizzontale (x,y). Al tempo t = 0 si trova nell’origine del sistema di riferimento con una velocità iniziale v = 3 u m/s. L’accelerazione è costante, a = 3 u m/s . Calcolare al tempo t = 2 s — Quesito a): la coordinata in x della particella, espressa in metri</p>",
       "options": [],
       "correctKey": "",
-      "numericAnswer": 6.0,
       "tolerance": 0.02,
-      "refs": "Moodle Seconda Parte (Q2 12 febbraio 2026 rev)",
-      "explanation": [
-        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>6.0 m</code> (tolleranza ±2%, accetta virgola/punto e notazione scientifica).",
-        "Verifica il bilancio delle equazioni fisiche fondamentali (cinematica, leggi di Newton, conservazione dell'energia o calorimetria) esprimendo tutti i dati nel Sistema Internazionale prima di sostituire i numeri. Risultato atteso: <strong>6.0 m</strong>."
-      ],
-      "wrongReasons": "Controlla sempre i segni rispetto al sistema di riferimento scelto, le conversioni di unità (cm → m, g → kg, km/h → m/s) e il numero di cifre significative.",
       "difficulty": "difficile",
-      "custom": false,
-      "unit": "m"
+      "custom": false
     },
     {
+      "title": "[Numerico] Moto nel piano (x,y) — Coordinata y(2s)",
+      "topic": "cinematica",
+      "question": "<p>Un punto si muove su un piano orizzontale (x, y). Al tempo t = 0 si trova nell’origine con velocità iniziale <strong>v<sub>0</sub> = 3 u<sub>y</sub> m/s</strong> e accelerazione costante <strong>a = 3 u<sub>x</sub> m/s<sup>2</sup></strong>. Calcolare al tempo t = 2 s la <strong>coordinata y</strong> della particella (in metri).</p>",
+      "numericAnswer": 6.0,
+      "unit": "m",
+      "refs": "Moodle Seconda Parte (Q2 12 febbraio 2026)",
+      "explanation": [
+        "<strong>Risultato ufficiale Moodle:</strong> <code>6 m</code> (tolleranza ±2%).",
+        "<strong>Svolgimento passo-passo:</strong> lungo l'asse y non c'è accelerazione (a<sub>y</sub> = 0), quindi il moto è rettilineo uniforme con v<sub>0y</sub> = 3 m/s: <code>y(t) = v<sub>0y</sub> · t = 3 · 2 = 6 m</code>."
+      ],
+      "wrongReasons": "Non applicare il termine ½at² lungo y: l'accelerazione è diretta esclusivamente lungo u<sub>x</sub>.",
       "id": 100,
       "type": "numeric",
-      "title": "[Numerico] Un punto si muove su un piano orizzontale (x,y). Al tempo t = 0 si t",
-      "topic": "cinematica",
-      "question": "<p>Un punto si muove su un piano orizzontale (x,y). Al tempo t = 0 si trova nell’origine del sistema di riferimento con una velocità iniziale v = 3 u m/s. L’accelerazione è costante, a = 3 u m/s . Calcolare al tempo t = 2 s — Quesito b): la coordinata in y della particella, espressa in metri</p>",
       "options": [],
       "correctKey": "",
-      "numericAnswer": 6.0,
       "tolerance": 0.02,
-      "refs": "Moodle Seconda Parte (Q2 12 febbraio 2026 rev)",
-      "explanation": [
-        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>6.0 m</code> (tolleranza ±2%, accetta virgola/punto e notazione scientifica).",
-        "Verifica il bilancio delle equazioni fisiche fondamentali (cinematica, leggi di Newton, conservazione dell'energia o calorimetria) esprimendo tutti i dati nel Sistema Internazionale prima di sostituire i numeri. Risultato atteso: <strong>6.0 m</strong>."
-      ],
-      "wrongReasons": "Controlla sempre i segni rispetto al sistema di riferimento scelto, le conversioni di unità (cm → m, g → kg, km/h → m/s) e il numero di cifre significative.",
       "difficulty": "difficile",
-      "custom": false,
-      "unit": "m"
+      "custom": false
     },
     {
+      "title": "[Numerico] Moto nel piano (x,y) — Componente velocità v_x(2s)",
+      "topic": "cinematica",
+      "question": "<p>Un punto si muove su un piano orizzontale (x, y). Al tempo t = 0 si trova nell’origine con velocità iniziale <strong>v<sub>0</sub> = 3 u<sub>y</sub> m/s</strong> e accelerazione costante <strong>a = 3 u<sub>x</sub> m/s<sup>2</sup></strong>. Calcolare al tempo t = 2 s la componente della velocità <strong>v<sub>x</sub></strong> (in m/s).</p>",
+      "numericAnswer": 6.0,
+      "unit": "m/s",
+      "refs": "Moodle Seconda Parte (Q2 12 febbraio 2026)",
+      "explanation": [
+        "<strong>Risultato ufficiale Moodle:</strong> <code>6 m/s</code> (tolleranza ±2%).",
+        "<strong>Svolgimento passo-passo:</strong> lungo l'asse x la velocità varia linearmente: <code>v<sub>x</sub>(t) = v<sub>0x</sub> + a<sub>x</sub> · t = 0 + 3 · 2 = 6 m/s</code>."
+      ],
+      "wrongReasons": "Ricorda che v<sub>0x</sub> = 0 (i 3 m/s iniziali sono lungo y, non lungo x).",
       "id": 101,
       "type": "numeric",
-      "title": "[Numerico] Un punto si muove su un piano orizzontale (x,y). Al tempo t = 0 si t",
-      "topic": "cinematica",
-      "question": "<p>Un punto si muove su un piano orizzontale (x,y). Al tempo t = 0 si trova nell’origine del sistema di riferimento con una velocità iniziale v = 3 u m/s. L’accelerazione è costante, a = 3 u m/s . Calcolare al tempo t = 2 s — Quesito c): la componente della velocità lungo la x, espressa in metri al secondo</p>",
       "options": [],
       "correctKey": "",
-      "numericAnswer": 6.0,
       "tolerance": 0.02,
-      "refs": "Moodle Seconda Parte (Q2 12 febbraio 2026 rev)",
-      "explanation": [
-        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>6.0 m/s</code> (tolleranza ±2%, accetta virgola/punto e notazione scientifica).",
-        "Verifica il bilancio delle equazioni fisiche fondamentali (cinematica, leggi di Newton, conservazione dell'energia o calorimetria) esprimendo tutti i dati nel Sistema Internazionale prima di sostituire i numeri. Risultato atteso: <strong>6.0 m/s</strong>."
-      ],
-      "wrongReasons": "Controlla sempre i segni rispetto al sistema di riferimento scelto, le conversioni di unità (cm → m, g → kg, km/h → m/s) e il numero di cifre significative.",
       "difficulty": "difficile",
-      "custom": false,
-      "unit": "m/s"
+      "custom": false
     },
     {
+      "title": "[Numerico] Corpo appeso a piattaforma in salita — Tensione filo",
+      "topic": "dinamica",
+      "question": "<p>Un corpo di massa <strong>m = 0.7 kg</strong> è appeso tramite un filo a una piattaforma che sale con accelerazione <strong>a = 2 m/s<sup>2</sup></strong>. Calcolare la <strong>tensione T</strong> del filo (in Newton).</p>",
+      "numericAnswer": 8.267,
+      "unit": "N",
+      "refs": "Moodle Seconda Parte (Q2 30 Gennaio 2026)",
+      "explanation": [
+        "<strong>Risultato ufficiale Moodle:</strong> <code>8.267 N</code> (tolleranza ±2%).",
+        "<strong>Svolgimento passo-passo:</strong> orientando l'asse verticale verso l'alto, la 2ª legge di Newton dà <code>T − m·g = m·a</code> ⇒ <code>T = m·(g + a) = 0.7 · (9.81 + 2) = 0.7 · 11.81 = 8.267 N</code>."
+      ],
+      "wrongReasons": "Errore classico: sottrarre a invece di sommarla (se la piattaforma accelera verso l'alto, il filo deve sostenere sia il peso mg sia fornire la spinta ma verso l'alto!).",
       "id": 102,
       "type": "numeric",
-      "title": "[Numerico] Un corpo di massa m = 0.7 kg è appeso tramite un filo a una piattafo",
-      "topic": "dinamica",
-      "question": "<p>Un corpo di massa m = 0.7 kg è appeso tramite un filo a una piattaforma che sale con accelerazione a = 2 m/s2. Calcolare: — Quesito a): la tensione del filo espressa in N:</p>",
       "options": [],
       "correctKey": "",
-      "numericAnswer": 8.267,
       "tolerance": 0.02,
-      "refs": "Moodle Seconda Parte (Q2_30_Gennaio_2026)",
-      "explanation": [
-        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>8.267 N</code> (tolleranza ±2%, accetta virgola/punto e notazione scientifica).",
-        "Verifica il bilancio delle equazioni fisiche fondamentali (cinematica, leggi di Newton, conservazione dell'energia o calorimetria) esprimendo tutti i dati nel Sistema Internazionale prima di sostituire i numeri. Risultato atteso: <strong>8.267 N</strong>."
-      ],
-      "wrongReasons": "Controlla sempre i segni rispetto al sistema di riferimento scelto, le conversioni di unità (cm → m, g → kg, km/h → m/s) e il numero di cifre significative.",
       "difficulty": "difficile",
-      "custom": false,
-      "unit": "N"
+      "custom": false
     },
     {
+      "title": "[Numerico] Corpo appeso a piattaforma — Accelerazione massima",
+      "topic": "dinamica",
+      "question": "<p>Un corpo di massa <strong>m = 0.7 kg</strong> è appeso tramite un filo a una piattaforma che sale verticalmente. Se il filo si rompe quando la tensione supera <strong>T<sub>max</sub> = 10 N</strong>, calcolare la <strong>massima accelerazione</strong> tollerata (in m/s<sup>2</sup>).</p>",
+      "numericAnswer": 4.475,
+      "unit": "m/s²",
+      "refs": "Moodle Seconda Parte (Q2 30 Gennaio 2026)",
+      "explanation": [
+        "<strong>Risultato ufficiale Moodle:</strong> <code>4.475 m/s²</code> (tolleranza ±2%).",
+        "<strong>Svolgimento passo-passo:</strong> da <code>T<sub>max</sub> = m·(g + a<sub>max</sub>)</code> si ricava <code>a<sub>max</sub> = T<sub>max</sub>/m − g = 10/0.7 − 9.81 = 14.286 − 9.81 = 4.475 m/s²</code>."
+      ],
+      "wrongReasons": "Dimenticare di sottrarre g = 9.81 m/s² restituisce 14.29 m/s² (che sarebbe l'accelerazione solo in assenza di gravità!).",
       "id": 103,
       "type": "numeric",
-      "title": "[Numerico] Un corpo di massa m = 0.7 kg è appeso tramite un filo a una piattafo",
-      "topic": "dinamica",
-      "question": "<p>Un corpo di massa m = 0.7 kg è appeso tramite un filo a una piattaforma che sale con accelerazione a = 2 m/s2. Calcolare: — Quesito b): se il filo si rompe quando la tensione supera il valore di 10 N, la massima accelerazione tollerata espressa in m/s</p>",
       "options": [],
       "correctKey": "",
-      "numericAnswer": 4.475,
       "tolerance": 0.02,
-      "refs": "Moodle Seconda Parte (Q2_30_Gennaio_2026)",
-      "explanation": [
-        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>4.475 m/s</code> (tolleranza ±2%, accetta virgola/punto e notazione scientifica).",
-        "Verifica il bilancio delle equazioni fisiche fondamentali (cinematica, leggi di Newton, conservazione dell'energia o calorimetria) esprimendo tutti i dati nel Sistema Internazionale prima di sostituire i numeri. Risultato atteso: <strong>4.475 m/s</strong>."
-      ],
-      "wrongReasons": "Controlla sempre i segni rispetto al sistema di riferimento scelto, le conversioni di unità (cm → m, g → kg, km/h → m/s) e il numero di cifre significative.",
       "difficulty": "difficile",
-      "custom": false,
-      "unit": "m/s"
+      "custom": false
     },
     {
+      "title": "[Numerico] Due palline unite da un filo — a_CM componente x",
+      "topic": "rotazioni_statica",
+      "question": "<p>Un sistema costituito da due palline di massa <strong>m<sub>1</sub> = 60 g</strong> e <strong>m<sub>2</sub> = 240 g</strong> unite da un filo teso di lunghezza <strong>L = 0.8 m</strong> e massa trascurabile viene lanciato in aria nel piano verticale (x, y). A un certo istante le velocità sono <strong>v<sub>1</sub> = 13i + 6j m/s</strong> e <strong>v<sub>2</sub> = −4i m/s</strong>. Determinare la componente lungo <strong>i</strong> dell'accelerazione del centro di massa (in m/s<sup>2</sup>).</p>",
+      "numericAnswer": 0.0,
+      "unit": "m/s²",
+      "refs": "Moodle Seconda Parte (seconda parte gennaio)",
+      "explanation": [
+        "<strong>Risultato ufficiale Moodle:</strong> <code>0 m/s²</code>.",
+        "<strong>Svolgimento passo-passo:</strong> per la 1ª equazione cardinale <code>M · a<sub>CM</sub> = F<sub>est</sub></code>. In aria agisce solo la gravità verticale (lungo −j); lungo l'asse orizzontale i non ci sono forze esterne ⇒ <code>a<sub>CM,x</sub> = 0 m/s²</code>."
+      ],
+      "wrongReasons": "Le tensioni del filo sono forze interne che si elidono a coppie e non modificano mai l'accelerazione del centro di massa.",
       "id": 104,
       "type": "numeric",
-      "title": "[Numerico] Un corpo di massa m = 0.7 kg è appeso tramite un filo ad una piattaf",
-      "topic": "dinamica",
-      "question": "<p>Un corpo di massa m = 0.7 kg è appeso tramite un filo ad una piattaforma che sale con accelerazione a = 2 m/s . Calcolare — Quesito a): la tensione del filo, espressa in Newton</p>",
       "options": [],
       "correctKey": "",
-      "numericAnswer": 8.267,
       "tolerance": 0.02,
-      "refs": "Moodle Seconda Parte (revisione_esercizi)",
-      "explanation": [
-        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>8.267 N</code> (tolleranza ±2%, accetta virgola/punto e notazione scientifica).",
-        "Verifica il bilancio delle equazioni fisiche fondamentali (cinematica, leggi di Newton, conservazione dell'energia o calorimetria) esprimendo tutti i dati nel Sistema Internazionale prima di sostituire i numeri. Risultato atteso: <strong>8.267 N</strong>."
-      ],
-      "wrongReasons": "Controlla sempre i segni rispetto al sistema di riferimento scelto, le conversioni di unità (cm → m, g → kg, km/h → m/s) e il numero di cifre significative.",
       "difficulty": "difficile",
-      "custom": false,
-      "unit": "N"
+      "custom": false
     },
     {
+      "title": "[Numerico] Due palline unite da un filo — a_CM componente y",
+      "topic": "rotazioni_statica",
+      "question": "<p>Un sistema costituito da due palline di massa <strong>m<sub>1</sub> = 60 g</strong> e <strong>m<sub>2</sub> = 240 g</strong> unite da un filo teso di lunghezza <strong>L = 0.8 m</strong> e massa trascurabile viene lanciato in aria nel piano verticale (x, y). A un certo istante le velocità sono <strong>v<sub>1</sub> = 13i + 6j m/s</strong> e <strong>v<sub>2</sub> = −4i m/s</strong>. Determinare la componente lungo <strong>j</strong> dell'accelerazione del centro di massa (in m/s<sup>2</sup>).</p>",
+      "numericAnswer": -9.81,
+      "unit": "m/s²",
+      "refs": "Moodle Seconda Parte (seconda parte gennaio)",
+      "explanation": [
+        "<strong>Risultato ufficiale Moodle:</strong> <code>−9.81 m/s²</code> (tolleranza ±2%).",
+        "<strong>Svolgimento passo-passo:</strong> l'unica forza esterna sul sistema è la forza peso totale <code>F<sub>est</sub> = −(m<sub>1</sub> + m<sub>2</sub>) g j</code>. Dalla 1ª equazione cardinale <code>a<sub>CM,y</sub> = −g = −9.81 m/s²</code>."
+      ],
+      "wrongReasons": "Attenzione al segno meno: l'asse j è rivolto verso l'alto, quindi l'accelerazione di gravità ha componente −9.81 m/s².",
       "id": 105,
       "type": "numeric",
-      "title": "[Numerico] Un corpo di massa m = 0.7 kg è appeso tramite un filo ad una piattaf",
-      "topic": "dinamica",
-      "question": "<p>Un corpo di massa m = 0.7 kg è appeso tramite un filo ad una piattaforma che sale con accelerazione a = 2 m/s . Calcolare — Quesito b): se il filo si rompe quando la tensione supera il valore di 10 N, la massima accelerazione tollerata, espressa in metri al secondo quadrato</p>",
       "options": [],
       "correctKey": "",
-      "numericAnswer": 4.475,
       "tolerance": 0.02,
-      "refs": "Moodle Seconda Parte (revisione_esercizi)",
-      "explanation": [
-        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>4.475 m/s</code> (tolleranza ±2%, accetta virgola/punto e notazione scientifica).",
-        "Verifica il bilancio delle equazioni fisiche fondamentali (cinematica, leggi di Newton, conservazione dell'energia o calorimetria) esprimendo tutti i dati nel Sistema Internazionale prima di sostituire i numeri. Risultato atteso: <strong>4.475 m/s</strong>."
-      ],
-      "wrongReasons": "Controlla sempre i segni rispetto al sistema di riferimento scelto, le conversioni di unità (cm → m, g → kg, km/h → m/s) e il numero di cifre significative.",
       "difficulty": "difficile",
-      "custom": false,
-      "unit": "m/s"
+      "custom": false
     },
     {
+      "title": "[Numerico] Due palline unite da un filo — Velocità angolare ω",
+      "topic": "rotazioni_statica",
+      "question": "<p>Un sistema costituito da due palline di massa <strong>m<sub>1</sub> = 60 g</strong> e <strong>m<sub>2</sub> = 240 g</strong> unite da un filo teso di lunghezza <strong>L = 0.8 m</strong> e massa trascurabile viene lanciato in aria nel piano verticale (x, y). A un certo istante le velocità sono <strong>v<sub>1</sub> = 13i + 6j m/s</strong> e <strong>v<sub>2</sub> = −4i m/s</strong>. Determinare il modulo della <strong>velocità angolare ω</strong> di rotazione attorno al centro di massa (in rad/s).</p>",
+      "numericAnswer": 22.5,
+      "unit": "rad/s",
+      "refs": "Moodle Seconda Parte (seconda parte gennaio)",
+      "explanation": [
+        "<strong>Risultato ufficiale Moodle:</strong> <code>22.5 rad/s</code> (tolleranza ±2%).",
+        "<strong>Svolgimento passo-passo:</strong> poiché il filo resta teso (distanza L = 0.8 m costante), la velocità relativa tra le due masse è puramente tangenziale: <code>v<sub>rel</sub> = v<sub>1</sub> − v<sub>2</sub> = (13 − (−4))i + 6j = 17i + 6j m/s</code>. Il suo modulo è <code>|v<sub>rel</sub>| = √(17² + 6²) = √325 ≈ 18.03 m/s</code>, da cui <code>ω = |v<sub>rel</sub>| / L = 18.03 / 0.8 ≈ 22.53 rad/s</code>."
+      ],
+      "wrongReasons": "Errore classico: fare 13 − 4 = 9 invece di 13 − (−4) = 17 nella differenza vettoriale v<sub>1</sub> − v<sub>2</sub>, oppure dimenticare la componente 6j.",
       "id": 106,
       "type": "numeric",
-      "title": "[Numerico] Un sistema costituito da due palline di massa m = 60 g e m = 240 g u",
-      "topic": "rotazioni_statica",
-      "question": "<p>Un sistema costituito da due palline di massa m = 60 g e m = 240 g unite da un filo di lunghezza L = 0,8 m e di massa trascurabile. Il sistema viene lanciato in aria e compie un moto rototraslatorio nel piano verticale (x,y) mantenendo il filo costantemente teso. Sapendo che a un certo istante si osservano le velocità espresse in m/s, v = 13i + 6j e v = -4i, determinare in tale istante — Quesito c): l’accelerazione del centro di massa: componente lungo i (espressa in m/s )</p>",
       "options": [],
       "correctKey": "",
-      "numericAnswer": 0.0,
       "tolerance": 0.02,
-      "refs": "Moodle Seconda Parte (seconda parte gennaio)",
-      "explanation": [
-        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>0.0 m/s</code> (tolleranza ±2%, accetta virgola/punto e notazione scientifica).",
-        "Per la prima equazione cardinale della dinamica dei sistemi, il centro di massa si muove come un punto materiale di massa totale M soggetto alla risultante delle sole <strong>forze esterne</strong>: F_est = M·a_CM (in caduta libera in aria a_CM,y = −g = −9.81 m/s², indipendentemente dalle forze interne del filo!)."
-      ],
-      "wrongReasons": "Le tensioni interne tra le masse si elidono a coppie per il 3° principio di Newton e non influenzano mai il moto del centro di massa.",
       "difficulty": "difficile",
-      "custom": false,
-      "unit": "m/s"
-    },
-    {
-      "id": 107,
-      "type": "numeric",
-      "title": "[Numerico] Un sistema costituito da due palline di massa m = 60 g e m = 240 g u",
-      "topic": "rotazioni_statica",
-      "question": "<p>Un sistema costituito da due palline di massa m = 60 g e m = 240 g unite da un filo di lunghezza L = 0,8 m e di massa trascurabile. Il sistema viene lanciato in aria e compie un moto rototraslatorio nel piano verticale (x,y) mantenendo il filo costantemente teso. Sapendo che a un certo istante si osservano le velocità espresse in m/s, v = 13i + 6j e v = -4i, determinare in tale istante — Quesito d): l’accelerazione del centro di massa: componente lungo j (espressa in m/s )</p>",
-      "options": [],
-      "correctKey": "",
-      "numericAnswer": -9.81,
-      "tolerance": 0.02,
-      "refs": "Moodle Seconda Parte (seconda parte gennaio)",
-      "explanation": [
-        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>-9.81 m/s</code> (tolleranza ±2%, accetta virgola/punto e notazione scientifica).",
-        "Per la prima equazione cardinale della dinamica dei sistemi, il centro di massa si muove come un punto materiale di massa totale M soggetto alla risultante delle sole <strong>forze esterne</strong>: F_est = M·a_CM (in caduta libera in aria a_CM,y = −g = −9.81 m/s², indipendentemente dalle forze interne del filo!)."
-      ],
-      "wrongReasons": "Le tensioni interne tra le masse si elidono a coppie per il 3° principio di Newton e non influenzano mai il moto del centro di massa.",
-      "difficulty": "difficile",
-      "custom": false,
-      "unit": "m/s"
-    },
-    {
-      "id": 108,
-      "type": "numeric",
-      "title": "[Numerico] Un sistema costituito da due palline di massa m = 60 g e m = 240 g u",
-      "topic": "rotazioni_statica",
-      "question": "<p>Un sistema costituito da due palline di massa m = 60 g e m = 240 g unite da un filo di lunghezza L = 0,8 m e di massa trascurabile. Il sistema viene lanciato in aria e compie un moto rototraslatorio nel piano verticale (x,y) mantenendo il filo costantemente teso. Sapendo che a un certo istante si osservano le velocità espresse in m/s, v = 13i + 6j e v = -4i, determinare in tale istante — Quesito e): il modulo della velocità angolare di rotazione attorno al centro di massa (espresso in rad/s)</p>",
-      "options": [],
-      "correctKey": "",
-      "numericAnswer": 22.5,
-      "tolerance": 0.02,
-      "refs": "Moodle Seconda Parte (seconda parte gennaio)",
-      "explanation": [
-        "<strong>Risultato numerico ufficiale Moodle:</strong> <code>22.5 rad/s</code> (tolleranza ±2%, accetta virgola/punto e notazione scientifica).",
-        "Per la prima equazione cardinale della dinamica dei sistemi, il centro di massa si muove come un punto materiale di massa totale M soggetto alla risultante delle sole <strong>forze esterne</strong>: F_est = M·a_CM (in caduta libera in aria a_CM,y = −g = −9.81 m/s², indipendentemente dalle forze interne del filo!)."
-      ],
-      "wrongReasons": "Le tensioni interne tra le masse si elidono a coppie per il 3° principio di Newton e non influenzano mai il moto del centro di massa.",
-      "difficulty": "difficile",
-      "custom": false,
-      "unit": "rad/s"
+      "custom": false
     }
   ]
 }
