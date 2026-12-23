@@ -16,6 +16,7 @@
   ]);
   const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
   const COURSE_ID_RE = /^[a-z0-9_]{2,40}$/;
+  const SAFE_IMAGE_PATH_RE = /^data\/img\/[a-z0-9_/-]+\.(png|webp|jpg)$/i;
   const VALID_TYPES = new Set(["mcq", "true_false", "numeric", "open"]);
   const VALID_MCQ_KEYS = new Set(["a", "b", "c", "d", "e", "f"]);
   const VALID_TF_KEYS = new Set(["v", "f"]);
@@ -199,6 +200,13 @@
     }
     if (wrongReasons) normalized.wrongReasons = wrongReasons;
     if (sourceNote) normalized.sourceNote = sourceNote;
+    if (raw.keepOptionOrder === true) normalized.keepOptionOrder = true;
+    if (raw.image !== undefined && raw.image !== null && raw.image !== "") {
+      if (typeof raw.image !== "string" || !SAFE_IMAGE_PATH_RE.test(raw.image.trim())) {
+        return { ok: false, error: `Domanda #${id}: percorso 'image' non sicuro o non valido.` };
+      }
+      normalized.image = raw.image.trim();
+    }
 
     return { ok: true, normalized: normalized };
   }
@@ -405,7 +413,7 @@
     const elapsedSec = safeNonNegInt(rawSess.elapsedSec, 0);
     const accumulatedMs = safeNonNegInt(rawSess.accumulatedMs, elapsedSec * 1000);
 
-    const validScoring = new Set(["standard", "penalty", "pajc10", "severe", "normativa", "custom"]);
+    const validScoring = new Set(["standard", "penalty", "pajc10", "severe", "normativa", "analisi6", "custom"]);
     const scoring = validScoring.has(rawSess.scoring) ? rawSess.scoring : "standard";
     let scoringConfig = null;
     if (isPlainObject(rawSess.scoringConfig)) {

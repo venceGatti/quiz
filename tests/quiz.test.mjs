@@ -529,11 +529,48 @@ test("Suite completa JSDOM (SEC-02..04, BUG-01..07, INF-01..04)", async (t) => {
       assert.equal(statVals.length, 1);
       assert.equal(statVals[0].correct, 1);
 
-      // 4) Numeric helper con tolleranza ±2% e virgola italiana
+      // 4) Numeric helper con tolleranza ±2%, virgola italiana e notazione scientifica
       const numQ = { type: "numeric", numericAnswer: 12.5, tolerance: 0.02 };
       assert.equal(window.QuizFormatHelpers.isNumericAnswerCorrect(numQ, "12,5"), true);
       assert.equal(window.QuizFormatHelpers.isNumericAnswerCorrect(numQ, "12.7"), true);
       assert.equal(window.QuizFormatHelpers.isNumericAnswerCorrect(numQ, "14.0"), false);
+      const sciQ = { type: "numeric", numericAnswer: 0.0015, tolerance: 0.02 };
+      assert.equal(window.QuizFormatHelpers.isNumericAnswerCorrect(sciQ, "1.5e-3"), true);
+      assert.equal(window.QuizFormatHelpers.isNumericAnswerCorrect(sciQ, "1,5*10^-3"), true);
+
+      // 5) Analisi II (Colombo): immagine ritagliata + 4 opzioni fisse A/B/C/D + lavagna
+      sel.value = "analisi2";
+      sel.dispatchEvent(new window.Event("change"));
+      limInp.value = "1";
+      limInp.dispatchEvent(new window.Event("input"));
+      document.getElementById("btnStartQuiz").click();
+      assert.equal(document.getElementById("quizImageWrap").classList.contains("hidden"), false, "Analisi II deve mostrare immagine LaTeX");
+      assert.ok(document.querySelector("#quizImageWrap img.question-img"), "Tag img presente");
+      assert.equal(document.querySelectorAll("#quizOptions .option-btn").length, 4);
+      // Toggle lavagna
+      const spPanel = document.getElementById("scratchpadPanel");
+      assert.equal(spPanel.classList.contains("hidden"), true);
+      document.getElementById("btnToggleScratchpad").click();
+      assert.equal(spPanel.classList.contains("hidden"), false, "Lavagna deve aprirsi al click");
+      document.getElementById("btnFinishQuiz").click();
+
+      // 6) Fisica I (Moodle Q1 + Q2): contiene sia mcq sia numeric
+      const f1Qs = window.QUIZ_COURSES.fisica1.questions;
+      assert.ok(f1Qs.some(q => q.type === "mcq"), "Fisica I deve avere domande MCQ");
+      assert.ok(f1Qs.some(q => q.type === "numeric"), "Fisica I deve avere domande numeriche");
+
+      // 7) Validazione sicura percorso image in QuizSchema
+      const badImgCourse = {
+        course_id: "user_badimg",
+        topics: { t1: "T1" },
+        questions: [{
+          id: 1, type: "mcq", title: "T", topic: "t1", question: "Q",
+          image: "https://evil.example/x.png",
+          options: [{ origKey: "a", text: "A" }, { origKey: "b", text: "B" }],
+          correctKey: "a", refs: "R", explanation: ["E"], difficulty: "facile"
+        }]
+      };
+      assert.equal(window.QuizSchema.validateCourse(badImgCourse, { requireUserPrefix: true }).ok, false);
 
       assert.equal(errors.length, 0, `Errori JS imprevisti: ${errors.join("; ")}`);
     } finally {

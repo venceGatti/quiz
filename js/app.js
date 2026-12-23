@@ -170,11 +170,41 @@
     penalty: { label: "Penalità", correct: 1, wrong: -0.25, blank: 0, scale: 30, pass: 18 },
     pajc10: { label: "PAJC /10", correct: 1, wrong: -0.25, blank: 0, scale: 10, pass: 5 },
     normativa: { label: "Normativa TLC", correct: 1, wrong: -0.5, blank: 0, scale: 30, pass: 18 },
+    analisi6: { label: "Analisi II /6", correct: 1, wrong: 0, blank: 0, scale: 6, pass: 4 },
     severe: { label: "Severo", correct: 1, wrong: -0.5, blank: 0, scale: 30, pass: 18 }
   };
 
+  const SAFE_IMAGE_PATH_RE = /^data\/img\/[a-z0-9_/-]+\.(png|webp|jpg)$/i;
+
+  function isSafeImagePath(p) {
+    return typeof p === "string" && SAFE_IMAGE_PATH_RE.test(p.trim());
+  }
+
+  function createSafeImageNode(imgPath, altText) {
+    if (!isSafeImagePath(imgPath)) return null;
+    const img = document.createElement("img");
+    img.className = "question-img";
+    img.loading = "lazy";
+    img.src = imgPath.trim();
+    img.alt = altText || "Figura o traccia esercizio";
+    return img;
+  }
+
   function getQuestionType(q) {
     return (q && typeof q.type === "string" && q.type) ? q.type : "mcq";
+  }
+
+  function parseNumericInput(raw) {
+    if (typeof raw !== "string") return NaN;
+    let s = raw.trim().replace(/,/g, ".").replace(/\s+/g, "");
+    // Supporta notazione scientifica tipo 1.5*10^-3 o 1.5×10^-3 o 1.5x10^-3
+    const sciMatch = s.match(/^([+-]?\d+(?:\.\d+)?)[*x×]10\^?\(?([+-]?\d+)\)?$/i);
+    if (sciMatch) {
+      const mant = Number(sciMatch[1]);
+      const exp = Number(sciMatch[2]);
+      if (Number.isFinite(mant) && Number.isFinite(exp)) return mant * Math.pow(10, exp);
+    }
+    return Number(s);
   }
 
   function isNumericAnswerCorrect(q, rawInput) {
@@ -182,12 +212,11 @@
     const trimmed = rawInput.trim();
     if (!trimmed) return false;
     if (typeof q.numericAnswer === "number" && Number.isFinite(q.numericAnswer)) {
-      const normalizedNum = trimmed.replace(",", ".").replace(/\s+/g, "");
-      const parsed = Number(normalizedNum);
+      const parsed = parseNumericInput(trimmed);
       if (Number.isFinite(parsed)) {
         const tol = (typeof q.tolerance === "number" && Number.isFinite(q.tolerance) && q.tolerance >= 0) ? q.tolerance : 0.02;
         const target = q.numericAnswer;
-        if (target === 0) return Math.abs(parsed) <= tol;
+        if (Math.abs(target) < 0.05) return Math.abs(parsed - target) <= Math.max(0.01, Math.abs(target) * tol);
         return Math.abs(parsed - target) <= Math.abs(target) * tol + 1e-9;
       }
     }
@@ -746,9 +775,10 @@
         };
       }
       const keys = (q.options || []).map(o => o.origKey);
+      const shouldShuffleOpts = shuffleOpts && !q.keepOptionOrder;
       return {
         qid: q.id,
-        optionOrder: shuffleOpts ? shuffleArray(keys) : keys.slice(),
+        optionOrder: shouldShuffleOpts ? shuffleArray(keys) : keys.slice(),
         selectedOrigKey: null,
         flagged: false,
         locked: false
@@ -868,6 +898,18 @@
 
     document.getElementById("quizQuestionTitle").textContent = `${q.id}. ${q.title}`;
     document.getElementById("quizQuestionText").innerHTML = Sanitize.sanitizeHtml(q.question);
+
+    const imgWrap = document.getElementById("quizImageWrap");
+    if (imgWrap) {
+      imgWrap.innerHTML = "";
+      const imgNode = createSafeImageNode(q.image, `Traccia o figura domanda #${q.id}`);
+      if (imgNode) {
+        imgWrap.appendChild(imgNode);
+        imgWrap.classList.remove("hidden");
+      } else {
+        imgWrap.classList.add("hidden");
+      }
+    }
 
     const optsWrap = document.getElementById("quizOptions");
     optsWrap.innerHTML = "";
@@ -1350,9 +1392,17 @@
           </div>
         </div>
         <div style="margin-bottom:0.55rem;">${Sanitize.sanitizeHtml(q.question)}</div>
+        <div class="summary-img-slot"></div>
         <div class="soft" style="margin-bottom:0.45rem;"><strong>Tua risposta:</strong> ${yourLabelHtml}</div>
         ${buildExplanationHTML(q, it.optionOrder, isBlank ? "neutral" : isCorrect ? "ok" : "ko", isBlank ? "Soluzione" : isCorrect ? "✓ Risposta esatta" : "✕ Risposta errata")}
       `;
+      const sumImgSlot = card.querySelector(".summary-img-slot");
+      if (sumImgSlot && isSafeImagePath(q.image)) {
+        const w = document.createElement("div");
+        w.className = "question-img-wrap";
+        w.appendChild(createSafeImageNode(q.image, `Figura domanda #${q.id}`));
+        sumImgSlot.appendChild(w);
+      }
       listWrap.appendChild(card);
     });
   }
@@ -1471,12 +1521,20 @@
           </div>
         </div>
         <div style="margin-bottom:0.5rem;">${Sanitize.sanitizeHtml(q.question)}</div>
+        <div class="browse-img-slot"></div>
         <div>${optsHtml}</div>
         <details style="margin-top:0.65rem;">
           <summary style="cursor:pointer; font-weight:600; color:var(--primary); font-size:0.9rem;">Mostra spiegazione completa</summary>
           ${buildExplanationHTML(q, orderKeys, "neutral", "Soluzione e Spiegazione")}
         </details>
       `;
+      const brImgSlot = div.querySelector(".browse-img-slot");
+      if (brImgSlot && isSafeImagePath(q.image)) {
+        const w = document.createElement("div");
+        w.className = "question-img-wrap";
+        w.appendChild(createSafeImageNode(q.image, `Figura domanda #${q.id}`));
+        brImgSlot.appendChild(w);
+      }
       const bmBtn = div.querySelector(".browse-bm-btn");
       if (bmBtn) {
         bmBtn.addEventListener("click", () => {
@@ -1789,6 +1847,105 @@
     });
 
     document.getElementById("btnFinishQuiz").addEventListener("click", confirmAndFinish);
+
+    // Lavagna a mano libera (tavoletta grafica / touch / mouse)
+    (function initScratchpad() {
+      const btnToggle = document.getElementById("btnToggleScratchpad");
+      const panel = document.getElementById("scratchpadPanel");
+      const canvas = document.getElementById("scratchpadCanvas");
+      if (!btnToggle || !panel || !canvas) return;
+
+      btnToggle.addEventListener("click", () => {
+        const nowHidden = panel.classList.toggle("hidden");
+        btnToggle.classList.toggle("btn-primary", !nowHidden);
+      });
+
+      let ctx = null;
+      try { ctx = canvas.getContext("2d"); } catch (e) { ctx = null; }
+      if (!ctx) return;
+
+      let tool = "pen";
+      let color = "#1e293b";
+      let drawing = false;
+      let lastX = 0;
+      let lastY = 0;
+
+      const btnPen = document.getElementById("btnScratchPen");
+      const btnEraser = document.getElementById("btnScratchEraser");
+      const btnClear = document.getElementById("btnScratchClear");
+
+      if (btnPen) {
+        btnPen.addEventListener("click", () => {
+          tool = "pen";
+          btnPen.classList.add("btn-primary");
+          if (btnEraser) btnEraser.classList.remove("btn-primary");
+        });
+      }
+      if (btnEraser) {
+        btnEraser.addEventListener("click", () => {
+          tool = "eraser";
+          btnEraser.classList.add("btn-primary");
+          if (btnPen) btnPen.classList.remove("btn-primary");
+        });
+      }
+      document.querySelectorAll(".scratch-color").forEach(btn => {
+        btn.addEventListener("click", () => {
+          color = btn.dataset.color || "#1e293b";
+          tool = "pen";
+          if (btnPen) btnPen.classList.add("btn-primary");
+          if (btnEraser) btnEraser.classList.remove("btn-primary");
+        });
+      });
+      if (btnClear) {
+        btnClear.addEventListener("click", () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        });
+      }
+
+      function getCoords(ev) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = rect.width > 0 ? canvas.width / rect.width : 1;
+        const scaleY = rect.height > 0 ? canvas.height / rect.height : 1;
+        return {
+          x: (ev.clientX - rect.left) * scaleX,
+          y: (ev.clientY - rect.top) * scaleY
+        };
+      }
+
+      canvas.addEventListener("pointerdown", ev => {
+        drawing = true;
+        const pt = getCoords(ev);
+        lastX = pt.x;
+        lastY = pt.y;
+        if (canvas.setPointerCapture) {
+          try { canvas.setPointerCapture(ev.pointerId); } catch (e) {}
+        }
+      });
+      canvas.addEventListener("pointermove", ev => {
+        if (!drawing) return;
+        const pt = getCoords(ev);
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(pt.x, pt.y);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        if (tool === "eraser") {
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 18;
+        } else {
+          ctx.strokeStyle = color;
+          const pressure = (typeof ev.pressure === "number" && ev.pressure > 0) ? ev.pressure : 0.5;
+          ctx.lineWidth = Math.max(1.5, Math.min(5, pressure * 4.5));
+        }
+        ctx.stroke();
+        lastX = pt.x;
+        lastY = pt.y;
+      });
+      const stopDraw = () => { drawing = false; };
+      canvas.addEventListener("pointerup", stopDraw);
+      canvas.addEventListener("pointercancel", stopDraw);
+      canvas.addEventListener("pointerleave", stopDraw);
+    })();
 
     document.querySelectorAll("#summaryFilterPills .pill").forEach(pill => {
       pill.addEventListener("click", () => {

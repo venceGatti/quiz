@@ -154,6 +154,7 @@
                 <option value="penalty">Penalità Esame (+1 / −0.25 / 0 · /30)</option>
                 <option value="pajc10">Test PAJC (+1 / −0.25 / 0 · /10, soglia 5)</option>
                 <option value="normativa">Normativa TLC (+1 / −0.5 / 0 · /30)</option>
+                <option value="analisi6">Analisi II (6 dom., soglia 4/6)</option>
                 <option value="severe">Severo (+1 / −0.5 / 0 · /30)</option>
                 <option value="custom">⚙️ Personalizzato…</option>
               </select>
@@ -218,6 +219,7 @@
           </div>
           <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
             <span class="badge hidden" id="quizTimerBadge" aria-live="off">⏱ 45:00</span>
+            <button class="btn btn-sm" id="btnToggleScratchpad" title="Apri/chiudi lavagna appunti (tavoletta/mouse)" aria-label="Apri o chiudi lavagna appunti">✏️ Lavagna</button>
             <button class="btn btn-sm" id="btnBookmarkQ" title="Segnalibro (B)" aria-label="Aggiungi o rimuovi segnalibro">☆ Segnalibro</button>
             <button class="btn btn-sm" id="btnFlagQ" title="Segna per revisione (F)" aria-label="Segna domanda per revisione">⚑ Revisione</button>
             <button class="btn btn-danger btn-sm" id="btnFinishQuiz">Termina / Consegna</button>
@@ -230,7 +232,23 @@
         <div class="card">
           <h2 id="quizQuestionTitle" style="font-size:0.95rem; color:var(--text-soft); margin-bottom:0.35rem;"></h2>
           <div class="question-text" id="quizQuestionText"></div>
+          <div class="question-img-wrap hidden" id="quizImageWrap"></div>
           <div class="options-list" id="quizOptions" role="group" aria-label="Opzioni di risposta"></div>
+
+          <div id="scratchpadPanel" class="scratchpad-panel hidden" aria-label="Lavagna appunti a mano libera">
+            <div class="row-between" style="margin-bottom:0.45rem; gap:0.5rem; flex-wrap:wrap;">
+              <strong style="font-size:0.86rem;">✏️ Lavagna Appunti (Tavoletta grafica / Touch / Mouse)</strong>
+              <div style="display:flex; gap:0.35rem; flex-wrap:wrap; align-items:center;">
+                <button type="button" class="btn btn-sm btn-primary" id="btnScratchPen" data-tool="pen">Penna</button>
+                <button type="button" class="btn btn-sm" id="btnScratchEraser" data-tool="eraser">Gomma</button>
+                <button type="button" class="btn btn-sm scratch-color active" data-color="#1e293b" title="Nero/Scuro">⚫</button>
+                <button type="button" class="btn btn-sm scratch-color" data-color="#2563eb" title="Blu">🔵</button>
+                <button type="button" class="btn btn-sm scratch-color" data-color="#dc2626" title="Rosso">🔴</button>
+                <button type="button" class="btn btn-sm btn-danger" id="btnScratchClear">Pulisci</button>
+              </div>
+            </div>
+            <canvas id="scratchpadCanvas" width="840" height="280"></canvas>
+          </div>
 
           <div id="quizExplanationArea" class="hidden" aria-live="polite"></div>
 

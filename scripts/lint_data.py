@@ -20,6 +20,7 @@ VALID_TF_KEYS = {"v", "f"}
 VALID_ORIG_KEYS = VALID_MCQ_KEYS | VALID_TF_KEYS
 VALID_DIFFICULTIES = {"facile", "medio", "difficile"}
 PLACEHOLDER_RE = re.compile(r"\{\{opt:([^}]+)\}\}")
+SAFE_IMAGE_RE = re.compile(r"^data/img/[a-z0-9_/-]+\.(png|webp|jpg)$", re.I)
 BUILTIN_COURSES = (
     "telecomunicazioni",
     "pajc",
@@ -131,6 +132,13 @@ def lint_course(course_id: str) -> list[str]:
 
         if not isinstance(q.get("explanation"), list) or len(q["explanation"]) < 1:
             errors.append(f"{course_id} #{qid}: explanation deve essere un array non vuoto")
+
+        img_rel = q.get("image")
+        if img_rel:
+            if not isinstance(img_rel, str) or not SAFE_IMAGE_RE.match(img_rel):
+                errors.append(f"{course_id} #{qid}: percorso image non valido {img_rel!r}")
+            elif not os.path.isfile(os.path.join(BASE_DIR, img_rel)):
+                errors.append(f"{course_id} #{qid}: file image mancante su disco: {img_rel}")
 
         # Controllo HTML allowlist e placeholder {{opt:x}}
         html_fields = [q.get("question", ""), q.get("wrongReasons", ""), q.get("sourceNote", "")]

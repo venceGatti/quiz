@@ -854,4 +854,41 @@ pre code {
   100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
 }
 
+/* Immagini esercizi (Analisi II LaTeX crops & figure Fisica I) */
+.question-img-wrap {
+  margin: 0.65rem 0 0.9rem 0;
+  padding: 0.55rem;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  overflow-x: auto;
+}
+.question-img {
+  max-width: 100%;
+  height: auto;
+  display: inline-block;
+  border-radius: 4px;
+}
+
+/* Lavagna appunti a mano libera (tavoletta grafica / touch / mouse) */
+.scratchpad-panel {
+  margin-top: 0.95rem;
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+#scratchpadCanvas {
+  width: 100%;
+  height: 260px;
+  display: block;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+
 
