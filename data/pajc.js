@@ -42,7 +42,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Il tipo statico Shape2d decide che cosa si può chiamare: raggio() non c’è. Il tipo dinamico decide solo quale nome() gira."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:c}}</strong>. Il tipo statico Shape2d decide che cosa si può chiamare: raggio() non c’è. Il tipo dinamico decide solo quale nome() gira.",
-      "id": 1
+      "id": 1,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -74,7 +75,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Manca hashCode : due punti uguali, hash diversi, e HashSet cerca nel posto sbagliato."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:b}}</strong>. Manca hashCode : due punti uguali, hash diversi, e HashSet cerca nel posto sbagliato.",
-      "id": 2
+      "id": 2,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -106,7 +108,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Uno switch usato come espressione deve coprire tutti i valori: manca FINITO e il compilatore lo dice."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:a}}</strong>. Uno switch usato come espressione deve coprire tutti i valori: manca FINITO e il compilatore lo dice.",
-      "id": 3
+      "id": 3,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -138,7 +141,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Le risorse si chiudono all’uscita dal corpo, in ordine inverso di apertura, prima del finally ."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:d}}</strong>. Le risorse si chiudono all’uscita dal corpo, in ordine inverso di apertura, prima del finally .",
-      "id": 4
+      "id": 4,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -170,7 +174,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Il record genera equals , hashCode e toString dai componenti; == confronta ancora i riferimenti, e gli oggetti sono due."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:b}}</strong>. Il record genera equals , hashCode e toString dai componenti; == confronta ancora i riferimenti, e gli oggetti sono due.",
-      "id": 5
+      "id": 5,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -202,7 +207,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Serve un’interfaccia con un solo metodo astratto: i default non contano. A ne ha due, B nessuno, D è una classe."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:c}}</strong>. Serve un’interfaccia con un solo metodo astratto: i default non contano. A ne ha due, B nessuno, D è una classe.",
-      "id": 6
+      "id": 6,
+      "category": "teoria"
     },
     {
       "custom": false,
@@ -234,7 +240,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Due argomenti e un risultato dello stesso tipo. Function ha un argomento, Supplier nessuno, BiConsumer non restituisce niente e a + b da sola non è un’istruzione."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:d}}</strong>. Due argomenti e un risultato dello stesso tipo. Function ha un argomento, Supplier nessuno, BiConsumer non restituisce niente e a + b da sola non è un’istruzione.",
-      "id": 7
+      "id": 7,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -266,7 +273,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Tipo::metodoDiIstanza : l’argomento della lambda diventa l’oggetto su cui il metodo è chiamato. Mai parentesi; s fuori dalla lambda non esiste."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:a}}</strong>. Tipo::metodoDiIstanza : l’argomento della lambda diventa l’oggetto su cui il metodo è chiamato. Mai parentesi; s fuori dalla lambda non esiste.",
-      "id": 8
+      "id": 8,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -298,7 +306,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Una lambda cattura solo variabili locali final o effectively final: k = 20 rende k non catturabile."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:b}}</strong>. Una lambda cattura solo variabili locali final o effectively final: k = 20 rende k non catturabile.",
-      "id": 9
+      "id": 9,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -330,7 +339,8 @@ window.QUIZ_COURSES["pajc"] = {
         "comparing(String::length) mette prima uva (3 lettere); le altre tre, da 4, sono a pari merito. thenComparing decide solo i pari merito, e reverseOrder() è l’alfabetico rovesciato: pera , mela , fico . La A dimentica il rovescio, la B e la D dimenticano la lunghezza; .reversed() in fondo rovescerebbe invece tutto."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:c}}</strong>. comparing(String::length) mette prima uva (3 lettere); le altre tre, da 4, sono a pari merito. thenComparing decide solo i pari merito, e reverseOrder() è l’alfabetico rovesciato: pera , mela , fico . La A dimentica il rovescio, la B e la D dimenticano la lunghezza; .reversed() in fondo rovescerebbe invece tutto.",
-      "id": 10
+      "id": 10,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -362,7 +372,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Due default in conflitto: decide la classe, che può scegliere con A.super.chi() ."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:d}}</strong>. Due default in conflitto: decide la classe, che può scegliere con A.super.chi() .",
-      "id": 11
+      "id": 11,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -394,7 +405,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Con sealed il compilatore conosce tutti i casi: lo switch è esaustivo senza default , finché il mondo non cresce."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:a}}</strong>. Con sealed il compilatore conosce tutti i casi: lo switch è esaustivo senza default , finché il mondo non cresce.",
-      "id": 12
+      "id": 12,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -426,7 +438,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Laziness: senza operazione terminale la pipeline è solo descritta, nessun elemento parte."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:d}}</strong>. Laziness: senza operazione terminale la pipeline è solo descritta, nessun elemento parte.",
-      "id": 13
+      "id": 13,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -458,7 +471,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Elaborazione verticale: ogni elemento percorre tutta la pipeline prima che parta il successivo."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:a}}</strong>. Elaborazione verticale: ogni elemento percorre tutta la pipeline prima che parta il successivo.",
-      "id": 14
+      "id": 14,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -490,7 +504,8 @@ window.QUIZ_COURSES["pajc"] = {
         "sorted è una barriera: deve vedere tutti gli elementi prima di farne uscire uno. A monte si lavora nell’ordine della sorgente, a valle in quello ordinato."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:b}}</strong>. sorted è una barriera: deve vedere tutti gli elementi prima di farne uscire uno. A monte si lavora nell’ordine della sorgente, a valle in quello ordinato.",
-      "id": 15
+      "id": 15,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -522,7 +537,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Short-circuit: anyMatch si ferma al primo true , cioè al secondo elemento. Gli altri tre non entrano nella pipeline."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:c}}</strong>. Short-circuit: anyMatch si ferma al primo true , cioè al secondo elemento. Gli altri tre non entrano nella pipeline.",
-      "id": 16
+      "id": 16,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -554,7 +570,8 @@ window.QUIZ_COURSES["pajc"] = {
         "sum() è terminale e restituisce un int : su un int non c’è nessun forEach ."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:a}}</strong>. sum() è terminale e restituisce un int : su un int non c’è nessun forEach .",
-      "id": 17
+      "id": 17,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -586,7 +603,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Uno stream si consuma una volta sola: per ripassare i dati se ne crea un altro dalla sorgente."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:d}}</strong>. Uno stream si consuma una volta sola: per ripassare i dati se ne crea un altro dalla sorgente.",
-      "id": 18
+      "id": 18,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -618,7 +636,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Le coppie sono (0,1) (1,1) (1,2) (2,3) (3,5) (5,8): limit(6) ne tiene sei, map prende il primo di ciascuna."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:b}}</strong>. Le coppie sono (0,1) (1,1) (1,2) (2,3) (3,5) (5,8): limit(6) ne tiene sei, map prende il primo di ciascuna.",
-      "id": 19
+      "id": 19,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -650,7 +669,8 @@ window.QUIZ_COURSES["pajc"] = {
         "La chiave è la lunghezza; counting() sostituisce la lista del gruppo con il numero dei suoi elementi."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:a}}</strong>. La chiave è la lunghezza; counting() sostituisce la lista del gruppo con il numero dei suoi elementi.",
-      "id": 20
+      "id": 20,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -682,7 +702,8 @@ window.QUIZ_COURSES["pajc"] = {
         "findFirst restituisce un Optional : il risultato che può mancare è un oggetto, non null . L’eccezione arriverebbe solo con get() ."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:c}}</strong>. findFirst restituisce un Optional : il risultato che può mancare è un oggetto, non null . L’eccezione arriverebbe solo con get() .",
-      "id": 21
+      "id": 21,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -714,7 +735,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Solo start() crea un thread. r.run() è una chiamata di metodo qualunque: gira nel thread che la fa."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:b}}</strong>. Solo start() crea un thread. r.run() è una chiamata di metodo qualunque: gira nel thread che la fa.",
-      "id": 22
+      "id": 22,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -746,7 +768,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Runnable è il compito, non il lavoratore: ha solo run() . start() è di Thread ."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:d}}</strong>. Runnable è il compito, non il lavoratore: ha solo run() . start() è di Thread .",
-      "id": 23
+      "id": 23,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -778,7 +801,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Un oggetto Thread si avvia una volta sola: per rifare il lavoro serve un Thread nuovo sullo stesso Runnable ."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:c}}</strong>. Un oggetto Thread si avvia una volta sola: per rifare il lavoro serve un Thread nuovo sullo stesso Runnable .",
-      "id": 24
+      "id": 24,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -810,7 +834,8 @@ window.QUIZ_COURSES["pajc"] = {
         "start ritorna subito: da lì i due thread procedono insieme e l’ordine lo sceglie lo scheduler."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:a}}</strong>. start ritorna subito: da lì i due thread procedono insieme e l’ordine lo sceglie lo scheduler.",
-      "id": 25
+      "id": 25,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -842,7 +867,8 @@ window.QUIZ_COURSES["pajc"] = {
         "join ferma il chiamante finché t non ha finito: B arriva per forza dopo A ."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:b}}</strong>. join ferma il chiamante finché t non ha finito: B arriva per forza dopo A .",
-      "id": 26
+      "id": 26,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -874,7 +900,8 @@ window.QUIZ_COURSES["pajc"] = {
         "count++ è leggi, somma, scrivi: se i due thread si intrecciano, un incremento si perde. Nessun errore, solo un numero sbagliato."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:c}}</strong>. count++ è leggi, somma, scrivi: se i due thread si intrecciano, un incremento si perde. Nessun errore, solo un numero sbagliato.",
-      "id": 27
+      "id": 27,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -906,7 +933,8 @@ window.QUIZ_COURSES["pajc"] = {
         "volatile garantisce che il valore si veda, non che leggi-somma-scrivi sia indivisibile. Un pool non cambia niente: i thread sono sempre due sullo stesso dato."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:d}}</strong>. volatile garantisce che il valore si veda, non che leggi-somma-scrivi sia indivisibile. Un pool non cambia niente: i thread sono sempre due sullo stesso dato.",
-      "id": 28
+      "id": 28,
+      "category": "teoria"
     },
     {
       "custom": false,
@@ -938,7 +966,8 @@ window.QUIZ_COURSES["pajc"] = {
         "versa usa il monitor di this , preleva quello di un oggetto appena creato: non si escludono."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:b}}</strong>. versa usa il monitor di this , preleva quello di un oggetto appena creato: non si escludono.",
-      "id": 29
+      "id": 29,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -970,7 +999,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Un Future è un risultato che arriverà: get() lo aspetta. Per non restare fermi si chiede prima isDone() , o si usa get con il tempo massimo."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:a}}</strong>. Un Future è un risultato che arriverà: get() lo aspetta. Per non restare fermi si chiede prima isDone() , o si usa get con il tempo massimo.",
-      "id": 30
+      "id": 30,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -1002,7 +1032,8 @@ window.QUIZ_COURSES["pajc"] = {
         "I thread di un pool non sono daemon: la JVM esce solo quando sono finiti. shutdown() , oppure l’executor in un try con risorse."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:c}}</strong>. I thread di un pool non sono daemon: la JVM esce solo quando sono finiti. shutdown() , oppure l’executor in un try con risorse.",
-      "id": 31
+      "id": 31,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -1034,7 +1065,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Divisione intera: 2·100/3 = 66 e 3·100/3 = 100. Calcolando gli estremi così le fette sono [0, 33), [33, 66), [66, 100): nessun elemento perso o contato due volte."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:d}}</strong>. Divisione intera: 2·100/3 = 66 e 3·100/3 = 100. Calcolando gli estremi così le fette sono [0, 33), [33, 66), [66, 100): nessun elemento perso o contato due volte.",
-      "id": 32
+      "id": 32,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -1066,7 +1098,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Sono per l’attesa (rete, file, sleep ), non per il calcolo; non si mettono in pool e il resto del codice concorrente è lo stesso."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:c}}</strong>. Sono per l’attesa (rete, file, sleep ), non per il calcolo; non si mettono in pool e il resto del codice concorrente è lo stesso.",
-      "id": 33
+      "id": 33,
+      "category": "teoria"
     },
     {
       "custom": false,
@@ -1098,7 +1131,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Il pannello di un JFrame ha un BorderLayout : add senza posizione vuol dire CENTER , e il centro tiene un componente solo. Con un JPanel ( FlowLayout ) sarebbe la B."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:a}}</strong>. Il pannello di un JFrame ha un BorderLayout : add senza posizione vuol dire CENTER , e il centro tiene un componente solo. Con un JPanel ( FlowLayout ) sarebbe la B.",
-      "id": 34
+      "id": 34,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -1130,7 +1164,8 @@ window.QUIZ_COURSES["pajc"] = {
         "mouseMoved e mouseDragged sono di MouseMotionListener . MouseListener ha premuto, rilasciato, clic, entrato, uscito. MouseAdapter li implementa tutti e due, ma va registrato con il metodo add giusto."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:b}}</strong>. mouseMoved e mouseDragged sono di MouseMotionListener . MouseListener ha premuto, rilasciato, clic, entrato, uscito. MouseAdapter li implementa tutti e due, ma va registrato con il metodo add giusto.",
-      "id": 35
+      "id": 35,
+      "category": "teoria"
     },
     {
       "custom": false,
@@ -1162,7 +1197,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Per questo dal suo listener si possono toccare i componenti, e per questo un listener lento ferma la finestra. java.util.Timer usa invece un thread suo."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:d}}</strong>. Per questo dal suo listener si possono toccare i componenti, e per questo un listener lento ferma la finestra. java.util.Timer usa invece un thread suo.",
-      "id": 36
+      "id": 36,
+      "category": "teoria"
     },
     {
       "custom": false,
@@ -1194,7 +1230,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Il listener gira sull’EDT, lo stesso thread che ridisegna: finché non ritorna, nemmeno «Calcolo…» viene disegnato."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:c}}</strong>. Il listener gira sull’EDT, lo stesso thread che ridisegna: finché non ritorna, nemmeno «Calcolo…» viene disegnato.",
-      "id": 37
+      "id": 37,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -1226,7 +1263,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Il lavoro fuori, il rientro dentro: in done si legge il risultato con get() e si aggiornano i componenti."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:b}}</strong>. Il lavoro fuori, il rientro dentro: in done si legge il risultato con get() e si aggiornano i componenti.",
-      "id": 38
+      "id": 38,
+      "category": "teoria"
     },
     {
       "custom": false,
@@ -1258,7 +1296,8 @@ window.QUIZ_COURSES["pajc"] = {
         "I componenti si toccano solo dall’EDT: invokeLater mette il compito nella coda degli eventi. Sincronizzarsi su lbl non serve: Swing non prende quel monitor."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:a}}</strong>. I componenti si toccano solo dall’EDT: invokeLater mette il compito nella coda degli eventi. Sincronizzarsi su lbl non serve: Swing non prende quel monitor.",
-      "id": 39
+      "id": 39,
+      "category": "teoria"
     },
     {
       "custom": false,
@@ -1290,7 +1329,8 @@ window.QUIZ_COURSES["pajc"] = {
         "È una richiesta messa in coda, e si può fare da qualunque thread. Più richieste vicine possono diventare un solo ridisegno."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:b}}</strong>. È una richiesta messa in coda, e si può fare da qualunque thread. Più richieste vicine possono diventare un solo ridisegno.",
-      "id": 40
+      "id": 40,
+      "category": "teoria"
     },
     {
       "custom": false,
@@ -1322,7 +1362,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Noi chiediamo con repaint() , Swing chiama. repaint() dentro paintComponent è un ciclo senza fine; il Graphics vale solo per quella chiamata."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:c}}</strong>. Noi chiediamo con repaint() , Swing chiama. repaint() dentro paintComponent è un ciclo senza fine; il Graphics vale solo per quella chiamata.",
-      "id": 41
+      "id": 41,
+      "category": "teoria"
     },
     {
       "custom": false,
@@ -1354,7 +1395,8 @@ window.QUIZ_COURSES["pajc"] = {
         "La scala agisce sulle coordinate, non solo sulle misure: raddoppia tutte le x, compresa la posizione. Con scale(2, 2) sarebbe un cerchio di diametro 100."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:d}}</strong>. La scala agisce sulle coordinate, non solo sulle misure: raddoppia tutte le x, compresa la posizione. Con scale(2, 2) sarebbe un cerchio di diametro 100.",
-      "id": 42
+      "id": 42,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -1386,7 +1428,8 @@ window.QUIZ_COURSES["pajc"] = {
         "L’ultima trasformazione chiamata è la prima applicata al punto: prima la scala, (20, 20), poi lo spostamento, (120, 20)."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:a}}</strong>. L’ultima trasformazione chiamata è la prima applicata al punto: prima la scala, (20, 20), poi lo spostamento, (120, 20).",
-      "id": 43
+      "id": 43,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -1418,7 +1461,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Prima lo spostamento, (110, 10), poi la scala, (220, 20): anche lo spostamento viene raddoppiato. L’ordine conta."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:b}}</strong>. Prima lo spostamento, (110, 10), poi la scala, (220, 20): anche lo spostamento viene raddoppiato. L’ordine conta.",
-      "id": 44
+      "id": 44,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -1450,7 +1494,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Un angolo positivo porta l’asse x verso l’asse y, e sullo schermo la y cresce verso il basso: da (0, 0) a (0, 100)."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:c}}</strong>. Un angolo positivo porta l’asse x verso l’asse y, e sullo schermo la y cresce verso il basso: da (0, 0) a (0, 100).",
-      "id": 45
+      "id": 45,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -1482,7 +1527,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Le dipendenze vanno verso il Model, mai dal Model verso fuori: niente Swing nel Model, che così si prova senza finestra."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:b}}</strong>. Le dipendenze vanno verso il Model, mai dal Model verso fuori: niente Swing nel Model, che così si prova senza finestra.",
-      "id": 46
+      "id": 46,
+      "category": "teoria"
     },
     {
       "custom": false,
@@ -1514,7 +1560,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Se vecchio e nuovo valore sono uguali l’evento non parte: è ciò che impedisce a Model e View di rincorrersi in tondo."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:a}}</strong>. Se vecchio e nuovo valore sono uguali l’evento non parte: è ciò che impedisce a Model e View di rincorrersi in tondo.",
-      "id": 47
+      "id": 47,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -1546,7 +1593,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Basta ridimensionare la finestra per avere ridisegni in più, e il mondo correrebbe più in fretta. Il tempo avanza nel Controller, con il timer; paintComponent legge e disegna."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:c}}</strong>. Basta ridimensionare la finestra per avere ridisegni in più, e il mondo correrebbe più in fretta. Il tempo avanza nel Controller, con il timer; paintComponent legge e disegna.",
-      "id": 48
+      "id": 48,
+      "category": "teoria"
     },
     {
       "custom": false,
@@ -1578,7 +1626,8 @@ window.QUIZ_COURSES["pajc"] = {
         "ServerSocket aspetta, Socket bussa; accept è bloccante e restituisce la connessione con quel client."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:d}}</strong>. ServerSocket aspetta, Socket bussa; accept è bloccante e restituisce la connessione con quel client.",
-      "id": 49
+      "id": 49,
+      "category": "teoria"
     },
     {
       "custom": false,
@@ -1610,7 +1659,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Il solo thread del server è dentro servi : serve un thread per sessione."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:a}}</strong>. Il solo thread del server è dentro servi : serve un thread per sessione.",
-      "id": 50
+      "id": 50,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -1642,7 +1692,8 @@ window.QUIZ_COURSES["pajc"] = {
         "null è la fine del flusso. Una riga vuota è \"\" ; se non c’è niente da leggere readLine aspetta, e il timeout è un’eccezione."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:b}}</strong>. null è la fine del flusso. Una riga vuota è \"\" ; se non c’è niente da leggere readLine aspetta, e il timeout è un’eccezione.",
-      "id": 51
+      "id": 51,
+      "category": "teoria"
     },
     {
       "custom": false,
@@ -1674,7 +1725,8 @@ window.QUIZ_COURSES["pajc"] = {
         "println raccoglie, non manda: serve flush() o l’autoflush, new PrintWriter(…, true) . Nessun errore: i due programmi si aspettano per sempre."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:c}}</strong>. println raccoglie, non manda: serve flush() o l’autoflush, new PrintWriter(…, true) . Nessun errore: i due programmi si aspettano per sempre.",
-      "id": 52
+      "id": 52,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -1706,7 +1758,8 @@ window.QUIZ_COURSES["pajc"] = {
         "È stato condiviso fra molti thread, virtuali o no: le collezioni ordinarie non reggono modifiche contemporanee."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:d}}</strong>. È stato condiviso fra molti thread, virtuali o no: le collezioni ordinarie non reggono modifiche contemporanee.",
-      "id": 53
+      "id": 53,
+      "category": "teoria"
     },
     {
       "custom": false,
@@ -1738,7 +1791,8 @@ window.QUIZ_COURSES["pajc"] = {
         "p contiene l’indirizzo di x : *p è x , in lettura e in scrittura."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:b}}</strong>. p contiene l’indirizzo di x : *p è x , in lettura e in scrittura.",
-      "id": 54
+      "id": 54,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -1770,7 +1824,8 @@ window.QUIZ_COURSES["pajc"] = {
         "In C gli argomenti passano per valore: swap scambia le sue copie. Per toccare x e y servono i loro indirizzi."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:c}}</strong>. In C gli argomenti passano per valore: swap scambia le sue copie. Per toccare x e y servono i loro indirizzi.",
-      "id": 55
+      "id": 55,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -1802,7 +1857,8 @@ window.QUIZ_COURSES["pajc"] = {
         "&amp;n è un int * . int &amp;n è C++, non C; con const int * la funzione potrebbe leggere n ma non azzerarlo."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:d}}</strong>. &amp;n è un int * . int &amp;n è C++, non C; con const int * la funzione potrebbe leggere n ma non azzerarlo.",
-      "id": 56
+      "id": 56,
+      "category": "teoria"
     },
     {
       "custom": false,
@@ -1834,7 +1890,8 @@ window.QUIZ_COURSES["pajc"] = {
         "*i è i[0] , cioè 2: p punta a i[2] . (*p)-- dà il valore di prima, 7, e poi abbassa la cella a 6."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:c}}</strong>. *i è i[0] , cioè 2: p punta a i[2] . (*p)-- dà il valore di prima, 7, e poi abbassa la cella a 6.",
-      "id": 57
+      "id": 57,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -1866,7 +1923,8 @@ window.QUIZ_COURSES["pajc"] = {
         "*q++ è *(q++) : legge v[0] e sposta il puntatore. (*q)++ legge v[1] , cioè 2, e incrementa la cella, che diventa 3."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:a}}</strong>. *q++ è *(q++) : legge v[0] e sposta il puntatore. (*q)++ legge v[1] , cioè 2, e incrementa la cella, che diventa 3.",
-      "id": 58
+      "id": 58,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -1898,7 +1956,8 @@ window.QUIZ_COURSES["pajc"] = {
         "p punta a v[1] . *(p + 2) è v[3] ; p[-1] è *(p - 1) , cioè v[0] : un indice negativo è lecito, se si resta nell’array."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:b}}</strong>. p punta a v[1] . *(p + 2) è v[3] ; p[-1] è *(p - 1) , cioè v[0] : un indice negativo è lecito, se si resta nell’array.",
-      "id": 59
+      "id": 59,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -1930,7 +1989,8 @@ window.QUIZ_COURSES["pajc"] = {
         "L’aritmetica dei puntatori conta elementi, non byte: fra v[0] e v[3] ce ne sono tre, anche se i byte sono dodici."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:d}}</strong>. L’aritmetica dei puntatori conta elementi, non byte: fra v[0] e v[3] ce ne sono tre, anche se i byte sono dodici.",
-      "id": 60
+      "id": 60,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -1962,7 +2022,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Si legge da destra: p è un puntatore a int costante, q un puntatore costante a int . Attraverso p non si scrive; q non si può spostare."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:c}}</strong>. Si legge da destra: p è un puntatore a int costante, q un puntatore costante a int . Attraverso p non si scrive; q non si può spostare.",
-      "id": 61
+      "id": 61,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -1994,7 +2055,8 @@ window.QUIZ_COURSES["pajc"] = {
         "punta riceve l’indirizzo di p e ne cambia il contenuto: dopo la chiamata p indica b . Per modificare un puntatore del chiamante serve un puntatore a puntatore."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:b}}</strong>. punta riceve l’indirizzo di p e ne cambia il contenuto: dopo la chiamata p indica b . Per modificare un puntatore del chiamante serve un puntatore a puntatore.",
-      "id": 62
+      "id": 62,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -2026,7 +2088,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Passato a una funzione l’array decade a puntatore: dentro f sizeof v è la misura di un int * . La lunghezza viaggia a parte, in un altro parametro."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:c}}</strong>. Passato a una funzione l’array decade a puntatore: dentro f sizeof v è la misura di un int * . La lunghezza viaggia a parte, in un altro parametro.",
-      "id": 63
+      "id": 63,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -2058,7 +2121,8 @@ window.QUIZ_COURSES["pajc"] = {
         "strlen conta i caratteri prima di '\\0' ; sizeof misura l’array, che il terminatore lo contiene."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:d}}</strong>. strlen conta i caratteri prima di '\\0' ; sizeof misura l’array, che il terminatore lo contiene.",
-      "id": 64
+      "id": 64,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -2090,7 +2154,8 @@ window.QUIZ_COURSES["pajc"] = {
         "s punta a un letterale, che sta in memoria di sola lettura. Con char s[] = \"ciao\"; l’array è una copia propria e si può scrivere."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:a}}</strong>. s punta a un letterale, che sta in memoria di sola lettura. Con char s[] = \"ciao\"; l’array è una copia propria e si può scrivere.",
-      "id": 65
+      "id": 65,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -2122,7 +2187,8 @@ window.QUIZ_COURSES["pajc"] = {
         "a == b confronta due indirizzi, e gli array sono due. Il contenuto si confronta con strcmp(a, b) == 0 ."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:b}}</strong>. a == b confronta due indirizzi, e gli array sono due. Il contenuto si confronta con strcmp(a, b) == 0 .",
-      "id": 66
+      "id": 66,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -2154,7 +2220,8 @@ window.QUIZ_COURSES["pajc"] = {
         "L’array ha tre posti e tre caratteri: per '\\0' non c’è spazio. strlen prosegue oltre l’array finché non trova uno zero."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:a}}</strong>. L’array ha tre posti e tre caratteri: per '\\0' non c’è spazio. strlen prosegue oltre l’array finché non trova uno zero.",
-      "id": 67
+      "id": 67,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -2186,7 +2253,8 @@ window.QUIZ_COURSES["pajc"] = {
         "m + 1 è la seconda riga; *(m + 1) il suo primo elemento visto come int * , più 2: m[1][2] . *m è la prima riga: (*m)[1] è m[0][1] ."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:d}}</strong>. m + 1 è la seconda riga; *(m + 1) il suo primo elemento visto come int * , più 2: m[1][2] . *m è la prima riga: (*m)[1] è m[0][1] .",
-      "id": 68
+      "id": 68,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -2218,7 +2286,8 @@ window.QUIZ_COURSES["pajc"] = {
         "x vive nel frame di crea , che al ritorno viene riusato. Il compilatore avvisa soltanto; il danno arriva dopo, altrove."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:c}}</strong>. x vive nel frame di crea , che al ritorno viene riusato. Il compilatore avvisa soltanto; il danno arriva dopo, altrove.",
-      "id": 69
+      "id": 69,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -2250,7 +2319,8 @@ window.QUIZ_COURSES["pajc"] = {
         "malloc vuole byte: elementi per misura di un elemento. sizeof *v segue il tipo di v se cambia; sizeof v è la misura del puntatore."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:d}}</strong>. malloc vuole byte: elementi per misura di un elemento. sizeof *v segue il tipo di v se cambia; sizeof v è la misura del puntatore.",
-      "id": 70
+      "id": 70,
+      "category": "teoria"
     },
     {
       "custom": false,
@@ -2282,7 +2352,8 @@ window.QUIZ_COURSES["pajc"] = {
         "È un leak: l’unico indirizzo del primo blocco è stato sovrascritto. free libera il blocco che riceve, non la storia del puntatore."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:b}}</strong>. È un leak: l’unico indirizzo del primo blocco è stato sovrascritto. free libera il blocco che riceve, non la storia del puntatore.",
-      "id": 71
+      "id": 71,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -2314,7 +2385,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Uso dopo free : il blocco è tornato all’allocatore. Può uscire 7, un altro numero o un crash: il compilatore non dice niente."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:d}}</strong>. Uso dopo free : il blocco è tornato all’allocatore. Può uscire 7, un altro numero o un crash: il compilatore non dice niente.",
-      "id": 72
+      "id": 72,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -2346,7 +2418,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Conta il blocco, non la variabile: p e q sono due nomi dello stesso indirizzo. Una malloc , una free ."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:a}}</strong>. Conta il blocco, non la variabile: p e q sono due nomi dello stesso indirizzo. Una malloc , una free .",
-      "id": 73
+      "id": 73,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -2378,7 +2451,8 @@ window.QUIZ_COURSES["pajc"] = {
         "free riceve una copia del puntatore: non lo può cambiare. Per questo dopo si scrive p = NULL; , a mano."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:c}}</strong>. free riceve una copia del puntatore: non lo può cambiare. Per questo dopo si scrive p = NULL; , a mano.",
-      "id": 74
+      "id": 74,
+      "category": "teoria"
     },
     {
       "custom": false,
@@ -2410,7 +2484,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Il risultato va in un puntatore d’appoggio: se è NULL il vecchio blocco è ancora valido e va tenuto; se non lo è, si assegna a v ."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:b}}</strong>. Il risultato va in un puntatore d’appoggio: se è NULL il vecchio blocco è ancora valido e va tenuto; se non lo è, si assegna a v .",
-      "id": 75
+      "id": 75,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -2442,7 +2517,8 @@ window.QUIZ_COURSES["pajc"] = {
         "g e s vivono quanto il programma, a e p quanto la chiamata. Il blocco sullo heap resta finché qualcuno lo libera: qui nessuno ne ha più l’indirizzo."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:d}}</strong>. g e s vivono quanto il programma, a e p quanto la chiamata. Il blocco sullo heap resta finché qualcuno lo libera: qui nessuno ne ha più l’indirizzo.",
-      "id": 76
+      "id": 76,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -2474,7 +2550,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Il punto vuole una struct, la freccia un puntatore a struct: p-&gt;x è la scrittura breve di (*p).x ."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:d}}</strong>. Il punto vuole una struct, la freccia un puntatore a struct: p-&gt;x è la scrittura breve di (*p).x .",
-      "id": 77
+      "id": 77,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -2506,7 +2583,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Anche una struct passa per valore: sposta lavora su una copia. Per modificare a il parametro deve essere Punto * ."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:b}}</strong>. Anche una struct passa per valore: sposta lavora su una copia. Per modificare a il parametro deve essere Punto * .",
-      "id": 78
+      "id": 78,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -2538,7 +2616,8 @@ window.QUIZ_COURSES["pajc"] = {
         "b = a copia i campi, e il campo è un puntatore: le due struct indicano la stessa stringa. Per averne due serve allocare e copiare a mano."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:a}}</strong>. b = a copia i campi, e il campo è un puntatore: le due struct indicano la stessa stringa. Per averne due serve allocare e copiare a mano.",
-      "id": 79
+      "id": 79,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -2570,7 +2649,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Un int va allineato a un multiplo di 4: dopo c il compilatore lascia tre byte vuoti. sizeof non è la somma dei campi."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:c}}</strong>. Un int va allineato a un multiplo di 4: dopo c il compilatore lascia tre byte vuoti. sizeof non è la somma dei campi.",
-      "id": 80
+      "id": 80,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -2602,7 +2682,8 @@ window.QUIZ_COURSES["pajc"] = {
         "I campi di una union occupano gli stessi byte. Little-endian: il byte meno significativo sta all’indirizzo più basso, quindi in b[0] ."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:d}}</strong>. I campi di una union occupano gli stessi byte. Little-endian: il byte meno significativo sta all’indirizzo più basso, quindi in b[0] .",
-      "id": 81
+      "id": 81,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -2634,7 +2715,8 @@ window.QUIZ_COURSES["pajc"] = {
         "La macro sostituisce testo: 1 + 2 * 1 + 2 , e la moltiplicazione passa prima. Servono le parentesi: ((x) * (x)) ."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:a}}</strong>. La macro sostituisce testo: 1 + 2 * 1 + 2 , e la moltiplicazione passa prima. Servono le parentesi: ((x) * (x)) .",
-      "id": 82
+      "id": 82,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -2666,7 +2748,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Dopo la sostituzione i++ compare due volte: una nel confronto (5 &gt; 3, e i va a 6), una nel ramo scelto (dà 6, e i va a 7). Le parentesi qui non aiutano."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:b}}</strong>. Dopo la sostituzione i++ compare due volte: una nel confronto (5 &gt; 3, e i va a 6), una nel ramo scelto (dà 6, e i va a 7). Le parentesi qui non aiutano.",
-      "id": 83
+      "id": 83,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -2698,7 +2781,8 @@ window.QUIZ_COURSES["pajc"] = {
         "In tre bit stanno i valori da 0 a 7: di 9, cioè 1001 , restano i tre bit bassi, 001 ."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:c}}</strong>. In tre bit stanno i valori da 0 a 7: di 9, cioè 1001 , restano i tre bit bassi, 001 .",
-      "id": 84
+      "id": 84,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -2730,7 +2814,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Le parentesi decidono: int (*f)(int, int) è un puntatore a funzione; senza, int *f(int, int) è una funzione che restituisce int * ."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:c}}</strong>. Le parentesi decidono: int (*f)(int, int) è un puntatore a funzione; senza, int *f(int, int) è una funzione che restituisce int * .",
-      "id": 85
+      "id": 85,
+      "category": "teoria"
     },
     {
       "custom": false,
@@ -2762,7 +2847,8 @@ window.QUIZ_COURSES["pajc"] = {
         "op è un array di puntatori a funzione: op[0](1, 2) chiama piu e dà 3, poi op[1](3, 4) chiama per ."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:d}}</strong>. op è un array di puntatori a funzione: op[0](1, 2) chiama piu e dà 3, poi op[1](3, 4) chiama per .",
-      "id": 86
+      "id": 86,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -2794,7 +2880,8 @@ window.QUIZ_COURSES["pajc"] = {
         "qsort passa gli indirizzi di due elementi come const void * : si convertono al tipo vero e si confrontano i valori. Negativo, zero o positivo."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:b}}</strong>. qsort passa gli indirizzi di due elementi come const void * : si convertono al tipo vero e si confrontano i valori. Negativo, zero o positivo.",
-      "id": 87
+      "id": 87,
+      "category": "teoria"
     },
     {
       "custom": false,
@@ -2826,7 +2913,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Base, numero di elementi, misura di un elemento, comparatore. cmp senza parentesi: si passa la funzione, non il suo risultato."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:a}}</strong>. Base, numero di elementi, misura di un elemento, comparatore. cmp senza parentesi: si passa la funzione, non il suo risultato.",
-      "id": 88
+      "id": 88,
+      "category": "teoria"
     },
     {
       "custom": false,
@@ -2858,7 +2946,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Un void * è un indirizzo senza tipo: il compilatore non sa quanti byte leggere. Prima si converte: *(int *)p ."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:c}}</strong>. Un void * è un indirizzo senza tipo: il compilatore non sa quanti byte leggere. Prima si converte: *(int *)p .",
-      "id": 89
+      "id": 89,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -2890,7 +2979,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Passando per void * il controllo dei tipi sparisce, e in esecuzione nessuno controlla. In Java lo stesso errore è una ClassCastException ."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:a}}</strong>. Passando per void * il controllo dei tipi sparisce, e in esecuzione nessuno controlla. In Java lo stesso errore è una ClassCastException .",
-      "id": 90
+      "id": 90,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -2922,7 +3012,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Negli argomenti variabili char e short sono promossi a int , float a double : si chiede il tipo promosso."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:b}}</strong>. Negli argomenti variabili char e short sono promossi a int , float a double : si chiede il tipo promosso.",
-      "id": 91
+      "id": 91,
+      "category": "teoria"
     },
     {
       "custom": false,
@@ -2954,7 +3045,8 @@ window.QUIZ_COURSES["pajc"] = {
         "È vivo ciò che è raggiungibile. Due oggetti che si indicano a vicenda, ma che nessuno raggiunge, sono liberabili: un contatore non lo vedrebbe."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:d}}</strong>. È vivo ciò che è raggiungibile. Due oggetti che si indicano a vicenda, ma che nessuno raggiunge, sono liberabili: un contatore non lo vedrebbe.",
-      "id": 92
+      "id": 92,
+      "category": "teoria"
     },
     {
       "custom": false,
@@ -2986,7 +3078,8 @@ window.QUIZ_COURSES["pajc"] = {
         "L’ultimo entrato esce per primo: esce 3, poi il 4 appena messo, poi 2."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:b}}</strong>. L’ultimo entrato esce per primo: esce 3, poi il 4 appena messo, poi 2.",
-      "id": 93
+      "id": 93,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -3018,7 +3111,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Il primo entrato esce per primo: il 4 si mette in fondo e aspetta il suo turno."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:a}}</strong>. Il primo entrato esce per primo: il 4 si mette in fondo e aspetta il suo turno.",
-      "id": 94
+      "id": 94,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -3050,7 +3144,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Gli elementi occupano i posti 2, 3 e 0: l’indice gira con il resto, (2 + 3) % 4 = 1."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:c}}</strong>. Gli elementi occupano i posti 2, 3 e 0: l’indice gira con il resto, (2 + 3) % 4 = 1.",
-      "id": 95
+      "id": 95,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -3082,7 +3177,8 @@ window.QUIZ_COURSES["pajc"] = {
         "La prima chiamata butta via il risultato: l resta NULL e il nodo 1 è perso, un leak. Chi inserisce in testa deve assegnare la nuova testa."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:d}}</strong>. La prima chiamata butta via il risultato: l resta NULL e il nodo 1 è perso, un leak. Chi inserisce in testa deve assegnare la nuova testa.",
-      "id": 96
+      "id": 96,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -3114,7 +3210,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Il passo del for gira dopo la free : p-&gt;next è un uso dopo free . Prima si salva next , poi si libera."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:b}}</strong>. Il passo del for gira dopo la free : p-&gt;next è un uso dopo free . Prima si salva next , poi si libera.",
-      "id": 97
+      "id": 97,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -3146,7 +3243,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Ogni confronto dimezza l’intervallo: 2¹⁰ = 1024. Vale solo se l’array è ordinato; la ricerca sequenziale ne fa fino a 1000."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:c}}</strong>. Ogni confronto dimezza l’intervallo: 2¹⁰ = 1024. Vale solo se l’array è ordinato; la ricerca sequenziale ne fa fino a 1000.",
-      "id": 98
+      "id": 98,
+      "category": "teoria"
     },
     {
       "custom": false,
@@ -3178,7 +3276,8 @@ window.QUIZ_COURSES["pajc"] = {
         "EOF è un valore fuori dai 256 byte possibili. In un char il byte 0xFF diventa uguale a EOF , oppure EOF non arriva mai: c va dichiarata int ."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:a}}</strong>. EOF è un valore fuori dai 256 byte possibili. In un char il byte 0xFF diventa uguale a EOF , oppure EOF non arriva mai: c va dichiarata int .",
-      "id": 99
+      "id": 99,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -3210,7 +3309,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Nessuna eccezione: l’errore è nel valore restituito, e va controllato prima di usare il FILE * ."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:b}}</strong>. Nessuna eccezione: l’errore è nel valore restituito, e va controllato prima di usare il FILE * .",
-      "id": 100
+      "id": 100,
+      "category": "teoria"
     },
     {
       "custom": false,
@@ -3242,7 +3342,8 @@ window.QUIZ_COURSES["pajc"] = {
         "fprintf scrive le cifre come caratteri, una per byte. fwrite copia la memoria così com’è: i quattro byte dell’ int ."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:a}}</strong>. fprintf scrive le cifre come caratteri, una per byte. fwrite copia la memoria così com’è: i quattro byte dell’ int .",
-      "id": 101
+      "id": 101,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -3274,7 +3375,8 @@ window.QUIZ_COURSES["pajc"] = {
         "È l’include guard: alla seconda inclusione nello stesso file CODA_H è già definita e il contenuto viene saltato. Ogni sorgente lo include comunque per conto suo."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:c}}</strong>. È l’include guard: alla seconda inclusione nello stesso file CODA_H è già definita e il contenuto viene saltato. Ogni sorgente lo include comunque per conto suo.",
-      "id": 102
+      "id": 102,
+      "category": "esercizi"
     },
     {
       "custom": false,
@@ -3306,7 +3408,8 @@ window.QUIZ_COURSES["pajc"] = {
         "Il prototipo nell’header basta al compilatore. La definizione serve al collegamento, che non trova accoda in nessun file oggetto."
       ],
       "wrongReasons": "La risposta corretta è <strong>{{opt:d}}</strong>. Il prototipo nell’header basta al compilatore. La definizione serve al collegamento, che non trova accoda in nessun file oggetto.",
-      "id": 103
+      "id": 103,
+      "category": "esercizi"
     },
     {
       "difficulty": "facile",
@@ -3338,7 +3441,8 @@ window.QUIZ_COURSES["pajc"] = {
       ],
       "wrongReasons": "Non si disegna nel costruttore di JFrame ({{opt:c}}), non esiste un'interfaccia Swing Drawable obbligatoria ({{opt:d}}), e JPanel/JComponent sono progettati proprio per essere estesi ({{opt:a}}).",
       "custom": false,
-      "id": 104
+      "id": 104,
+      "category": "teoria"
     },
     {
       "difficulty": "facile",
@@ -3370,7 +3474,8 @@ window.QUIZ_COURSES["pajc"] = {
       ],
       "wrongReasons": "Con ritorno <code>int</code> ({{opt:b}}) si troncano i decimali; senza <code>len</code> ({{opt:c}}) la funzione non conosce la fine del vettore; <code>void</code> ({{opt:d}}) non restituisce il risultato.",
       "custom": false,
-      "id": 105
+      "id": 105,
+      "category": "teoria"
     },
     {
       "difficulty": "difficile",
@@ -3403,7 +3508,8 @@ window.QUIZ_COURSES["pajc"] = {
       ],
       "wrongReasons": "Non è centrato perché parte da (25,25) e non da (-12.5,-12.5) ({{opt:a}}); l'asse y cresce verso il basso quindi +25 è in basso a destra, non in alto a sinistra ({{opt:b}}); le coordinate mappano tra il 75% e il 100% di larghezza/altezza quindi sono dentro il pannello ({{opt:d}}).",
       "custom": false,
-      "id": 106
+      "id": 106,
+      "category": "esercizi"
     },
     {
       "difficulty": "facile",
@@ -3435,7 +3541,8 @@ window.QUIZ_COURSES["pajc"] = {
       ],
       "wrongReasons": "Non si invoca mai <code>paintComponent</code> direttamente ({{opt:a}}); <code>updateUI()</code> riguarda il Look &amp; Feel ({{opt:b}}); <code>redraw()</code> non esiste in Swing ({{opt:d}}).",
       "custom": false,
-      "id": 107
+      "id": 107,
+      "category": "teoria"
     },
     {
       "difficulty": "facile",
@@ -3467,7 +3574,8 @@ window.QUIZ_COURSES["pajc"] = {
       ],
       "wrongReasons": "<code>MouseMotionListener</code> gestisce solo movimento e trascinamento ({{opt:b}}); <code>KeyListener</code> la tastiera ({{opt:a}}); <code>FocusListener</code> il focus ({{opt:c}}).",
       "custom": false,
-      "id": 108
+      "id": 108,
+      "category": "teoria"
     },
     {
       "difficulty": "facile",
@@ -3499,7 +3607,8 @@ window.QUIZ_COURSES["pajc"] = {
       ],
       "wrongReasons": "Il C non ha Garbage Collector ({{opt:a}}); <code>malloc</code>/<code>free</code> operano sullo heap, non sullo stack ({{opt:b}}); lo heap sopravvive al ritorno della funzione fino a <code>free</code> ({{opt:c}}).",
       "custom": false,
-      "id": 109
+      "id": 109,
+      "category": "teoria"
     },
     {
       "difficulty": "medio",
@@ -3531,7 +3640,8 @@ window.QUIZ_COURSES["pajc"] = {
       ],
       "wrongReasons": "<code>Math</code> è <code>final</code> e un method reference richiede un'interfaccia funzionale ({{opt:a}}, {{opt:c}}); un'interfaccia con 4 metodi astratti non è funzionale ({{opt:b}}).",
       "custom": false,
-      "id": 110
+      "id": 110,
+      "category": "teoria"
     },
     {
       "difficulty": "medio",
@@ -3564,7 +3674,8 @@ window.QUIZ_COURSES["pajc"] = {
       ],
       "wrongReasons": "<code>range(1, 10)</code> esclude il 10 (quindi niente <code>0</code> finale come in {{opt:a}}) e parte da 1 (quindi niente <code>0</code> iniziale come in {{opt:b}}); <code>map</code> non elimina i pari come farebbe <code>filter</code> ({{opt:c}}).",
       "custom": false,
-      "id": 111
+      "id": 111,
+      "category": "esercizi"
     },
     {
       "difficulty": "difficile",
@@ -3597,7 +3708,8 @@ window.QUIZ_COURSES["pajc"] = {
       ],
       "wrongReasons": "<code>*p--</code> decrementa il puntatore <code>p</code> dopo la lettura, non il valore puntato (che darebbe 4 solo con pre-decremento <code>--(*p)</code>, {{opt:c}}); <code>*i</code> vale 2 dopo l'incremento, non 1 ({{opt:a}}, {{opt:b}}).",
       "custom": false,
-      "id": 112
+      "id": 112,
+      "category": "esercizi"
     },
     {
       "difficulty": "medio",
@@ -3630,7 +3742,8 @@ window.QUIZ_COURSES["pajc"] = {
       ],
       "wrongReasons": "<code>Rectangle_ST</code> è una variabile, non un tipo ({{opt:a}}), e non è un puntatore ({{opt:d}}); in C senza <code>typedef</code> serve scrivere <code>struct Rectangle_T r;</code> ({{opt:c}}).",
       "custom": false,
-      "id": 113
+      "id": 113,
+      "category": "esercizi"
     },
     {
       "difficulty": "medio",
@@ -3662,7 +3775,8 @@ window.QUIZ_COURSES["pajc"] = {
       ],
       "wrongReasons": "<code>M_ST</code> non è un tipo ({{opt:b}}) né un puntatore ({{opt:d}}); <code>M_T</code> richiede la keyword <code>union</code> davanti ({{opt:c}}).",
       "custom": false,
-      "id": 114
+      "id": 114,
+      "category": "esercizi"
     },
     {
       "difficulty": "medio",
@@ -3694,7 +3808,8 @@ window.QUIZ_COURSES["pajc"] = {
       ],
       "wrongReasons": "<code>M_ST</code> è un nome di tipo, non una variabile ({{opt:a}}, {{opt:b}}), e non è un tag di union quindi <code>union M_ST</code> non compila ({{opt:d}}).",
       "custom": false,
-      "id": 115
+      "id": 115,
+      "category": "esercizi"
     },
     {
       "difficulty": "facile",
@@ -3726,7 +3841,8 @@ window.QUIZ_COURSES["pajc"] = {
       ],
       "wrongReasons": "<code>char a, char b</code> passa solo singoli caratteri ({{opt:b}}); <code>String</code> non esiste nella libreria standard C ({{opt:d}}); la convenzione standard di confronto restituisce <code>int</code> ({{opt:c}}).",
       "custom": false,
-      "id": 116
+      "id": 116,
+      "category": "teoria"
     },
     {
       "difficulty": "difficile",
@@ -3759,7 +3875,8 @@ window.QUIZ_COURSES["pajc"] = {
       ],
       "wrongReasons": "81 dimentica il valore iniziale <code>acc = -1</code> ({{opt:a}}); -1 ignora le chiamate ricorsive ({{opt:c}}); 79 sottrae due volte 1 ({{opt:d}}).",
       "custom": false,
-      "id": 117
+      "id": 117,
+      "category": "esercizi"
     },
     {
       "difficulty": "difficile",
@@ -3792,7 +3909,8 @@ window.QUIZ_COURSES["pajc"] = {
       ],
       "wrongReasons": "Senza <code>translate(w/2, h/2)</code> la figura resta centrata sull'origine in alto a sinistra ({{opt:a}}, {{opt:c}}); la porzione con <code>y &lt; 0</code> viene ribaltata in pixel positivi visibili ({{opt:d}}).",
       "custom": false,
-      "id": 118
+      "id": 118,
+      "category": "esercizi"
     },
     {
       "difficulty": "medio",
@@ -3825,7 +3943,8 @@ window.QUIZ_COURSES["pajc"] = {
       ],
       "wrongReasons": "55 è la somma di tutti i quadrati 1+4+9+16+25 ({{opt:a}}); 20 è la somma dei quadrati dei pari 4+16 ({{opt:b}}); 9 è la somma dei dispari senza elevarli al quadrato ({{opt:d}}).",
       "custom": false,
-      "id": 119
+      "id": 119,
+      "category": "esercizi"
     },
     {
       "difficulty": "facile",
@@ -3857,7 +3976,8 @@ window.QUIZ_COURSES["pajc"] = {
       ],
       "wrongReasons": "Non è un ciclo infinito ({{opt:b}}), non è l'ereditarietà multipla ({{opt:c}}) né il Garbage Collector ({{opt:d}}).",
       "custom": false,
-      "id": 120
+      "id": 120,
+      "category": "teoria"
     },
     {
       "difficulty": "facile",
@@ -3889,7 +4009,8 @@ window.QUIZ_COURSES["pajc"] = {
       ],
       "wrongReasons": "Non compila C ({{opt:a}}), non è una trasformazione grafica ({{opt:c}}) né un meccanismo di sincronizzazione thread ({{opt:d}}).",
       "custom": false,
-      "id": 121
+      "id": 121,
+      "category": "teoria"
     },
     {
       "difficulty": "facile",
@@ -3921,7 +4042,8 @@ window.QUIZ_COURSES["pajc"] = {
       ],
       "wrongReasons": "Bytecode e JVM caratterizzano Java ({{opt:a}}, {{opt:b}}), non il C standard; {{opt:d}} è errata.",
       "custom": false,
-      "id": 122
+      "id": 122,
+      "category": "teoria"
     },
     {
       "difficulty": "facile",
@@ -3953,7 +4075,8 @@ window.QUIZ_COURSES["pajc"] = {
       ],
       "wrongReasons": "<code>javac</code> non genera eseguibili nativi <code>.exe</code> ({{opt:b}}); la JVM esegue bytecode, non sorgenti grezzi ({{opt:c}}); il bytecode è portabile tra OS diversi ({{opt:d}}).",
       "custom": false,
-      "id": 123
+      "id": 123,
+      "category": "teoria"
     },
     {
       "difficulty": "facile",
@@ -3985,7 +4108,8 @@ window.QUIZ_COURSES["pajc"] = {
       ],
       "wrongReasons": "Le lambda non sono classi astratte ({{opt:b}}), non appartengono al preprocessore C ({{opt:c}}) e non avviano thread automaticamente ({{opt:d}}).",
       "custom": false,
-      "id": 124
+      "id": 124,
+      "category": "teoria"
     },
     {
       "difficulty": "medio",
@@ -4017,7 +4141,8 @@ window.QUIZ_COURSES["pajc"] = {
       ],
       "wrongReasons": "Con <code>.start()</code> stamperebbe la data (come negli appelli A17/A20, {{opt:a}}); il codice compila regolarmente ({{opt:b}}) e non lancia eccezioni ({{opt:c}}).",
       "custom": false,
-      "id": 125
+      "id": 125,
+      "category": "esercizi"
     },
     {
       "difficulty": "medio",
@@ -4049,7 +4174,8 @@ window.QUIZ_COURSES["pajc"] = {
       ],
       "wrongReasons": "Non serve salvare il riferimento in una variabile locale per avviarlo ({{opt:a}}, {{opt:c}}); la lambda non contiene alcun ciclo ({{opt:d}}).",
       "custom": false,
-      "id": 126
+      "id": 126,
+      "category": "esercizi"
     },
     {
       "difficulty": "difficile",
@@ -4081,7 +4207,8 @@ window.QUIZ_COURSES["pajc"] = {
       ],
       "wrongReasons": "<code>new Geom.Rectangle()</code> vale solo se <code>Rectangle</code> fosse <code>static class</code> ({{opt:a}}); <code>Geom.new</code> non è sintassi valida ({{opt:b}}); <code>new Rectangle()</code> non è visibile fuori da <code>Geom</code> ({{opt:d}}).",
       "custom": false,
-      "id": 127
+      "id": 127,
+      "category": "esercizi"
     },
     {
       "difficulty": "facile",
@@ -4113,7 +4240,8 @@ window.QUIZ_COURSES["pajc"] = {
       ],
       "wrongReasons": "I comandi <code>java -compiler</code>, <code>jvm --version</code> e <code>jdk -v</code> non esistono nella toolchain standard JDK ({{opt:b}}, {{opt:c}}, {{opt:d}}).",
       "custom": false,
-      "id": 128
+      "id": 128,
+      "category": "teoria"
     },
     {
       "difficulty": "facile",
@@ -4145,7 +4273,8 @@ window.QUIZ_COURSES["pajc"] = {
       ],
       "wrongReasons": "Il Model non tocca mai la View direttamente ({{opt:a}}); la View legge lo stato del Model per disegnarlo ({{opt:c}}); i dati di dominio stanno nel Model, non nel Controller ({{opt:d}}).",
       "custom": false,
-      "id": 129
+      "id": 129,
+      "category": "teoria"
     },
     {
       "difficulty": "medio",
@@ -4177,7 +4306,8 @@ window.QUIZ_COURSES["pajc"] = {
       ],
       "wrongReasons": "<code>char</code> singolo copia un solo byte per valore ({{opt:b}}, {{opt:c}}); <code>String</code> non è un tipo C ({{opt:d}}).",
       "custom": false,
-      "id": 130
+      "id": 130,
+      "category": "teoria"
     },
     {
       "difficulty": "facile",
@@ -4209,7 +4339,8 @@ window.QUIZ_COURSES["pajc"] = {
       ],
       "wrongReasons": "Senza <code>size</code> ({{opt:a}}) la funzione non sa quando fermarsi; <code>int x</code> passa un solo intero ({{opt:c}}, {{opt:d}}).",
       "custom": false,
-      "id": 131
+      "id": 131,
+      "category": "teoria"
     }
   ]
 };

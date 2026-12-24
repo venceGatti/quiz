@@ -26,7 +26,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Legge di Coulomb: $\\vec{F} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{q_1 q_2}{r^2}\\hat{r}$.",
         "Campo $\\vec{E} = \\vec{F}/q_0$; campo centrale a simmetria sferica $\\implies$ conservativo $\\implies \\vec{E} = -\\nabla V$."
       ],
-      "wrongReasons": "Confronta la tua esposizione con i punti chiave della scaletta ufficiale."
+      "wrongReasons": "Confronta la tua esposizione con i punti chiave della scaletta ufficiale.",
+      "category": "teoria"
     },
     {
       "id": 2,
@@ -44,7 +45,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Forma differenziale tramite teorema della divergenza.",
         "Piano infinito: $E = \\sigma/(2\\varepsilon_0)$; Filo: $E = \\lambda/(2\\pi\\varepsilon_0 r)$; Sfera piena: lineare in $r$ dentro, $1/r^2$ fuori."
       ],
-      "wrongReasons": "Confronta la tua esposizione con i punti chiave della scaletta ufficiale."
+      "wrongReasons": "Confronta la tua esposizione con i punti chiave della scaletta ufficiale.",
+      "category": "teoria"
     },
     {
       "id": 3,
@@ -61,7 +63,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "All'interno $\\vec{E}=0$ altrimenti le cariche libere si muoverebbero; per Gauss $\\rho_{int}=0$.",
         "Cilindretto di Gauss a cavallo della superficie: $E\\,dS = \\sigma\\,dS/\\varepsilon_0 \\implies E = \\sigma/\\varepsilon_0$."
       ],
-      "wrongReasons": "Confronta la tua esposizione con i punti chiave della scaletta ufficiale."
+      "wrongReasons": "Confronta la tua esposizione con i punti chiave della scaletta ufficiale.",
+      "category": "teoria"
     },
     {
       "id": 4,
@@ -79,7 +82,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Dielettrici LIH: $\\vec{P} = \\varepsilon_0 \\chi_e \\vec{E}$, $\\vec{D} = \\varepsilon_0 \\varepsilon_r \\vec{E}$.",
         "Al contorno (senza cariche libere): $E_{1t} = E_{2t}$ e $D_{1n} = D_{2n}$."
       ],
-      "wrongReasons": "Confronta la tua esposizione con i punti chiave della scaletta ufficiale."
+      "wrongReasons": "Confronta la tua esposizione con i punti chiave della scaletta ufficiale.",
+      "category": "teoria"
     },
     {
       "id": 5,
@@ -97,7 +101,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Energia $U = \\frac{1}{2}CV^2 = \\frac{Q^2}{2C} = \\int \\frac{1}{2}\\vec{E}\\cdot\\vec{D}\\,d\\tau$.",
         "A $Q$ costante $F = -\\partial U/\\partial x$; a $V$ costante entra il lavoro del generatore $dW_{gen} = V\\,dQ$."
       ],
-      "wrongReasons": "Confronta la tua esposizione con i punti chiave della scaletta ufficiale."
+      "wrongReasons": "Confronta la tua esposizione con i punti chiave della scaletta ufficiale.",
+      "category": "teoria"
     },
     {
       "id": 6,
@@ -114,7 +119,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Modello di Drude: $\\vec{v}_d = -\\frac{e\\tau}{m}\\vec{E} \\implies \\sigma = \\frac{n e^2 \\tau}{m}$.",
         "Resistenza $R = \\rho L/S$; potenza locale $dP/d\\tau = \\vec{J}\\cdot\\vec{E} = \\sigma E^2$."
       ],
-      "wrongReasons": "Confronta la tua esposizione con i punti chiave della scaletta ufficiale."
+      "wrongReasons": "Confronta la tua esposizione con i punti chiave della scaletta ufficiale.",
+      "category": "teoria"
     },
     {
       "id": 7,
@@ -131,7 +137,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Carica: $q(t) = C\\mathcal{E}(1 - e^{-t/RC})$, $i(t) = (\\mathcal{E}/R)e^{-t/RC}$.",
         "Bilancio: $W_{gen} = C\\mathcal{E}^2$, energia immagazzinata $U_C = \\frac{1}{2}C\\mathcal{E}^2$, dissipata su $R$: esattamente metà ($\\frac{1}{2}C\\mathcal{E}^2$), indipendentemente da $R$!"
       ],
-      "wrongReasons": "Confronta la tua esposizione con i punti chiave della scaletta ufficiale."
+      "wrongReasons": "Confronta la tua esposizione con i punti chiave della scaletta ufficiale.",
+      "category": "teoria"
     },
     {
       "id": 8,
@@ -149,7 +156,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Raggio di ciclotrone $R = mv/(qB)$, frequenza $\\omega = qB/m$.",
         "Effetto Hall determina il segno e la densità $n$ dei portatori: $V_H = \\frac{I B}{n q h}$."
       ],
-      "wrongReasons": "Confronta la tua esposizione con i punti chiave della scaletta ufficiale."
+      "wrongReasons": "Confronta la tua esposizione con i punti chiave della scaletta ufficiale.",
+      "category": "teoria"
     },
     {
       "id": 9,
@@ -166,7 +174,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Filo infinito: $B = \\mu_0 I/(2\\pi r)$; Solenoide ideale: $B = \\mu_0 n I$ all'interno, $0$ fuori.",
         "Spira sull'asse: $B(z) = \\frac{\\mu_0 I R^2}{2(R^2+z^2)^{3/2}}$; dipolo magnetico $\\vec{m} = I\\vec{S}$."
       ],
-      "wrongReasons": "Confronta la tua esposizione con i punti chiave della scaletta ufficiale."
+      "wrongReasons": "Confronta la tua esposizione con i punti chiave della scaletta ufficiale.",
+      "category": "teoria"
     },
     {
       "id": 10,
@@ -183,7 +192,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Diamagnetici: $\\chi_m < 0$ (debole, indipendente da $T$); Paramagnetici: $\\chi_m > 0$ (legge di Curie $\\chi_m \\propto 1/T$); Ferromagnetici: $\\chi_m \\gg 1$, isteresi, temperatura di Curie.",
         "Nel solenoide $H = nI$ dipende solo dalle correnti libere; in materiali LIH $\\vec{B} = \\mu_0\\mu_r\\vec{H}$."
       ],
-      "wrongReasons": "Confronta la tua esposizione con i punti chiave della scaletta ufficiale."
+      "wrongReasons": "Confronta la tua esposizione con i punti chiave della scaletta ufficiale.",
+      "category": "teoria"
     },
     {
       "id": 11,
@@ -200,7 +210,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Induttanza solenoide: $L = \\mu_0 n^2 V$.",
         "Energia in un induttore: $U_L = \\frac{1}{2}LI^2 = \\int \\frac{B^2}{2\\mu_0}\\,d\\tau$."
       ],
-      "wrongReasons": "Confronta la tua esposizione con i punti chiave della scaletta ufficiale."
+      "wrongReasons": "Confronta la tua esposizione con i punti chiave della scaletta ufficiale.",
+      "category": "teoria"
     },
     {
       "id": 12,
@@ -217,7 +228,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Senza $\\vec{J}_s$, $\\nabla\\cdot(\\nabla\\times\\vec{B}) = 0$ contraddice l'equazione di continuità quando $\\partial\\rho/\\partial t \\ne 0$.",
         "Onde piane: $\\vec{E} \\perp \\vec{B} \\perp \\vec{k}$, $E = cB$, intensità media $I = \\langle S \\rangle = \\frac{E_0^2}{2\\mu_0 c}$."
       ],
-      "wrongReasons": "Confronta la tua esposizione con i punti chiave della scaletta ufficiale."
+      "wrongReasons": "Confronta la tua esposizione con i punti chiave della scaletta ufficiale.",
+      "category": "teoria"
     },
     {
       "id": 13,
@@ -234,7 +246,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 14,
@@ -251,7 +264,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 15,
@@ -268,7 +282,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 16,
@@ -285,7 +300,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 17,
@@ -302,7 +318,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 18,
@@ -319,7 +336,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 19,
@@ -336,7 +354,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 20,
@@ -353,7 +372,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 21,
@@ -370,7 +390,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 22,
@@ -387,7 +408,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 23,
@@ -404,7 +426,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 24,
@@ -421,7 +444,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 25,
@@ -438,7 +462,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 26,
@@ -455,7 +480,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 27,
@@ -472,7 +498,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 28,
@@ -489,7 +516,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 29,
@@ -506,7 +534,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 30,
@@ -523,7 +552,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 31,
@@ -540,7 +570,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 32,
@@ -557,7 +588,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 33,
@@ -574,7 +606,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 34,
@@ -591,7 +624,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 35,
@@ -608,7 +642,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 36,
@@ -625,7 +660,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 37,
@@ -642,7 +678,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 38,
@@ -659,7 +696,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 39,
@@ -676,7 +714,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 40,
@@ -693,7 +732,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 41,
@@ -710,7 +750,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 42,
@@ -727,7 +768,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 43,
@@ -744,7 +786,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 44,
@@ -761,7 +804,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 45,
@@ -778,7 +822,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 46,
@@ -795,7 +840,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 47,
@@ -812,7 +858,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 48,
@@ -829,7 +876,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 49,
@@ -846,7 +894,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 50,
@@ -863,7 +912,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 51,
@@ -880,7 +930,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 52,
@@ -897,7 +948,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 53,
@@ -914,7 +966,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 54,
@@ -931,7 +984,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 55,
@@ -948,7 +1002,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 56,
@@ -965,7 +1020,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 57,
@@ -982,7 +1038,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 58,
@@ -999,7 +1056,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 59,
@@ -1016,7 +1074,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 60,
@@ -1033,7 +1092,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 61,
@@ -1050,7 +1110,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 62,
@@ -1067,7 +1128,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 63,
@@ -1084,7 +1146,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 64,
@@ -1101,7 +1164,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     },
     {
       "id": 65,
@@ -1118,7 +1182,8 @@ window.QUIZ_COURSES["fisica2"] = {
         "Svolgi il problema su carta impostando sistema di riferimento, leggi fisiche applicabili (Gauss / Ampère / Faraday / Kirchhoff) e verifica dimensionale finale.",
         "Usa l'autovalutazione qui sotto per tracciare se l'esercizio è da ripassare."
       ],
-      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici."
+      "wrongReasons": "Segna «Da rivedere» se hai avuto dubbi sull'impostazione fisica o sui passaggi analitici.",
+      "category": "esercizi"
     }
   ]
 };

@@ -40,7 +40,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 2,
@@ -70,7 +71,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 3,
@@ -100,7 +102,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 4,
@@ -130,7 +133,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 5,
@@ -160,7 +164,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Errore classico: dimenticare di sommare la pressione atmosferica p₀ = 1 atm in superficie, oppure sbagliare la conversione tra Pa e atm.",
       "difficulty": "facile",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 6,
@@ -190,7 +195,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "L'energia cinetica K da sola NON resta costante se varia l'energia potenziale U.",
       "difficulty": "facile",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 7,
@@ -224,7 +230,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 8,
@@ -254,7 +261,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Non dipende dall'accelerazione istantanea e non dipende solo dalla massa (un corpo fermo ha K = 0 qualunque sia la sua massa).",
       "difficulty": "facile",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 9,
@@ -284,7 +292,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 10,
@@ -314,7 +323,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Forza × tempo è l'impulso (J = F·Δt = Δp), mentre massa × accelerazione è la forza netta (F = m·a).",
       "difficulty": "facile",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 11,
@@ -344,7 +354,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 12,
@@ -374,7 +385,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 13,
@@ -408,7 +420,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 14,
@@ -438,7 +451,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Forza × tempo è l'impulso (J = F·Δt = Δp), mentre massa × accelerazione è la forza netta (F = m·a).",
       "difficulty": "facile",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 15,
@@ -468,7 +482,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 16,
@@ -502,7 +517,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "La velocità costante descrive il moto rettilineo uniforme (a = 0), mentre posizione lineare nel tempo corrisponde anch'essa a velocità costante.",
       "difficulty": "facile",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 17,
@@ -532,7 +548,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Forza × tempo è l'impulso (J = F·Δt = Δp), mentre massa × accelerazione è la forza netta (F = m·a).",
       "difficulty": "facile",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 18,
@@ -562,7 +579,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Il Newton (N) misura la forza, mentre il Joule (J = N·m) misura lavoro ed energia: attenzione a non confondere le grandezze fondamentali del SI.",
       "difficulty": "facile",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 19,
@@ -592,7 +610,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Dire che 'non è soggetto a nessuna forza' è troppo restrittivo (possono agire più forze bilanciate), mentre 'si muove a velocità costante' descrive equilibrio dinamico traslazionale, non statico.",
       "difficulty": "facile",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 20,
@@ -622,7 +641,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 21,
@@ -656,7 +676,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 22,
@@ -686,7 +707,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 23,
@@ -716,7 +738,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Errore classico: dimenticare di sommare la pressione atmosferica p₀ = 1 atm in superficie, oppure sbagliare la conversione tra Pa e atm.",
       "difficulty": "facile",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 24,
@@ -750,7 +773,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 25,
@@ -784,7 +808,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 26,
@@ -814,7 +839,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "facile",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 27,
@@ -848,7 +874,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Attenzione a non invertire il rapporto: un corpo con calore specifico maggiore richiede più energia per scaldarsi, quindi subisce una variazione di temperatura minore.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 28,
@@ -886,7 +913,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "La velocità continua ad aumentare (anche se sempre più lentamente) fino alla velocità limite: l'errore tipico è confondere la diminuzione dell'accelerazione con una diminuzione della velocità!",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 29,
@@ -916,7 +944,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "L'inerzia non è una forza: è una proprietà del corpo quantificata dalla sua massa inerziale m.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 30,
@@ -954,7 +983,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Errore tipico: dimenticare di elevare al quadrato il raggio r = l sin θ oppure usare l invece del raggio effettivo della circonferenza orizzontale r = l sin θ.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 31,
@@ -992,7 +1022,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "L'accelerazione lungo il piano inclinato nel rotolamento puro NON è uguale per tutti i corpi: dipende da come la massa è distribuita rispetto all'asse di rotazione.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 32,
@@ -1022,7 +1053,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "L'energia cinetica K da sola NON resta costante se varia l'energia potenziale U.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 33,
@@ -1052,7 +1084,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Dire che 'non è soggetto a nessuna forza' è troppo restrittivo (possono agire più forze bilanciate), mentre 'si muove a velocità costante' descrive equilibrio dinamico traslazionale, non statico.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 34,
@@ -1090,7 +1123,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Errore classico: dimenticare di sommare la pressione atmosferica p₀ = 1 atm in superficie, oppure sbagliare la conversione tra Pa e atm.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "esercizi"
     },
     {
       "id": 35,
@@ -1128,7 +1162,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 36,
@@ -1158,7 +1193,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 37,
@@ -1188,7 +1224,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 38,
@@ -1218,7 +1255,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 39,
@@ -1256,7 +1294,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 40,
@@ -1286,7 +1325,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "L'inerzia non è una forza: è una proprietà del corpo quantificata dalla sua massa inerziale m.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 41,
@@ -1320,7 +1360,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Attenzione a non invertire il rapporto: un corpo con calore specifico maggiore richiede più energia per scaldarsi, quindi subisce una variazione di temperatura minore.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "esercizi"
     },
     {
       "id": 42,
@@ -1358,7 +1399,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "esercizi"
     },
     {
       "id": 43,
@@ -1396,7 +1438,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 44,
@@ -1426,7 +1469,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 45,
@@ -1456,7 +1500,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 46,
@@ -1486,7 +1531,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 47,
@@ -1524,7 +1570,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 48,
@@ -1562,7 +1609,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 49,
@@ -1592,7 +1640,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 50,
@@ -1630,7 +1679,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 51,
@@ -1668,7 +1718,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 52,
@@ -1698,7 +1749,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 53,
@@ -1728,7 +1780,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 54,
@@ -1766,7 +1819,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Attenzione alle conversioni di unità (km → m, g/cm³ → 10³ kg/m³) che causano errori sugli ordini di grandezza (10⁻¹² o 10⁻⁹ al posto di 10⁻¹¹).",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "esercizi"
     },
     {
       "id": 55,
@@ -1804,7 +1858,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "esercizi"
     },
     {
       "id": 56,
@@ -1834,7 +1889,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Errore classico: dimenticare di sommare la pressione atmosferica p₀ = 1 atm in superficie, oppure sbagliare la conversione tra Pa e atm.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "esercizi"
     },
     {
       "id": 57,
@@ -1872,7 +1928,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 58,
@@ -1902,7 +1959,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Errore classico: dimenticare di sommare la pressione atmosferica p₀ = 1 atm in superficie, oppure sbagliare la conversione tra Pa e atm.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 59,
@@ -1940,7 +1998,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "esercizi"
     },
     {
       "id": 60,
@@ -1970,7 +2029,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 61,
@@ -2008,7 +2068,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 62,
@@ -2038,7 +2099,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 63,
@@ -2068,7 +2130,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "L'inerzia non è una forza: è una proprietà del corpo quantificata dalla sua massa inerziale m.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 64,
@@ -2098,7 +2161,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Forza × tempo è l'impulso (J = F·Δt = Δp), mentre massa × accelerazione è la forza netta (F = m·a).",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 65,
@@ -2136,7 +2200,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 66,
@@ -2174,7 +2239,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 67,
@@ -2204,7 +2270,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "L'energia cinetica K da sola NON resta costante se varia l'energia potenziale U.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 68,
@@ -2234,7 +2301,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 69,
@@ -2264,7 +2332,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 70,
@@ -2294,7 +2363,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 71,
@@ -2324,7 +2394,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Forza × tempo è l'impulso (J = F·Δt = Δp), mentre massa × accelerazione è la forza netta (F = m·a).",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 72,
@@ -2354,7 +2425,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "L'inerzia non è una forza: è una proprietà del corpo quantificata dalla sua massa inerziale m.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 73,
@@ -2392,7 +2464,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 74,
@@ -2430,7 +2503,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "esercizi"
     },
     {
       "id": 75,
@@ -2468,7 +2542,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 76,
@@ -2498,7 +2573,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 77,
@@ -2536,7 +2612,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 78,
@@ -2574,7 +2651,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 79,
@@ -2604,7 +2682,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 80,
@@ -2642,7 +2721,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "esercizi"
     },
     {
       "id": 81,
@@ -2672,7 +2752,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 82,
@@ -2710,7 +2791,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "esercizi"
     },
     {
       "id": 83,
@@ -2748,7 +2830,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Forza × tempo è l'impulso (J = F·Δt = Δp), mentre massa × accelerazione è la forza netta (F = m·a).",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 84,
@@ -2778,7 +2861,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 85,
@@ -2816,7 +2900,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "esercizi"
     },
     {
       "id": 86,
@@ -2846,7 +2931,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "La velocità continua ad aumentare (anche se sempre più lentamente) fino alla velocità limite: l'errore tipico è confondere la diminuzione dell'accelerazione con una diminuzione della velocità!",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "esercizi"
     },
     {
       "id": 87,
@@ -2884,7 +2970,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "esercizi"
     },
     {
       "id": 88,
@@ -2922,7 +3009,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Attenzione alle conversioni di unità (km → m, g/cm³ → 10³ kg/m³) che causano errori sugli ordini di grandezza (10⁻¹² o 10⁻⁹ al posto di 10⁻¹¹).",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "esercizi"
     },
     {
       "id": 89,
@@ -2952,7 +3040,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "esercizi"
     },
     {
       "id": 90,
@@ -2990,7 +3079,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 91,
@@ -3028,7 +3118,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 92,
@@ -3066,7 +3157,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 93,
@@ -3104,7 +3196,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "esercizi"
     },
     {
       "id": 94,
@@ -3142,7 +3235,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 95,
@@ -3180,7 +3274,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 96,
@@ -3214,7 +3309,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 97,
@@ -3252,7 +3348,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Presta attenzione alle parole chiave ('costante', 'nulla', 'proporzionale', 'conservativa') e verifica l'analisi dimensionale delle formule proposte.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "teoria"
     },
     {
       "id": 98,
@@ -3282,7 +3379,8 @@ window.QUIZ_COURSES["fisica1"] = {
       ],
       "wrongReasons": "Errore classico: dimenticare di sommare la pressione atmosferica p₀ = 1 atm in superficie, oppure sbagliare la conversione tra Pa e atm.",
       "difficulty": "medio",
-      "custom": false
+      "custom": false,
+      "category": "esercizi"
     },
     {
       "title": "[Numerico] Moto nel piano (x,y) — Coordinata x(2s)",
@@ -3302,7 +3400,8 @@ window.QUIZ_COURSES["fisica1"] = {
       "correctKey": "",
       "tolerance": 0.02,
       "difficulty": "difficile",
-      "custom": false
+      "custom": false,
+      "category": "esercizi"
     },
     {
       "title": "[Numerico] Moto nel piano (x,y) — Coordinata y(2s)",
@@ -3322,7 +3421,8 @@ window.QUIZ_COURSES["fisica1"] = {
       "correctKey": "",
       "tolerance": 0.02,
       "difficulty": "difficile",
-      "custom": false
+      "custom": false,
+      "category": "esercizi"
     },
     {
       "title": "[Numerico] Moto nel piano (x,y) — Componente velocità v_x(2s)",
@@ -3342,7 +3442,8 @@ window.QUIZ_COURSES["fisica1"] = {
       "correctKey": "",
       "tolerance": 0.02,
       "difficulty": "difficile",
-      "custom": false
+      "custom": false,
+      "category": "esercizi"
     },
     {
       "title": "[Numerico] Corpo appeso a piattaforma in salita — Tensione filo",
@@ -3362,7 +3463,8 @@ window.QUIZ_COURSES["fisica1"] = {
       "correctKey": "",
       "tolerance": 0.02,
       "difficulty": "difficile",
-      "custom": false
+      "custom": false,
+      "category": "esercizi"
     },
     {
       "title": "[Numerico] Corpo appeso a piattaforma — Accelerazione massima",
@@ -3382,7 +3484,8 @@ window.QUIZ_COURSES["fisica1"] = {
       "correctKey": "",
       "tolerance": 0.02,
       "difficulty": "difficile",
-      "custom": false
+      "custom": false,
+      "category": "esercizi"
     },
     {
       "title": "[Numerico] Due palline unite da un filo — a_CM componente x",
@@ -3402,7 +3505,8 @@ window.QUIZ_COURSES["fisica1"] = {
       "correctKey": "",
       "tolerance": 0.02,
       "difficulty": "difficile",
-      "custom": false
+      "custom": false,
+      "category": "esercizi"
     },
     {
       "title": "[Numerico] Due palline unite da un filo — a_CM componente y",
@@ -3422,7 +3526,8 @@ window.QUIZ_COURSES["fisica1"] = {
       "correctKey": "",
       "tolerance": 0.02,
       "difficulty": "difficile",
-      "custom": false
+      "custom": false,
+      "category": "esercizi"
     },
     {
       "title": "[Numerico] Due palline unite da un filo — Velocità angolare ω",
@@ -3442,7 +3547,8 @@ window.QUIZ_COURSES["fisica1"] = {
       "correctKey": "",
       "tolerance": 0.02,
       "difficulty": "difficile",
-      "custom": false
+      "custom": false,
+      "category": "esercizi"
     }
   ]
 };
