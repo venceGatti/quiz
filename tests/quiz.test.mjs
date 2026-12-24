@@ -572,6 +572,25 @@ test("Suite completa JSDOM (SEC-02..04, BUG-01..07, INF-01..04)", async (t) => {
       };
       assert.equal(window.QuizSchema.validateCourse(badImgCourse, { requireUserPrefix: true }).ok, false);
 
+      // 8) Filtri dinamici Tipologia (Teoria/Esercizi/GNS3) e Formato su Complementi TLC
+      sel.value = "complementi_tlc";
+      sel.dispatchEvent(new window.Event("change"));
+      assert.equal(document.getElementById("categoryFilterBlock").classList.contains("hidden"), false, "Complementi deve mostrare filtro Tipologia");
+      assert.equal(document.getElementById("typeFilterBlock").classList.contains("hidden"), false, "Complementi deve mostrare filtro Formato");
+      const catPills = Array.from(document.querySelectorAll("#categoryModePills .pill"));
+      assert.equal(catPills.length, 3, "Complementi deve avere 3 tipologie: Teoria, Esercizi, GNS3");
+      // Deseleziona Teoria ed Esercizi per tenere solo GNS3 (18 domande)
+      catPills.find(p => p.dataset.category === "teoria").click();
+      catPills.find(p => p.dataset.category === "esercizi").click();
+      const allBtnTxt = document.querySelector("#limitModePills .pill[data-limit='0']").textContent;
+      assert.equal(allBtnTxt, "Tutte (18)", "Filtrando solo GNS3 devono risultare esattamente 18 domande");
+
+      // Su corso mono-formato/mono-categoria (telecomunicazioni) i blocchi restano nascosti
+      sel.value = "telecomunicazioni";
+      sel.dispatchEvent(new window.Event("change"));
+      assert.equal(document.getElementById("categoryFilterBlock").classList.contains("hidden"), true);
+      assert.equal(document.getElementById("typeFilterBlock").classList.contains("hidden"), true);
+
       assert.equal(errors.length, 0, `Errori JS imprevisti: ${errors.join("; ")}`);
     } finally {
       dom.window.close();

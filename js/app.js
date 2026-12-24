@@ -284,9 +284,24 @@
     };
   }
 
+  const CATEGORY_LABELS = {
+    teoria: "📘 Teoria",
+    esercizi: "🧮 Esercizi",
+    gns3: "🖥️ GNS3"
+  };
+
+  const TYPE_LABELS = {
+    mcq: "📝 Crocette",
+    true_false: "✓✕ Vero/Falso",
+    numeric: "🔢 Numerici",
+    open: "✍️ Aperti"
+  };
+
   const setupCfg = {
     origin: "all",
     status: "all",
+    categories: [],
+    types: [],
     difficulties: ["facile", "medio", "difficile"],
     selectedTopics: Object.keys(TOPICS),
     limit: Math.min(Math.max(1, QUESTIONS.length), 20),
@@ -478,6 +493,7 @@
     if (limInp) limInp.value = String(setupCfg.limit);
 
     updateCourseHeaderAndBrand();
+    initCategoryAndTypeFilters();
     initTopicCheckboxes();
     initBrowseTopicPills();
     switchTab("setup");
@@ -543,9 +559,112 @@
     return set;
   }
 
+  function getCourseCategories() {
+    const order = ["teoria", "esercizi", "gns3"];
+    const present = new Set();
+    QUESTIONS.forEach(q => {
+      if (q && typeof q.category === "string" && CATEGORY_LABELS[q.category]) {
+        present.add(q.category);
+      }
+    });
+    return order.filter(c => present.has(c));
+  }
+
+  function getCourseTypes() {
+    const order = ["mcq", "true_false", "numeric", "open"];
+    const present = new Set();
+    QUESTIONS.forEach(q => present.add(getQuestionType(q)));
+    return order.filter(t => present.has(t));
+  }
+
+  function initCategoryAndTypeFilters() {
+    const cats = getCourseCategories();
+    const types = getCourseTypes();
+    setupCfg.categories = cats.slice();
+    setupCfg.types = types.slice();
+
+    const catBlock = document.getElementById("categoryFilterBlock");
+    const catWrap = document.getElementById("categoryModePills");
+    const brCat = document.getElementById("browseCategoryFilter");
+    if (catBlock && catWrap) {
+      catWrap.innerHTML = "";
+      if (cats.length >= 2) {
+        catBlock.classList.remove("hidden");
+        cats.forEach(c => {
+          const btn = document.createElement("button");
+          btn.className = "pill active";
+          btn.dataset.category = c;
+          const cnt = QUESTIONS.filter(q => q.category === c).length;
+          btn.textContent = `${CATEGORY_LABELS[c]} (${cnt})`;
+          btn.addEventListener("click", () => {
+            const idx = setupCfg.categories.indexOf(c);
+            if (idx >= 0) {
+              setupCfg.categories.splice(idx, 1);
+              btn.classList.remove("active");
+            } else {
+              setupCfg.categories.push(c);
+              btn.classList.add("active");
+            }
+            updateMatchingCount();
+          });
+          catWrap.appendChild(btn);
+        });
+      } else {
+        catBlock.classList.add("hidden");
+      }
+    }
+    if (brCat) {
+      brCat.value = "all";
+      brCat.classList.toggle("hidden", cats.length < 2);
+    }
+
+    const typeBlock = document.getElementById("typeFilterBlock");
+    const typeWrap = document.getElementById("typeModePills");
+    const brType = document.getElementById("browseTypeFilter");
+    if (typeBlock && typeWrap) {
+      typeWrap.innerHTML = "";
+      if (types.length >= 2) {
+        typeBlock.classList.remove("hidden");
+        types.forEach(tp => {
+          const btn = document.createElement("button");
+          btn.className = "pill active";
+          btn.dataset.qtype = tp;
+          const cnt = QUESTIONS.filter(q => getQuestionType(q) === tp).length;
+          btn.textContent = `${TYPE_LABELS[tp]} (${cnt})`;
+          btn.addEventListener("click", () => {
+            const idx = setupCfg.types.indexOf(tp);
+            if (idx >= 0) {
+              setupCfg.types.splice(idx, 1);
+              btn.classList.remove("active");
+            } else {
+              setupCfg.types.push(tp);
+              btn.classList.add("active");
+            }
+            updateMatchingCount();
+          });
+          typeWrap.appendChild(btn);
+        });
+      } else {
+        typeBlock.classList.add("hidden");
+      }
+    }
+    if (brType) {
+      brType.value = "all";
+      brType.classList.toggle("hidden", types.length < 2);
+    }
+  }
+
   function matchesOriginAndDifficulty(q) {
     if (setupCfg.origin === "official" && q.custom) return false;
     if (setupCfg.origin === "custom" && !q.custom) return false;
+    const cats = getCourseCategories();
+    if (cats.length >= 2) {
+      if (!q.category || !setupCfg.categories.includes(q.category)) return false;
+    }
+    const types = getCourseTypes();
+    if (types.length >= 2) {
+      if (!setupCfg.types.includes(getQuestionType(q))) return false;
+    }
     const diff = q.difficulty || "medio";
     if (!Array.isArray(setupCfg.difficulties) || !setupCfg.difficulties.includes(diff)) return false;
     return true;
@@ -865,6 +984,15 @@
     const answeredCount = s.items.filter(it => isItemAnswered(it, getQuestionById(it.qid))).length;
     document.getElementById("quizProgressBar").style.width = `${Math.round(((s.currentIndex + 1) / s.items.length) * 100)}%`;
     document.getElementById("quizModeBadge").textContent = isStudy ? "Studio" : "Esame";
+    const catBadge = document.getElementById("quizCategoryBadge");
+    if (catBadge) {
+      if (q.category && CATEGORY_LABELS[q.category]) {
+        catBadge.textContent = CATEGORY_LABELS[q.category];
+        catBadge.className = "badge badge-primary";
+      } else {
+        catBadge.className = "badge hidden";
+      }
+    }
     const typeBadge = document.getElementById("quizTypeBadge");
     if (typeBadge) {
       if (qt === "true_false") {
@@ -1451,6 +1579,10 @@
     const diffF = diffEl ? diffEl.value : "all";
     const originEl = document.getElementById("browseOriginFilter");
     const originF = originEl ? originEl.value : "all";
+    const catEl = document.getElementById("browseCategoryFilter");
+    const catF = catEl ? catEl.value : "all";
+    const typeEl = document.getElementById("browseTypeFilter");
+    const typeF = typeEl ? typeEl.value : "all";
     const showAns = showAnsEl ? showAnsEl.checked : true;
 
     const filtered = QUESTIONS.filter(q => {
@@ -1458,6 +1590,8 @@
       if (diffF !== "all" && (q.difficulty || "medio") !== diffF) return false;
       if (originF === "official" && q.custom) return false;
       if (originF === "custom" && !q.custom) return false;
+      if (catF !== "all" && q.category !== catF) return false;
+      if (typeF !== "all" && getQuestionType(q) !== typeF) return false;
       const st = getQStat(q.id);
       if (statusF === "wrong" && !st.lastWrong) return false;
       if (statusF === "unseen" && st.attempts > 0) return false;
@@ -1494,6 +1628,9 @@
       const qt = getQuestionType(q);
       const typeTag = qt === "true_false" ? "V/F" : (qt === "open" ? "Aperta" : (qt === "numeric" ? "Numerica" : ""));
       const typeBadgeHtml = typeTag ? `<span class="badge badge-primary" style="margin-left:0.4rem;">${typeTag}</span>` : "";
+      const catBadgeHtml = (q.category && CATEGORY_LABELS[q.category])
+        ? `<span class="badge" style="margin-left:0.4rem;">${CATEGORY_LABELS[q.category]}</span>`
+        : "";
 
       const optsHtml = (q.options || []).map(o => {
         const isCorr = showAns && o.origKey === q.correctKey;
@@ -1510,6 +1647,7 @@
         <div class="row-between" style="margin-bottom:0.35rem;">
           <div>
             <strong>${q.id}. ${Sanitize.escapeHtml(q.title)}</strong>
+            ${catBadgeHtml}
             ${typeBadgeHtml}
             <span class="badge" style="margin-left:0.4rem;">${Sanitize.escapeHtml(TOPICS[q.topic] || q.topic)}</span>
             <span class="badge badge-diff diff-${Sanitize.escapeHtml(diffVal)}" style="margin-left:0.4rem;">${diffLabel}</span>
@@ -2043,6 +2181,20 @@
         renderBrowse();
       });
     }
+    const selBrowseCat = document.getElementById("browseCategoryFilter");
+    if (selBrowseCat) {
+      selBrowseCat.addEventListener("change", () => {
+        browseVisibleLimit = BROWSE_PAGE_SIZE;
+        renderBrowse();
+      });
+    }
+    const selBrowseType = document.getElementById("browseTypeFilter");
+    if (selBrowseType) {
+      selBrowseType.addEventListener("change", () => {
+        browseVisibleLimit = BROWSE_PAGE_SIZE;
+        renderBrowse();
+      });
+    }
     document.getElementById("browseShowAnswers").addEventListener("change", renderBrowse);
     const btnLoadMore = document.getElementById("btnBrowseLoadMore");
     if (btnLoadMore) {
@@ -2504,6 +2656,7 @@
   // === INITIALIZATION (ogni blocco isolato in try/catch — BUG-02) ===
   try { populateCourseSelect(); } catch (e) { console.error("Init course select:", e); }
   try { updateCourseHeaderAndBrand(); } catch (e) { console.error("Init header:", e); }
+  try { initCategoryAndTypeFilters(); } catch (e) { console.error("Init cat/type filters:", e); }
   try { initTopicCheckboxes(); } catch (e) { console.error("Init topics:", e); }
   try { initBrowseTopicPills(); } catch (e) { console.error("Init browse pills:", e); }
   try { bindSetupAndQuizEvents(); } catch (e) { console.error("Init quiz events:", e); }

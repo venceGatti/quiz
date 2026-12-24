@@ -22,6 +22,7 @@
   const VALID_TF_KEYS = new Set(["v", "f"]);
   const VALID_ORIG_KEYS = new Set(["a", "b", "c", "d", "e", "f", "v", "f"]);
   const VALID_DIFFICULTIES = new Set(["facile", "medio", "difficile"]);
+  const VALID_CATEGORIES = new Set(["teoria", "esercizi", "gns3"]);
 
   const MAX_COURSE_BYTES = 2 * 1024 * 1024;
   const MAX_CLOUD_BYTES = 1024 * 1024;
@@ -200,6 +201,9 @@
     }
     if (wrongReasons) normalized.wrongReasons = wrongReasons;
     if (sourceNote) normalized.sourceNote = sourceNote;
+    if (typeof raw.category === "string" && VALID_CATEGORIES.has(raw.category.trim().toLowerCase())) {
+      normalized.category = raw.category.trim().toLowerCase();
+    }
     if (raw.keepOptionOrder === true) normalized.keepOptionOrder = true;
     if (raw.image !== undefined && raw.image !== null && raw.image !== "") {
       if (typeof raw.image !== "string" || !SAFE_IMAGE_PATH_RE.test(raw.image.trim())) {

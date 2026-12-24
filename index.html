@@ -96,6 +96,16 @@
             </div>
           </div>
 
+          <div id="categoryFilterBlock" class="hidden" style="margin-bottom:0.8rem;">
+            <div class="soft" style="margin-bottom:0.3rem;">Tipologia contenuto (puoi selezionarne più d'una):</div>
+            <div class="pill-group" id="categoryModePills"></div>
+          </div>
+
+          <div id="typeFilterBlock" class="hidden" style="margin-bottom:0.8rem;">
+            <div class="soft" style="margin-bottom:0.3rem;">Formato domanda (puoi selezionarne più d'uno):</div>
+            <div class="pill-group" id="typeModePills"></div>
+          </div>
+
           <div style="margin-bottom:0.85rem;">
             <div class="soft" style="margin-bottom:0.3rem;">Difficoltà (puoi selezionarne più d'una):</div>
             <div class="pill-group" id="difficultyModePills">
@@ -212,6 +222,7 @@
           <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
             <strong id="quizProgressText">Domanda 1 di 20</strong>
             <span class="badge badge-primary" id="quizModeBadge">Studio</span>
+            <span class="badge hidden" id="quizCategoryBadge"></span>
             <span class="badge hidden" id="quizTypeBadge"></span>
             <span class="badge" id="quizTopicBadge"></span>
             <span class="badge" id="quizOrigIdBadge"></span>
@@ -368,6 +379,19 @@
             <option value="facile">🟢 Base</option>
             <option value="medio">🟡 Intermedio</option>
             <option value="difficile">🔴 Avanzato</option>
+          </select>
+          <select id="browseCategoryFilter" class="input-sm hidden" aria-label="Filtra per tipologia contenuto nell'archivio">
+            <option value="all">Tutte le tipologie</option>
+            <option value="teoria">📘 Teoria</option>
+            <option value="esercizi">🧮 Esercizi</option>
+            <option value="gns3">🖥️ Laboratorio GNS3</option>
+          </select>
+          <select id="browseTypeFilter" class="input-sm hidden" aria-label="Filtra per formato nell'archivio">
+            <option value="all">Tutti i formati</option>
+            <option value="mcq">📝 Crocette (MCQ)</option>
+            <option value="true_false">✓✕ Vero / Falso</option>
+            <option value="numeric">🔢 Numerici</option>
+            <option value="open">✍️ Aperti / Svolgimento</option>
           </select>
         </div>
 

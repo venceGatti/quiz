@@ -19,6 +19,7 @@ VALID_MCQ_KEYS = {"a", "b", "c", "d", "e", "f"}
 VALID_TF_KEYS = {"v", "f"}
 VALID_ORIG_KEYS = VALID_MCQ_KEYS | VALID_TF_KEYS
 VALID_DIFFICULTIES = {"facile", "medio", "difficile"}
+VALID_CATEGORIES = {"teoria", "esercizi", "gns3"}
 PLACEHOLDER_RE = re.compile(r"\{\{opt:([^}]+)\}\}")
 SAFE_IMAGE_RE = re.compile(r"^data/img/[a-z0-9_/-]+\.(png|webp|jpg)$", re.I)
 BUILTIN_COURSES = (
@@ -129,6 +130,9 @@ def lint_course(course_id: str) -> list[str]:
 
         if q.get("difficulty", "medio") not in VALID_DIFFICULTIES:
             errors.append(f"{course_id} #{qid}: difficulty {q.get('difficulty')!r} non valida")
+
+        if q.get("category") is not None and q.get("category") not in VALID_CATEGORIES:
+            errors.append(f"{course_id} #{qid}: category {q.get('category')!r} non valida")
 
         if not isinstance(q.get("explanation"), list) or len(q["explanation"]) < 1:
             errors.append(f"{course_id} #{qid}: explanation deve essere un array non vuoto")
